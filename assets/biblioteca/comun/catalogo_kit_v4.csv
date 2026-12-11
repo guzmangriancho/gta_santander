@@ -1,0 +1,231 @@
+﻿id;nombre;familia;lote;anclaje;ancho_m;alto_m;fondo_m;triangulos;archivo
+banco_azul_voladizo;Piquío · En voladizo;banco;3;suelo;2,180;1,007;0,765;3784;assets/biblioteca/comun/modelos/banco/banco_azul_voladizo.glb
+banco_sardinero_camello;El Camello · sin brazos;banco;4_revision;suelo;1,998;1,012;0,924;2688;assets/biblioteca/local/sardinero/el_camello/modelos/mobiliario/banco_sardinero_camello.glb
+banco_paseo_maritimo_marron;Paseo Marítimo · Marrón;banco;3;suelo;2,150;0,964;0,975;2096;assets/biblioteca/comun/modelos/banco/banco_paseo_maritimo_marron.glb
+pinaster;Pino marítimo;bosque;3;suelo;8,070;7,526;6,932;3584;assets/biblioteca/comun/modelos/bosque/pinaster.glb
+umbrella;Pino de copa aparasolada;bosque;3;suelo;7,888;7,476;6,971;3964;assets/biblioteca/comun/modelos/bosque/umbrella.glb
+cypress;Ciprés columnar;bosque;3;suelo;2,036;7,294;2,031;1920;assets/biblioteca/comun/modelos/bosque/cypress.glb
+yew;Tejo de copa densa;bosque;3;suelo;3,174;3,999;3,466;1676;assets/biblioteca/comun/modelos/bosque/yew.glb
+ash;Fresno de copa abierta;bosque;3;suelo;7,226;6,889;5,211;3124;assets/biblioteca/comun/modelos/bosque/ash.glb
+tamarix;Taray inclinado;bosque;3;suelo;3,253;4,010;2,811;2744;assets/biblioteca/comun/modelos/bosque/tamarix.glb
+maple;Plátano de sombra;paseo;3;suelo;8,100;8,655;7,770;2324;assets/biblioteca/comun/modelos/paseo/maple.glb
+linden;Tilo de copa alta;paseo;3;suelo;4,078;7,492;3,963;2028;assets/biblioteca/comun/modelos/paseo/linden.glb
+horse;Castaño de Indias;paseo;3;suelo;6,131;7,774;6,559;2108;assets/biblioteca/comun/modelos/paseo/horse.glb
+poplar;Chopo vertical;paseo;3;suelo;2,835;8,832;2,716;2028;assets/biblioteca/comun/modelos/paseo/poplar.glb
+gum;Eucalipto;paseo;3;suelo;6,360;8,847;5,539;2824;assets/biblioteca/comun/modelos/paseo/gum.glb
+pollard;Plátano podado con brotes;paseo;3;suelo;3,512;4,040;3,788;2484;assets/biblioteca/comun/modelos/paseo/pollard.glb
+magnolia;Magnolio en flor;jardin;3;suelo;4,305;4,647;4,459;2852;assets/biblioteca/comun/modelos/jardin/magnolia.glb
+apple;Manzano de flor;jardin;3;suelo;3,328;3,505;2,823;3884;assets/biblioteca/comun/modelos/jardin/apple.glb
+conifer;Pino joven cónico;jardin;3;suelo;2,744;4,925;2,431;756;assets/biblioteca/comun/modelos/jardin/conifer.glb
+holly;Acebo con fruto;jardin;3;suelo;2,869;3,598;3,055;2516;assets/biblioteca/comun/modelos/jardin/holly.glb
+boxwood;Boj recortado;jardin;3;suelo;1,389;1,055;1,410;1120;assets/biblioteca/comun/modelos/jardin/boxwood.glb
+dune;Macolla de duna;jardin;3;suelo;0,996;0,550;0,776;64;assets/biblioteca/comun/modelos/jardin/dune.glb
+rail;Baranda de tres travesaños;costa;3;suelo;2,930;1,040;0,128;404;assets/biblioteca/comun/modelos/costa/rail.glb
+pilones;Pilones con cadena;costa;3;suelo;2,302;0,783;0,360;2270;assets/biblioteca/comun/modelos/costa/pilones.glb
+wall;Muro de mampostería;costa;3;suelo;2,821;1,234;0,621;360;assets/biblioteca/comun/modelos/costa/wall.glb
+shower;Ducha de playa;costa;3;suelo;0,756;2,420;0,718;264;assets/biblioteca/comun/modelos/costa/shower.glb
+benchSea;Banco de lamas curvadas;costa;3;suelo;2,160;1,067;0,742;776;assets/biblioteca/comun/modelos/costa/benchsea.glb
+rack;Aparcabicis tubular;calle3;3;suelo;1,512;0,822;0,801;1296;assets/biblioteca/comun/modelos/calle3/rack.glb
+flag;Mástil con banderín;calle3;3;suelo;1,459;4,300;0,427;90;assets/biblioteca/comun/modelos/calle3/flag.glb
+planter;Maceta con boj;calle3;3;suelo;1,320;1,324;1,320;1264;assets/biblioteca/comun/modelos/calle3/planter.glb
+kiosk;Quiosco;calle3;3;suelo;1,940;2,307;1,628;120;assets/biblioteca/comun/modelos/calle3/kiosk.glb
+hydrant;Hidrante;calle3;3;suelo;0,460;0,737;0,400;208;assets/biblioteca/comun/modelos/calle3/hydrant.glb
+balisage;Bolardos de calle;calle3;3;suelo;1,108;0,798;0,240;372;assets/biblioteca/comun/modelos/calle3/balisage.glb
+banco_azul_piquio;Banco azul de Piquío;calle;3;suelo;2,020;0,951;0,716;816;assets/biblioteca/local/sardinero/piquio/modelos/mobiliario/banco_azul_piquio.glb
+banco_piedra;Banco de piedra;calle;3;suelo;2,190;0,574;0,780;60;assets/biblioteca/comun/modelos/calle/banco_piedra.glb
+banco_brazos;Banco de madera con brazos;calle;3;suelo;1,840;0,914;0,582;156;assets/biblioteca/comun/modelos/calle/banco_brazos.glb
+farola_globo;Farola de globo;calle;3;suelo;0,476;4,108;0,476;296;assets/biblioteca/comun/modelos/calle/farola_globo.glb
+farola_doble_colgante;Farola doble colgante;calle;3;suelo;1,700;4,450;0,460;944;assets/biblioteca/comun/modelos/calle/farola_doble_colgante.glb
+farola_led;Farola recta;calle;3;suelo;0,440;5,102;1,530;148;assets/biblioteca/comun/modelos/calle/farola_led.glb
+baranda_piquio;Baranda blanca de Piquío;paisaje;3;suelo;2,604;0,998;0,210;156;assets/biblioteca/comun/modelos/paisaje/baranda_piquio.glb
+verja_forja;Verja de hierro;paisaje;3;suelo;2,400;1,300;0,290;308;assets/biblioteca/comun/modelos/paisaje/verja_forja.glb
+balaustrada;Balaustrada de piedra;paisaje;3;suelo;2,400;1,035;0,570;1080;assets/biblioteca/comun/modelos/paisaje/balaustrada.glb
+palmera_piquio;Palmera de Piquío;paisaje;3;suelo;3,895;5,511;3,911;788;assets/biblioteca/comun/modelos/paisaje/palmera_piquio.glb
+tamarisco_paseo;Tamarisco del paseo;paisaje;3;suelo;3,886;3,364;3,037;1664;assets/biblioteca/comun/modelos/paisaje/tamarisco_paseo.glb
+cedro_jardin;Cedro de jardín;paisaje;3;suelo;3,911;4,996;3,542;2172;assets/biblioteca/comun/modelos/paisaje/cedro_jardin.glb
+noray_puertochico;Noray de Puertochico;paisaje;3;suelo;0,500;0,505;0,500;192;assets/biblioteca/comun/modelos/paisaje/noray_puertochico.glb
+papelera_parque;Papelera de parque;paisaje;3;suelo;0,498;0,674;0,496;580;assets/biblioteca/comun/modelos/paisaje/papelera_parque.glb
+borde_piquio;Bordillo festoneado;paisaje;3;suelo;2,000;0,175;0,180;540;assets/biblioteca/comun/modelos/paisaje/borde_piquio.glb
+farola_plaza;Farola historica de plaza (Canadio);v1;3;suelo;2,585;5,675;2,585;1126;assets/biblioteca/comun/modelos/v1/farola_plaza.glb
+farola_pereda;Farola moderna de paseo (Puertochico);v1;3;suelo;0,787;7,077;2,220;296;assets/biblioteca/comun/modelos/v1/farola_pereda.glb
+banco_canadio;Banco de plaza con laterales de hierro;v1;3;suelo;1,860;0,930;0,574;192;assets/biblioteca/comun/modelos/v1/banco_canadio.glb
+banco_puertochico;Banco largo de paseo;v1;3;suelo;2,300;0,998;0,597;168;assets/biblioteca/comun/modelos/v1/banco_puertochico.glb
+arbol_plaza;Platanera podada en alcorque;v1;3;suelo;1,689;3,358;1,348;540;assets/biblioteca/comun/modelos/v1/arbol_plaza.glb
+arbol_pereda;Arbol de copa en alcorque de tierra;v1;3;suelo;3,650;4,725;3,200;452;assets/biblioteca/comun/modelos/v1/arbol_pereda.glb
+jardinera_seto;Jardinera de piedra con seto;v1;3;suelo;1,000;1,450;1,000;184;assets/biblioteca/comun/modelos/v1/jardinera_seto.glb
+marco_vano_s;Marco estrecho;fachada_sin_muro;4;fachada;0,900;1,150;0,078;60;assets/biblioteca/comun/modelos/fachada_sin_muro/marco_vano_s.glb
+vidrio_vano_s;Vidrio estrecho;fachada_sin_muro;4;fachada;0,854;1,104;0,015;24;assets/biblioteca/comun/modelos/fachada_sin_muro/vidrio_vano_s.glb
+contraventanas_vano_s;Contraventanas estrecho;fachada_sin_muro;4;fachada;1,782;1,130;0,069;360;assets/biblioteca/comun/modelos/fachada_sin_muro/contraventanas_vano_s.glb
+marco_vano_m;Marco dos hojas;fachada_sin_muro;4;fachada;1,200;1,450;0,080;72;assets/biblioteca/comun/modelos/fachada_sin_muro/marco_vano_m.glb
+vidrio_vano_m;Vidrio dos hojas;fachada_sin_muro;4;fachada;1,154;1,404;0,015;24;assets/biblioteca/comun/modelos/fachada_sin_muro/vidrio_vano_m.glb
+contraventanas_vano_m;Contraventanas dos hojas;fachada_sin_muro;4;fachada;2,346;1,430;0,069;360;assets/biblioteca/comun/modelos/fachada_sin_muro/contraventanas_vano_m.glb
+marco_vano_l;Marco galería;fachada_sin_muro;4;fachada;1,800;1,420;0,080;84;assets/biblioteca/comun/modelos/fachada_sin_muro/marco_vano_l.glb
+vidrio_vano_l;Vidrio galería;fachada_sin_muro;4;fachada;1,754;1,374;0,015;24;assets/biblioteca/comun/modelos/fachada_sin_muro/vidrio_vano_l.glb
+contraventanas_vano_l;Contraventanas galería;fachada_sin_muro;4;fachada;3,474;1,400;0,069;360;assets/biblioteca/comun/modelos/fachada_sin_muro/contraventanas_vano_l.glb
+marco_vano_arco;Marco de arco;fachada_sin_muro;4;fachada;1,060;1,520;0,080;184;assets/biblioteca/comun/modelos/fachada_sin_muro/marco_vano_arco.glb
+vidrio_vano_arco;Vidrio de arco;fachada_sin_muro;4;fachada;1,028;1,484;0,013;72;assets/biblioteca/comun/modelos/fachada_sin_muro/vidrio_vano_arco.glb
+alfeizar_generico;Alféizar sin pared;fachada_sin_muro;4;fachada;1,380;0,105;0,184;24;assets/biblioteca/comun/modelos/fachada_sin_muro/alfeizar_generico.glb
+reja_vano_m;Reja de ventana;fachada_sin_muro;4;fachada;1,080;1,110;0,173;360;assets/biblioteca/comun/modelos/fachada_sin_muro/reja_vano_m.glb
+barandilla_balcon_sola;Barandilla de balcón;fachada_sin_muro;4;fachada;1,864;0,880;0,576;488;assets/biblioteca/comun/modelos/fachada_sin_muro/barandilla_balcon_sola.glb
+solana_baranda_madera;Baranda de solana;fachada_sin_muro;4;fachada;1,920;0,993;0,140;400;assets/biblioteca/comun/modelos/fachada_sin_muro/solana_baranda_madera.glb
+canalon_bajante;Bajante y codos;fachada_sin_muro;4;fachada;0,089;3,000;0,297;268;assets/biblioteca/comun/modelos/fachada_sin_muro/canalon_bajante.glb
+placa_calle_sin_texto;Placa de calle sin texto;fachada_sin_muro;4;fachada;0,650;0,340;0,057;104;assets/biblioteca/comun/modelos/fachada_sin_muro/placa_calle_sin_texto.glb
+abrevadero_piedra;Abrevadero de piedra;pueblo;4;suelo;1,950;0,543;0,720;96;assets/biblioteca/comun/modelos/pueblo/abrevadero_piedra.glb
+fuente_pilon;Fuente de pilón;pueblo;4;suelo;1,120;1,327;0,900;176;assets/biblioteca/comun/modelos/pueblo/fuente_pilon.glb
+banco_rural_tablon;Banco rural de tablón;pueblo;4;suelo;1,720;0,518;0,443;60;assets/biblioteca/comun/modelos/pueblo/banco_rural_tablon.glb
+banco_plaza_curvo;Banco curvo de plaza;pueblo;4;suelo;2,194;0,535;0,696;168;assets/biblioteca/comun/modelos/pueblo/banco_plaza_curvo.glb
+murete_seco_1m6;Murete seco corto;pueblo;4;suelo;1,633;0,593;0,421;324;assets/biblioteca/comun/modelos/pueblo/murete_seco_1m6.glb
+murete_seco_3m3;Murete seco largo;pueblo;4;suelo;3,265;0,608;0,423;612;assets/biblioteca/comun/modelos/pueblo/murete_seco_3m3.glb
+murete_seco_remate;Remate de murete;pueblo;4;suelo;1,312;0,780;0,422;264;assets/biblioteca/comun/modelos/pueblo/murete_seco_remate.glb
+cierre_madera_2m25;Cierre de dos travesaños;pueblo;4;suelo;2,385;1,180;0,152;48;assets/biblioteca/comun/modelos/pueblo/cierre_madera_2m25.glb
+cierre_alambre_2m5;Cierre de alambre;pueblo;4;suelo;2,635;1,180;0,152;72;assets/biblioteca/comun/modelos/pueblo/cierre_alambre_2m5.glb
+portilla_prado_2m5;Portilla de prado;pueblo;4;suelo;2,635;1,180;0,152;196;assets/biblioteca/comun/modelos/pueblo/portilla_prado_2m5.glb
+poste_cierre_individual;Poste de cierre;pueblo;4;suelo;0,150;1,014;0,165;24;assets/biblioteca/comun/modelos/pueblo/poste_cierre_individual.glb
+marquesina_madera;Marquesina de pueblo;pueblo;4;suelo;3,130;2,830;1,530;248;assets/biblioteca/comun/modelos/pueblo/marquesina_madera.glb
+refugio_prado;Caseta de aperos;pueblo;4;suelo;3,000;2,810;2,400;316;assets/biblioteca/comun/modelos/pueblo/refugio_prado.glb
+buzon_rural;Buzón de poste;pueblo;4;suelo;0,441;1,264;0,295;68;assets/biblioteca/comun/modelos/pueblo/buzon_rural.glb
+cartel_sendero;Poste de sendero neutro;pueblo;4;suelo;1,040;1,880;0,190;84;assets/biblioteca/comun/modelos/pueblo/cartel_sendero.glb
+poste_anillas;Poste con anillas;pueblo;4;suelo;0,480;1,035;0,480;264;assets/biblioteca/comun/modelos/pueblo/poste_anillas.glb
+hito_piedra_rural;Hito de piedra sin inscripción;pueblo;4;suelo;0,365;0,522;0,274;92;assets/biblioteca/comun/modelos/pueblo/hito_piedra_rural.glb
+mata_tojo_baja;Tojo bajo;vegetacion_rural;4;suelo;1,434;0,859;1,449;180;assets/biblioteca/comun/modelos/vegetacion_rural/mata_tojo_baja.glb
+zarza_irregular;Mata de zarza;vegetacion_rural;4;suelo;1,470;1,009;1,313;180;assets/biblioteca/comun/modelos/vegetacion_rural/zarza_irregular.glb
+tojo_flor_amarilla;Tojo en flor;vegetacion_rural;4;suelo;1,381;0,581;1,292;360;assets/biblioteca/comun/modelos/vegetacion_rural/tojo_flor_amarilla.glb
+mata_orilla_gris;Mata gris de ribera;vegetacion_rural;4;suelo;1,498;0,512;1,518;180;assets/biblioteca/comun/modelos/vegetacion_rural/mata_orilla_gris.glb
+seto_prado_bajo;Seto de prado bajo;vegetacion_rural;4;suelo;1,731;0,838;1,965;240;assets/biblioteca/comun/modelos/vegetacion_rural/seto_prado_bajo.glb
+roca_prado_suelta;Roca baja;vegetacion_rural;4;suelo;0,718;0,451;0,840;80;assets/biblioteca/comun/modelos/vegetacion_rural/roca_prado_suelta.glb
+rocas_prado_grupo;Grupo de rocas bajas;vegetacion_rural;4;suelo;1,839;0,755;1,643;400;assets/biblioteca/comun/modelos/vegetacion_rural/rocas_prado_grupo.glb
+roble_prado_abierto;Roble de borde de prado;vegetacion_rural;4;suelo;5,228;4,877;4,527;892;assets/biblioteca/comun/modelos/vegetacion_rural/roble_prado_abierto.glb
+castano_copa_extensa;Castaño de copa ancha;vegetacion_rural;4;suelo;5,763;6,002;4,764;892;assets/biblioteca/comun/modelos/vegetacion_rural/castano_copa_extensa.glb
+avellano_joven_bajo;Avellano bajo;vegetacion_rural;4;suelo;4,497;3,846;4,519;892;assets/biblioteca/comun/modelos/vegetacion_rural/avellano_joven_bajo.glb
+aliso_ribera_esbelto;Aliso de ribera;vegetacion_rural;4;suelo;3,819;7,379;3,484;892;assets/biblioteca/comun/modelos/vegetacion_rural/aliso_ribera_esbelto.glb
+farola_pueblo_recta;Farola recta de pueblo;carretera;4;suelo;0,457;4,048;0,480;104;assets/biblioteca/comun/modelos/carretera/farola_pueblo_recta.glb
+farola_arcen_led;Farola de arcén;carretera;4;suelo;0,457;5,882;1,275;160;assets/biblioteca/comun/modelos/carretera/farola_arcen_led.glb
+farola_mediana_doble;Farola doble de mediana;carretera;4;suelo;0,457;7,350;3,070;240;assets/biblioteca/comun/modelos/carretera/farola_mediana_doble.glb
+farola_parking_doble;Farola doble de aparcamiento;aeropuerto;4;suelo;0,457;7,840;2,550;240;assets/biblioteca/comun/modelos/aeropuerto/farola_parking_doble.glb
+senal_aviso_generica;Señal triangular de aviso;carretera;4;suelo;0,780;2,200;0,104;88;assets/biblioteca/comun/modelos/carretera/senal_aviso_generica.glb
+cartel_azul_neutro;Placa azul de carretera, sin texto;carretera;4;suelo;0,770;1,975;0,097;56;assets/biblioteca/comun/modelos/carretera/cartel_azul_neutro.glb
+cartel_direccion_neutro;Placa direccional sin texto;carretera;4;suelo;0,770;1,975;0,097;56;assets/biblioteca/comun/modelos/carretera/cartel_direccion_neutro.glb
+senal_octogonal_neutra;Placa octogonal sin texto;carretera;4;suelo;0,628;2,119;0,091;88;assets/biblioteca/comun/modelos/carretera/senal_octogonal_neutra.glb
+quitamiedos_2m;Quitamiedos de 2 m;carretera;4;suelo;2,000;0,799;0,228;72;assets/biblioteca/comun/modelos/carretera/quitamiedos_2m.glb
+quitamiedos_4m;Quitamiedos de 4 m;carretera;4;suelo;4,000;0,799;0,228;72;assets/biblioteca/comun/modelos/carretera/quitamiedos_4m.glb
+quitamiedos_terminal;Remate de quitamiedos;carretera;4;suelo;1,029;0,799;0,228;84;assets/biblioteca/comun/modelos/carretera/quitamiedos_terminal.glb
+hito_arcen;Hito de arcén;carretera;4;suelo;0,150;0,960;0,133;36;assets/biblioteca/comun/modelos/carretera/hito_arcen.glb
+bolardo_reflectante;Bolardo reflectante;carretera;4;suelo;0,320;0,890;0,336;200;assets/biblioteca/comun/modelos/carretera/bolardo_reflectante.glb
+bloque_hormigon_carril;Separador de hormigón;carretera;4;suelo;1,950;0,790;0,640;52;assets/biblioteca/comun/modelos/carretera/bloque_hormigon_carril.glb
+armario_servicios;Armario de servicios;carretera;4;suelo;1,020;1,129;0,471;84;assets/biblioteca/comun/modelos/carretera/armario_servicios.glb
+barrera_parking;Barrera de parking;aeropuerto;4;suelo;3,279;1,101;0,447;108;assets/biblioteca/comun/modelos/aeropuerto/barrera_parking.glb
+lector_parking;Lector de parking;aeropuerto;4;suelo;0,410;1,192;0,392;68;assets/biblioteca/comun/modelos/aeropuerto/lector_parking.glb
+cajero_parking;Cajero de parking;aeropuerto;4;suelo;0,651;1,913;0,489;96;assets/biblioteca/comun/modelos/aeropuerto/cajero_parking.glb
+bolardo_terminal;Bolardo de terminal;aeropuerto;4;suelo;0,276;1,039;0,290;160;assets/biblioteca/comun/modelos/aeropuerto/bolardo_terminal.glb
+banco_terminal;Banco de terminal;aeropuerto;4;suelo;1,640;0,829;0,620;108;assets/biblioteca/comun/modelos/aeropuerto/banco_terminal.glb
+panel_terminal_neutro;Panel de terminal sin texto;aeropuerto;4;suelo;1,540;2,540;0,270;72;assets/biblioteca/comun/modelos/aeropuerto/panel_terminal_neutro.glb
+cenicero_terminal;Cenicero y papelera;aeropuerto;4;suelo;0,476;1,171;0,500;172;assets/biblioteca/comun/modelos/aeropuerto/cenicero_terminal.glb
+mojon_luz_decorativa;Baliza luminosa decorativa;aeropuerto;4;suelo;0,257;0,440;0,270;200;assets/biblioteca/comun/modelos/aeropuerto/mojon_luz_decorativa.glb
+foco_plataforma_alto;Mástil de focos;aeropuerto;4;suelo;1,840;11,268;0,780;164;assets/biblioteca/comun/modelos/aeropuerto/foco_plataforma_alto.glb
+tope_aparcamiento;Tope de aparcamiento;aeropuerto;4;suelo;1,280;0,139;0,206;48;assets/biblioteca/comun/modelos/aeropuerto/tope_aparcamiento.glb
+puesto_control_parking;Caseta de parking;aeropuerto;4;suelo;1,690;2,355;1,570;96;assets/biblioteca/comun/modelos/aeropuerto/puesto_control_parking.glb
+papelera_listones;Papelera anclada de listones;plaza_y_barrio;4;suelo;0,424;1,074;0,424;264;assets/biblioteca/comun/modelos/plaza_y_barrio/papelera_listones.glb
+papelera_metal_redonda;Papelera metálica;plaza_y_barrio;4;suelo;0,581;1,074;0,581;108;assets/biblioteca/comun/modelos/plaza_y_barrio/papelera_metal_redonda.glb
+punto_reciclaje_triple;Punto fijo de reciclaje;plaza_y_barrio;4;suelo;1,790;1,026;0,641;108;assets/biblioteca/comun/modelos/plaza_y_barrio/punto_reciclaje_triple.glb
+papelera_parque_cubierta;Papelera con tapa;plaza_y_barrio;4;suelo;0,755;1,123;0,755;140;assets/biblioteca/comun/modelos/plaza_y_barrio/papelera_parque_cubierta.glb
+bolardo_granito_bola;Bolardo de granito con bola;plaza_y_barrio;4;suelo;0,440;0,937;0,390;116;assets/biblioteca/comun/modelos/plaza_y_barrio/bolardo_granito_bola.glb
+bolardo_forja_anillos;Bolardo de forja con anillos;plaza_y_barrio;4;suelo;0,316;1,032;0,332;240;assets/biblioteca/comun/modelos/plaza_y_barrio/bolardo_forja_anillos.glb
+bolardo_azul_bajo;Bolardo azul bajo;plaza_y_barrio;4;suelo;0,417;0,895;0,438;160;assets/biblioteca/comun/modelos/plaza_y_barrio/bolardo_azul_bajo.glb
+baliza_sendero_madera;Baliza de sendero en madera;plaza_y_barrio;4;suelo;0,228;0,776;0,264;36;assets/biblioteca/comun/modelos/plaza_y_barrio/baliza_sendero_madera.glb
+banco_barrio_respaldo;Banco de barrio de madera;plaza_y_barrio;4;suelo;1,550;0,926;0,545;164;assets/biblioteca/comun/modelos/plaza_y_barrio/banco_barrio_respaldo.glb
+banco_largo_sin_respaldo;Banco largo sin respaldo;plaza_y_barrio;4;suelo;2,240;0,487;0,460;72;assets/biblioteca/comun/modelos/plaza_y_barrio/banco_largo_sin_respaldo.glb
+banco_metal_compacto;Banco compacto de metal;plaza_y_barrio;4;suelo;1,320;0,926;0,562;224;assets/biblioteca/comun/modelos/plaza_y_barrio/banco_metal_compacto.glb
+banco_azul_moderno;Banco azul moderno;plaza_y_barrio;4;suelo;1,950;0,926;0,545;164;assets/biblioteca/comun/modelos/plaza_y_barrio/banco_azul_moderno.glb
+banco_monolitico_bajo;Banco de piedra bajo;plaza_y_barrio;4;suelo;1,580;0,496;0,520;36;assets/biblioteca/comun/modelos/plaza_y_barrio/banco_monolitico_bajo.glb
+aparcabicis_u_alto;Aparcabicis en U;plaza_y_barrio;4;suelo;0,900;0,887;0,240;264;assets/biblioteca/comun/modelos/plaza_y_barrio/aparcabicis_u_alto.glb
+aparcabicis_u_bajo;Aparcabicis en U bajo;plaza_y_barrio;4;suelo;0,820;0,714;0,240;264;assets/biblioteca/comun/modelos/plaza_y_barrio/aparcabicis_u_bajo.glb
+aparcabicis_cuatro;Aparcabicis de cuatro plazas;plaza_y_barrio;4;suelo;1,470;0,493;0,610;236;assets/biblioteca/comun/modelos/plaza_y_barrio/aparcabicis_cuatro.glb
+jardinera_octogonal;Jardinera octogonal;plaza_y_barrio;4;suelo;0,998;0,564;0,998;96;assets/biblioteca/comun/modelos/plaza_y_barrio/jardinera_octogonal.glb
+tiesto_barro_vacio;Tiesto de barro;plaza_y_barrio;4;suelo;0,686;0,564;0,686;144;assets/biblioteca/comun/modelos/plaza_y_barrio/tiesto_barro_vacio.glb
+jardinera_hormigon;Jardinera de hormigón;plaza_y_barrio;4;suelo;1,212;0,584;0,664;36;assets/biblioteca/comun/modelos/plaza_y_barrio/jardinera_hormigon.glb
+jardinera_acero_baja;Jardinera baja de acero;plaza_y_barrio;4;suelo;1,421;0,584;0,778;36;assets/biblioteca/comun/modelos/plaza_y_barrio/jardinera_acero_baja.glb
+tablon_pueblo;Tablón de anuncios de pueblo;plaza_y_barrio;4;suelo;1,134;2,273;0,270;84;assets/biblioteca/comun/modelos/plaza_y_barrio/tablon_pueblo.glb
+panel_interpretacion;Panel de interpretación;plaza_y_barrio;4;suelo;1,004;1,940;0,270;84;assets/biblioteca/comun/modelos/plaza_y_barrio/panel_interpretacion.glb
+mupi_sin_publicidad;Mupi sin publicidad;plaza_y_barrio;4;suelo;0,803;2,254;0,210;72;assets/biblioteca/comun/modelos/plaza_y_barrio/mupi_sin_publicidad.glb
+panel_bajo_neutro;Panel bajo sin texto;plaza_y_barrio;4;suelo;0,510;1,387;0,210;48;assets/biblioteca/comun/modelos/plaza_y_barrio/panel_bajo_neutro.glb
+farola_farol_cuadrado;Farola con farol cuadrado;plaza_y_barrio;4;suelo;0,580;4,084;0,580;140;assets/biblioteca/comun/modelos/plaza_y_barrio/farola_farol_cuadrado.glb
+farola_brazo_corto;Farola de brazo corto;plaza_y_barrio;4;suelo;0,457;4,337;0,954;184;assets/biblioteca/comun/modelos/plaza_y_barrio/farola_brazo_corto.glb
+farola_globos_pareja;Farola de dos globos;plaza_y_barrio;4;suelo;1,250;4,518;0,545;312;assets/biblioteca/comun/modelos/plaza_y_barrio/farola_globos_pareja.glb
+farola_parque_seta;Farola baja de parque;plaza_y_barrio;4;suelo;0,457;2,950;0,480;172;assets/biblioteca/comun/modelos/plaza_y_barrio/farola_parque_seta.glb
+poste_luz_sendero;Poste de luz de sendero;plaza_y_barrio;4;suelo;0,457;2,420;0,493;100;assets/biblioteca/comun/modelos/plaza_y_barrio/poste_luz_sendero.glb
+pilones_costa_cadena_corta;Pilones cortos con cadena;costa_y_puerto;4;suelo;1,595;0,961;0,270;120;assets/biblioteca/comun/modelos/costa_y_puerto/pilones_costa_cadena_corta.glb
+baranda_mar_azul_corta;Barandilla marina azul;costa_y_puerto;4;suelo;2,210;0,983;0,242;244;assets/biblioteca/comun/modelos/costa_y_puerto/baranda_mar_azul_corta.glb
+baranda_inox_corta;Barandilla inoxidable corta;costa_y_puerto;4;suelo;1,310;0,983;0,242;244;assets/biblioteca/comun/modelos/costa_y_puerto/baranda_inox_corta.glb
+baranda_muelle_dos_tubos;Baranda de muelle de dos tubos;costa_y_puerto;4;suelo;1,850;0,983;0,242;216;assets/biblioteca/comun/modelos/costa_y_puerto/baranda_muelle_dos_tubos.glb
+noray_muelle_doble;Noray de doble cabeza;costa_y_puerto;4;suelo;0,760;0,571;0,760;156;assets/biblioteca/comun/modelos/costa_y_puerto/noray_muelle_doble.glb
+argolla_piedra_muelle;Argolla en pilón de piedra;costa_y_puerto;4;suelo;0,420;0,665;0,450;180;assets/biblioteca/comun/modelos/costa_y_puerto/argolla_piedra_muelle.glb
+cornamusa_ponton;Cornamusa de pontón;costa_y_puerto;4;suelo;0,620;0,311;0,280;104;assets/biblioteca/comun/modelos/costa_y_puerto/cornamusa_ponton.glb
+poste_salvavidas;Poste fijo con salvavidas;costa_y_puerto;4;suelo;0,660;2,060;0,460;408;assets/biblioteca/comun/modelos/costa_y_puerto/poste_salvavidas.glb
+poste_salvavidas_bajo;Poste bajo de salvamento;costa_y_puerto;4;suelo;0,660;1,710;0,460;408;assets/biblioteca/comun/modelos/costa_y_puerto/poste_salvavidas_bajo.glb
+armario_emergencia;Armario de emergencia;servicios_e_industria;4;suelo;0,540;2,060;0,460;104;assets/biblioteca/comun/modelos/servicios_e_industria/armario_emergencia.glb
+ducha_poste_inox;Ducha inoxidable de poste;costa_y_puerto;4;suelo;0,340;2,284;0,623;148;assets/biblioteca/comun/modelos/costa_y_puerto/ducha_poste_inox.glb
+ducha_lavapies_poste;Ducha y lavapiés;costa_y_puerto;4;suelo;0,340;2,134;0,623;216;assets/biblioteca/comun/modelos/costa_y_puerto/ducha_lavapies_poste.glb
+rejilla_paseo_alargada;Rejilla de paseo alargada;costa_y_puerto;4;suelo;1,580;0,057;0,216;240;assets/biblioteca/comun/modelos/costa_y_puerto/rejilla_paseo_alargada.glb
+defensa_vertical_muelle;Defensa vertical de muelle;costa_y_puerto;4;suelo;0,460;1,320;0,336;60;assets/biblioteca/comun/modelos/costa_y_puerto/defensa_vertical_muelle.glb
+torreta_pantalan;Torreta de servicios de pantalán;costa_y_puerto;4;suelo;0,460;0,978;0,428;88;assets/biblioteca/comun/modelos/costa_y_puerto/torreta_pantalan.glb
+dado_amarre_piedra;Dado de amarre;costa_y_puerto;4;suelo;0,720;0,806;0,620;204;assets/biblioteca/comun/modelos/costa_y_puerto/dado_amarre_piedra.glb
+marco_red_muelle;Bastidor fijo de cuerda;costa_y_puerto;4;suelo;1,184;1,420;0,154;440;assets/biblioteca/comun/modelos/costa_y_puerto/marco_red_muelle.glb
+caja_electrica_baja;Caja eléctrica baja;servicios_e_industria;4;suelo;0,562;0,978;0,320;108;assets/biblioteca/comun/modelos/servicios_e_industria/caja_electrica_baja.glb
+armario_doble_tecnico;Armario técnico doble;servicios_e_industria;4;suelo;0,954;1,387;0,441;180;assets/biblioteca/comun/modelos/servicios_e_industria/armario_doble_tecnico.glb
+cabina_rejillas_triple;Cabina de ventilación triple;servicios_e_industria;4;suelo;1,336;1,548;0,551;252;assets/biblioteca/comun/modelos/servicios_e_industria/cabina_rejillas_triple.glb
+poste_interfono;Interfono en pedestal;servicios_e_industria;4;suelo;0,710;1,677;0,386;72;assets/biblioteca/comun/modelos/servicios_e_industria/poste_interfono.glb
+armario_hidrante_bajo;Armario bajo de servicio;servicios_e_industria;4;suelo;0,466;0,818;0,353;60;assets/biblioteca/comun/modelos/servicios_e_industria/armario_hidrante_bajo.glb
+respiradero_hongo_bajo;Respiradero bajo;servicios_e_industria;4;suelo;0,458;0,524;0,482;120;assets/biblioteca/comun/modelos/servicios_e_industria/respiradero_hongo_bajo.glb
+respiradero_hongo_alto;Respiradero alto;servicios_e_industria;4;suelo;0,458;1,050;0,482;120;assets/biblioteca/comun/modelos/servicios_e_industria/respiradero_hongo_alto.glb
+rejilla_tecnica_recta;Rejilla técnica;servicios_e_industria;4;suelo;0,756;0,393;0,463;108;assets/biblioteca/comun/modelos/servicios_e_industria/rejilla_tecnica_recta.glb
+extractor_rejilla_ancha;Extractor de rejilla ancha;servicios_e_industria;4;suelo;1,092;0,393;0,463;108;assets/biblioteca/comun/modelos/servicios_e_industria/extractor_rejilla_ancha.glb
+toma_agua_pedestal;Toma de agua fija;servicios_e_industria;4;suelo;0,420;1,177;0,360;148;assets/biblioteca/comun/modelos/servicios_e_industria/toma_agua_pedestal.glb
+poste_recarga_neutro;Poste de recarga neutro;servicios_e_industria;4;suelo;0,342;1,173;0,370;144;assets/biblioteca/comun/modelos/servicios_e_industria/poste_recarga_neutro.glb
+poste_luz_muelle;Baliza fija de poste;servicios_e_industria;4;suelo;0,342;1,121;0,360;104;assets/biblioteca/comun/modelos/servicios_e_industria/poste_luz_muelle.glb
+poste_lectura_tecnico;Poste lector técnico;servicios_e_industria;4;suelo;0,342;1,135;0,360;116;assets/biblioteca/comun/modelos/servicios_e_industria/poste_lectura_tecnico.glb
+verja_barrotes_corta;Verja corta de barrotes;servicios_e_industria;4;suelo;2,061;1,480;0,161;192;assets/biblioteca/comun/modelos/servicios_e_industria/verja_barrotes_corta.glb
+valla_malla_baja;Valla de malla baja;servicios_e_industria;4;suelo;2,311;1,920;0,161;392;assets/biblioteca/comun/modelos/servicios_e_industria/valla_malla_baja.glb
+valla_malla_alta;Valla de malla alta;servicios_e_industria;4;suelo;2,511;2,280;0,161;392;assets/biblioteca/comun/modelos/servicios_e_industria/valla_malla_alta.glb
+baranda_tecnica_corta;Baranda técnica corta;servicios_e_industria;4;suelo;1,811;1,130;0,161;192;assets/biblioteca/comun/modelos/servicios_e_industria/baranda_tecnica_corta.glb
+bordillo_recto_1m;Bordillo recto corto;carretera;4;suelo;0,950;0,150;0,295;16;assets/biblioteca/comun/modelos/carretera/bordillo_recto_1m.glb
+bordillo_recto_1m5;Bordillo recto largo;carretera;4;suelo;1,550;0,150;0,295;16;assets/biblioteca/comun/modelos/carretera/bordillo_recto_1m5.glb
+bordillo_remate_corto;Remate corto de bordillo;carretera;4;suelo;0,620;0,150;0,295;16;assets/biblioteca/comun/modelos/carretera/bordillo_remate_corto.glb
+tope_separador_franjas;Tope separador con franjas;carretera;4;suelo;1,800;0,154;0,305;76;assets/biblioteca/comun/modelos/carretera/tope_separador_franjas.glb
+rejilla_sumidero;Rejilla de sumidero;carretera;4;suelo;0,520;0,046;0,350;120;assets/biblioteca/comun/modelos/carretera/rejilla_sumidero.glb
+tapa_registro;Tapa circular de registro;carretera;4;suelo;0,660;0,065;0,660;176;assets/biblioteca/comun/modelos/carretera/tapa_registro.glb
+poste_espejo_cruce;Poste con espejo de cruce;carretera;4;suelo;0,578;2,649;0,169;160;assets/biblioteca/comun/modelos/carretera/poste_espejo_cruce.glb
+poste_contador_arcen;Poste de contador de arcén;carretera;4;suelo;0,250;1,790;0,243;56;assets/biblioteca/comun/modelos/carretera/poste_contador_arcen.glb
+placa_carretera_dos_postes;Cartel neutro de dos postes;carretera;4;suelo;1,440;2,570;0,092;88;assets/biblioteca/comun/modelos/carretera/placa_carretera_dos_postes.glb
+poste_con_apliques;Poste de señales sin rótulos;carretera;4;suelo;1,080;2,860;0,143;64;assets/biblioteca/comun/modelos/carretera/poste_con_apliques.glb
+tocon_arbol;Tocón de árbol;vegetacion_rural;4;suelo;0,931;0,447;0,929;168;assets/biblioteca/comun/modelos/vegetacion_rural/tocon_arbol.glb
+tronco_caido_prado;Tronco caído;vegetacion_rural;4;suelo;1,761;0,368;0,692;96;assets/biblioteca/comun/modelos/vegetacion_rural/tronco_caido_prado.glb
+ramas_secas_bajas;Ramas secas;vegetacion_rural;4;suelo;0,935;0,394;0,761;100;assets/biblioteca/comun/modelos/vegetacion_rural/ramas_secas_bajas.glb
+helecho_poblado;Helecho poblado;vegetacion_rural;4;suelo;1,136;0,405;1,253;1664;assets/biblioteca/comun/modelos/vegetacion_rural/helecho_poblado.glb
+helecho_verde_claro;Helecho claro;vegetacion_rural;4;suelo;1,346;0,390;1,329;1664;assets/biblioteca/comun/modelos/vegetacion_rural/helecho_verde_claro.glb
+helecho_orilla_seco;Helecho seco de borde;vegetacion_rural;4;suelo;1,215;0,403;1,347;1664;assets/biblioteca/comun/modelos/vegetacion_rural/helecho_orilla_seco.glb
+hierba_borde_camino;Macolla de borde de camino;vegetacion_rural;4;suelo;0,635;0,559;0,780;304;assets/biblioteca/comun/modelos/vegetacion_rural/hierba_borde_camino.glb
+pastos_prado_mata;Mata de pasto;vegetacion_rural;4;suelo;0,663;0,585;0,863;304;assets/biblioteca/comun/modelos/vegetacion_rural/pastos_prado_mata.glb
+juncos_ribera_verdes;Juncos de ribera;vegetacion_rural;4;suelo;0,813;0,575;0,662;304;assets/biblioteca/comun/modelos/vegetacion_rural/juncos_ribera_verdes.glb
+espigas_terreno_seco;Mata de espigas;vegetacion_rural;4;suelo;0,816;0,869;0,735;444;assets/biblioteca/comun/modelos/vegetacion_rural/espigas_terreno_seco.glb
+aplique_farol;Aplique de farol;fachada_sin_muro;4;fachada;0,348;0,532;0,504;80;assets/biblioteca/comun/modelos/fachada_sin_muro/aplique_farol.glb
+aplique_moderno;Aplique de superficie;fachada_sin_muro;4;fachada;0,240;0,205;0,203;36;assets/biblioteca/comun/modelos/fachada_sin_muro/aplique_moderno.glb
+aplique_globo;Aplique de globo;fachada_sin_muro;4;fachada;0,300;0,416;0,410;164;assets/biblioteca/comun/modelos/fachada_sin_muro/aplique_globo.glb
+puerta_madera_sin_muro;Puerta de madera sin muro;fachada_sin_muro;4;fachada;0,940;2,060;0,099;132;assets/biblioteca/comun/modelos/fachada_sin_muro/puerta_madera_sin_muro.glb
+puerta_doble_sin_muro;Puerta de doble hoja sin muro;fachada_sin_muro;4;fachada;1,380;2,160;0,099;192;assets/biblioteca/comun/modelos/fachada_sin_muro/puerta_doble_sin_muro.glb
+porton_estriado_sin_muro;Portón estriado sin muro;fachada_sin_muro;4;fachada;2,380;2,270;0,084;156;assets/biblioteca/comun/modelos/fachada_sin_muro/porton_estriado_sin_muro.glb
+macetero_ventana_lineal;Macetero lineal de ventana;fachada_sin_muro;4;fachada;0,988;0,447;0,267;104;assets/biblioteca/comun/modelos/fachada_sin_muro/macetero_ventana_lineal.glb
+reja_ojo_buey;Reja circular sin muro;fachada_sin_muro;4;fachada;0,802;0,794;0,073;488;assets/biblioteca/comun/modelos/fachada_sin_muro/reja_ojo_buey.glb
+rejilla_muro_sin_muro;Rejilla de fachada;fachada_sin_muro;4;fachada;0,654;0,536;0,084;132;assets/biblioteca/comun/modelos/fachada_sin_muro/rejilla_muro_sin_muro.glb
+canalon_recto_fachada;Canalón recto de fachada;fachada_sin_muro;4;fachada;2,200;0,214;0,243;60;assets/biblioteca/comun/modelos/fachada_sin_muro/canalon_recto_fachada.glb
+numero_portal_neutro;Placa de portal sin número;fachada_sin_muro;4;fachada;0,219;0,250;0,068;64;assets/biblioteca/comun/modelos/fachada_sin_muro/numero_portal_neutro.glb
+caseta_servicio_cerrada;Caseta fija de servicio;aeropuerto;4;suelo;1,794;2,341;1,575;132;assets/biblioteca/comun/modelos/aeropuerto/caseta_servicio_cerrada.glb
+marquesina_recogida;Marquesina de recogida;aeropuerto;4;suelo;3,059;2,642;1,882;132;assets/biblioteca/comun/modelos/aeropuerto/marquesina_recogida.glb
+isleta_bolardos_corta;Isleta corta con bolardos;aeropuerto;4;suelo;1,720;0,889;0,400;252;assets/biblioteca/comun/modelos/aeropuerto/isleta_bolardos_corta.glb
+pasamanos_cola_fijo;Pasamanos fijo de cola;aeropuerto;4;suelo;1,600;1,055;0,252;216;assets/biblioteca/comun/modelos/aeropuerto/pasamanos_cola_fijo.glb
+tus_casimiro_sainz;TUS · Casimiro Sainz;paradas_tus;4;suelo;4,247;2,534;1,634;1484;assets/biblioteca/comun/modelos/paradas_tus/tus_casimiro_sainz.glb
+tus_verde_arco;TUS · Marquesina verde de arco;paradas_tus;4;suelo;3,077;2,526;1,586;2312;assets/biblioteca/comun/modelos/paradas_tus/tus_verde_arco.glb
+tus_metrotus_acero;MetroTUS · Marquesina de acero;paradas_tus;4;suelo;5,817;2,654;1,731;1604;assets/biblioteca/comun/modelos/paradas_tus/tus_metrotus_acero.glb
+tus_marquesina_barrio;TUS · Marquesina de barrio;paradas_tus;4;suelo;3,157;2,504;1,321;1448;assets/biblioteca/comun/modelos/paradas_tus/tus_marquesina_barrio.glb
+tus_poste_solar;TUS · Poste solar de información;paradas_tus;4;suelo;0,510;2,740;0,166;224;assets/biblioteca/comun/modelos/paradas_tus/tus_poste_solar.glb
+tus_pantalla_totem;MetroTUS · Tótem informativo;paradas_tus;4;suelo;0,480;2,067;0,310;60;assets/biblioteca/comun/modelos/paradas_tus/tus_pantalla_totem.glb
+tus_poste_parada_simple;TUS · Poste de parada sin cubierta;paradas_tus;4;suelo;0,480;2,470;0,125;200;assets/biblioteca/comun/modelos/paradas_tus/tus_poste_parada_simple.glb

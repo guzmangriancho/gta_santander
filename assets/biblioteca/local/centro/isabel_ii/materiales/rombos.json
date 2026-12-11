@@ -1,0 +1,13 @@
+{
+  "id": "isabel_ii_rombos",
+  "titulo": "Isabel II · granito en rombos",
+  "repeticion_m": [
+    2,
+    2
+  ],
+  "escala": "orientativa, no medida",
+  "archivos": "PNG RGB; color sRGB; normal lineal, tangente +Y",
+  "carpeta_texturas": "assets/biblioteca/local/centro/isabel_ii/texturas/suelos/rombos/",
+  "fuente": "Ayuntamiento de Santander",
+  "url": "https://www.santander.es/content/mejora-isabel-ii-esta-completamente-concluida-entre-calles-castilla-cadiz"
+}

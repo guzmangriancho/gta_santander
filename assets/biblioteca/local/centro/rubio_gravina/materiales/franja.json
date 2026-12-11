@@ -1,0 +1,14 @@
+{
+  "id": "rubio_franja_color",
+  "titulo": "Rubio / Gravina · franja de color",
+  "repeticion_m": [
+    2,
+    2
+  ],
+  "escala": "orientativa, no medida",
+  "archivos": "PNG RGB; color sRGB; normal lineal, tangente +Y",
+  "carpeta_texturas": "assets/biblioteca/local/centro/rubio_gravina/texturas/suelos/franja/",
+  "fuente": "Cuevas Obras + Street View · septiembre de 2025",
+  "url": "https://cuevasobras.es/obra/peatonalizacion-de-la-calle-rubio-santander/",
+  "street_view": "https://www.google.com/maps/@43.462283,-3.8126728,10a,80y,70h,67t/data=!3m7!1e1!3m5!1sm_ETnD01NL0BXzAXGKnw4g!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D23%26panoid%3Dm_ETnD01NL0BXzAXGKnw4g%26yaw%3D70!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D"
+}

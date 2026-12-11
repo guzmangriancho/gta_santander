@@ -1,0 +1,16 @@
+# Piedra crema
+newmtl m0
+Kd 0.76863 0.72157 0.63922
+
+# Esmalte cobalto
+newmtl m1
+Kd 0.07843 0.19216 0.54118
+
+# Azul de la cenefa
+newmtl m2
+Kd 0.12549 0.22745 0.45882
+
+# Piedra del pretil
+newmtl m3
+Kd 0.70588 0.67451 0.60392
+

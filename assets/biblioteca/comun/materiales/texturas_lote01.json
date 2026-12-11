@@ -1,0 +1,110 @@
+[
+  {
+    "id": "tex_revoco",
+    "nombre": "Revoco",
+    "uso": "Fachada pintada",
+    "metros_uv": [
+      3,
+      3
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/tex_revoco_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/tex_revoco_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_ladrillo",
+    "nombre": "Ladrillo visto",
+    "uso": "Aparejo a soga",
+    "metros_uv": [
+      2,
+      2
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_ladrillo/tex_ladrillo_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_ladrillo/tex_ladrillo_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_piedra",
+    "nombre": "Piedra",
+    "uso": "Mampostería en hiladas",
+    "metros_uv": [
+      2,
+      2
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_piedra/tex_piedra_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_piedra/tex_piedra_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_baldosa",
+    "nombre": "Baldosa",
+    "uso": "Losas de 50 cm",
+    "metros_uv": [
+      2,
+      2
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/suelos/tex_baldosa/tex_baldosa_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/suelos/tex_baldosa/tex_baldosa_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_adoquin",
+    "nombre": "Adoquín",
+    "uso": "Adoquines trabados",
+    "metros_uv": [
+      2,
+      2
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/suelos/tex_adoquin/tex_adoquin_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/suelos/tex_adoquin/tex_adoquin_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_asfalto",
+    "nombre": "Asfalto",
+    "uso": "Calzada sin marcas",
+    "metros_uv": [
+      4,
+      4
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/suelos/tex_asfalto/tex_asfalto_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/suelos/tex_asfalto/tex_asfalto_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  }
+]

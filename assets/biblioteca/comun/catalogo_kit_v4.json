@@ -1,0 +1,6003 @@
+{
+  "version": 4,
+  "unidades": "metros (aproximados)",
+  "eje_vertical": "Y",
+  "piezas": [
+    {
+      "id": "banco_azul_voladizo",
+      "name": "Piquío · En voladizo",
+      "family": "banco",
+      "ref": "Piquío: descartado por Guzmán (11 dic), se conserva como variante",
+      "triangles": 3784,
+      "min": [
+        -1.090000033378601,
+        0,
+        -0.3047133684158325
+      ],
+      "max": [
+        1.090000033378601,
+        1.0074619773076847,
+        0.460000216960907
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/banco/banco_azul_voladizo.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "banco_sardinero_camello",
+      "name": "El Camello · sin brazos",
+      "family": "banco",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Street View de El Camello, identificado por Guzmán. Sin reposabrazos según su corrección; forma y medidas aproximadas.",
+      "archivo": "assets/biblioteca/local/sardinero/el_camello/modelos/mobiliario/banco_sardinero_camello.glb",
+      "lote": "4_revision",
+      "triangles": 2688,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.99897,
+        0,
+        -0.46164
+      ],
+      "max": [
+        0.99897,
+        1.01224,
+        0.462
+      ],
+      "size_m": [
+        1.99793,
+        1.01224,
+        0.92364
+      ]
+    },
+    {
+      "id": "banco_paseo_maritimo_marron",
+      "name": "Paseo Marítimo · Marrón",
+      "family": "banco",
+      "ref": "Referencia visual: foto de la Menina en Descubre Santander. Listones de madera y perfil envolvente, medidas aproximadas.",
+      "triangles": 2096,
+      "min": [
+        -1.0750000476837158,
+        0,
+        -0.5515368580818176
+      ],
+      "max": [
+        1.0750000476837158,
+        0.9641365380957723,
+        0.423371285200119
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/banco/banco_paseo_maritimo_marron.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "pinaster",
+      "name": "Pino marítimo",
+      "family": "bosque",
+      "ref": "Mataleñas, Piquío y Jardines de Pereda: siluetas estilizadas",
+      "triangles": 3584,
+      "min": [
+        -3.2258100509643555,
+        0,
+        -3.403388738632202
+      ],
+      "max": [
+        4.844235420227051,
+        7.52594406157732,
+        3.528165102005005
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/bosque/pinaster.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "umbrella",
+      "name": "Pino de copa aparasolada",
+      "family": "bosque",
+      "ref": "Mataleñas, Piquío y Jardines de Pereda: siluetas estilizadas",
+      "triangles": 3964,
+      "min": [
+        -3.830376148223877,
+        0,
+        -3.368117332458496
+      ],
+      "max": [
+        4.057754993438721,
+        7.475635158829391,
+        3.602630615234375
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/bosque/umbrella.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "cypress",
+      "name": "Ciprés columnar",
+      "family": "bosque",
+      "ref": "Mataleñas, Piquío y Jardines de Pereda: siluetas estilizadas",
+      "triangles": 1920,
+      "min": [
+        -1.008923888206482,
+        0,
+        -0.9666657447814941
+      ],
+      "max": [
+        1.0274488925933838,
+        7.2938189236447215,
+        1.0648142099380493
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/bosque/cypress.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "yew",
+      "name": "Tejo de copa densa",
+      "family": "bosque",
+      "ref": "Mataleñas, Piquío y Jardines de Pereda: siluetas estilizadas",
+      "triangles": 1676,
+      "min": [
+        -1.4125515222549438,
+        0,
+        -1.8672220706939697
+      ],
+      "max": [
+        1.7617366313934326,
+        3.99925621971488,
+        1.598844289779663
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/bosque/yew.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "ash",
+      "name": "Fresno de copa abierta",
+      "family": "bosque",
+      "ref": "Mataleñas, Piquío y Jardines de Pereda: siluetas estilizadas",
+      "triangles": 3124,
+      "min": [
+        -3.617403984069824,
+        0,
+        -2.830839157104492
+      ],
+      "max": [
+        3.608562707901001,
+        6.889446834102273,
+        2.3799924850463867
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/bosque/ash.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "tamarix",
+      "name": "Taray inclinado",
+      "family": "bosque",
+      "ref": "Mataleñas, Piquío y Jardines de Pereda: siluetas estilizadas",
+      "triangles": 2744,
+      "min": [
+        -0.14633597433567047,
+        0,
+        -1.3052302598953247
+      ],
+      "max": [
+        3.106362819671631,
+        4.010242510586977,
+        1.5062669515609741
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/bosque/tamarix.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "maple",
+      "name": "Plátano de sombra",
+      "family": "paseo",
+      "ref": "Arbolado de parque y paseo: especies y formas estilizadas",
+      "triangles": 2324,
+      "min": [
+        -3.5929768085479736,
+        0,
+        -4.205283164978027
+      ],
+      "max": [
+        4.506585121154785,
+        8.654655234888196,
+        3.564791679382324
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paseo/maple.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "linden",
+      "name": "Tilo de copa alta",
+      "family": "paseo",
+      "ref": "Arbolado de parque y paseo: especies y formas estilizadas",
+      "triangles": 2028,
+      "min": [
+        -2.0247764587402344,
+        0,
+        -1.896951675415039
+      ],
+      "max": [
+        2.0533201694488525,
+        7.492378264665604,
+        2.0656986236572266
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paseo/linden.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "horse",
+      "name": "Castaño de Indias",
+      "family": "paseo",
+      "ref": "Arbolado de parque y paseo: especies y formas estilizadas",
+      "triangles": 2108,
+      "min": [
+        -2.9255237579345703,
+        0,
+        -3.4580142498016357
+      ],
+      "max": [
+        3.2051432132720947,
+        7.773621344007552,
+        3.101332426071167
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paseo/horse.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "poplar",
+      "name": "Chopo vertical",
+      "family": "paseo",
+      "ref": "Arbolado de parque y paseo: especies y formas estilizadas",
+      "triangles": 2028,
+      "min": [
+        -1.4178789854049683,
+        0,
+        -1.3864948749542236
+      ],
+      "max": [
+        1.4176115989685059,
+        8.831545179709792,
+        1.3294320106506348
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paseo/poplar.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "gum",
+      "name": "Eucalipto",
+      "family": "paseo",
+      "ref": "Arbolado de parque y paseo: especies y formas estilizadas",
+      "triangles": 2824,
+      "min": [
+        -2.5825345516204834,
+        0,
+        -2.7397916316986084
+      ],
+      "max": [
+        3.7775471210479736,
+        8.847302550449967,
+        2.799511432647705
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paseo/gum.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "pollard",
+      "name": "Plátano podado con brotes",
+      "family": "paseo",
+      "ref": "Arbolado de parque y paseo: especies y formas estilizadas",
+      "triangles": 2484,
+      "min": [
+        -1.6930437088012695,
+        0,
+        -2.0714759826660156
+      ],
+      "max": [
+        1.8190422058105469,
+        4.039633683860302,
+        1.7169102430343628
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paseo/pollard.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "magnolia",
+      "name": "Magnolio en flor",
+      "family": "jardin",
+      "ref": "Jardines de Pereda y vegetación costera: variantes estilizadas",
+      "triangles": 2852,
+      "min": [
+        -2.37699818611145,
+        0,
+        -2.36214542388916
+      ],
+      "max": [
+        1.9281467199325562,
+        4.646906038746238,
+        2.096567153930664
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/jardin/magnolia.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "apple",
+      "name": "Manzano de flor",
+      "family": "jardin",
+      "ref": "Jardines de Pereda y vegetación costera: variantes estilizadas",
+      "triangles": 3884,
+      "min": [
+        -1.5341471433639526,
+        0,
+        -1.6616039276123047
+      ],
+      "max": [
+        1.7938002347946167,
+        3.505234000273049,
+        1.161805272102356
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/jardin/apple.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "conifer",
+      "name": "Pino joven cónico",
+      "family": "jardin",
+      "ref": "Jardines de Pereda y vegetación costera: variantes estilizadas",
+      "triangles": 756,
+      "min": [
+        -1.2393386363983154,
+        0,
+        -1.1941488981246948
+      ],
+      "max": [
+        1.5046782493591309,
+        4.924618933349848,
+        1.2365648746490479
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/jardin/conifer.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "holly",
+      "name": "Acebo con fruto",
+      "family": "jardin",
+      "ref": "Jardines de Pereda y vegetación costera: variantes estilizadas",
+      "triangles": 2516,
+      "min": [
+        -1.5042306184768677,
+        0,
+        -1.4141806364059448
+      ],
+      "max": [
+        1.3644579648971558,
+        3.5975042693316936,
+        1.6407068967819214
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/jardin/holly.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "boxwood",
+      "name": "Boj recortado",
+      "family": "jardin",
+      "ref": "Jardines de Pereda y vegetación costera: variantes estilizadas",
+      "triangles": 1120,
+      "min": [
+        -0.7662550210952759,
+        0,
+        -0.7534396052360535
+      ],
+      "max": [
+        0.6226625442504883,
+        1.0546297430992126,
+        0.6563621163368225
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/jardin/boxwood.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "dune",
+      "name": "Macolla de duna",
+      "family": "jardin",
+      "ref": "Jardines de Pereda y vegetación costera: variantes estilizadas",
+      "triangles": 64,
+      "min": [
+        -0.5320990085601807,
+        0,
+        -0.3411998152732849
+      ],
+      "max": [
+        0.4637645483016968,
+        0.5498881936073303,
+        0.43463826179504395
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/jardin/dune.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "rail",
+      "name": "Baranda de tres travesaños",
+      "family": "costa",
+      "ref": "Foto del banco, Piquío",
+      "triangles": 404,
+      "min": [
+        -1.4649972915649414,
+        0,
+        -0.0620197132229805
+      ],
+      "max": [
+        1.4649972915649414,
+        1.0399999605119228,
+        0.06599999964237213
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/costa/rail.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "pilones",
+      "name": "Pilones con cadena",
+      "family": "costa",
+      "ref": "Paseo costero: módulo inspirado",
+      "triangles": 2270,
+      "min": [
+        -1.151190161705017,
+        0,
+        -0.18000000715255737
+      ],
+      "max": [
+        1.151190161705017,
+        0.7831455858540721,
+        0.18000000715255737
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/costa/pilones.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "wall",
+      "name": "Muro de mampostería",
+      "family": "costa",
+      "ref": "Paseo costero: módulo inspirado",
+      "triangles": 360,
+      "min": [
+        -1.4109560251235962,
+        0,
+        -0.3050000071525574
+      ],
+      "max": [
+        1.409999966621399,
+        1.2339999722316861,
+        0.31634756922721863
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/costa/wall.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "shower",
+      "name": "Ducha de playa",
+      "family": "costa",
+      "ref": "Paseo costero: módulo inspirado",
+      "triangles": 264,
+      "min": [
+        -0.3779866397380829,
+        0,
+        -0.3476862609386444
+      ],
+      "max": [
+        0.3779866397380829,
+        2.4199998369812965,
+        0.3700000047683716
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/costa/shower.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "benchSea",
+      "name": "Banco de lamas curvadas",
+      "family": "costa",
+      "ref": "Variante genérica, no identificación del banco azul",
+      "triangles": 776,
+      "min": [
+        -1.0800000429153442,
+        0,
+        -0.37485623359680176
+      ],
+      "max": [
+        1.0800000429153442,
+        1.0667588214855641,
+        0.36669468879699707
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/costa/benchsea.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "rack",
+      "name": "Aparcabicis tubular",
+      "family": "calle3",
+      "ref": "Atrezzo genérico compatible",
+      "triangles": 1296,
+      "min": [
+        -0.7547686100006104,
+        0,
+        -0.394065797328949
+      ],
+      "max": [
+        0.7570000290870667,
+        0.8224960789084435,
+        0.406695157289505
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle3/rack.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "flag",
+      "name": "Mástil con banderín",
+      "family": "calle3",
+      "ref": "Atrezzo genérico compatible",
+      "triangles": 90,
+      "min": [
+        -0.21665771305561066,
+        0,
+        -0.206732377409935
+      ],
+      "max": [
+        1.2419999837875366,
+        4.300000286102296,
+        0.2199999988079071
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle3/flag.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "planter",
+      "name": "Maceta con boj",
+      "family": "calle3",
+      "ref": "Atrezzo genérico compatible",
+      "triangles": 1264,
+      "min": [
+        -0.6600000262260437,
+        0,
+        -0.6600000262260437
+      ],
+      "max": [
+        0.6600000262260437,
+        1.3238245236873627,
+        0.6600000262260437
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle3/planter.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "kiosk",
+      "name": "Quiosco",
+      "family": "calle3",
+      "ref": "Atrezzo genérico compatible",
+      "triangles": 120,
+      "min": [
+        -0.9700000286102295,
+        0,
+        -0.7749999761581421
+      ],
+      "max": [
+        0.9700000286102295,
+        2.306999921798706,
+        0.8529999852180481
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle3/kiosk.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "hydrant",
+      "name": "Hidrante",
+      "family": "calle3",
+      "ref": "Atrezzo genérico compatible",
+      "triangles": 208,
+      "min": [
+        -0.23000000417232513,
+        0,
+        -0.20000000298023224
+      ],
+      "max": [
+        0.23000000417232513,
+        0.7365000234544277,
+        0.20000000298023224
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle3/hydrant.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "balisage",
+      "name": "Bolardos de calle",
+      "family": "calle3",
+      "ref": "Atrezzo genérico compatible",
+      "triangles": 372,
+      "min": [
+        -0.5541267991065979,
+        0,
+        -0.11999999731779099
+      ],
+      "max": [
+        0.5541267991065979,
+        0.7981205600500106,
+        0.11999999731779099
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle3/balisage.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "banco_azul_piquio",
+      "name": "Banco azul de Piquío",
+      "family": "calle",
+      "ref": "Foto de Piquío, Descubre Santander",
+      "triangles": 816,
+      "min": [
+        -1.0099999904632568,
+        0,
+        -0.29480722546577454
+      ],
+      "max": [
+        1.0099999904632568,
+        0.9508425239473581,
+        0.4216676354408264
+      ],
+      "archivo": "assets/biblioteca/local/sardinero/piquio/modelos/mobiliario/banco_azul_piquio.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "banco_piedra",
+      "name": "Banco de piedra",
+      "family": "calle",
+      "ref": "Variante genérica",
+      "triangles": 60,
+      "min": [
+        -1.0950000286102295,
+        0,
+        -0.3720000088214874
+      ],
+      "max": [
+        1.0950000286102295,
+        0.5739999880315736,
+        0.40799999237060547
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle/banco_piedra.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "banco_brazos",
+      "name": "Banco de madera con brazos",
+      "family": "calle",
+      "ref": "Variante genérica",
+      "triangles": 156,
+      "min": [
+        -0.9200000166893005,
+        0,
+        -0.2994999885559082
+      ],
+      "max": [
+        0.9200000166893005,
+        0.9139999747276306,
+        0.28299999237060547
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle/banco_brazos.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "farola_globo",
+      "name": "Farola de globo",
+      "family": "calle",
+      "ref": "Piquío, síntesis",
+      "triangles": 296,
+      "min": [
+        -0.23800000548362732,
+        0,
+        -0.23800000548362732
+      ],
+      "max": [
+        0.23800000548362732,
+        4.107999805212021,
+        0.23800000548362732
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle/farola_globo.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "farola_doble_colgante",
+      "name": "Farola doble colgante",
+      "family": "calle",
+      "ref": "Pereda, variante",
+      "triangles": 944,
+      "min": [
+        -0.8500000238418579,
+        0,
+        -0.23000000417232513
+      ],
+      "max": [
+        0.8500000238418579,
+        4.4499998128414155,
+        0.23000000417232513
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle/farola_doble_colgante.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "farola_led",
+      "name": "Farola recta",
+      "family": "calle",
+      "ref": "Puertochico, variante",
+      "triangles": 148,
+      "min": [
+        -0.2199999988079071,
+        0,
+        -0.2199999988079071
+      ],
+      "max": [
+        0.2199999988079071,
+        5.102499965429306,
+        1.309999942779541
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/calle/farola_led.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "baranda_piquio",
+      "name": "Baranda blanca de Piquío",
+      "family": "paisaje",
+      "ref": "Foto de Piquío, síntesis",
+      "triangles": 156,
+      "min": [
+        -1.3020000457763672,
+        0,
+        -0.10499999672174454
+      ],
+      "max": [
+        1.3020000457763672,
+        0.9980000257492065,
+        0.10499999672174454
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/baranda_piquio.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "verja_forja",
+      "name": "Verja de hierro",
+      "family": "paisaje",
+      "ref": "Variante genérica",
+      "triangles": 308,
+      "min": [
+        -1.2000000476837158,
+        0,
+        -0.14499999582767487
+      ],
+      "max": [
+        1.2000000476837158,
+        1.2999999523162842,
+        0.14499999582767487
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/verja_forja.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "balaustrada",
+      "name": "Balaustrada de piedra",
+      "family": "paisaje",
+      "ref": "Piquío y Sardinero, síntesis",
+      "triangles": 1080,
+      "min": [
+        -1.2000000476837158,
+        0,
+        -0.2849999964237213
+      ],
+      "max": [
+        1.2000000476837158,
+        1.034500002861023,
+        0.2849999964237213
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/balaustrada.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "palmera_piquio",
+      "name": "Palmera de Piquío",
+      "family": "paisaje",
+      "ref": "Fotos de Piquío",
+      "triangles": 788,
+      "min": [
+        -1.5911498069763184,
+        0,
+        -1.9821317195892334
+      ],
+      "max": [
+        2.3040730953216553,
+        5.510721629369073,
+        1.9290590286254883
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/palmera_piquio.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "tamarisco_paseo",
+      "name": "Tamarisco del paseo",
+      "family": "paisaje",
+      "ref": "Paseo de Pereda, síntesis",
+      "triangles": 1664,
+      "min": [
+        -2.154679298400879,
+        0,
+        -1.840108871459961
+      ],
+      "max": [
+        1.7310823202133179,
+        3.364127490669489,
+        1.197274088859558
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/tamarisco_paseo.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "cedro_jardin",
+      "name": "Cedro de jardín",
+      "family": "paisaje",
+      "ref": "Jardines de Pereda, variante",
+      "triangles": 2172,
+      "min": [
+        -1.670698642730713,
+        0,
+        -1.946732759475708
+      ],
+      "max": [
+        2.240000009536743,
+        4.996086927130818,
+        1.5954149961471558
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/cedro_jardin.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "noray_puertochico",
+      "name": "Noray de Puertochico",
+      "family": "paisaje",
+      "ref": "Foto 360 Dársena de Molnedo",
+      "triangles": 192,
+      "min": [
+        -0.25,
+        0,
+        -0.25
+      ],
+      "max": [
+        0.25,
+        0.5049999959766864,
+        0.25
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/noray_puertochico.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "papelera_parque",
+      "name": "Papelera de parque",
+      "family": "paisaje",
+      "ref": "Variante genérica",
+      "triangles": 580,
+      "min": [
+        -0.24899999797344208,
+        0,
+        -0.24705515801906586
+      ],
+      "max": [
+        0.24899999797344208,
+        0.6741726044565439,
+        0.24892978370189667
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/papelera_parque.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "borde_piquio",
+      "name": "Bordillo festoneado",
+      "family": "paisaje",
+      "ref": "Foto de Piquío, Descubre Santander",
+      "triangles": 540,
+      "min": [
+        -1,
+        0,
+        -0.09000000357627869
+      ],
+      "max": [
+        1,
+        0.17499999701976776,
+        0.09000000357627869
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/paisaje/borde_piquio.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "farola_plaza",
+      "name": "Farola historica de plaza (Canadio)",
+      "family": "v1",
+      "ref": "Kit v1",
+      "triangles": 1126,
+      "min": [
+        -1.2925000190734863,
+        0,
+        -1.2925000190734863
+      ],
+      "max": [
+        1.2925000190734863,
+        5.675000190734863,
+        1.2925000190734863
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/v1/farola_plaza.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "farola_pereda",
+      "name": "Farola moderna de paseo (Puertochico)",
+      "family": "v1",
+      "ref": "Kit v1",
+      "triangles": 296,
+      "min": [
+        -0.24727469682693481,
+        0,
+        -0.25999999046325684
+      ],
+      "max": [
+        0.5400000214576721,
+        7.07651663184166,
+        1.9600000381469727
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/v1/farola_pereda.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "banco_canadio",
+      "name": "Banco de plaza con laterales de hierro",
+      "family": "v1",
+      "ref": "Kit v1",
+      "triangles": 192,
+      "min": [
+        -0.9300000071525574,
+        0,
+        -0.3034999966621399
+      ],
+      "max": [
+        0.9300000071525574,
+        0.9300000071525574,
+        0.27000001072883606
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/v1/banco_canadio.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "banco_puertochico",
+      "name": "Banco largo de paseo",
+      "family": "v1",
+      "ref": "Kit v1",
+      "triangles": 168,
+      "min": [
+        -1.149999976158142,
+        0,
+        -0.3375000059604645
+      ],
+      "max": [
+        1.149999976158142,
+        0.9975000023841858,
+        0.25999999046325684
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/v1/banco_puertochico.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "arbol_plaza",
+      "name": "Platanera podada en alcorque",
+      "family": "v1",
+      "ref": "Kit v1",
+      "triangles": 540,
+      "min": [
+        -0.8003219366073608,
+        0,
+        -0.6763237714767456
+      ],
+      "max": [
+        0.8887270092964172,
+        3.358022346161306,
+        0.6716864109039307
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/v1/arbol_plaza.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "arbol_pereda",
+      "name": "Arbol de copa en alcorque de tierra",
+      "family": "v1",
+      "ref": "Kit v1",
+      "triangles": 452,
+      "min": [
+        -1.75,
+        0,
+        -1.5499999523162842
+      ],
+      "max": [
+        1.899999976158142,
+        4.7246990208514035,
+        1.649999976158142
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/v1/arbol_pereda.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "jardinera_seto",
+      "name": "Jardinera de piedra con seto",
+      "family": "v1",
+      "ref": "Kit v1",
+      "triangles": 184,
+      "min": [
+        -0.5,
+        0,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        1.4500000476837158,
+        0.5
+      ],
+      "archivo": "assets/biblioteca/comun/modelos/v1/jardinera_seto.glb",
+      "anchor": "suelo",
+      "lote": 3
+    },
+    {
+      "id": "marco_vano_s",
+      "name": "Marco estrecho",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "s",
+        "ancho_m": 0.9,
+        "alto_m": 1.15,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/marco_vano_s.glb",
+      "lote": 4,
+      "triangles": 60,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.45,
+        0,
+        0
+      ],
+      "max": [
+        0.45,
+        1.15,
+        0.078
+      ],
+      "size_m": [
+        0.9,
+        1.15,
+        0.078
+      ]
+    },
+    {
+      "id": "vidrio_vano_s",
+      "name": "Vidrio estrecho",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "s",
+        "ancho_m": 0.9,
+        "alto_m": 1.15,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/vidrio_vano_s.glb",
+      "lote": 4,
+      "triangles": 24,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.427,
+        0.023,
+        0.0205
+      ],
+      "max": [
+        0.427,
+        1.127,
+        0.035
+      ],
+      "size_m": [
+        0.854,
+        1.104,
+        0.0145
+      ]
+    },
+    {
+      "id": "contraventanas_vano_s",
+      "name": "Contraventanas estrecho",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "s",
+        "ancho_m": 0.9,
+        "alto_m": 1.15,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/contraventanas_vano_s.glb",
+      "lote": 4,
+      "triangles": 360,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.891,
+        0.01,
+        0.023
+      ],
+      "max": [
+        0.891,
+        1.14,
+        0.092
+      ],
+      "size_m": [
+        1.782,
+        1.13,
+        0.069
+      ]
+    },
+    {
+      "id": "marco_vano_m",
+      "name": "Marco dos hojas",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "m",
+        "ancho_m": 1.2,
+        "alto_m": 1.45,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/marco_vano_m.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.6,
+        0,
+        0
+      ],
+      "max": [
+        0.6,
+        1.45,
+        0.08
+      ],
+      "size_m": [
+        1.2,
+        1.45,
+        0.08
+      ]
+    },
+    {
+      "id": "vidrio_vano_m",
+      "name": "Vidrio dos hojas",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "m",
+        "ancho_m": 1.2,
+        "alto_m": 1.45,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/vidrio_vano_m.glb",
+      "lote": 4,
+      "triangles": 24,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.577,
+        0.023,
+        0.0205
+      ],
+      "max": [
+        0.577,
+        1.427,
+        0.035
+      ],
+      "size_m": [
+        1.154,
+        1.404,
+        0.0145
+      ]
+    },
+    {
+      "id": "contraventanas_vano_m",
+      "name": "Contraventanas dos hojas",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "m",
+        "ancho_m": 1.2,
+        "alto_m": 1.45,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/contraventanas_vano_m.glb",
+      "lote": 4,
+      "triangles": 360,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.173,
+        0.01,
+        0.023
+      ],
+      "max": [
+        1.173,
+        1.44,
+        0.092
+      ],
+      "size_m": [
+        2.346,
+        1.43,
+        0.069
+      ]
+    },
+    {
+      "id": "marco_vano_l",
+      "name": "Marco galería",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "l",
+        "ancho_m": 1.8,
+        "alto_m": 1.42,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/marco_vano_l.glb",
+      "lote": 4,
+      "triangles": 84,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.9,
+        0,
+        0
+      ],
+      "max": [
+        0.9,
+        1.42,
+        0.08
+      ],
+      "size_m": [
+        1.8,
+        1.42,
+        0.08
+      ]
+    },
+    {
+      "id": "vidrio_vano_l",
+      "name": "Vidrio galería",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "l",
+        "ancho_m": 1.8,
+        "alto_m": 1.42,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/vidrio_vano_l.glb",
+      "lote": 4,
+      "triangles": 24,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.877,
+        0.023,
+        0.0205
+      ],
+      "max": [
+        0.877,
+        1.397,
+        0.035
+      ],
+      "size_m": [
+        1.754,
+        1.374,
+        0.0145
+      ]
+    },
+    {
+      "id": "contraventanas_vano_l",
+      "name": "Contraventanas galería",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "l",
+        "ancho_m": 1.8,
+        "alto_m": 1.42,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/contraventanas_vano_l.glb",
+      "lote": 4,
+      "triangles": 360,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.737,
+        0.01,
+        0.023
+      ],
+      "max": [
+        1.737,
+        1.41,
+        0.092
+      ],
+      "size_m": [
+        3.474,
+        1.4,
+        0.069
+      ]
+    },
+    {
+      "id": "marco_vano_arco",
+      "name": "Marco de arco",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "arco",
+        "ancho_m": 1.06,
+        "alto_m": 1.52,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/marco_vano_arco.glb",
+      "lote": 4,
+      "triangles": 184,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.53,
+        0,
+        0
+      ],
+      "max": [
+        0.53,
+        1.52,
+        0.08
+      ],
+      "size_m": [
+        1.06,
+        1.52,
+        0.08
+      ]
+    },
+    {
+      "id": "vidrio_vano_arco",
+      "name": "Vidrio de arco",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "arco",
+        "ancho_m": 1.06,
+        "alto_m": 1.52,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/vidrio_vano_arco.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.514,
+        0.02,
+        0.021
+      ],
+      "max": [
+        0.514,
+        1.504,
+        0.034
+      ],
+      "size_m": [
+        1.028,
+        1.484,
+        0.013
+      ]
+    },
+    {
+      "id": "alfeizar_generico",
+      "name": "Alféizar sin pared",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "ancho_m": 1.38,
+        "encaje": "Colocar bajo el vano, sin muro."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/alfeizar_generico.glb",
+      "lote": 4,
+      "triangles": 24,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.69,
+        0,
+        0
+      ],
+      "max": [
+        0.69,
+        0.105,
+        0.184
+      ],
+      "size_m": [
+        1.38,
+        0.105,
+        0.184
+      ]
+    },
+    {
+      "id": "reja_vano_m",
+      "name": "Reja de ventana",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "vano": "m",
+        "ancho_m": 1.2,
+        "alto_m": 1.45,
+        "encaje": "Coloca las piezas del mismo vano con la misma transformación local; origen abajo y centrado, +Z hacia fuera. No abre un hueco en la malla."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/reja_vano_m.glb",
+      "lote": 4,
+      "triangles": 360,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.54,
+        0.077,
+        0.0005
+      ],
+      "max": [
+        0.54,
+        1.187,
+        0.1735
+      ],
+      "size_m": [
+        1.08,
+        1.11,
+        0.173
+      ]
+    },
+    {
+      "id": "barandilla_balcon_sola",
+      "name": "Barandilla de balcón",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "ancho_m": 1.83,
+        "encaje": "Alinear al borde del forjado existente; no incluye suelo de balcón."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/barandilla_balcon_sola.glb",
+      "lote": 4,
+      "triangles": 488,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.932,
+        0.095,
+        0
+      ],
+      "max": [
+        0.932,
+        0.975,
+        0.5762
+      ],
+      "size_m": [
+        1.864,
+        0.88,
+        0.5762
+      ]
+    },
+    {
+      "id": "solana_baranda_madera",
+      "name": "Baranda de solana",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "ancho_m": 1.9,
+        "encaje": "Tramo de madera sin muro ni losa."
+      },
+      "ref": "Inspirada en los corredores de la arquitectura montañesa del Valle del Miera.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/solana_baranda_madera.glb",
+      "lote": 4,
+      "triangles": 400,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.96,
+        0,
+        0
+      ],
+      "max": [
+        0.96,
+        0.9925,
+        0.14
+      ],
+      "size_m": [
+        1.92,
+        0.9925,
+        0.14
+      ]
+    },
+    {
+      "id": "canalon_bajante",
+      "name": "Bajante y codos",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "alto_m": 3
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/canalon_bajante.glb",
+      "lote": 4,
+      "triangles": 268,
+      "draw_calls_aprox": 2,
+      "min": [
+        0.0353,
+        0,
+        0
+      ],
+      "max": [
+        0.1247,
+        3,
+        0.297
+      ],
+      "size_m": [
+        0.0894,
+        3,
+        0.297
+      ]
+    },
+    {
+      "id": "placa_calle_sin_texto",
+      "name": "Placa de calle sin texto",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "ancho_m": 0.65
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/placa_calle_sin_texto.glb",
+      "lote": 4,
+      "triangles": 104,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.325,
+        0,
+        0
+      ],
+      "max": [
+        0.325,
+        0.34,
+        0.05721
+      ],
+      "size_m": [
+        0.65,
+        0.34,
+        0.05721
+      ]
+    },
+    {
+      "id": "abrevadero_piedra",
+      "name": "Abrevadero de piedra",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/abrevadero_piedra.glb",
+      "lote": 4,
+      "triangles": 96,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.975,
+        0,
+        -0.36
+      ],
+      "max": [
+        0.975,
+        0.543,
+        0.36
+      ],
+      "size_m": [
+        1.95,
+        0.543,
+        0.72
+      ]
+    },
+    {
+      "id": "fuente_pilon",
+      "name": "Fuente de pilón",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/fuente_pilon.glb",
+      "lote": 4,
+      "triangles": 176,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.56,
+        0,
+        -0.48
+      ],
+      "max": [
+        0.56,
+        1.3275,
+        0.42
+      ],
+      "size_m": [
+        1.12,
+        1.3275,
+        0.9
+      ]
+    },
+    {
+      "id": "banco_rural_tablon",
+      "name": "Banco rural de tablón",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/banco_rural_tablon.glb",
+      "lote": 4,
+      "triangles": 60,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.86,
+        0,
+        -0.2215
+      ],
+      "max": [
+        0.86,
+        0.5185,
+        0.2215
+      ],
+      "size_m": [
+        1.72,
+        0.5185,
+        0.443
+      ]
+    },
+    {
+      "id": "banco_plaza_curvo",
+      "name": "Banco curvo de plaza",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/banco_plaza_curvo.glb",
+      "lote": 4,
+      "triangles": 168,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.0969,
+        0,
+        -0.24
+      ],
+      "max": [
+        1.0969,
+        0.535,
+        0.45649
+      ],
+      "size_m": [
+        2.19379,
+        0.535,
+        0.69649
+      ]
+    },
+    {
+      "id": "murete_seco_1m6",
+      "name": "Murete seco corto",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {
+        "ancho_m": 1.64,
+        "encaje": "Tramo corto independiente. En pendientes, colocar manualmente cada tramo y escalonar."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/murete_seco_1m6.glb",
+      "lote": 4,
+      "triangles": 324,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.81212,
+        0,
+        -0.21211
+      ],
+      "max": [
+        0.82045,
+        0.59332,
+        0.20931
+      ],
+      "size_m": [
+        1.63257,
+        0.59332,
+        0.42143
+      ]
+    },
+    {
+      "id": "murete_seco_3m3",
+      "name": "Murete seco largo",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {
+        "ancho_m": 3.28,
+        "encaje": "Tramo corto independiente. En pendientes, colocar manualmente cada tramo y escalonar."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/murete_seco_3m3.glb",
+      "lote": 4,
+      "triangles": 612,
+      "draw_calls_aprox": 5,
+      "min": [
+        -1.62955,
+        0,
+        -0.21022
+      ],
+      "max": [
+        1.63545,
+        0.60844,
+        0.2126
+      ],
+      "size_m": [
+        3.265,
+        0.60844,
+        0.42282
+      ]
+    },
+    {
+      "id": "murete_seco_remate",
+      "name": "Remate de murete",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {
+        "ancho_m": 1.23,
+        "encaje": "Tramo corto independiente. En pendientes, colocar manualmente cada tramo y escalonar."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/murete_seco_remate.glb",
+      "lote": 4,
+      "triangles": 264,
+      "draw_calls_aprox": 6,
+      "min": [
+        -0.61782,
+        0,
+        -0.20782
+      ],
+      "max": [
+        0.6939,
+        0.78,
+        0.21446
+      ],
+      "size_m": [
+        1.31172,
+        0.78,
+        0.42229
+      ]
+    },
+    {
+      "id": "cierre_madera_2m25",
+      "name": "Cierre de dos travesaños",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {
+        "ancho_entre_postes_m": 2.25
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/cierre_madera_2m25.glb",
+      "lote": 4,
+      "triangles": 48,
+      "draw_calls_aprox": 1,
+      "min": [
+        -1.19227,
+        0,
+        -0.07611
+      ],
+      "max": [
+        1.19227,
+        1.18,
+        0.07611
+      ],
+      "size_m": [
+        2.38453,
+        1.18,
+        0.15222
+      ]
+    },
+    {
+      "id": "cierre_alambre_2m5",
+      "name": "Cierre de alambre",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {
+        "ancho_entre_postes_m": 2.5
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/cierre_alambre_2m5.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.31727,
+        0,
+        -0.07611
+      ],
+      "max": [
+        1.31727,
+        1.18,
+        0.07611
+      ],
+      "size_m": [
+        2.63453,
+        1.18,
+        0.15222
+      ]
+    },
+    {
+      "id": "portilla_prado_2m5",
+      "name": "Portilla de prado",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {
+        "ancho_entre_postes_m": 2.5
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/portilla_prado_2m5.glb",
+      "lote": 4,
+      "triangles": 196,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.31727,
+        0,
+        -0.07611
+      ],
+      "max": [
+        1.31727,
+        1.18,
+        0.07611
+      ],
+      "size_m": [
+        2.63453,
+        1.18,
+        0.15222
+      ]
+    },
+    {
+      "id": "poste_cierre_individual",
+      "name": "Poste de cierre",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/poste_cierre_individual.glb",
+      "lote": 4,
+      "triangles": 24,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.07493,
+        0,
+        -0.08227
+      ],
+      "max": [
+        0.07493,
+        1.0135,
+        0.08227
+      ],
+      "size_m": [
+        0.14987,
+        1.0135,
+        0.16454
+      ]
+    },
+    {
+      "id": "marquesina_madera",
+      "name": "Marquesina de pueblo",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/marquesina_madera.glb",
+      "lote": 4,
+      "triangles": 248,
+      "draw_calls_aprox": 4,
+      "min": [
+        -1.565,
+        0,
+        -0.78
+      ],
+      "max": [
+        1.565,
+        2.83,
+        0.75
+      ],
+      "size_m": [
+        3.13,
+        2.83,
+        1.53
+      ]
+    },
+    {
+      "id": "refugio_prado",
+      "name": "Caseta de aperos",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/refugio_prado.glb",
+      "lote": 4,
+      "triangles": 316,
+      "draw_calls_aprox": 4,
+      "min": [
+        -1.5,
+        0,
+        -1.2
+      ],
+      "max": [
+        1.5,
+        2.81,
+        1.2
+      ],
+      "size_m": [
+        3,
+        2.81,
+        2.4
+      ]
+    },
+    {
+      "id": "buzon_rural",
+      "name": "Buzón de poste",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/buzon_rural.glb",
+      "lote": 4,
+      "triangles": 68,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.2205,
+        0,
+        -0.1475
+      ],
+      "max": [
+        0.2205,
+        1.264,
+        0.1475
+      ],
+      "size_m": [
+        0.441,
+        1.264,
+        0.295
+      ]
+    },
+    {
+      "id": "cartel_sendero",
+      "name": "Poste de sendero neutro",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/cartel_sendero.glb",
+      "lote": 4,
+      "triangles": 84,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.52,
+        0,
+        -0.0575
+      ],
+      "max": [
+        0.52,
+        1.88,
+        0.13242
+      ],
+      "size_m": [
+        1.04,
+        1.88,
+        0.18992
+      ]
+    },
+    {
+      "id": "poste_anillas",
+      "name": "Poste con anillas",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/poste_anillas.glb",
+      "lote": 4,
+      "triangles": 264,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.24,
+        0,
+        -0.24
+      ],
+      "max": [
+        0.24,
+        1.0354,
+        0.24
+      ],
+      "size_m": [
+        0.48,
+        1.0354,
+        0.48
+      ]
+    },
+    {
+      "id": "hito_piedra_rural",
+      "name": "Hito de piedra sin inscripción",
+      "family": "pueblo",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/pueblo/hito_piedra_rural.glb",
+      "lote": 4,
+      "triangles": 92,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.1674,
+        0,
+        -0.1288
+      ],
+      "max": [
+        0.1974,
+        0.5218,
+        0.1449
+      ],
+      "size_m": [
+        0.3648,
+        0.5218,
+        0.2737
+      ]
+    },
+    {
+      "id": "mata_tojo_baja",
+      "name": "Tojo bajo",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/mata_tojo_baja.glb",
+      "lote": 4,
+      "triangles": 180,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.72945,
+        0,
+        -0.76371
+      ],
+      "max": [
+        0.70429,
+        0.85946,
+        0.68555
+      ],
+      "size_m": [
+        1.43373,
+        0.85946,
+        1.44926
+      ]
+    },
+    {
+      "id": "zarza_irregular",
+      "name": "Mata de zarza",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/zarza_irregular.glb",
+      "lote": 4,
+      "triangles": 180,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.70215,
+        0,
+        -0.5617
+      ],
+      "max": [
+        0.76749,
+        1.00908,
+        0.75096
+      ],
+      "size_m": [
+        1.46964,
+        1.00908,
+        1.31266
+      ]
+    },
+    {
+      "id": "tojo_flor_amarilla",
+      "name": "Tojo en flor",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/tojo_flor_amarilla.glb",
+      "lote": 4,
+      "triangles": 360,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.70812,
+        0,
+        -0.68292
+      ],
+      "max": [
+        0.67333,
+        0.58112,
+        0.6091
+      ],
+      "size_m": [
+        1.38145,
+        0.58112,
+        1.29201
+      ]
+    },
+    {
+      "id": "mata_orilla_gris",
+      "name": "Mata gris de ribera",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/mata_orilla_gris.glb",
+      "lote": 4,
+      "triangles": 180,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.68796,
+        0,
+        -0.71809
+      ],
+      "max": [
+        0.80995,
+        0.51183,
+        0.80032
+      ],
+      "size_m": [
+        1.4979,
+        0.51183,
+        1.51841
+      ]
+    },
+    {
+      "id": "seto_prado_bajo",
+      "name": "Seto de prado bajo",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/seto_prado_bajo.glb",
+      "lote": 4,
+      "triangles": 240,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.80465,
+        0,
+        -1.07308
+      ],
+      "max": [
+        0.92635,
+        0.83812,
+        0.89162
+      ],
+      "size_m": [
+        1.731,
+        0.83812,
+        1.9647
+      ]
+    },
+    {
+      "id": "roca_prado_suelta",
+      "name": "Roca baja",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/roca_prado_suelta.glb",
+      "lote": 4,
+      "triangles": 80,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.35895,
+        0,
+        -0.4198
+      ],
+      "max": [
+        0.35895,
+        0.45107,
+        0.4198
+      ],
+      "size_m": [
+        0.7179,
+        0.45107,
+        0.83959
+      ]
+    },
+    {
+      "id": "rocas_prado_grupo",
+      "name": "Grupo de rocas bajas",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/rocas_prado_grupo.glb",
+      "lote": 4,
+      "triangles": 400,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.92823,
+        0,
+        -0.80131
+      ],
+      "max": [
+        0.91029,
+        0.75496,
+        0.84177
+      ],
+      "size_m": [
+        1.83852,
+        0.75496,
+        1.64308
+      ]
+    },
+    {
+      "id": "roble_prado_abierto",
+      "name": "Roble de borde de prado",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/roble_prado_abierto.glb",
+      "lote": 4,
+      "triangles": 892,
+      "draw_calls_aprox": 5,
+      "min": [
+        -2.69191,
+        0,
+        -2.25793
+      ],
+      "max": [
+        2.53562,
+        4.87658,
+        2.26872
+      ],
+      "size_m": [
+        5.22754,
+        4.87658,
+        4.52666
+      ]
+    },
+    {
+      "id": "castano_copa_extensa",
+      "name": "Castaño de copa ancha",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/castano_copa_extensa.glb",
+      "lote": 4,
+      "triangles": 892,
+      "draw_calls_aprox": 5,
+      "min": [
+        -2.72156,
+        0,
+        -2.44632
+      ],
+      "max": [
+        3.0413,
+        6.00246,
+        2.31743
+      ],
+      "size_m": [
+        5.76286,
+        6.00246,
+        4.76375
+      ]
+    },
+    {
+      "id": "avellano_joven_bajo",
+      "name": "Avellano bajo",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/avellano_joven_bajo.glb",
+      "lote": 4,
+      "triangles": 892,
+      "draw_calls_aprox": 5,
+      "min": [
+        -2.28418,
+        0,
+        -1.90987
+      ],
+      "max": [
+        2.21282,
+        3.84583,
+        2.60963
+      ],
+      "size_m": [
+        4.497,
+        3.84583,
+        4.51949
+      ]
+    },
+    {
+      "id": "aliso_ribera_esbelto",
+      "name": "Aliso de ribera",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/aliso_ribera_esbelto.glb",
+      "lote": 4,
+      "triangles": 892,
+      "draw_calls_aprox": 5,
+      "min": [
+        -1.74656,
+        0,
+        -1.67148
+      ],
+      "max": [
+        2.07222,
+        7.37938,
+        1.81296
+      ],
+      "size_m": [
+        3.81878,
+        7.37938,
+        3.48443
+      ]
+    },
+    {
+      "id": "farola_pueblo_recta",
+      "name": "Farola recta de pueblo",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/farola_pueblo_recta.glb",
+      "lote": 4,
+      "triangles": 104,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.22825,
+        0,
+        -0.24
+      ],
+      "max": [
+        0.22825,
+        4.048,
+        0.24
+      ],
+      "size_m": [
+        0.45651,
+        4.048,
+        0.48
+      ]
+    },
+    {
+      "id": "farola_arcen_led",
+      "name": "Farola de arcén",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/farola_arcen_led.glb",
+      "lote": 4,
+      "triangles": 160,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.22825,
+        0,
+        -0.24
+      ],
+      "max": [
+        0.22825,
+        5.882,
+        1.035
+      ],
+      "size_m": [
+        0.45651,
+        5.882,
+        1.275
+      ]
+    },
+    {
+      "id": "farola_mediana_doble",
+      "name": "Farola doble de mediana",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/farola_mediana_doble.glb",
+      "lote": 4,
+      "triangles": 240,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.22825,
+        0,
+        -1.535
+      ],
+      "max": [
+        0.22825,
+        7.35,
+        1.535
+      ],
+      "size_m": [
+        0.45651,
+        7.35,
+        3.07
+      ]
+    },
+    {
+      "id": "farola_parking_doble",
+      "name": "Farola doble de aparcamiento",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/farola_parking_doble.glb",
+      "lote": 4,
+      "triangles": 240,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.22825,
+        0,
+        -1.015
+      ],
+      "max": [
+        0.22825,
+        7.84,
+        1.535
+      ],
+      "size_m": [
+        0.45651,
+        7.84,
+        2.55
+      ]
+    },
+    {
+      "id": "senal_aviso_generica",
+      "name": "Señal triangular de aviso",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/senal_aviso_generica.glb",
+      "lote": 4,
+      "triangles": 88,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.39,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.39,
+        2.2,
+        0.06581
+      ],
+      "size_m": [
+        0.78,
+        2.2,
+        0.10381
+      ]
+    },
+    {
+      "id": "cartel_azul_neutro",
+      "name": "Placa azul de carretera, sin texto",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/cartel_azul_neutro.glb",
+      "lote": 4,
+      "triangles": 56,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.385,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.385,
+        1.975,
+        0.0585
+      ],
+      "size_m": [
+        0.77,
+        1.975,
+        0.0965
+      ]
+    },
+    {
+      "id": "cartel_direccion_neutro",
+      "name": "Placa direccional sin texto",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/cartel_direccion_neutro.glb",
+      "lote": 4,
+      "triangles": 56,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.385,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.385,
+        1.975,
+        0.0585
+      ],
+      "size_m": [
+        0.77,
+        1.975,
+        0.0965
+      ]
+    },
+    {
+      "id": "senal_octogonal_neutra",
+      "name": "Placa octogonal sin texto",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/senal_octogonal_neutra.glb",
+      "lote": 4,
+      "triangles": 88,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.31412,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.31412,
+        2.11912,
+        0.053
+      ],
+      "size_m": [
+        0.62824,
+        2.11912,
+        0.091
+      ]
+    },
+    {
+      "id": "quitamiedos_2m",
+      "name": "Quitamiedos de 2 m",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "longitud_m": 2,
+        "encaje": "Tramo recto. Para una curva o una rampa, orientar y colocar cada tramo."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/quitamiedos_2m.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1,
+        0,
+        -0.0485
+      ],
+      "max": [
+        1,
+        0.79886,
+        0.17904
+      ],
+      "size_m": [
+        2,
+        0.79886,
+        0.22754
+      ]
+    },
+    {
+      "id": "quitamiedos_4m",
+      "name": "Quitamiedos de 4 m",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "longitud_m": 4,
+        "encaje": "Tramo recto. Alinear manualmente en cambios de pendiente."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/quitamiedos_4m.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 2,
+      "min": [
+        -2,
+        0,
+        -0.0485
+      ],
+      "max": [
+        2,
+        0.79886,
+        0.17904
+      ],
+      "size_m": [
+        4,
+        0.79886,
+        0.22754
+      ]
+    },
+    {
+      "id": "quitamiedos_terminal",
+      "name": "Remate de quitamiedos",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "longitud_m": 1
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/quitamiedos_terminal.glb",
+      "lote": 4,
+      "triangles": 84,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.5,
+        0,
+        -0.0485
+      ],
+      "max": [
+        0.52853,
+        0.79886,
+        0.17904
+      ],
+      "size_m": [
+        1.02853,
+        0.79886,
+        0.22754
+      ]
+    },
+    {
+      "id": "hito_arcen",
+      "name": "Hito de arcén",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/hito_arcen.glb",
+      "lote": 4,
+      "triangles": 36,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.075,
+        0,
+        -0.0525
+      ],
+      "max": [
+        0.075,
+        0.96,
+        0.0805
+      ],
+      "size_m": [
+        0.15,
+        0.96,
+        0.133
+      ]
+    },
+    {
+      "id": "bolardo_reflectante",
+      "name": "Bolardo reflectante",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/bolardo_reflectante.glb",
+      "lote": 4,
+      "triangles": 200,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.15978,
+        0,
+        -0.168
+      ],
+      "max": [
+        0.15978,
+        0.89,
+        0.168
+      ],
+      "size_m": [
+        0.31955,
+        0.89,
+        0.336
+      ]
+    },
+    {
+      "id": "bloque_hormigon_carril",
+      "name": "Separador de hormigón",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/bloque_hormigon_carril.glb",
+      "lote": 4,
+      "triangles": 52,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.975,
+        0,
+        -0.32
+      ],
+      "max": [
+        0.975,
+        0.79,
+        0.32
+      ],
+      "size_m": [
+        1.95,
+        0.79,
+        0.64
+      ]
+    },
+    {
+      "id": "armario_servicios",
+      "name": "Armario de servicios",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/armario_servicios.glb",
+      "lote": 4,
+      "triangles": 84,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.51,
+        0,
+        -0.226
+      ],
+      "max": [
+        0.51,
+        1.1295,
+        0.245
+      ],
+      "size_m": [
+        1.02,
+        1.1295,
+        0.471
+      ]
+    },
+    {
+      "id": "barrera_parking",
+      "name": "Barrera de parking",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Origen en pedestal; brazo estático, sin animación."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/barrera_parking.glb",
+      "lote": 4,
+      "triangles": 108,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.1735,
+        0,
+        -0.207
+      ],
+      "max": [
+        3.105,
+        1.1015,
+        0.24
+      ],
+      "size_m": [
+        3.2785,
+        1.1015,
+        0.447
+      ]
+    },
+    {
+      "id": "lector_parking",
+      "name": "Lector de parking",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/lector_parking.glb",
+      "lote": 4,
+      "triangles": 68,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.205,
+        0,
+        -0.18
+      ],
+      "max": [
+        0.205,
+        1.1925,
+        0.212
+      ],
+      "size_m": [
+        0.41,
+        1.1925,
+        0.392
+      ]
+    },
+    {
+      "id": "cajero_parking",
+      "name": "Cajero de parking",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/cajero_parking.glb",
+      "lote": 4,
+      "triangles": 96,
+      "draw_calls_aprox": 6,
+      "min": [
+        -0.3255,
+        0,
+        -0.243
+      ],
+      "max": [
+        0.3255,
+        1.9125,
+        0.2465
+      ],
+      "size_m": [
+        0.651,
+        1.9125,
+        0.4895
+      ]
+    },
+    {
+      "id": "bolardo_terminal",
+      "name": "Bolardo de terminal",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/bolardo_terminal.glb",
+      "lote": 4,
+      "triangles": 160,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.1379,
+        0,
+        -0.145
+      ],
+      "max": [
+        0.1379,
+        1.03918,
+        0.145
+      ],
+      "size_m": [
+        0.27581,
+        1.03918,
+        0.29
+      ]
+    },
+    {
+      "id": "banco_terminal",
+      "name": "Banco de terminal",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/banco_terminal.glb",
+      "lote": 4,
+      "triangles": 108,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.82,
+        0,
+        -0.31
+      ],
+      "max": [
+        0.82,
+        0.829,
+        0.31
+      ],
+      "size_m": [
+        1.64,
+        0.829,
+        0.62
+      ]
+    },
+    {
+      "id": "panel_terminal_neutro",
+      "name": "Panel de terminal sin texto",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/panel_terminal_neutro.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.77,
+        0,
+        -0.135
+      ],
+      "max": [
+        0.77,
+        2.54,
+        0.135
+      ],
+      "size_m": [
+        1.54,
+        2.54,
+        0.27
+      ]
+    },
+    {
+      "id": "cenicero_terminal",
+      "name": "Cenicero y papelera",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/cenicero_terminal.glb",
+      "lote": 4,
+      "triangles": 172,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.23776,
+        0,
+        -0.25
+      ],
+      "max": [
+        0.23776,
+        1.1705,
+        0.25
+      ],
+      "size_m": [
+        0.47553,
+        1.1705,
+        0.5
+      ]
+    },
+    {
+      "id": "mojon_luz_decorativa",
+      "name": "Baliza luminosa decorativa",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {
+        "uso": "Decorativa. No especificación de aeródromo."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/mojon_luz_decorativa.glb",
+      "lote": 4,
+      "triangles": 200,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.12839,
+        0,
+        -0.135
+      ],
+      "max": [
+        0.12839,
+        0.4395,
+        0.135
+      ],
+      "size_m": [
+        0.25679,
+        0.4395,
+        0.27
+      ]
+    },
+    {
+      "id": "foco_plataforma_alto",
+      "name": "Mástil de focos",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/foco_plataforma_alto.glb",
+      "lote": 4,
+      "triangles": 164,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.92,
+        0,
+        -0.39
+      ],
+      "max": [
+        0.92,
+        11.26787,
+        0.39
+      ],
+      "size_m": [
+        1.84,
+        11.26787,
+        0.78
+      ]
+    },
+    {
+      "id": "tope_aparcamiento",
+      "name": "Tope de aparcamiento",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/tope_aparcamiento.glb",
+      "lote": 4,
+      "triangles": 48,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.64,
+        0,
+        -0.103
+      ],
+      "max": [
+        0.64,
+        0.139,
+        0.103
+      ],
+      "size_m": [
+        1.28,
+        0.139,
+        0.206
+      ]
+    },
+    {
+      "id": "puesto_control_parking",
+      "name": "Caseta de parking",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/puesto_control_parking.glb",
+      "lote": 4,
+      "triangles": 96,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.845,
+        0,
+        -0.785
+      ],
+      "max": [
+        0.845,
+        2.355,
+        0.785
+      ],
+      "size_m": [
+        1.69,
+        2.355,
+        1.57
+      ]
+    },
+    {
+      "id": "papelera_listones",
+      "name": "Papelera anclada de listones",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/papelera_listones.glb",
+      "lote": 4,
+      "triangles": 264,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.21202,
+        0,
+        -0.20714
+      ],
+      "max": [
+        0.21202,
+        1.074,
+        0.2171
+      ],
+      "size_m": [
+        0.42404,
+        1.074,
+        0.42424
+      ]
+    },
+    {
+      "id": "papelera_metal_redonda",
+      "name": "Papelera metálica",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/papelera_metal_redonda.glb",
+      "lote": 4,
+      "triangles": 108,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.2907,
+        0,
+        -0.2907
+      ],
+      "max": [
+        0.2907,
+        1.074,
+        0.2907
+      ],
+      "size_m": [
+        0.5814,
+        1.074,
+        0.5814
+      ]
+    },
+    {
+      "id": "punto_reciclaje_triple",
+      "name": "Punto fijo de reciclaje",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/punto_reciclaje_triple.glb",
+      "lote": 4,
+      "triangles": 108,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.895,
+        0,
+        -0.31
+      ],
+      "max": [
+        0.895,
+        1.026,
+        0.331
+      ],
+      "size_m": [
+        1.79,
+        1.026,
+        0.641
+      ]
+    },
+    {
+      "id": "papelera_parque_cubierta",
+      "name": "Papelera con tapa",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/papelera_parque_cubierta.glb",
+      "lote": 4,
+      "triangles": 140,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.3774,
+        0,
+        -0.3774
+      ],
+      "max": [
+        0.3774,
+        1.1225,
+        0.3774
+      ],
+      "size_m": [
+        0.7548,
+        1.1225,
+        0.7548
+      ]
+    },
+    {
+      "id": "bolardo_granito_bola",
+      "name": "Bolardo de granito con bola",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/bolardo_granito_bola.glb",
+      "lote": 4,
+      "triangles": 116,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.22,
+        0,
+        -0.195
+      ],
+      "max": [
+        0.22,
+        0.9368,
+        0.195
+      ],
+      "size_m": [
+        0.44,
+        0.9368,
+        0.39
+      ]
+    },
+    {
+      "id": "bolardo_forja_anillos",
+      "name": "Bolardo de forja con anillos",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/bolardo_forja_anillos.glb",
+      "lote": 4,
+      "triangles": 240,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.15788,
+        0,
+        -0.166
+      ],
+      "max": [
+        0.15788,
+        1.03228,
+        0.166
+      ],
+      "size_m": [
+        0.31575,
+        1.03228,
+        0.332
+      ]
+    },
+    {
+      "id": "bolardo_azul_bajo",
+      "name": "Bolardo azul bajo",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/bolardo_azul_bajo.glb",
+      "lote": 4,
+      "triangles": 160,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.20828,
+        0,
+        -0.219
+      ],
+      "max": [
+        0.20828,
+        0.895,
+        0.219
+      ],
+      "size_m": [
+        0.41656,
+        0.895,
+        0.438
+      ]
+    },
+    {
+      "id": "baliza_sendero_madera",
+      "name": "Baliza de sendero en madera",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/baliza_sendero_madera.glb",
+      "lote": 4,
+      "triangles": 36,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.11406,
+        0,
+        -0.1265
+      ],
+      "max": [
+        0.11406,
+        0.7762,
+        0.137
+      ],
+      "size_m": [
+        0.22812,
+        0.7762,
+        0.2635
+      ]
+    },
+    {
+      "id": "banco_barrio_respaldo",
+      "name": "Banco de barrio de madera",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/banco_barrio_respaldo.glb",
+      "lote": 4,
+      "triangles": 164,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.775,
+        0,
+        -0.315
+      ],
+      "max": [
+        0.775,
+        0.92571,
+        0.23
+      ],
+      "size_m": [
+        1.55,
+        0.92571,
+        0.545
+      ]
+    },
+    {
+      "id": "banco_largo_sin_respaldo",
+      "name": "Banco largo sin respaldo",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/banco_largo_sin_respaldo.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.12,
+        0,
+        -0.23
+      ],
+      "max": [
+        1.12,
+        0.4875,
+        0.23
+      ],
+      "size_m": [
+        2.24,
+        0.4875,
+        0.46
+      ]
+    },
+    {
+      "id": "banco_metal_compacto",
+      "name": "Banco compacto de metal",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/banco_metal_compacto.glb",
+      "lote": 4,
+      "triangles": 224,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.66,
+        0,
+        -0.332
+      ],
+      "max": [
+        0.66,
+        0.92571,
+        0.23
+      ],
+      "size_m": [
+        1.32,
+        0.92571,
+        0.562
+      ]
+    },
+    {
+      "id": "banco_azul_moderno",
+      "name": "Banco azul moderno",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/banco_azul_moderno.glb",
+      "lote": 4,
+      "triangles": 164,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.975,
+        0,
+        -0.315
+      ],
+      "max": [
+        0.975,
+        0.92571,
+        0.23
+      ],
+      "size_m": [
+        1.95,
+        0.92571,
+        0.545
+      ]
+    },
+    {
+      "id": "banco_monolitico_bajo",
+      "name": "Banco de piedra bajo",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/banco_monolitico_bajo.glb",
+      "lote": 4,
+      "triangles": 36,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.79,
+        0,
+        -0.26
+      ],
+      "max": [
+        0.79,
+        0.496,
+        0.26
+      ],
+      "size_m": [
+        1.58,
+        0.496,
+        0.52
+      ]
+    },
+    {
+      "id": "aparcabicis_u_alto",
+      "name": "Aparcabicis en U",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/aparcabicis_u_alto.glb",
+      "lote": 4,
+      "triangles": 264,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.45,
+        0,
+        -0.12
+      ],
+      "max": [
+        0.45,
+        0.88711,
+        0.12
+      ],
+      "size_m": [
+        0.9,
+        0.88711,
+        0.24
+      ]
+    },
+    {
+      "id": "aparcabicis_u_bajo",
+      "name": "Aparcabicis en U bajo",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/aparcabicis_u_bajo.glb",
+      "lote": 4,
+      "triangles": 264,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.41,
+        0,
+        -0.12
+      ],
+      "max": [
+        0.41,
+        0.71371,
+        0.12
+      ],
+      "size_m": [
+        0.82,
+        0.71371,
+        0.24
+      ]
+    },
+    {
+      "id": "aparcabicis_cuatro",
+      "name": "Aparcabicis de cuatro plazas",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/aparcabicis_cuatro.glb",
+      "lote": 4,
+      "triangles": 236,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.735,
+        0,
+        -0.305
+      ],
+      "max": [
+        0.735,
+        0.49262,
+        0.305
+      ],
+      "size_m": [
+        1.47,
+        0.49262,
+        0.61
+      ]
+    },
+    {
+      "id": "jardinera_octogonal",
+      "name": "Jardinera octogonal",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/jardinera_octogonal.glb",
+      "lote": 4,
+      "triangles": 96,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.4992,
+        0,
+        -0.4992
+      ],
+      "max": [
+        0.4992,
+        0.564,
+        0.4992
+      ],
+      "size_m": [
+        0.9984,
+        0.564,
+        0.9984
+      ]
+    },
+    {
+      "id": "tiesto_barro_vacio",
+      "name": "Tiesto de barro",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/tiesto_barro_vacio.glb",
+      "lote": 4,
+      "triangles": 144,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.3432,
+        0,
+        -0.3432
+      ],
+      "max": [
+        0.3432,
+        0.564,
+        0.3432
+      ],
+      "size_m": [
+        0.6864,
+        0.564,
+        0.6864
+      ]
+    },
+    {
+      "id": "jardinera_hormigon",
+      "name": "Jardinera de hormigón",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/jardinera_hormigon.glb",
+      "lote": 4,
+      "triangles": 36,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.6061,
+        0,
+        -0.33176
+      ],
+      "max": [
+        0.6061,
+        0.584,
+        0.33176
+      ],
+      "size_m": [
+        1.2122,
+        0.584,
+        0.66352
+      ]
+    },
+    {
+      "id": "jardinera_acero_baja",
+      "name": "Jardinera baja de acero",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/jardinera_acero_baja.glb",
+      "lote": 4,
+      "triangles": 36,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.7106,
+        0,
+        -0.38896
+      ],
+      "max": [
+        0.7106,
+        0.584,
+        0.38896
+      ],
+      "size_m": [
+        1.4212,
+        0.584,
+        0.77792
+      ]
+    },
+    {
+      "id": "tablon_pueblo",
+      "name": "Tablón de anuncios de pueblo",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/tablon_pueblo.glb",
+      "lote": 4,
+      "triangles": 84,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.567,
+        0,
+        -0.135
+      ],
+      "max": [
+        0.567,
+        2.2731,
+        0.135
+      ],
+      "size_m": [
+        1.134,
+        2.2731,
+        0.27
+      ]
+    },
+    {
+      "id": "panel_interpretacion",
+      "name": "Panel de interpretación",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/panel_interpretacion.glb",
+      "lote": 4,
+      "triangles": 84,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.5022,
+        0,
+        -0.135
+      ],
+      "max": [
+        0.5022,
+        1.9403,
+        0.135
+      ],
+      "size_m": [
+        1.0044,
+        1.9403,
+        0.27
+      ]
+    },
+    {
+      "id": "mupi_sin_publicidad",
+      "name": "Mupi sin publicidad",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/mupi_sin_publicidad.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.4014,
+        0,
+        -0.105
+      ],
+      "max": [
+        0.4014,
+        2.2542,
+        0.105
+      ],
+      "size_m": [
+        0.8028,
+        2.2542,
+        0.21
+      ]
+    },
+    {
+      "id": "panel_bajo_neutro",
+      "name": "Panel bajo sin texto",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/panel_bajo_neutro.glb",
+      "lote": 4,
+      "triangles": 48,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.255,
+        0,
+        -0.105
+      ],
+      "max": [
+        0.255,
+        1.3872,
+        0.105
+      ],
+      "size_m": [
+        0.51,
+        1.3872,
+        0.21
+      ]
+    },
+    {
+      "id": "farola_farol_cuadrado",
+      "name": "Farola con farol cuadrado",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/farola_farol_cuadrado.glb",
+      "lote": 4,
+      "triangles": 140,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.29,
+        0,
+        -0.29
+      ],
+      "max": [
+        0.29,
+        4.08364,
+        0.29
+      ],
+      "size_m": [
+        0.58,
+        4.08364,
+        0.58
+      ]
+    },
+    {
+      "id": "farola_brazo_corto",
+      "name": "Farola de brazo corto",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/farola_brazo_corto.glb",
+      "lote": 4,
+      "triangles": 184,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.22825,
+        0,
+        -0.24
+      ],
+      "max": [
+        0.22825,
+        4.33673,
+        0.714
+      ],
+      "size_m": [
+        0.45651,
+        4.33673,
+        0.954
+      ]
+    },
+    {
+      "id": "farola_globos_pareja",
+      "name": "Farola de dos globos",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/farola_globos_pareja.glb",
+      "lote": 4,
+      "triangles": 312,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.625,
+        0,
+        -0.24
+      ],
+      "max": [
+        0.625,
+        4.51756,
+        0.305
+      ],
+      "size_m": [
+        1.25,
+        4.51756,
+        0.545
+      ]
+    },
+    {
+      "id": "farola_parque_seta",
+      "name": "Farola baja de parque",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/farola_parque_seta.glb",
+      "lote": 4,
+      "triangles": 172,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.22825,
+        0,
+        -0.24
+      ],
+      "max": [
+        0.22825,
+        2.95,
+        0.24
+      ],
+      "size_m": [
+        0.45651,
+        2.95,
+        0.48
+      ]
+    },
+    {
+      "id": "poste_luz_sendero",
+      "name": "Poste de luz de sendero",
+      "family": "plaza_y_barrio",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/plaza_y_barrio/poste_luz_sendero.glb",
+      "lote": 4,
+      "triangles": 100,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.22825,
+        0,
+        -0.24
+      ],
+      "max": [
+        0.22825,
+        2.42,
+        0.2535
+      ],
+      "size_m": [
+        0.45651,
+        2.42,
+        0.4935
+      ]
+    },
+    {
+      "id": "pilones_costa_cadena_corta",
+      "name": "Pilones cortos con cadena",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo recto corto; orientar según el paseo o la cota del muelle."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/pilones_costa_cadena_corta.glb",
+      "lote": 4,
+      "triangles": 120,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.7975,
+        0,
+        -0.135
+      ],
+      "max": [
+        0.7975,
+        0.961,
+        0.135
+      ],
+      "size_m": [
+        1.595,
+        0.961,
+        0.27
+      ]
+    },
+    {
+      "id": "baranda_mar_azul_corta",
+      "name": "Barandilla marina azul",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo recto corto; orientar según el paseo o la cota del muelle."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/baranda_mar_azul_corta.glb",
+      "lote": 4,
+      "triangles": 244,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.10508,
+        0,
+        -0.121
+      ],
+      "max": [
+        1.10508,
+        0.983,
+        0.121
+      ],
+      "size_m": [
+        2.21016,
+        0.983,
+        0.242
+      ]
+    },
+    {
+      "id": "baranda_inox_corta",
+      "name": "Barandilla inoxidable corta",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo recto corto; orientar según el paseo o la cota del muelle."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/baranda_inox_corta.glb",
+      "lote": 4,
+      "triangles": 244,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.65508,
+        0,
+        -0.121
+      ],
+      "max": [
+        0.65508,
+        0.983,
+        0.121
+      ],
+      "size_m": [
+        1.31016,
+        0.983,
+        0.242
+      ]
+    },
+    {
+      "id": "baranda_muelle_dos_tubos",
+      "name": "Baranda de muelle de dos tubos",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo recto corto; orientar según el paseo o la cota del muelle."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/baranda_muelle_dos_tubos.glb",
+      "lote": 4,
+      "triangles": 216,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.92508,
+        0,
+        -0.121
+      ],
+      "max": [
+        0.92508,
+        0.983,
+        0.121
+      ],
+      "size_m": [
+        1.85016,
+        0.983,
+        0.242
+      ]
+    },
+    {
+      "id": "noray_muelle_doble",
+      "name": "Noray de doble cabeza",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/noray_muelle_doble.glb",
+      "lote": 4,
+      "triangles": 156,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.38,
+        0,
+        -0.38
+      ],
+      "max": [
+        0.38,
+        0.57129,
+        0.38
+      ],
+      "size_m": [
+        0.76,
+        0.57129,
+        0.76
+      ]
+    },
+    {
+      "id": "argolla_piedra_muelle",
+      "name": "Argolla en pilón de piedra",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/argolla_piedra_muelle.glb",
+      "lote": 4,
+      "triangles": 180,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.21,
+        0,
+        -0.21
+      ],
+      "max": [
+        0.21,
+        0.66465,
+        0.2398
+      ],
+      "size_m": [
+        0.42,
+        0.66465,
+        0.4498
+      ]
+    },
+    {
+      "id": "cornamusa_ponton",
+      "name": "Cornamusa de pontón",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/cornamusa_ponton.glb",
+      "lote": 4,
+      "triangles": 104,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.31,
+        0,
+        -0.14
+      ],
+      "max": [
+        0.31,
+        0.31092,
+        0.14
+      ],
+      "size_m": [
+        0.62,
+        0.31092,
+        0.28
+      ]
+    },
+    {
+      "id": "poste_salvavidas",
+      "name": "Poste fijo con salvavidas",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/poste_salvavidas.glb",
+      "lote": 4,
+      "triangles": 408,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.33,
+        0,
+        -0.23
+      ],
+      "max": [
+        0.33,
+        2.06,
+        0.23
+      ],
+      "size_m": [
+        0.66,
+        2.06,
+        0.46
+      ]
+    },
+    {
+      "id": "poste_salvavidas_bajo",
+      "name": "Poste bajo de salvamento",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/poste_salvavidas_bajo.glb",
+      "lote": 4,
+      "triangles": 408,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.33,
+        0,
+        -0.23
+      ],
+      "max": [
+        0.33,
+        1.7098,
+        0.23
+      ],
+      "size_m": [
+        0.66,
+        1.7098,
+        0.46
+      ]
+    },
+    {
+      "id": "armario_emergencia",
+      "name": "Armario de emergencia",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/armario_emergencia.glb",
+      "lote": 4,
+      "triangles": 104,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.27,
+        0,
+        -0.23
+      ],
+      "max": [
+        0.27,
+        2.06,
+        0.23
+      ],
+      "size_m": [
+        0.54,
+        2.06,
+        0.46
+      ]
+    },
+    {
+      "id": "ducha_poste_inox",
+      "name": "Ducha inoxidable de poste",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/ducha_poste_inox.glb",
+      "lote": 4,
+      "triangles": 148,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.17024,
+        0,
+        -0.179
+      ],
+      "max": [
+        0.17024,
+        2.28424,
+        0.444
+      ],
+      "size_m": [
+        0.34048,
+        2.28424,
+        0.623
+      ]
+    },
+    {
+      "id": "ducha_lavapies_poste",
+      "name": "Ducha y lavapiés",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/ducha_lavapies_poste.glb",
+      "lote": 4,
+      "triangles": 216,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.17024,
+        0,
+        -0.179
+      ],
+      "max": [
+        0.17024,
+        2.13424,
+        0.444
+      ],
+      "size_m": [
+        0.34048,
+        2.13424,
+        0.623
+      ]
+    },
+    {
+      "id": "rejilla_paseo_alargada",
+      "name": "Rejilla de paseo alargada",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo para superficie plana; anclaje a ras del pavimento."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/rejilla_paseo_alargada.glb",
+      "lote": 4,
+      "triangles": 240,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.79,
+        0,
+        -0.108
+      ],
+      "max": [
+        0.79,
+        0.057,
+        0.108
+      ],
+      "size_m": [
+        1.58,
+        0.057,
+        0.216
+      ]
+    },
+    {
+      "id": "defensa_vertical_muelle",
+      "name": "Defensa vertical de muelle",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Colocar en vertical sobre el canto del muelle, sin escalera ni muro."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/defensa_vertical_muelle.glb",
+      "lote": 4,
+      "triangles": 60,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.23,
+        0,
+        -0.0605
+      ],
+      "max": [
+        0.23,
+        1.32,
+        0.2755
+      ],
+      "size_m": [
+        0.46,
+        1.32,
+        0.336
+      ]
+    },
+    {
+      "id": "torreta_pantalan",
+      "name": "Torreta de servicios de pantalán",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/torreta_pantalan.glb",
+      "lote": 4,
+      "triangles": 88,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.23,
+        0,
+        -0.214
+      ],
+      "max": [
+        0.23,
+        0.9775,
+        0.214
+      ],
+      "size_m": [
+        0.46,
+        0.9775,
+        0.428
+      ]
+    },
+    {
+      "id": "dado_amarre_piedra",
+      "name": "Dado de amarre",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/dado_amarre_piedra.glb",
+      "lote": 4,
+      "triangles": 204,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.36,
+        0,
+        -0.31
+      ],
+      "max": [
+        0.36,
+        0.80624,
+        0.31
+      ],
+      "size_m": [
+        0.72,
+        0.80624,
+        0.62
+      ]
+    },
+    {
+      "id": "marco_red_muelle",
+      "name": "Bastidor fijo de cuerda",
+      "family": "costa_y_puerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/costa_y_puerto/marco_red_muelle.glb",
+      "lote": 4,
+      "triangles": 440,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.592,
+        0,
+        -0.065
+      ],
+      "max": [
+        0.592,
+        1.42,
+        0.089
+      ],
+      "size_m": [
+        1.184,
+        1.42,
+        0.154
+      ]
+    },
+    {
+      "id": "caja_electrica_baja",
+      "name": "Caja eléctrica baja",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/caja_electrica_baja.glb",
+      "lote": 4,
+      "triangles": 108,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.2809,
+        0,
+        -0.154
+      ],
+      "max": [
+        0.2809,
+        0.9775,
+        0.16572
+      ],
+      "size_m": [
+        0.5618,
+        0.9775,
+        0.31972
+      ]
+    },
+    {
+      "id": "armario_doble_tecnico",
+      "name": "Armario técnico doble",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/armario_doble_tecnico.glb",
+      "lote": 4,
+      "triangles": 180,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.477,
+        0,
+        -0.2145
+      ],
+      "max": [
+        0.477,
+        1.3875,
+        0.22611
+      ],
+      "size_m": [
+        0.954,
+        1.3875,
+        0.44061
+      ]
+    },
+    {
+      "id": "cabina_rejillas_triple",
+      "name": "Cabina de ventilación triple",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/cabina_rejillas_triple.glb",
+      "lote": 4,
+      "triangles": 252,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.6678,
+        0,
+        -0.2695
+      ],
+      "max": [
+        0.6678,
+        1.5475,
+        0.28101
+      ],
+      "size_m": [
+        1.3356,
+        1.5475,
+        0.55051
+      ]
+    },
+    {
+      "id": "poste_interfono",
+      "name": "Interfono en pedestal",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/poste_interfono.glb",
+      "lote": 4,
+      "triangles": 72,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.3551,
+        0,
+        -0.187
+      ],
+      "max": [
+        0.3551,
+        1.6775,
+        0.19866
+      ],
+      "size_m": [
+        0.7102,
+        1.6775,
+        0.38566
+      ]
+    },
+    {
+      "id": "armario_hidrante_bajo",
+      "name": "Armario bajo de servicio",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/armario_hidrante_bajo.glb",
+      "lote": 4,
+      "triangles": 60,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.2332,
+        0,
+        -0.1705
+      ],
+      "max": [
+        0.2332,
+        0.8175,
+        0.18219
+      ],
+      "size_m": [
+        0.4664,
+        0.8175,
+        0.35269
+      ]
+    },
+    {
+      "id": "respiradero_hongo_bajo",
+      "name": "Respiradero bajo",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/respiradero_hongo_bajo.glb",
+      "lote": 4,
+      "triangles": 120,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.2292,
+        0,
+        -0.241
+      ],
+      "max": [
+        0.2292,
+        0.52388,
+        0.241
+      ],
+      "size_m": [
+        0.45841,
+        0.52388,
+        0.482
+      ]
+    },
+    {
+      "id": "respiradero_hongo_alto",
+      "name": "Respiradero alto",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/respiradero_hongo_alto.glb",
+      "lote": 4,
+      "triangles": 120,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.2292,
+        0,
+        -0.241
+      ],
+      "max": [
+        0.2292,
+        1.04968,
+        0.241
+      ],
+      "size_m": [
+        0.45841,
+        1.04968,
+        0.482
+      ]
+    },
+    {
+      "id": "rejilla_tecnica_recta",
+      "name": "Rejilla técnica",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/rejilla_tecnica_recta.glb",
+      "lote": 4,
+      "triangles": 108,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.378,
+        0,
+        -0.2315
+      ],
+      "max": [
+        0.378,
+        0.3925,
+        0.2315
+      ],
+      "size_m": [
+        0.756,
+        0.3925,
+        0.463
+      ]
+    },
+    {
+      "id": "extractor_rejilla_ancha",
+      "name": "Extractor de rejilla ancha",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/extractor_rejilla_ancha.glb",
+      "lote": 4,
+      "triangles": 108,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.546,
+        0,
+        -0.2315
+      ],
+      "max": [
+        0.546,
+        0.3925,
+        0.2315
+      ],
+      "size_m": [
+        1.092,
+        0.3925,
+        0.463
+      ]
+    },
+    {
+      "id": "toma_agua_pedestal",
+      "name": "Toma de agua fija",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/toma_agua_pedestal.glb",
+      "lote": 4,
+      "triangles": 148,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.21,
+        0,
+        -0.18
+      ],
+      "max": [
+        0.21,
+        1.1775,
+        0.18
+      ],
+      "size_m": [
+        0.42,
+        1.1775,
+        0.36
+      ]
+    },
+    {
+      "id": "poste_recarga_neutro",
+      "name": "Poste de recarga neutro",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/poste_recarga_neutro.glb",
+      "lote": 4,
+      "triangles": 144,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.17119,
+        0,
+        -0.18
+      ],
+      "max": [
+        0.17119,
+        1.1725,
+        0.1905
+      ],
+      "size_m": [
+        0.34238,
+        1.1725,
+        0.3705
+      ]
+    },
+    {
+      "id": "poste_luz_muelle",
+      "name": "Baliza fija de poste",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/poste_luz_muelle.glb",
+      "lote": 4,
+      "triangles": 104,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.17119,
+        0,
+        -0.18
+      ],
+      "max": [
+        0.17119,
+        1.121,
+        0.18
+      ],
+      "size_m": [
+        0.34238,
+        1.121,
+        0.36
+      ]
+    },
+    {
+      "id": "poste_lectura_tecnico",
+      "name": "Poste lector técnico",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/poste_lectura_tecnico.glb",
+      "lote": 4,
+      "triangles": 116,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.17119,
+        0,
+        -0.18
+      ],
+      "max": [
+        0.17119,
+        1.1345,
+        0.18
+      ],
+      "size_m": [
+        0.34238,
+        1.1345,
+        0.36
+      ]
+    },
+    {
+      "id": "verja_barrotes_corta",
+      "name": "Verja corta de barrotes",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo recto con postes integrados."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/verja_barrotes_corta.glb",
+      "lote": 4,
+      "triangles": 192,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.0305,
+        0,
+        -0.0805
+      ],
+      "max": [
+        1.0305,
+        1.48,
+        0.0805
+      ],
+      "size_m": [
+        2.061,
+        1.48,
+        0.161
+      ]
+    },
+    {
+      "id": "valla_malla_baja",
+      "name": "Valla de malla baja",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo recto con postes integrados."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/valla_malla_baja.glb",
+      "lote": 4,
+      "triangles": 392,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.1555,
+        0,
+        -0.0805
+      ],
+      "max": [
+        1.1555,
+        1.92,
+        0.0805
+      ],
+      "size_m": [
+        2.311,
+        1.92,
+        0.161
+      ]
+    },
+    {
+      "id": "valla_malla_alta",
+      "name": "Valla de malla alta",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo recto con postes integrados."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/valla_malla_alta.glb",
+      "lote": 4,
+      "triangles": 392,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.2555,
+        0,
+        -0.0805
+      ],
+      "max": [
+        1.2555,
+        2.28,
+        0.0805
+      ],
+      "size_m": [
+        2.511,
+        2.28,
+        0.161
+      ]
+    },
+    {
+      "id": "baranda_tecnica_corta",
+      "name": "Baranda técnica corta",
+      "family": "servicios_e_industria",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Tramo recto con postes integrados."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/servicios_e_industria/baranda_tecnica_corta.glb",
+      "lote": 4,
+      "triangles": 192,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.9055,
+        0,
+        -0.0805
+      ],
+      "max": [
+        0.9055,
+        1.13,
+        0.0805
+      ],
+      "size_m": [
+        1.811,
+        1.13,
+        0.161
+      ]
+    },
+    {
+      "id": "bordillo_recto_1m",
+      "name": "Bordillo recto corto",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Pieza de superficie, requiere alineación con pavimento existente; no es una rampa."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/bordillo_recto_1m.glb",
+      "lote": 4,
+      "triangles": 16,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.475,
+        0,
+        -0.185
+      ],
+      "max": [
+        0.475,
+        0.15,
+        0.11
+      ],
+      "size_m": [
+        0.95,
+        0.15,
+        0.295
+      ]
+    },
+    {
+      "id": "bordillo_recto_1m5",
+      "name": "Bordillo recto largo",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Pieza de superficie, requiere alineación con pavimento existente; no es una rampa."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/bordillo_recto_1m5.glb",
+      "lote": 4,
+      "triangles": 16,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.775,
+        0,
+        -0.185
+      ],
+      "max": [
+        0.775,
+        0.15,
+        0.11
+      ],
+      "size_m": [
+        1.55,
+        0.15,
+        0.295
+      ]
+    },
+    {
+      "id": "bordillo_remate_corto",
+      "name": "Remate corto de bordillo",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Pieza de superficie, requiere alineación con pavimento existente; no es una rampa."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/bordillo_remate_corto.glb",
+      "lote": 4,
+      "triangles": 16,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.31,
+        0,
+        -0.185
+      ],
+      "max": [
+        0.31,
+        0.15,
+        0.11
+      ],
+      "size_m": [
+        0.62,
+        0.15,
+        0.295
+      ]
+    },
+    {
+      "id": "tope_separador_franjas",
+      "name": "Tope separador con franjas",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Pieza de superficie, requiere alineación con pavimento existente; no es una rampa."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/tope_separador_franjas.glb",
+      "lote": 4,
+      "triangles": 76,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.9,
+        0,
+        -0.185
+      ],
+      "max": [
+        0.9,
+        0.1545,
+        0.12
+      ],
+      "size_m": [
+        1.8,
+        0.1545,
+        0.305
+      ]
+    },
+    {
+      "id": "rejilla_sumidero",
+      "name": "Rejilla de sumidero",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Colocar a ras de pavimento; no modifica el terreno."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/rejilla_sumidero.glb",
+      "lote": 4,
+      "triangles": 120,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.26,
+        0,
+        -0.175
+      ],
+      "max": [
+        0.26,
+        0.0465,
+        0.175
+      ],
+      "size_m": [
+        0.52,
+        0.0465,
+        0.35
+      ]
+    },
+    {
+      "id": "tapa_registro",
+      "name": "Tapa circular de registro",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Colocar a ras de pavimento."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/tapa_registro.glb",
+      "lote": 4,
+      "triangles": 176,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.33,
+        0,
+        -0.33
+      ],
+      "max": [
+        0.33,
+        0.065,
+        0.33
+      ],
+      "size_m": [
+        0.66,
+        0.065,
+        0.66
+      ]
+    },
+    {
+      "id": "poste_espejo_cruce",
+      "name": "Poste con espejo de cruce",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/poste_espejo_cruce.glb",
+      "lote": 4,
+      "triangles": 160,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.289,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.289,
+        2.649,
+        0.131
+      ],
+      "size_m": [
+        0.578,
+        2.649,
+        0.169
+      ]
+    },
+    {
+      "id": "poste_contador_arcen",
+      "name": "Poste de contador de arcén",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/poste_contador_arcen.glb",
+      "lote": 4,
+      "triangles": 56,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.125,
+        0,
+        -0.11
+      ],
+      "max": [
+        0.125,
+        1.79,
+        0.133
+      ],
+      "size_m": [
+        0.25,
+        1.79,
+        0.243
+      ]
+    },
+    {
+      "id": "placa_carretera_dos_postes",
+      "name": "Cartel neutro de dos postes",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/placa_carretera_dos_postes.glb",
+      "lote": 4,
+      "triangles": 88,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.72,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.72,
+        2.57,
+        0.0545
+      ],
+      "size_m": [
+        1.44,
+        2.57,
+        0.0925
+      ]
+    },
+    {
+      "id": "poste_con_apliques",
+      "name": "Poste de señales sin rótulos",
+      "family": "carretera",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/carretera/poste_con_apliques.glb",
+      "lote": 4,
+      "triangles": 64,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.56,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.52,
+        2.86,
+        0.105
+      ],
+      "size_m": [
+        1.08,
+        2.86,
+        0.143
+      ]
+    },
+    {
+      "id": "tocon_arbol",
+      "name": "Tocón de árbol",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/tocon_arbol.glb",
+      "lote": 4,
+      "triangles": 168,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.46549,
+        0,
+        -0.4647
+      ],
+      "max": [
+        0.46549,
+        0.4468,
+        0.4647
+      ],
+      "size_m": [
+        0.93098,
+        0.4468,
+        0.92939
+      ]
+    },
+    {
+      "id": "tronco_caido_prado",
+      "name": "Tronco caído",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/tronco_caido_prado.glb",
+      "lote": 4,
+      "triangles": 96,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.8251,
+        0,
+        -0.28757
+      ],
+      "max": [
+        0.93546,
+        0.36845,
+        0.40394
+      ],
+      "size_m": [
+        1.76056,
+        0.36845,
+        0.69151
+      ]
+    },
+    {
+      "id": "ramas_secas_bajas",
+      "name": "Ramas secas",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/ramas_secas_bajas.glb",
+      "lote": 4,
+      "triangles": 100,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.5039,
+        0,
+        -0.35852
+      ],
+      "max": [
+        0.43137,
+        0.3937,
+        0.40257
+      ],
+      "size_m": [
+        0.93527,
+        0.3937,
+        0.76109
+      ]
+    },
+    {
+      "id": "helecho_poblado",
+      "name": "Helecho poblado",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/helecho_poblado.glb",
+      "lote": 4,
+      "triangles": 1664,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.4186,
+        0,
+        -0.57248
+      ],
+      "max": [
+        0.71712,
+        0.40471,
+        0.68061
+      ],
+      "size_m": [
+        1.13572,
+        0.40471,
+        1.25309
+      ]
+    },
+    {
+      "id": "helecho_verde_claro",
+      "name": "Helecho claro",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/helecho_verde_claro.glb",
+      "lote": 4,
+      "triangles": 1664,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.62899,
+        0,
+        -0.65759
+      ],
+      "max": [
+        0.71728,
+        0.39015,
+        0.67123
+      ],
+      "size_m": [
+        1.34627,
+        0.39015,
+        1.32882
+      ]
+    },
+    {
+      "id": "helecho_orilla_seco",
+      "name": "Helecho seco de borde",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/helecho_orilla_seco.glb",
+      "lote": 4,
+      "triangles": 1664,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.49723,
+        0,
+        -0.68483
+      ],
+      "max": [
+        0.71745,
+        0.40303,
+        0.66184
+      ],
+      "size_m": [
+        1.21468,
+        0.40303,
+        1.34667
+      ]
+    },
+    {
+      "id": "hierba_borde_camino",
+      "name": "Macolla de borde de camino",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/hierba_borde_camino.glb",
+      "lote": 4,
+      "triangles": 304,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.20591,
+        0,
+        -0.4237
+      ],
+      "max": [
+        0.42898,
+        0.55867,
+        0.35603
+      ],
+      "size_m": [
+        0.63489,
+        0.55867,
+        0.77973
+      ]
+    },
+    {
+      "id": "pastos_prado_mata",
+      "name": "Mata de pasto",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/pastos_prado_mata.glb",
+      "lote": 4,
+      "triangles": 304,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.30919,
+        0,
+        -0.38658
+      ],
+      "max": [
+        0.35393,
+        0.58546,
+        0.47653
+      ],
+      "size_m": [
+        0.66312,
+        0.58546,
+        0.86311
+      ]
+    },
+    {
+      "id": "juncos_ribera_verdes",
+      "name": "Juncos de ribera",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/juncos_ribera_verdes.glb",
+      "lote": 4,
+      "triangles": 304,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.3615,
+        0,
+        -0.29786
+      ],
+      "max": [
+        0.45187,
+        0.5752,
+        0.36456
+      ],
+      "size_m": [
+        0.81338,
+        0.5752,
+        0.66242
+      ]
+    },
+    {
+      "id": "espigas_terreno_seco",
+      "name": "Mata de espigas",
+      "family": "vegetacion_rural",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/vegetacion_rural/espigas_terreno_seco.glb",
+      "lote": 4,
+      "triangles": 444,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.39423,
+        0,
+        -0.3295
+      ],
+      "max": [
+        0.42132,
+        0.86859,
+        0.40593
+      ],
+      "size_m": [
+        0.81556,
+        0.86859,
+        0.73543
+      ]
+    },
+    {
+      "id": "aplique_farol",
+      "name": "Aplique de farol",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/aplique_farol.glb",
+      "lote": 4,
+      "triangles": 80,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.174,
+        0.0125,
+        0
+      ],
+      "max": [
+        0.174,
+        0.545,
+        0.504
+      ],
+      "size_m": [
+        0.348,
+        0.5325,
+        0.504
+      ]
+    },
+    {
+      "id": "aplique_moderno",
+      "name": "Aplique de superficie",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/aplique_moderno.glb",
+      "lote": 4,
+      "triangles": 36,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.12,
+        0.0125,
+        0
+      ],
+      "max": [
+        0.12,
+        0.2175,
+        0.2035
+      ],
+      "size_m": [
+        0.24,
+        0.205,
+        0.2035
+      ]
+    },
+    {
+      "id": "aplique_globo",
+      "name": "Aplique de globo",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/aplique_globo.glb",
+      "lote": 4,
+      "triangles": 164,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.15,
+        0.0125,
+        0
+      ],
+      "max": [
+        0.15,
+        0.4285,
+        0.41
+      ],
+      "size_m": [
+        0.3,
+        0.416,
+        0.41
+      ]
+    },
+    {
+      "id": "puerta_madera_sin_muro",
+      "name": "Puerta de madera sin muro",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "ancho_m": 0.94,
+        "alto_m": 2.06
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/puerta_madera_sin_muro.glb",
+      "lote": 4,
+      "triangles": 132,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.47,
+        0,
+        0
+      ],
+      "max": [
+        0.47,
+        2.06,
+        0.0985
+      ],
+      "size_m": [
+        0.94,
+        2.06,
+        0.0985
+      ]
+    },
+    {
+      "id": "puerta_doble_sin_muro",
+      "name": "Puerta de doble hoja sin muro",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "ancho_m": 1.38,
+        "alto_m": 2.16
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/puerta_doble_sin_muro.glb",
+      "lote": 4,
+      "triangles": 192,
+      "draw_calls_aprox": 4,
+      "min": [
+        -0.69,
+        0,
+        0
+      ],
+      "max": [
+        0.69,
+        2.16,
+        0.0985
+      ],
+      "size_m": [
+        1.38,
+        2.16,
+        0.0985
+      ]
+    },
+    {
+      "id": "porton_estriado_sin_muro",
+      "name": "Portón estriado sin muro",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "ancho_m": 2.38,
+        "alto_m": 2.27
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/porton_estriado_sin_muro.glb",
+      "lote": 4,
+      "triangles": 156,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.19,
+        0,
+        0
+      ],
+      "max": [
+        1.19,
+        2.27,
+        0.0835
+      ],
+      "size_m": [
+        2.38,
+        2.27,
+        0.0835
+      ]
+    },
+    {
+      "id": "macetero_ventana_lineal",
+      "name": "Macetero lineal de ventana",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/macetero_ventana_lineal.glb",
+      "lote": 4,
+      "triangles": 104,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.494,
+        -0.0005,
+        0.0095
+      ],
+      "max": [
+        0.494,
+        0.4467,
+        0.2765
+      ],
+      "size_m": [
+        0.988,
+        0.4472,
+        0.267
+      ]
+    },
+    {
+      "id": "reja_ojo_buey",
+      "name": "Reja circular sin muro",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/reja_ojo_buey.glb",
+      "lote": 4,
+      "triangles": 488,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.401,
+        0.03308,
+        0.02842
+      ],
+      "max": [
+        0.401,
+        0.82692,
+        0.10158
+      ],
+      "size_m": [
+        0.802,
+        0.79384,
+        0.07316
+      ]
+    },
+    {
+      "id": "rejilla_muro_sin_muro",
+      "name": "Rejilla de fachada",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/rejilla_muro_sin_muro.glb",
+      "lote": 4,
+      "triangles": 132,
+      "draw_calls_aprox": 2,
+      "min": [
+        -0.327,
+        0,
+        0
+      ],
+      "max": [
+        0.327,
+        0.5365,
+        0.084
+      ],
+      "size_m": [
+        0.654,
+        0.5365,
+        0.084
+      ]
+    },
+    {
+      "id": "canalon_recto_fachada",
+      "name": "Canalón recto de fachada",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {
+        "ancho_m": 2.2,
+        "encaje": "Alinear al alero existente."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/canalon_recto_fachada.glb",
+      "lote": 4,
+      "triangles": 60,
+      "draw_calls_aprox": 2,
+      "min": [
+        -1.1,
+        0.016,
+        0.001
+      ],
+      "max": [
+        1.1,
+        0.22994,
+        0.244
+      ],
+      "size_m": [
+        2.2,
+        0.21394,
+        0.243
+      ]
+    },
+    {
+      "id": "numero_portal_neutro",
+      "name": "Placa de portal sin número",
+      "family": "fachada_sin_muro",
+      "anchor": "fachada",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/fachada_sin_muro/numero_portal_neutro.glb",
+      "lote": 4,
+      "triangles": 64,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.1095,
+        0,
+        0
+      ],
+      "max": [
+        0.1095,
+        0.25,
+        0.06821
+      ],
+      "size_m": [
+        0.219,
+        0.25,
+        0.06821
+      ]
+    },
+    {
+      "id": "caseta_servicio_cerrada",
+      "name": "Caseta fija de servicio",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/caseta_servicio_cerrada.glb",
+      "lote": 4,
+      "triangles": 132,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.89675,
+        0,
+        -0.78768
+      ],
+      "max": [
+        0.89675,
+        2.3415,
+        0.78768
+      ],
+      "size_m": [
+        1.7935,
+        2.3415,
+        1.57536
+      ]
+    },
+    {
+      "id": "marquesina_recogida",
+      "name": "Marquesina de recogida",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/marquesina_recogida.glb",
+      "lote": 4,
+      "triangles": 132,
+      "draw_calls_aprox": 4,
+      "min": [
+        -1.52975,
+        0,
+        -0.94084
+      ],
+      "max": [
+        1.52975,
+        2.6415,
+        0.94084
+      ],
+      "size_m": [
+        3.0595,
+        2.6415,
+        1.88168
+      ]
+    },
+    {
+      "id": "isleta_bolardos_corta",
+      "name": "Isleta corta con bolardos",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {
+        "encaje": "Módulo de superficie. No sustituye terreno, asfaltado ni carril."
+      },
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/isleta_bolardos_corta.glb",
+      "lote": 4,
+      "triangles": 252,
+      "draw_calls_aprox": 3,
+      "min": [
+        -0.86,
+        0,
+        -0.2
+      ],
+      "max": [
+        0.86,
+        0.889,
+        0.2
+      ],
+      "size_m": [
+        1.72,
+        0.889,
+        0.4
+      ]
+    },
+    {
+      "id": "pasamanos_cola_fijo",
+      "name": "Pasamanos fijo de cola",
+      "family": "aeropuerto",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "Diseño original estilizado, medidas aproximadas.",
+      "archivo": "assets/biblioteca/comun/modelos/aeropuerto/pasamanos_cola_fijo.glb",
+      "lote": 4,
+      "triangles": 216,
+      "draw_calls_aprox": 1,
+      "min": [
+        -0.79983,
+        0,
+        -0.126
+      ],
+      "max": [
+        0.79983,
+        1.0551,
+        0.126
+      ],
+      "size_m": [
+        1.59967,
+        1.0551,
+        0.252
+      ]
+    },
+    {
+      "id": "tus_casimiro_sainz",
+      "name": "TUS · Casimiro Sainz",
+      "family": "paradas_tus",
+      "anchor": "suelo",
+      "fit": {
+        "medidas": "Aproximadas; banco de referencia nominal 2,20 m."
+      },
+      "ref": "https://www.eldiariomontanes.es/santander/empresa-riu-instalara-marquesinas-paradas-demanda-viajes-20250822071242-nt.html",
+      "archivo": "assets/biblioteca/comun/modelos/paradas_tus/tus_casimiro_sainz.glb",
+      "lote": 4,
+      "triangles": 1484,
+      "draw_calls_aprox": 10,
+      "min": [
+        -2.12352,
+        0,
+        -0.81691
+      ],
+      "max": [
+        2.12352,
+        2.534,
+        0.81672
+      ],
+      "size_m": [
+        4.24705,
+        2.534,
+        1.63363
+      ]
+    },
+    {
+      "id": "tus_verde_arco",
+      "name": "TUS · Marquesina verde de arco",
+      "family": "paradas_tus",
+      "anchor": "suelo",
+      "fit": {
+        "medidas": "Aproximadas; banco de referencia nominal 2,20 m."
+      },
+      "ref": "https://www.santander.es/content/comienza-instalacion-150-nuevos-paneles-informativos-marquesinas-del-tus",
+      "archivo": "assets/biblioteca/comun/modelos/paradas_tus/tus_verde_arco.glb",
+      "lote": 4,
+      "triangles": 2312,
+      "draw_calls_aprox": 12,
+      "min": [
+        -1.53827,
+        0,
+        -0.79278
+      ],
+      "max": [
+        1.53827,
+        2.52611,
+        0.79278
+      ],
+      "size_m": [
+        3.07655,
+        2.52611,
+        1.58555
+      ]
+    },
+    {
+      "id": "tus_metrotus_acero",
+      "name": "MetroTUS · Marquesina de acero",
+      "family": "paradas_tus",
+      "anchor": "suelo",
+      "fit": {
+        "medidas": "Aproximadas; composición larga estilizada."
+      },
+      "ref": "https://www.eldiariomontanes.es/santander/nuevas-marquesinas-metrotus-20171126222455-ntvo.html",
+      "archivo": "assets/biblioteca/comun/modelos/paradas_tus/tus_metrotus_acero.glb",
+      "lote": 4,
+      "triangles": 1604,
+      "draw_calls_aprox": 10,
+      "min": [
+        -2.90852,
+        0,
+        -0.86549
+      ],
+      "max": [
+        2.90852,
+        2.654,
+        0.86555
+      ],
+      "size_m": [
+        5.81705,
+        2.654,
+        1.73104
+      ]
+    },
+    {
+      "id": "tus_marquesina_barrio",
+      "name": "TUS · Marquesina de barrio",
+      "family": "paradas_tus",
+      "anchor": "suelo",
+      "fit": {
+        "medidas": "Aproximadas; estructura verde sencilla."
+      },
+      "ref": "https://www.santander.es/content/tus-inicia-obras-instalar-41-nuevas-marquesinas-largo-toda-red",
+      "archivo": "assets/biblioteca/comun/modelos/paradas_tus/tus_marquesina_barrio.glb",
+      "lote": 4,
+      "triangles": 1448,
+      "draw_calls_aprox": 8,
+      "min": [
+        -1.57852,
+        0,
+        -0.66065
+      ],
+      "max": [
+        1.57852,
+        2.504,
+        0.66072
+      ],
+      "size_m": [
+        3.15705,
+        2.504,
+        1.32137
+      ]
+    },
+    {
+      "id": "tus_poste_solar",
+      "name": "TUS · Poste solar de información",
+      "family": "paradas_tus",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "https://www.santander.es/content/comienza-instalacion-150-nuevos-paneles-informativos-marquesinas-del-tus",
+      "archivo": "assets/biblioteca/comun/modelos/paradas_tus/tus_poste_solar.glb",
+      "lote": 4,
+      "triangles": 224,
+      "draw_calls_aprox": 6,
+      "min": [
+        -0.255,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.255,
+        2.74007,
+        0.1275
+      ],
+      "size_m": [
+        0.51,
+        2.74007,
+        0.1655
+      ]
+    },
+    {
+      "id": "tus_pantalla_totem",
+      "name": "MetroTUS · Tótem informativo",
+      "family": "paradas_tus",
+      "anchor": "suelo",
+      "fit": {},
+      "ref": "https://www.eldiariomontanes.es/santander/nuevas-marquesinas-metrotus-20171126222455-ntvo.html",
+      "archivo": "assets/biblioteca/comun/modelos/paradas_tus/tus_pantalla_totem.glb",
+      "lote": 4,
+      "triangles": 60,
+      "draw_calls_aprox": 5,
+      "min": [
+        -0.24,
+        0,
+        -0.155
+      ],
+      "max": [
+        0.24,
+        2.0675,
+        0.155
+      ],
+      "size_m": [
+        0.48,
+        2.0675,
+        0.31
+      ]
+    },
+    {
+      "id": "tus_poste_parada_simple",
+      "name": "TUS · Poste de parada sin cubierta",
+      "family": "paradas_tus",
+      "anchor": "suelo",
+      "fit": {
+        "detalle": "Variante estilizada para tramos sin marquesina; no replica una parada numerada."
+      },
+      "ref": "https://www.santander.es/content/tus-inicia-obras-instalar-41-nuevas-marquesinas-largo-toda-red",
+      "archivo": "assets/biblioteca/comun/modelos/paradas_tus/tus_poste_parada_simple.glb",
+      "lote": 4,
+      "triangles": 200,
+      "draw_calls_aprox": 6,
+      "min": [
+        -0.24,
+        0,
+        -0.038
+      ],
+      "max": [
+        0.24,
+        2.47,
+        0.087
+      ],
+      "size_m": [
+        0.48,
+        2.47,
+        0.125
+      ]
+    }
+  ],
+  "frente": "Z positivo"
+}
