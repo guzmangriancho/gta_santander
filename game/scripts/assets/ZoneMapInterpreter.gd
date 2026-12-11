@@ -393,6 +393,9 @@ func _build_objeto(
 		"asset_id": asset_id,
 		"zone": str(obj.get("_zone", "")),
 		"pos": Vector3(wx, wy, wz),
+		"collision_asset_id": str(obj.get("collision_asset_id", "")),
+		"collision_layer": int(obj.get("collision_layer", 4)),
+		"transform_world": xf,
 	})
 
 

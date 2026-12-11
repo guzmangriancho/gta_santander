@@ -177,6 +177,8 @@ func set_collisions_enabled(enabled: bool) -> void:
 	if collisions_enabled == enabled:
 		return
 	collisions_enabled = enabled
+	if _zone_overlay != null:
+		_zone_overlay.set_collisions_enabled(enabled)
 	if not enabled:
 		for body in _collider_bodies:
 			if is_instance_valid(body):
@@ -406,6 +408,7 @@ func rebuild_zone_overlay(
 	var res := interpreter.build_chunk_overlay(self, catalog, space_state, fallback_sampler)
 	_zone_overlay.apply_build_result(catalog, res, center_xz)
 	_zone_overlay.set_lod_tier(lod_tier)
+	_zone_overlay.set_collisions_enabled(collisions_enabled)
 	zone_overlay_pending_physics_snap = not collisions_enabled
 
 

@@ -14,6 +14,10 @@ var near_only: bool = true
 
 var _mm_root: Node3D
 var _surf_root: Node3D
+var _collision_root: Node3D
+var _collision_specs: Array[Dictionary] = []
+var _collisions_enabled := false
+var _collision_shapes: Dictionary = {}
 
 
 func _init() -> void:
@@ -24,6 +28,9 @@ func _init() -> void:
 	_surf_root = Node3D.new()
 	_surf_root.name = "SurfaceOverlays"
 	add_child(_surf_root)
+	_collision_root = Node3D.new()
+	_collision_root.name = "ZoneStaticColliders"
+	add_child(_collision_root)
 
 
 func configure(vis_range_m: float, p_near_only: bool) -> void:
@@ -38,6 +45,8 @@ func clear_overlay() -> void:
 	for c in _surf_root.get_children():
 		_surf_root.remove_child(c)
 		c.queue_free()
+	_clear_colliders()
+	_collision_specs.clear()
 	instance_count = 0
 	multimesh_group_count = 0
 	surface_mesh_count = 0
@@ -106,7 +115,50 @@ func apply_build_result(
 	if placed_v is Array:
 		for it in (placed_v as Array):
 			if it is Dictionary:
-				placed_items.append(it as Dictionary)
+				var item: Dictionary = it as Dictionary
+				placed_items.append(item)
+				var collider_id := str(item.get("collision_asset_id", ""))
+				if collider_id.is_empty() or not catalog.has_model(collider_id):
+					continue
+				if not _collision_shapes.has(collider_id):
+					var collision_mesh := catalog.get_model_mesh(collider_id)
+					if collision_mesh != null:
+						_collision_shapes[collider_id] = collision_mesh.create_trimesh_shape()
+				var shape := _collision_shapes.get(collider_id) as ConcavePolygonShape3D
+				if shape == null:
+					continue
+				var xf: Transform3D = item["transform_world"]
+				xf.origin -= chunk_origin
+				_collision_specs.append({"shape": shape, "transform": xf, "layer": item["collision_layer"]})
+	_refresh_colliders()
+
+
+func set_collisions_enabled(enabled: bool) -> void:
+	if _collisions_enabled == enabled:
+		return
+	_collisions_enabled = enabled
+	_refresh_colliders()
+
+
+func _clear_colliders() -> void:
+	for child in _collision_root.get_children():
+		_collision_root.remove_child(child)
+		child.queue_free()
+
+
+func _refresh_colliders() -> void:
+	_clear_colliders()
+	if not _collisions_enabled:
+		return
+	for spec in _collision_specs:
+		var body := StaticBody3D.new()
+		body.collision_layer = spec["layer"]
+		body.collision_mask = 0
+		body.transform = spec["transform"]
+		var slot := CollisionShape3D.new()
+		slot.shape = spec["shape"]
+		body.add_child(slot)
+		_collision_root.add_child(body)
 
 
 func set_lod_tier(tier: int) -> void:
