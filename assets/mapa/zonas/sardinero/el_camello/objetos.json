@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "id": "camello_banco_01",
+      "asset_id": "banco_sardinero_camello",
+      "pos_xz": [
+        1999.2,
+        -859.33
+      ],
+      "rot_deg": -63.6,
+      "snap_to_ground": true
+    },
+    {
+      "id": "camello_banco_02",
+      "asset_id": "banco_sardinero_camello",
+      "pos_xz": [
+        2020.37,
+        -816.66
+      ],
+      "rot_deg": -63.6,
+      "snap_to_ground": true
+    },
+    {
+      "id": "camello_banco_03",
+      "asset_id": "banco_sardinero_camello",
+      "pos_xz": [
+        2039.98,
+        -777.15
+      ],
+      "rot_deg": -63.6,
+      "snap_to_ground": true
+    },
+    {
+      "id": "camello_farola_01",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        1984.95,
+        -883.77
+      ],
+      "rot_deg": 0.0,
+      "snap_to_ground": true
+    },
+    {
+      "id": "camello_farola_02",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        2010.83,
+        -831.62
+      ],
+      "rot_deg": 0.0,
+      "snap_to_ground": true
+    },
+    {
+      "id": "camello_farola_03",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        2032.01,
+        -788.95
+      ],
+      "rot_deg": 0.0,
+      "snap_to_ground": true
+    },
+    {
+      "id": "camello_farola_04",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        2050.05,
+        -752.6
+      ],
+      "rot_deg": 0.0,
+      "snap_to_ground": true
+    },
+    {
+      "id": "camello_papelera_01",
+      "asset_id": "papelera_parque",
+      "pos_xz": [
+        1999.33,
+        -855.46
+      ],
+      "rot_deg": 0.0,
+      "snap_to_ground": true
+    },
+    {
+      "id": "camello_papelera_02",
+      "asset_id": "papelera_parque",
+      "pos_xz": [
+        2040.12,
+        -773.28
+      ],
+      "rot_deg": 0.0,
+      "snap_to_ground": true
+    }
+  ]
+}
