@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/WorldRoot.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/world/FreeFlyCamera.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DebugHUD.tscn" id="3_hud"]
+
+[node name="WorldRoot" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="FreeFlyCamera" type="Camera3D" parent="."]
+script = ExtResource("2_cam")
+
+[node name="DebugHUD" parent="." instance=ExtResource("3_hud")]

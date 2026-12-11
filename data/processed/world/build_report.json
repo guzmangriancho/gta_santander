@@ -1,0 +1,140 @@
+{
+  "schema_version": "3.0",
+  "generated_at_utc": "2026-12-10T21:08:11.985757+00:00",
+  "origin_e_n_m": [
+    435192.0,
+    4812440.0
+  ],
+  "chunk_grid": {
+    "size_m": 500.0,
+    "grid_nx": 44,
+    "grid_ny": 20,
+    "active_chunks": 429,
+    "total_grid_cells": 880
+  },
+  "terrain": {
+    "dem_size": [
+      5000,
+      2440
+    ],
+    "dem_resolution_m": 5.0,
+    "land_min_m": 0.25,
+    "land_max_m": 236.021,
+    "lat_land_min_m": 0.25,
+    "offshore_low_max_m": -1.6,
+    "overview_land_min_m": 0.3,
+    "overview_water_low_max_m": -1.55,
+    "runway_target_elev_m": 3.69,
+    "runway_min_m": 3.69,
+    "runway_max_m": 3.69,
+    "brazo_ficticio_z_minmax_m": [
+      -6.0,
+      -6.0
+    ],
+    "somo_channel_z_minmax_m": [
+      -6.0,
+      -6.0
+    ],
+    "far_outside_max_z_m": -6.0,
+    "plazas_carved": 1170,
+    "road_carve": {
+      "lines_carved": 13591,
+      "cells_carved": 1031504
+    }
+  },
+  "roads": {
+    "source_features": 30982,
+    "aeroway_separated": 2,
+    "excluded_non_vehicular": 11561,
+    "dropped_outside_islands": 5515,
+    "retained_clipped_runs": 13951,
+    "major_runs": 2484,
+    "minor_runs": 11467,
+    "global_nodes": 18251,
+    "global_edges": 21623,
+    "total_chunk_clipped_edges": 24515,
+    "chunks_with_roads": 354,
+    "junction_hubs_total": 10642,
+    "chunk_lanes_total": 42524,
+    "junction_connectors_total": 64842,
+    "sidewalk_segments_world_count": 22955
+  },
+  "pedestrian": {
+    "source_features": 19095,
+    "dedup_road_overlaps": 1217,
+    "dropped_vehicular_leaks": 64,
+    "dropped_duplicate_sidewalks": 653,
+    "dropped_outside_islands": 2586,
+    "walkways_clipped_runs": 9472,
+    "areas_retained": 1300,
+    "plazas_flat_with_skirt": 1170,
+    "crossings_deduplicated": 4342,
+    "elevators_retained": 0,
+    "nav_graph_nodes_total": 71148,
+    "nav_graph_edges_total": 45059
+  },
+  "urban_boolean": {
+    "chunks_with_roads_mesh": 355,
+    "chunks_with_pedestrian_mesh": 320,
+    "total_road_verts": 3143856,
+    "total_road_tris": 3007571,
+    "total_ped_verts": 773617,
+    "total_ped_tris": 661287,
+    "markings_clipped_runs": 8267,
+    "zebra_bars_emitted": 20829,
+    "max_ped_asphalt_overlap_m2": 0.0,
+    "max_major_minor_overlap_m2": 0.0,
+    "auto_sidewalk_edges_by_hw": {
+      "residential": 8315,
+      "primary": 825,
+      "living_street": 736,
+      "tertiary": 578,
+      "secondary": 1294
+    }
+  },
+  "buildings_and_pois": {
+    "source_buildings": 16485,
+    "source_parts": 112266,
+    "retained_buildings": 13846,
+    "retained_main_island": 13286,
+    "retained_somo_island": 560,
+    "retained_parts": 95946,
+    "rejected_buildings": 2639,
+    "rejection_reasons": {
+      "outside": 2613,
+      "crossing_outline": 20,
+      "within_channel_margin": 6
+    },
+    "fallback_used_buildings": 0,
+    "outlier_floors_clamped": 94,
+    "parts_extruded": 95399,
+    "parts_zero_floor": 547,
+    "parts_with_holes": 1227,
+    "hole_bridge_failures": 0,
+    "floating_parts": 0,
+    "buried_parts": 0,
+    "underwater_parts": 0,
+    "pois_source": 15459,
+    "pois_filtered_out_noise_or_water": 10431,
+    "pois_assigned_to_buildings": 4181,
+    "pois_standalone": 847,
+    "buildings_commercial_total": 2437,
+    "shop_access_computed": 2281,
+    "chunks_with_buildings": 276,
+    "total_mesh_vertices": 7043109
+  },
+  "debug_logic": {
+    "chunks_with_debug_logic": 355,
+    "total_debug_verts": 1186995
+  },
+  "timings_seconds": {
+    "dem_and_mask": 10.71,
+    "pre_layers": 48.11,
+    "terrain_and_chunks": 21.24,
+    "roads_and_lanes": 55.89,
+    "pedestrian": 31.07,
+    "urban_boolean": 120.25,
+    "buildings_and_debug": 112.87,
+    "total": 402.94
+  }
+}

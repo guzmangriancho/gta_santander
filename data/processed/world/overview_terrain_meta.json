@@ -1,0 +1,19 @@
+{
+  "grid_w": 441,
+  "grid_h": 201,
+  "cell_size_m": 50.0,
+  "grid_origin_e_n_m": [
+    420500.0,
+    4806500.0
+  ],
+  "chunk_grid_nx": 44,
+  "chunk_grid_ny": 20,
+  "chunk_size_m": 500.0,
+  "bounds_world_xz": [
+    -14692.0,
+    -4060.0,
+    7308.0,
+    5940.0
+  ],
+  "y_offset_m": 0.0
+}

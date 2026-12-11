@@ -1,0 +1,1 @@
+{"chunk": [35, 10], "chunk_center_world_xz": [3058.0, 690.0], "building_count": 0, "part_count": 0, "poi_count": 1, "buildings": [], "standalone_pois": [{"osm_id": "way/230830045", "name": "El Capricho", "category": "bar_restaurant", "osm_tag": "amenity:pub", "pos_world": [2941.424, 3.822, 666.162], "match_method": "standalone", "pos_local": [-116.576, 3.822, -23.838]}]}

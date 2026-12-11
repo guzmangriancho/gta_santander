@@ -1,0 +1,9 @@
+res://scripts/loaders/BlockDataLoader.gd
+res://scripts/ui/DebugHUD.gd
+res://scripts/world/AnchorBlock.gd
+res://scripts/world/FreeFlyCamera.gd
+res://scripts/world/WorldRoot.gd
+res://scripts/loaders/WorldDataLoader.gd
+res://scripts/world/WorldChunk.gd
+res://scripts/world/WorldManager.gd
+res://scripts/world/AirportGen.gd
