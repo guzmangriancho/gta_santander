@@ -11,8 +11,10 @@ from pathlib import Path
 from typing import Any, Sequence
 
 import numpy as np
+import shapely
 from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
+from shapely.geometry import Polygon
 
 from .coords import (
     Point2D,
@@ -39,6 +41,8 @@ def _classify_area_type(props: dict[str, Any]) -> str:
     leisure = props.get("leisure")
     if leisure in ("park", "garden", "playground"):
         return str(leisure)
+    if props.get("landuse") in ("grass", "village_green"):
+        return "garden"
     return "pedestrian_area"
 
 
@@ -126,6 +130,7 @@ class PedestrianPreData:
     source_features: list[dict[str, Any]]
     plazas_retained: list[dict[str, Any]]
     plaza_carve_polys: list[dict[str, Any]]
+    green_area_polys_xz: list[Polygon]
     dropped_plazas: int
 
 
@@ -147,11 +152,17 @@ def prepare_pedestrian_plazas(
 
     plazas_retained: list[dict[str, Any]] = []
     plaza_carve_polys: list[dict[str, Any]] = []
+    green_area_polys_xz: list[Polygon] = []
     dropped = 0
 
     for feat in features:
         props = feat["properties"]
-        if props.get("highway") in veh_excl:
+        hw_p = props.get("highway")
+        fw_p = props.get("footway")
+        if hw_p in veh_excl:
+            continue
+        # Never promote crossings or parking polygons into elevated pedestrian plazas
+        if hw_p == "crossing" or fw_p == "crossing" or props.get("crossing") is not None or props.get("amenity") == "parking":
             continue
         geom = feat["geometry"]
         gtype = geom["type"]
@@ -219,6 +230,18 @@ def prepare_pedestrian_plazas(
                     }
                 )
 
+            if ztype in ("park", "garden", "playground"):
+                sh_poly = Polygon(outer_cw, holes_ccw)
+                if not sh_poly.is_valid:
+                    sh_poly = shapely.make_valid(sh_poly)
+                if sh_poly.area > 1.0:
+                    if isinstance(sh_poly, Polygon):
+                        green_area_polys_xz.append(sh_poly)
+                    elif hasattr(sh_poly, "geoms"):
+                        for sub_g in sh_poly.geoms:
+                            if isinstance(sub_g, Polygon) and sub_g.area > 1.0:
+                                green_area_polys_xz.append(sub_g)
+
             plazas_retained.append(
                 {
                     "osm_id": osm_id,
@@ -237,6 +260,7 @@ def prepare_pedestrian_plazas(
         source_features=features,
         plazas_retained=plazas_retained,
         plaza_carve_polys=plaza_carve_polys,
+        green_area_polys_xz=green_area_polys_xz,
         dropped_plazas=dropped,
     )
 
@@ -347,7 +371,7 @@ def export_chunked_pedestrian(
         if osm_id in road_osm_ids:
             stats["dedup_road_overlaps"] += 1
             continue
-        if gtype != "Point" and hw in veh_excl:
+        if gtype != "Point" and (hw in veh_excl or props.get("amenity") == "parking"):
             stats["dropped_vehicular_leaks"] += 1
             continue
 
@@ -387,7 +411,12 @@ def export_chunked_pedestrian(
 
         if gtype in ("LineString", "MultiLineString"):
             lines = [geom["coordinates"]] if gtype == "LineString" else geom["coordinates"]
-            if fw == "crossing":
+            is_crossing_way = (
+                fw == "crossing"
+                or hw == "crossing"
+                or props.get("crossing") is not None
+            )
+            if is_crossing_way:
                 for line in lines:
                     if len(line) < 2:
                         continue
@@ -871,6 +900,7 @@ def export_chunked_pedestrian(
         "bridge_walkways_by_chunk": bridge_walkways_by_chunk,
         "plaza_polys_world": plaza_polys_world,
         "crossings_by_chunk": crossings_by_chunk_world,
+        "green_area_polys_xz": ped_pre.green_area_polys_xz,
     }
     stats["nav_graph_nodes_total"] = total_nav_nodes
     stats["nav_graph_edges_total"] = total_nav_edges

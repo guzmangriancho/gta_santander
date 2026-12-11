@@ -20,6 +20,12 @@ var _poi_mat: StandardMaterial3D
 var _poi_box_mesh: BoxMesh
 var _debug_mat: StandardMaterial3D
 
+var asset_catalog: AssetCatalog
+var zone_interpreter: ZoneMapInterpreter
+var _asset_overlay_vis_m: float = 1500.0
+var _asset_lod_near_only: bool = true
+var _last_zone_reload_ms: float = 0.0
+
 var _chunk_metas: Dictionary = {}        # Vector2i(cx, cy) -> Dictionary
 var _loaded_chunks: Dictionary = {}      # Vector2i(cx, cy) -> WorldChunk
 var _grid_origin_world_xz: Vector2 = Vector2.ZERO
@@ -72,9 +78,25 @@ func initialize(world_dir: String) -> Dictionary:
 	_max_loads_per_frame = int(st_cfg.get("max_loads_per_frame", 3))
 	_max_unloads_per_frame = int(st_cfg.get("max_unloads_per_frame", 6))
 
+	var cfg_v: Variant = WorldDataLoader.load_json("res://config/asset_streaming.json")
+	if cfg_v is Dictionary:
+		var cfg := cfg_v as Dictionary
+		_near_radius = float(cfg.get("near_radius_m", _near_radius))
+		_mid_radius = float(cfg.get("mid_radius_m", _mid_radius))
+		_unload_radius = float(cfg.get("unload_radius_m", _unload_radius))
+		_max_loads_per_frame = int(cfg.get("max_loads_per_frame", _max_loads_per_frame))
+		_max_collider_builds_per_frame = int(cfg.get("max_collider_builds_per_frame", _max_collider_builds_per_frame))
+		_asset_overlay_vis_m = float(cfg.get("asset_overlay_visibility_m", 1500.0))
+		_asset_lod_near_only = bool(cfg.get("asset_lod_near_only", true))
+
 	for ch in world_index.get("chunks", []):
 		var key := Vector2i(int(ch["cx"]), int(ch["cy"]))
 		_chunk_metas[key] = ch
+
+	asset_catalog = AssetCatalog.new()
+	asset_catalog.ensure_loaded()
+	zone_interpreter = ZoneMapInterpreter.new()
+	zone_interpreter.reload_all(world_index)
 
 	_init_shared_resources()
 
@@ -97,11 +119,9 @@ func _init_shared_resources() -> void:
 	var mat_gen := StandardMaterial3D.new()
 	mat_gen.albedo_color = Color(0.82, 0.84, 0.87)
 	mat_gen.roughness = 0.85
-
 	var mat_com := StandardMaterial3D.new()
 	mat_com.albedo_color = Color(0.92, 0.72, 0.44)
 	mat_com.roughness = 0.80
-
 	var mat_skt := StandardMaterial3D.new()
 	mat_skt.albedo_color = Color(0.28, 0.30, 0.33)
 	mat_skt.roughness = 0.92
@@ -282,6 +302,7 @@ func update_streaming(
 			_overview.set_chunk_loaded(key.x, key.y, true)
 		if is_sync_hit:
 			chunk.set_collisions_enabled(true)
+		chunk.rebuild_zone_overlay(zone_interpreter, asset_catalog, _get_space_state(), Callable(self, "_sample_world_y"), _asset_overlay_vis_m, _asset_lod_near_only)
 		loads_done += 1
 		_pending_loads_count = maxi(0, _pending_loads_count - 1)
 
@@ -297,6 +318,9 @@ func update_streaming(
 		var wanted_tier := 0 if d_min <= near_sq else 1
 		if ch.lod_tier != wanted_tier:
 			ch.apply_lod(wanted_tier, _layer_flags)
+
+		if ch.collisions_enabled and ch.zone_overlay_pending_physics_snap:
+			ch.rebuild_zone_overlay(zone_interpreter, asset_catalog, _get_space_state(), Callable(self, "_sample_world_y"), _asset_overlay_vis_m, _asset_lod_near_only)
 
 		if not ch.collisions_enabled and d_min <= col_sq:
 			var must_sync := (
@@ -481,6 +505,9 @@ func get_stats() -> Dictionary:
 	var l_cnt := 0
 	var j_cnt := 0
 	var poi_cnt := 0
+	var asset_inst_cnt := 0
+	var asset_mm_cnt := 0
+	var asset_surf_cnt := 0
 	for key in _loaded_chunks:
 		var ch: WorldChunk = _loaded_chunks[key]
 		if ch.lod_tier == 0:
@@ -495,6 +522,10 @@ func get_stats() -> Dictionary:
 		l_cnt += ch.lane_count
 		j_cnt += ch.junction_count
 		poi_cnt += ch.poi_count
+		var zs := ch.get_zone_stats()
+		asset_inst_cnt += int(zs["instances"])
+		asset_mm_cnt += int(zs["mm_groups"])
+		asset_surf_cnt += int(zs["surface_meshes"])
 
 	return {
 		"cam_chunk": _last_cam_chunk,
@@ -509,5 +540,191 @@ func get_stats() -> Dictionary:
 		"loaded_lanes": l_cnt,
 		"loaded_junctions": j_cnt,
 		"loaded_pois": poi_cnt,
+		"asset_instances": asset_inst_cnt,
+		"asset_mm_groups": asset_mm_cnt,
+		"asset_surface_meshes": asset_surf_cnt,
+		"last_zone_reload_ms": _last_zone_reload_ms,
 		"totals": world_index.get("totals", {}),
 	}
+
+
+func reload_asset_zones(override_mapa_dir: String = "") -> Dictionary:
+	var t0_usec := Time.get_ticks_usec()
+	# Paso 1 obligatorio: limpiar por completo todas las instancias/overlays previas (cero duplicados)
+	for key in _loaded_chunks:
+		(_loaded_chunks[key] as WorldChunk).clear_zone_overlay()
+
+	if zone_interpreter == null:
+		zone_interpreter = ZoneMapInterpreter.new()
+	var res := zone_interpreter.reload_all(world_index, override_mapa_dir)
+	var rebuilt := 0
+	var space_state := _get_space_state()
+	for key in _loaded_chunks:
+		var ch: WorldChunk = _loaded_chunks[key]
+		if zone_interpreter.has_entries_for_chunk(ch):
+			ch.rebuild_zone_overlay(zone_interpreter, asset_catalog, space_state, Callable(self, "_sample_world_y"), _asset_overlay_vis_m, _asset_lod_near_only)
+			rebuilt += 1
+	_last_zone_reload_ms = float(Time.get_ticks_usec() - t0_usec) / 1000.0
+	res["chunks_rebuilt"] = rebuilt
+	res["reload_ms"] = _last_zone_reload_ms
+	return res
+
+
+func identify_world_hit(hit_pos: Vector3, hit_normal: Vector3, collider_name: String) -> Dictionary:
+	var base_cx := int(floor((hit_pos.x - _grid_origin_world_xz.x) / _chunk_size))
+	var base_cy := int(floor((_grid_origin_world_xz.y - hit_pos.z) / _chunk_size))
+	var chunk_key := Vector2i(base_cx, base_cy)
+	var chunk_id := "c_%d_%d" % [base_cx, base_cy]
+	var ch_center := Vector2(
+		_grid_origin_world_xz.x + (float(base_cx) + 0.5) * _chunk_size,
+		_grid_origin_world_xz.y - (float(base_cy) + 0.5) * _chunk_size
+	)
+	if _loaded_chunks.has(chunk_key):
+		ch_center = (_loaded_chunks[chunk_key] as WorldChunk).center_xz
+	var local_xz := Vector2(hit_pos.x - ch_center.x, hit_pos.z - ch_center.y)
+
+	var nearest_placed: Dictionary = {}
+	var best_item_d2 := 2.5 * 2.5
+	for dx in range(-1, 2):
+		for dy in range(-1, 2):
+			var nk := Vector2i(base_cx + dx, base_cy + dy)
+			if not _loaded_chunks.has(nk):
+				continue
+			var nch: WorldChunk = _loaded_chunks[nk]
+			for it in nch.get_placed_zone_items():
+				var ipos: Vector3 = it.get("pos", Vector3.ZERO)
+				var d2 := ipos.distance_squared_to(hit_pos)
+				if d2 < best_item_d2:
+					best_item_d2 = d2
+					nearest_placed = it
+
+	if collider_name == "ColBuildings" or (absf(hit_normal.y) < 0.45 and _loaded_chunks.has(chunk_key)):
+		var hit_xz := Vector2(hit_pos.x, hit_pos.z)
+		var n2 := Vector2(hit_normal.x, hit_normal.z).normalized()
+		var best_face: Dictionary = {}
+		var best_score := 1e12
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				var nk := Vector2i(base_cx + dx, base_cy + dy)
+				if not _loaded_chunks.has(nk):
+					continue
+				var nch: WorldChunk = _loaded_chunks[nk]
+				if absf(hit_pos.x - nch.center_xz.x) > 270.0 or absf(hit_pos.z - nch.center_xz.y) > 270.0:
+					continue
+				var fdata := nch.ensure_facades_loaded()
+				for f in fdata.get("faces_list", []):
+					var f_bot := float(f["foundation_bottom_y"]) - 1.5
+					var f_top := float(f["base_y"]) + float(f["height_m"]) + 1.5
+					if hit_pos.y < f_bot or hit_pos.y > f_top:
+						continue
+					var a2: Vector2 = f["a_world"]
+					var b2: Vector2 = f["b_world"]
+					var d2 := _seg_dist_sq_2d(hit_xz, a2, b2)
+					if d2 > 9.0:
+						continue
+					var fn2: Vector2 = f["normal_xz"]
+					var dot_n := fn2.dot(n2)
+					var penalty := d2 + (20.0 if dot_n < 0.35 else (1.0 - dot_n) * 1.5)
+					if penalty < best_score:
+						best_score = penalty
+						best_face = f
+		if not best_face.is_empty():
+			return {
+				"kind": "fachada",
+				"chunk_id": chunk_id,
+				"chunk_local_xz": local_xz,
+				"face_id": str(best_face["face_id"]),
+				"building_key": str(best_face["building_key"]),
+				"width_m": float(best_face["width_m"]),
+				"height_m": float(best_face["height_m"]),
+				"floors": int(best_face["floors"]),
+				"cardinal": str(best_face["cardinal"]),
+				"is_commercial": bool(best_face["is_commercial"]),
+				"pois": best_face.get("pois", []),
+				"placed_item": nearest_placed,
+			}
+
+	if collider_name in ["ColPedestrian", "ColSidewalks"]:
+		if _loaded_chunks.has(chunk_key):
+			var ch_p: WorldChunk = _loaded_chunks[chunk_key]
+			var ped := ch_p.ensure_pedestrian_surfaces_loaded()
+			var p2 := Vector2(hit_pos.x, hit_pos.z)
+			for ar_v in ped.get("areas", []):
+				var ar := ar_v as Dictionary
+				var ring_v: Variant = ar.get("outer_ring_world_xz", [])
+				if ring_v is Array and (ring_v as Array).size() >= 3:
+					var ring := PackedVector2Array(ring_v as Array)
+					if Geometry2D.is_point_in_polygon(p2, ring):
+						return {
+							"kind": "plaza",
+							"chunk_id": chunk_id,
+							"chunk_local_xz": local_xz,
+							"surface_id": str(ar["surface_id"]),
+							"name": str(ar.get("name", "")),
+							"zone_type": str(ar.get("zone_type", "plaza")),
+							"area_m2": float(ar.get("area_m2", 0.0)),
+							"placed_item": nearest_placed,
+						}
+			var best_wk: Dictionary = {}
+			var best_wd2 := 9.0
+			for wk_v in ped.get("walkways", []):
+				var wk := wk_v as Dictionary
+				var pts: Array = wk.get("points_world_xz", [])
+				for i in range(pts.size() - 1):
+					var d2 := _seg_dist_sq_2d(p2, pts[i] as Vector2, pts[i + 1] as Vector2)
+					if d2 < best_wd2:
+						best_wd2 = d2
+						best_wk = wk
+			if not best_wk.is_empty():
+				return {
+					"kind": "acera",
+					"chunk_id": chunk_id,
+					"chunk_local_xz": local_xz,
+					"walkway_id": str(best_wk["walkway_id"]),
+					"name": str(best_wk.get("name", "")),
+					"kind_osm": str(best_wk.get("kind", "footway")),
+					"width_m": float(best_wk.get("width_m", 2.0)),
+					"placed_item": nearest_placed,
+				}
+
+	if collider_name in ["ColRoadsMajor", "ColRoadsMinor"]:
+		return {
+			"kind": "calzada",
+			"chunk_id": chunk_id,
+			"chunk_local_xz": local_xz,
+			"street": find_current_street(hit_pos),
+			"placed_item": nearest_placed,
+		}
+
+	return {
+		"kind": "terreno",
+		"chunk_id": chunk_id,
+		"chunk_local_xz": local_xz,
+		"street": find_current_street(hit_pos),
+		"placed_item": nearest_placed,
+	}
+
+
+func _sample_world_y(wx: float, wz: float, space_state: PhysicsDirectSpaceState3D) -> float:
+	var cx := int(floor((wx - _grid_origin_world_xz.x) / _chunk_size))
+	var cy := int(floor((_grid_origin_world_xz.y - wz) / _chunk_size))
+	var key := Vector2i(cx, cy)
+	if _loaded_chunks.has(key):
+		return (_loaded_chunks[key] as WorldChunk).sample_surface_y_world(wx, wz, space_state)
+	return 0.0
+
+
+func _get_space_state() -> PhysicsDirectSpaceState3D:
+	if not is_inside_tree():
+		return null
+	var w3d := get_world_3d()
+	return w3d.direct_space_state if w3d != null else null
+
+
+func _seg_dist_sq_2d(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var l2 := ab.length_squared()
+	if l2 <= 1e-8:
+		return p.distance_squared_to(a)
+	var t := clampf((p - a).dot(ab) / l2, 0.0, 1.0)
+	return p.distance_squared_to(a + ab * t)

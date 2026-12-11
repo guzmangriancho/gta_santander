@@ -1,0 +1,537 @@
+class_name FacadeBuilder
+extends RefCounted
+
+## Extractor canonico de fachadas (1:1 con export_agent_guide.py) usando IDs estables
+## derivados de referencia catastral + geometria, y montaje con pivote en el centro
+## inferior del vano sobre el plano del muro.
+
+const MIN_FACE_WIDTH_M := 1.5
+const MIN_FACE_HEIGHT_M := 2.0
+
+
+static func clean_key(raw: String) -> String:
+	return raw.strip_edges().replace(" ", "_").replace("/", "_").replace("\\", "_")
+
+
+static func q10(val: float) -> int:
+	return int(floor(val * 10.0 + 0.5))
+
+
+static func fnv1a_32(text: String) -> int:
+	var h: int = 0x811C9DC5
+	var bytes: PackedByteArray = text.to_ascii_buffer()
+	for i in range(bytes.size()):
+		h = h ^ int(bytes[i])
+		h = (h * 0x01000193) & 0xFFFFFFFF
+	return h
+
+
+static func azimuth_deg(nx: float, nz: float) -> int:
+	var deg: float = fposmod(rad_to_deg(atan2(nx, -nz)), 360.0)
+	return int(floor(deg + 0.5)) % 360
+
+
+static func cardinal_from_normal(nx: float, nz: float) -> String:
+	var deg: float = fposmod(rad_to_deg(atan2(nx, -nz)), 360.0)
+	var dirs: PackedStringArray = PackedStringArray(["N", "NE", "E", "SE", "S", "SO", "O", "NO"])
+	var idx: int = int(floor((deg + 22.5) / 45.0)) % 8
+	return dirs[idx]
+
+
+static func _dist_pt_to_seg_sq_2d(px: float, pz: float, ax: float, az: float, bx: float, bz: float) -> float:
+	var vx: float = bx - ax
+	var vz: float = bz - az
+	var len2: float = vx * vx + vz * vz
+	if len2 <= 1e-9:
+		return (px - ax) * (px - ax) + (pz - az) * (pz - az)
+	var t: float = clampf(((px - ax) * vx + (pz - az) * vz) / len2, 0.0, 1.0)
+	var qx: float = ax + t * vx
+	var qz: float = az + t * vz
+	return (px - qx) * (px - qx) + (pz - qz) * (pz - qz)
+
+
+static func extract_chunk_facades(b_data: Dictionary, chunk_center_xz: Vector2) -> Dictionary:
+	var faces_by_id: Dictionary = {}
+	var faces_list: Array[Dictionary] = []
+	var building_footprints: Array[PackedVector2Array] = []
+
+	var buildings_raw: Variant = b_data.get("buildings", [])
+	if not (buildings_raw is Array):
+		return {"faces_by_id": faces_by_id, "faces_list": faces_list, "building_footprints": building_footprints}
+
+	for bv in (buildings_raw as Array):
+		if not (bv is Dictionary):
+			continue
+		var b: Dictionary = bv as Dictionary
+		var raw_key: String = str(b.get("ref_catastro", ""))
+		if raw_key.is_empty():
+			raw_key = str(b.get("id", ""))
+		var b_key: String = clean_key(raw_key)
+		if b_key.is_empty():
+			continue
+
+		var ground_pois_v: Variant = b.get("ground_floor_pois", [])
+		var ground_pois: Array = (ground_pois_v as Array) if (ground_pois_v is Array) else []
+		var is_commercial: bool = bool(b.get("is_commercial", false))
+		var raw_candidates: Array[Dictionary] = []
+		var parts_v: Variant = b.get("parts", [])
+		var parts: Array = (parts_v as Array) if (parts_v is Array) else []
+
+		for part_idx in range(parts.size()):
+			var pv: Variant = parts[part_idx]
+			if not (pv is Dictionary):
+				continue
+			var part: Dictionary = pv as Dictionary
+			if bool(part.get("is_ground_or_courtyard", false)):
+				continue
+			var height_m: float = float(part.get("height_m", 0.0))
+			if height_m < MIN_FACE_HEIGHT_M:
+				continue
+
+			var raw_ring_v: Variant = part.get("outer_ring_local", [])
+			if not (raw_ring_v is Array):
+				continue
+			var ring: Array[Vector2] = []
+			for ptv in (raw_ring_v as Array):
+				if ptv is Array and (ptv as Array).size() >= 2:
+					var pa: Array = ptv as Array
+					ring.append(Vector2(float(pa[0]), float(pa[1])))
+			if ring.size() >= 2 and ring[0].is_equal_approx(ring[ring.size() - 1]):
+				ring.pop_back()
+			var n: int = ring.size()
+			if n < 3:
+				continue
+
+			var poly_world := PackedVector2Array()
+			poly_world.resize(n)
+			var area2: float = 0.0
+			for i in range(n):
+				var p0: Vector2 = ring[i]
+				var p1: Vector2 = ring[(i + 1) % n]
+				area2 += p0.x * p1.y - p1.x * p0.y
+				poly_world[i] = p0 + chunk_center_xz
+			if absf(area2) < 1e-4:
+				continue
+			building_footprints.append(poly_world)
+
+			var is_cw: bool = area2 > 0.0
+			var floors: int = maxi(1, int(part.get("floors_cleaned", 1)))
+			var base_y: float = float(part.get("base_elevation_m", 0.0))
+			var t_min_y: float = float(part.get("terrain_z_min_m", base_y))
+			var t_max_y: float = float(part.get("terrain_z_max_m", base_y))
+			var found_y: float = float(part.get("foundation_bottom_y_m", base_y - 5.0))
+
+			for i in range(n):
+				var a: Vector2 = ring[i]
+				var b_pt: Vector2 = ring[(i + 1) % n]
+				var d: Vector2 = b_pt - a
+				var width: float = d.length()
+				if width < MIN_FACE_WIDTH_M:
+					continue
+
+				var nx: float = (d.y / width) if is_cw else (-d.y / width)
+				var nz: float = (-d.x / width) if is_cw else (d.x / width)
+				var mid_loc: Vector2 = 0.5 * (a + b_pt)
+				var mw_x: float = mid_loc.x + chunk_center_xz.x
+				var mw_z: float = mid_loc.y + chunk_center_xz.y
+				var card: String = cardinal_from_normal(nx, nz)
+				var az_i: int = azimuth_deg(nx, nz)
+				var sig: String = "%s|%d|%d|%d|%d|%d|%d" % [
+					b_key, q10(mw_x), q10(mw_z), q10(base_y), q10(height_m), q10(width), az_i
+				]
+				var face_id: String = "edif_%s_%s_%08x" % [b_key, card, fnv1a_32(sig)]
+
+				raw_candidates.append({
+					"face_id": face_id,
+					"building_key": b_key,
+					"building_id": str(b.get("id", b_key)),
+					"part_index": part_idx,
+					"a_local": a,
+					"b_local": b_pt,
+					"a_world": a + chunk_center_xz,
+					"b_world": b_pt + chunk_center_xz,
+					"mid_world": Vector3(mw_x, base_y, mw_z),
+					"normal_xz": Vector2(nx, nz),
+					"az_i": az_i,
+					"cardinal": card,
+					"width_m": width,
+					"height_m": height_m,
+					"floors": floors,
+					"base_y": base_y,
+					"terrain_min_y": t_min_y,
+					"terrain_max_y": t_max_y,
+					"foundation_bottom_y": found_y,
+					"is_commercial": is_commercial,
+					"pois": [],
+				})
+
+		# Orden y deduplicacion canonicos (identico a export_agent_guide.py).
+		raw_candidates.sort_custom(func(fa: Dictionary, fb: Dictionary) -> bool:
+			var a_fl: int = int(fa["floors"])
+			var b_fl: int = int(fb["floors"])
+			if a_fl != b_fl:
+				return a_fl > b_fl
+			var a_h: int = q10(float(fa["height_m"]))
+			var b_h: int = q10(float(fb["height_m"]))
+			if a_h != b_h:
+				return a_h > b_h
+			var a_az: int = int(fa["az_i"])
+			var b_az: int = int(fb["az_i"])
+			if a_az != b_az:
+				return a_az < b_az
+			var a_mw: Vector3 = fa["mid_world"] as Vector3
+			var b_mw: Vector3 = fb["mid_world"] as Vector3
+			var axq: int = q10(a_mw.x)
+			var bxq: int = q10(b_mw.x)
+			if axq != bxq:
+				return axq < bxq
+			var azq: int = q10(a_mw.z)
+			var bzq: int = q10(b_mw.z)
+			if azq != bzq:
+				return azq < bzq
+			return str(fa["face_id"]) < str(fb["face_id"])
+		)
+
+		var b_unique_faces: Array[Dictionary] = []
+		var seen_fids: Dictionary = {}
+		for fc in raw_candidates:
+			var fid: String = str(fc["face_id"])
+			if seen_fids.has(fid):
+				continue
+			seen_fids[fid] = true
+			b_unique_faces.append(fc)
+
+		for poiv in ground_pois:
+			if not (poiv is Dictionary):
+				continue
+			var poi: Dictionary = poiv as Dictionary
+			var p_loc: Variant = poi.get("door_pos_local")
+			if p_loc == null or not (p_loc is Array) or (p_loc as Array).size() < 3:
+				p_loc = poi.get("pos_local")
+			if p_loc == null or not (p_loc is Array) or (p_loc as Array).size() < 3 or b_unique_faces.is_empty():
+				continue
+			var p_arr: Array = p_loc as Array
+			var px: float = float(p_arr[0])
+			var pz: float = float(p_arr[2])
+			var best_idx: int = -1
+			var best_d2: float = 1e12
+			for fi in range(b_unique_faces.size()):
+				var fd: Dictionary = b_unique_faces[fi]
+				var fa: Vector2 = fd["a_local"] as Vector2
+				var fb: Vector2 = fd["b_local"] as Vector2
+				var d2: float = _dist_pt_to_seg_sq_2d(px, pz, fa.x, fa.y, fb.x, fb.y)
+				if d2 < best_d2:
+					best_d2 = d2
+					best_idx = fi
+			if best_idx >= 0 and best_d2 <= 64.0:
+				(b_unique_faces[best_idx]["pois"] as Array).append({
+					"name": str(poi.get("name", "")),
+					"category": str(poi.get("category", "comercio")),
+				})
+
+		for f in b_unique_faces:
+			faces_by_id[str(f["face_id"])] = f
+			faces_list.append(f)
+
+	return {
+		"faces_by_id": faces_by_id,
+		"faces_list": faces_list,
+		"building_footprints": building_footprints,
+	}
+
+
+static func build_facade_dressing(
+	face: Dictionary,
+	rule: Dictionary,
+	catalog: AssetCatalog,
+	height_sampler: Callable,
+	out_overlay_meshes: Array,
+	out_instances: Dictionary
+) -> void:
+	var a_w: Vector2 = face["a_world"] as Vector2
+	var b_w: Vector2 = face["b_world"] as Vector2
+	var nrm2: Vector2 = face["normal_xz"] as Vector2
+	var width_m: float = float(face["width_m"])
+	var height_m: float = float(face["height_m"])
+	var floors: int = maxi(1, int(face["floors"]))
+	var base_y: float = float(face["base_y"])
+	var top_y: float = base_y + height_m
+
+	var axis_z: Vector3 = Vector3(nrm2.x, 0.0, nrm2.y).normalized()
+	var axis_y: Vector3 = Vector3.UP
+	var axis_x: Vector3 = axis_y.cross(axis_z).normalized()
+	var wall_basis := Basis(axis_x, axis_y, axis_z)
+
+	var y_a: float = float(height_sampler.call(a_w.x, a_w.y))
+	var y_b: float = float(height_sampler.call(b_w.x, b_w.y))
+	var y_ground_min: float = minf(y_a, y_b)
+	var y_ground_max: float = maxf(y_a, y_b)
+	for t in PackedFloat32Array([0.25, 0.5, 0.75]):
+		var pt: Vector2 = a_w.lerp(b_w, t)
+		var y_s: float = float(height_sampler.call(pt.x, pt.y))
+		y_ground_min = minf(y_ground_min, y_s)
+		y_ground_max = maxf(y_ground_max, y_s)
+
+	var mid_w: Vector2 = 0.5 * (a_w + b_w)
+	var da: Vector3 = Vector3(a_w.x - mid_w.x, 0.0, a_w.y - mid_w.y)
+	var db: Vector3 = Vector3(b_w.x - mid_w.x, 0.0, b_w.y - mid_w.y)
+	var xa: float = da.dot(axis_x)
+	var xb: float = db.dot(axis_x)
+	var u_left: float = minf(xa, xb)
+	var u_right: float = maxf(xa, xb)
+	var y_left: float = y_a if xa <= xb else y_b
+	var y_right: float = y_b if xa <= xb else y_a
+
+	var has_wall_mat: bool = false
+	var wall_mat_id: String = str(rule.get("pisos_material", rule.get("material", "")))
+	var zocalo_mat_id: String = str(rule.get("zocalo_material", ""))
+	var wall_plane_push: float = 0.012
+
+	var zocalo_top_y: float = clampf(maxf(y_ground_max + 0.35, base_y + 0.35), base_y + 0.25, top_y - 0.5)
+	var mid_overlay_origin: Vector3 = Vector3(mid_w.x, 0.0, mid_w.y) + axis_z * 0.020
+
+	if not zocalo_mat_id.is_empty() and catalog.has_material_or_texture(zocalo_mat_id):
+		var z_mesh: ArrayMesh = _make_quad_mesh(
+			mid_overlay_origin, axis_x, axis_z,
+			u_left, y_left - 0.85,
+			u_right, y_right - 0.85,
+			zocalo_top_y, zocalo_top_y,
+			catalog.get_surface_material(zocalo_mat_id, Color(0.84, 0.83, 0.80), Vector2.ZERO, Vector2.ONE, 0.92, 0.95)
+		)
+		if z_mesh != null:
+			out_overlay_meshes.append(z_mesh)
+			wall_plane_push = 0.026
+
+	if not wall_mat_id.is_empty() and catalog.has_material_or_texture(wall_mat_id) and top_y > zocalo_top_y + 0.15:
+		has_wall_mat = true
+		var wall_tint: Color = Color(str(rule.get("color", "#FFFFFF"))) if rule.has("color") else Color.WHITE
+		var w_start_y: float = zocalo_top_y if not zocalo_mat_id.is_empty() else y_ground_min - 0.4
+		var w_mesh: ArrayMesh = _make_quad_mesh(
+			mid_overlay_origin, axis_x, axis_z,
+			u_left, w_start_y,
+			u_right, w_start_y,
+			top_y, top_y,
+			catalog.get_surface_material(wall_mat_id, wall_tint, Vector2.ZERO, Vector2.ONE, 0.85, 0.90)
+		)
+		if w_mesh != null:
+			out_overlay_meshes.append(w_mesh)
+			wall_plane_push = 0.026
+
+	var z_plane: float = float(rule.get("offset_muro_m", wall_plane_push))
+
+	# 1. Planta baja (portal, tienda, bar, escaparate, porton)
+	var pb_v: Variant = rule.get("planta_baja", {})
+	var pb_cfg: Dictionary = (pb_v as Dictionary) if (pb_v is Dictionary) else {}
+	var pb_tipo: String = str(pb_cfg.get("tipo", ""))
+	if not pb_tipo.is_empty() and width_m >= 2.2:
+		var pb_y: float = clampf(float(height_sampler.call(mid_w.x, mid_w.y)) + 0.02, y_ground_min, y_ground_max + 0.12)
+		if pb_y + 2.3 <= top_y:
+			var door_id: String = str(pb_cfg.get("puerta_id", ""))
+			if door_id.is_empty():
+				match pb_tipo:
+					"portal":
+						door_id = "puerta_doble_sin_muro"
+					"porton", "garaje":
+						door_id = "porton_estriado_sin_muro"
+					_:
+						door_id = "puerta_madera_sin_muro"
+			var door_u: float = float(pb_cfg.get("puerta_offset_m", 0.0))
+			if catalog.has_model(door_id):
+				var door_pos: Vector3 = Vector3(mid_w.x, pb_y, mid_w.y) + axis_x * door_u + axis_z * z_plane
+				_add_instance(out_instances, door_id, Transform3D(wall_basis, door_pos))
+			if pb_tipo == "portal" and catalog.has_model("numero_portal_neutro"):
+				var num_pos: Vector3 = Vector3(mid_w.x, pb_y + 2.35, mid_w.y) + axis_x * door_u + axis_z * (z_plane + 0.01)
+				_add_instance(out_instances, "numero_portal_neutro", Transform3D(wall_basis, num_pos))
+			var light_id: String = "aplique_farol" if pb_tipo in ["portal", "bar"] else "aplique_moderno"
+			if catalog.has_model(light_id):
+				var lx: float = clampf(door_u + 1.05, -0.5 * width_m + 0.5, 0.5 * width_m - 0.5)
+				var l_pos: Vector3 = Vector3(mid_w.x, pb_y + 2.35, mid_w.y) + axis_x * lx + axis_z * z_plane
+				_add_instance(out_instances, light_id, Transform3D(wall_basis, l_pos))
+
+			if pb_tipo in ["tienda", "bar", "escaparate"] and width_m >= 5.2:
+				var bay_u: float = -0.5 * width_m + 1.5
+				while bay_u <= 0.5 * width_m - 1.5:
+					if absf(bay_u - door_u) >= 1.65:
+						var bay_world: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * bay_u
+						var bay_ground: float = float(height_sampler.call(bay_world.x, bay_world.y))
+						var sill_y: float = bay_ground + 0.45
+						if sill_y + 1.5 <= top_y:
+							_place_window_unit(
+								catalog, out_instances,
+								Vector3(bay_world.x, sill_y, bay_world.y) + axis_z * z_plane,
+								wall_basis, "l", false, false, false, Vector2.ONE
+							)
+					bay_u += 2.6
+
+	# 2. Vanos individuales declarados explicitamente con origen en el centro inferior del vano.
+	var explicit_vanos_v: Variant = rule.get("vanos", [])
+	if explicit_vanos_v is Array:
+		for vv in (explicit_vanos_v as Array):
+			if not (vv is Dictionary):
+				continue
+			var vdict: Dictionary = vv as Dictionary
+			var u_val: float = float(vdict.get("u_m", 0.0))
+			var v_suf: String = _parse_window_suffix(str(vdict.get("tipo", vdict.get("sufijo", "m"))))
+			var v_scale := _parse_vec2_scale(vdict.get("escala", vdict.get("escala_vano", [1.0, 1.0])))
+			var sill_world_y: float
+			if vdict.has("y_mundo"):
+				sill_world_y = float(vdict["y_mundo"])
+			elif vdict.has("altura_sobre_suelo_m"):
+				var pt_u: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * u_val
+				sill_world_y = float(height_sampler.call(pt_u.x, pt_u.y)) + float(vdict["altura_sobre_suelo_m"])
+			else:
+				sill_world_y = base_y + float(vdict.get("altura_sobre_base_m", vdict.get("altura_vano_m", 1.2)))
+			var v_pos: Vector3 = Vector3(mid_w.x, sill_world_y, mid_w.y) + axis_x * u_val + axis_z * z_plane
+			_place_window_unit(
+				catalog, out_instances, v_pos, wall_basis, v_suf,
+				bool(vdict.get("contraventanas", false)),
+				bool(vdict.get("alfeizar", true)),
+				bool(vdict.get("balcon", false)),
+				v_scale
+			)
+
+	# 3. Patron regular de ventanas por plantas sobre el plano del muro.
+	var win_spec: String = str(rule.get("ventanas", ""))
+	if win_spec.is_empty():
+		return
+	var win_suffix: String = _parse_window_suffix(win_spec)
+	var use_shutters: bool = bool(rule.get("contraventanas", false)) and win_suffix != "arco"
+	var use_balcony: bool = bool(rule.get("balcon", false))
+	var use_sill: bool = bool(rule.get("alfeizar", true))
+	var balcony_step: int = maxi(1, int(rule.get("balcon_cada_pisos", 1)))
+	var bay_spacing: float = float(rule.get("separacion_vanos_m", 2.8 if win_suffix != "l" else 3.3))
+	if use_shutters:
+		bay_spacing = maxf(bay_spacing, 3.0)
+	var w_scale: Vector2 = _parse_vec2_scale(rule.get("escala_vano", [1.0, 1.0]))
+
+	var frame_half_w: float = 0.5 * catalog.get_piece_size("marco_vano_%s" % win_suffix).x * w_scale.x
+	var side_margin: float = float(rule.get("margen_lateral_m", maxf(0.65 + frame_half_w, 1.35 if use_shutters else 0.9)))
+	var usable_w: float = width_m - 2.0 * side_margin
+	if usable_w < 0.0:
+		return
+
+	var num_bays: int = maxi(1, int(floor(usable_w / maxf(bay_spacing, 1.5))) + 1)
+	var total_span: float = float(num_bays - 1) * bay_spacing
+	if num_bays == 1:
+		total_span = 0.0
+	elif total_span > usable_w:
+		bay_spacing = usable_w / float(num_bays - 1)
+		total_span = usable_w
+
+	var floor_h: float = float(rule.get("altura_planta_m", clampf(height_m / float(floors), 2.75, 3.65)))
+	var sill_h_above_floor: float = float(rule.get("altura_antepecho_m", 0.92))
+	var start_floor: int = int(rule.get("planta_inicial", 1 if (not pb_tipo.is_empty() or floors >= 2) else 0))
+
+	for fl in range(start_floor, floors):
+		var floor_y: float = base_y + float(fl) * floor_h
+		var sill_y: float = floor_y + sill_h_above_floor
+		if sill_y + 1.55 * w_scale.y > top_y:
+			break
+		var put_balcony: bool = use_balcony and ((fl - start_floor) % balcony_step == 0)
+
+		for b_i in range(num_bays):
+			var u: float = -0.5 * total_span + float(b_i) * bay_spacing
+			var w2: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * u
+			var g_here: float = float(height_sampler.call(w2.x, w2.y))
+			if sill_y < g_here + 0.35:
+				continue
+			var pos: Vector3 = Vector3(w2.x, sill_y, w2.y) + axis_z * z_plane
+			_place_window_unit(catalog, out_instances, pos, wall_basis, win_suffix, use_shutters, use_sill and not put_balcony, put_balcony, w_scale)
+
+
+static func _place_window_unit(
+	catalog: AssetCatalog,
+	out_instances: Dictionary,
+	opening_bottom_center_world: Vector3,
+	wall_basis: Basis,
+	suffix: String,
+	use_shutters: bool,
+	use_sill: bool,
+	use_balcony: bool,
+	scale_xy: Vector2
+) -> void:
+	var frame_id: String = "marco_vano_%s" % suffix
+	var glass_id: String = "vidrio_vano_%s" % suffix
+	var shutter_id: String = "contraventanas_vano_%s" % suffix
+	var scaled_basis := wall_basis.scaled(Vector3(scale_xy.x, scale_xy.y, 1.0))
+	var xf := Transform3D(scaled_basis, opening_bottom_center_world)
+
+	if catalog.has_model(frame_id):
+		_add_instance(out_instances, frame_id, xf)
+	if catalog.has_model(glass_id):
+		_add_instance(out_instances, glass_id, xf)
+	if use_shutters and suffix != "arco" and catalog.has_model(shutter_id):
+		_add_instance(out_instances, shutter_id, xf)
+	if use_sill and catalog.has_model("alfeizar_generico"):
+		var sill_h: float = catalog.get_piece_size("alfeizar_generico").y
+		var sill_xf := Transform3D(wall_basis.scaled(Vector3(scale_xy.x, 1.0, 1.0)), opening_bottom_center_world + Vector3(0.0, -sill_h, 0.0))
+		_add_instance(out_instances, "alfeizar_generico", sill_xf)
+	if use_balcony and catalog.has_model("barandilla_balcon_sola"):
+		var balc_xf := Transform3D(wall_basis.scaled(Vector3(scale_xy.x, 1.0, 1.0)), opening_bottom_center_world + Vector3(0.0, -0.095, 0.0))
+		_add_instance(out_instances, "barandilla_balcon_sola", balc_xf)
+
+
+static func _parse_window_suffix(win_spec: String) -> String:
+	var low: String = win_spec.to_lower()
+	if low.ends_with("_s") or low == "s":
+		return "s"
+	if low.ends_with("_l") or low == "l":
+		return "l"
+	if low.ends_with("_arco") or low == "arco":
+		return "arco"
+	return "m"
+
+
+static func _parse_vec2_scale(raw: Variant) -> Vector2:
+	if raw is float or raw is int:
+		var s: float = maxf(float(raw), 0.2)
+		return Vector2(s, s)
+	if raw is Array and (raw as Array).size() >= 2:
+		var a: Array = raw as Array
+		return Vector2(maxf(float(a[0]), 0.2), maxf(float(a[1]), 0.2))
+	return Vector2.ONE
+
+
+static func _add_instance(out_instances: Dictionary, model_id: String, xf: Transform3D) -> void:
+	if not out_instances.has(model_id):
+		out_instances[model_id] = []
+	(out_instances[model_id] as Array).append(xf)
+
+
+static func _make_quad_mesh(
+	origin: Vector3,
+	axis_x: Vector3,
+	axis_z: Vector3,
+	u0: float,
+	y_bot0: float,
+	u1: float,
+	y_bot1: float,
+	y_top0: float,
+	y_top1: float,
+	mat: Material
+) -> ArrayMesh:
+	var p0: Vector3 = origin + axis_x * u0 + Vector3(0.0, y_bot0, 0.0)
+	var p1: Vector3 = origin + axis_x * u1 + Vector3(0.0, y_bot1, 0.0)
+	var p2: Vector3 = origin + axis_x * u1 + Vector3(0.0, y_top1, 0.0)
+	var p3: Vector3 = origin + axis_x * u0 + Vector3(0.0, y_top0, 0.0)
+
+	var pts: Array[Vector3] = [p0, p3, p2, p0, p2, p1]
+	var uvs: Array[Vector2] = [
+		Vector2(0.0, -y_bot0),
+		Vector2(0.0, -y_top0),
+		Vector2(u1 - u0, -y_top1),
+		Vector2(0.0, -y_bot0),
+		Vector2(u1 - u0, -y_top1),
+		Vector2(u1 - u0, -y_bot1),
+	]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(6):
+		st.set_normal(axis_z)
+		st.set_uv(uvs[i])
+		st.add_vertex(pts[i])
+	st.generate_tangents()
+	var mesh := st.commit()
+	if mat != null and mesh.get_surface_count() > 0:
+		mesh.surface_set_material(0, mat)
+	return mesh

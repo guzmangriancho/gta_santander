@@ -22,6 +22,7 @@ from src.roads import export_airport_json, finalize_and_export_roads, prepare_gl
 from src.terrain import build_continuous_terrain, build_initial_land_terrain, read_dem_metadata
 from src.urban_boolean import bake_boolean_urban_meshes
 from src.validator import write_world_index_and_report
+from shapely.geometry import Polygon
 
 
 def run(repo_root: Path) -> None:
@@ -55,17 +56,33 @@ def run(repo_root: Path) -> None:
         f"({timings['dem_and_mask']:.2f}s)"
     )
 
-    print("[2/6] Pre-building global road topology, pedestrian plazas & whole buildings...")
+    print("[2/6] Pre-building whole buildings, pedestrian plazas & global road topology...")
     t0 = time.perf_counter()
-    road_net = prepare_global_road_network(repo_root, params, proj, island_mask, init_terrain)
-    ped_pre = prepare_pedestrian_plazas(repo_root, params, proj, island_mask, init_terrain)
     filtered_bldgs = filter_whole_buildings(repo_root, params, proj, island_mask)
+    building_footprints_xz = [
+        Polygon(pt["outer_xz"], pt["holes_xz"])
+        for b in filtered_bldgs.retained_buildings
+        for pt in b["parts"]
+        if not pt["is_ground_or_courtyard"] and len(pt["outer_xz"]) >= 3
+    ]
+    ped_pre = prepare_pedestrian_plazas(repo_root, params, proj, island_mask, init_terrain)
+    road_net = prepare_global_road_network(
+        repo_root,
+        params,
+        proj,
+        island_mask,
+        init_terrain,
+        building_footprints_xz=building_footprints_xz,
+        green_area_polys_xz=ped_pre.green_area_polys_xz,
+    )
     bs = filtered_bldgs.filter_stats
     timings["pre_layers"] = time.perf_counter() - t0
+    rs_pre = road_net.pre_stats
     print(
         f"      Global road edges: {len(road_net.global_edges)} ({len(road_net.carve_corridors)} carve corridors), "
-        f"plazas: {len(ped_pre.plaza_carve_polys)}, whole buildings: {bs['retained_buildings']} "
-        f"({timings['pre_layers']:.2f}s)"
+        f"parking aprons: {rs_pre['parking_aprons_count']} ({rs_pre['parking_aprons_area_m2']:.0f} m2), "
+        f"medians: {rs_pre['median_fills_count']}, plazas: {len(ped_pre.plaza_carve_polys)}, "
+        f"whole buildings: {bs['retained_buildings']} ({timings['pre_layers']:.2f}s)"
     )
 
     print("[3/6] Sculpting coast/channel drops, carving plazas & streets (-10/-8 cm), baking terrain chunks...")
@@ -132,6 +149,7 @@ def run(repo_root: Path) -> None:
         island_mask=island_mask,
         terrain=terrain,
         out_dir=out_dir,
+        building_footprints_xz=building_footprints_xz,
     )
     timings["urban_boolean"] = time.perf_counter() - t0
     print(

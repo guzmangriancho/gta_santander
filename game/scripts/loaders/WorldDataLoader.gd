@@ -304,3 +304,159 @@ static func load_chunk_road_segments(json_path: String, chunk_center_xz: Vector2
 			"max_xz": max_xz,
 		})
 	return out
+
+
+static func load_terrain_heights(bin_path: String) -> PackedFloat32Array:
+	var heights := PackedFloat32Array()
+	var f := FileAccess.open(bin_path, FileAccess.READ)
+	if f == null:
+		return heights
+	var magic := f.get_buffer(4).get_string_from_ascii()
+	var _ver := f.get_32()
+	var gw := int(f.get_32())
+	var gh := int(f.get_32())
+	if magic != "GTAT" or gw < 2 or gh < 2:
+		f.close()
+		return heights
+	var vc := gw * gh
+	var verts := f.get_buffer(vc * 12).to_vector3_array()
+	f.close()
+	heights.resize(verts.size())
+	for i in range(verts.size()):
+		heights[i] = verts[i].y
+	return heights
+
+
+static func load_chunk_pedestrian_surfaces(
+	json_path: String,
+	_chunk_id: String,
+	chunk_center_xz: Vector2
+) -> Dictionary:
+	var areas_list: Array[Dictionary] = []
+	var areas_by_id: Dictionary = {}
+	var walkways_list: Array[Dictionary] = []
+	var walkways_by_id: Dictionary = {}
+
+	var data: Variant = load_json(json_path)
+	if not (data is Dictionary):
+		return {
+			"areas": areas_list,
+			"areas_by_id": areas_by_id,
+			"walkways": walkways_list,
+			"walkways_by_id": walkways_by_id,
+		}
+
+	var d: Dictionary = data as Dictionary
+	var raw_areas_v: Variant = d.get("areas", [])
+	var raw_areas: Array = (raw_areas_v as Array) if (raw_areas_v is Array) else []
+	for ar_v in raw_areas:
+		if not (ar_v is Dictionary):
+			continue
+		var ar: Dictionary = ar_v as Dictionary
+		var ring_raw_v: Variant = ar.get("outer_ring_local", [])
+		if not (ring_raw_v is Array):
+			continue
+		var ring_raw: Array = ring_raw_v as Array
+		if ring_raw.size() < 3:
+			continue
+		var ring_w: Array[Vector2] = []
+		var sx: float = 0.0
+		var sz: float = 0.0
+		var area2: float = 0.0
+		var n_ring: int = ring_raw.size()
+		for i in range(n_ring):
+			var p0: Array = ring_raw[i] as Array
+			var p1: Array = ring_raw[(i + 1) % n_ring] as Array
+			var wx: float = float(p0[0]) + chunk_center_xz.x
+			var wz: float = float(p0[1]) + chunk_center_xz.y
+			ring_w.append(Vector2(wx, wz))
+			sx += wx
+			sz += wz
+			area2 += float(p0[0]) * float(p1[1]) - float(p1[0]) * float(p0[1])
+		var ys_v: Variant = ar.get("outer_ring_y", [])
+		var avg_y: float = 0.0
+		if ys_v is Array and not (ys_v as Array).is_empty():
+			var ys: Array = ys_v as Array
+			for yv in ys:
+				avg_y += float(yv)
+			avg_y /= float(ys.size())
+		var cw_x: float = sx / float(n_ring)
+		var cw_z: float = sz / float(n_ring)
+		var area_m2: float = absf(area2) * 0.5
+		var osm_raw: String = str(ar.get("osm_id", ""))
+		var osm_key: String = FacadeBuilder.clean_key(osm_raw if not osm_raw.is_empty() else "sinosm")
+		var sig: String = "%s|%d|%d|%d|%d" % [
+			osm_key, FacadeBuilder.q10(cw_x), FacadeBuilder.q10(cw_z), FacadeBuilder.q10(area_m2), n_ring
+		]
+		var sid: String = "plaza_%s_%06x" % [osm_key, FacadeBuilder.fnv1a_32(sig) & 0xFFFFFF]
+		var rec: Dictionary = {
+			"surface_id": sid,
+			"osm_id": osm_raw,
+			"zone_type": str(ar.get("zone_type", "plaza")),
+			"name": str(ar.get("name", "")),
+			"area_m2": area_m2,
+			"avg_y": avg_y,
+			"center_world": Vector2(cw_x, cw_z),
+			"outer_ring_world_xz": ring_w,
+		}
+		areas_list.append(rec)
+		areas_by_id[sid] = rec
+
+	var raw_wks_v: Variant = d.get("walkways", [])
+	var raw_wks: Array = (raw_wks_v as Array) if (raw_wks_v is Array) else []
+	for wk_v in raw_wks:
+		if not (wk_v is Dictionary):
+			continue
+		var wk: Dictionary = wk_v as Dictionary
+		var pts_raw_v: Variant = wk.get("points_local", [])
+		if not (pts_raw_v is Array):
+			continue
+		var pts_raw: Array = pts_raw_v as Array
+		if pts_raw.size() < 2:
+			continue
+		var pts_w: Array[Vector2] = []
+		var pts_y: Array[float] = []
+		var sum_x: float = 0.0
+		var sum_z: float = 0.0
+		var length_m: float = 0.0
+		for i in range(pts_raw.size()):
+			var pt_v: Variant = pts_raw[i]
+			if pt_v is Array and (pt_v as Array).size() >= 3:
+				var pa: Array = pt_v as Array
+				var wx: float = float(pa[0]) + chunk_center_xz.x
+				var wz: float = float(pa[2]) + chunk_center_xz.y
+				pts_w.append(Vector2(wx, wz))
+				pts_y.append(float(pa[1]))
+				sum_x += wx
+				sum_z += wz
+				if i > 0:
+					var prev_a: Array = pts_raw[i - 1] as Array
+					length_m += Vector2(float(pa[0]) - float(prev_a[0]), float(pa[2]) - float(prev_a[2])).length()
+		if pts_w.size() < 2:
+			continue
+		var mid_x: float = sum_x / float(pts_w.size())
+		var mid_z: float = sum_z / float(pts_w.size())
+		var osm_wk_raw: String = str(wk.get("osm_id", ""))
+		var osm_wk: String = FacadeBuilder.clean_key(osm_wk_raw if not osm_wk_raw.is_empty() else "sinosm")
+		var sig_w: String = "%s|%d|%d|%d|%d" % [
+			osm_wk, FacadeBuilder.q10(mid_x), FacadeBuilder.q10(mid_z), FacadeBuilder.q10(length_m), pts_w.size()
+		]
+		var wid: String = "acera_%s_%06x" % [osm_wk, FacadeBuilder.fnv1a_32(sig_w) & 0xFFFFFF]
+		var w_rec: Dictionary = {
+			"walkway_id": wid,
+			"osm_id": osm_wk_raw,
+			"kind": str(wk.get("kind", "footway")),
+			"name": str(wk.get("name", "")),
+			"width_m": float(wk.get("width_m", 2.0)),
+			"points_world_xz": pts_w,
+			"points_y": pts_y,
+		}
+		walkways_list.append(w_rec)
+		walkways_by_id[wid] = w_rec
+
+	return {
+		"areas": areas_list,
+		"areas_by_id": areas_by_id,
+		"walkways": walkways_list,
+		"walkways_by_id": walkways_by_id,
+	}

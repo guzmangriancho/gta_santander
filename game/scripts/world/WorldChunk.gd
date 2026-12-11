@@ -40,6 +40,15 @@ var _collider_bodies: Array[StaticBody3D] = []
 var _road_segments_loaded: bool = false
 var _road_segments: Array[Dictionary] = []
 
+var _terrain_heights_loaded: bool = false
+var _terrain_heights: PackedFloat32Array = PackedFloat32Array()
+var _facades_loaded: bool = false
+var _facades_cache: Dictionary = {}
+var _ped_surfaces_loaded: bool = false
+var _ped_surfaces_cache: Dictionary = {}
+var _zone_overlay: ZoneOverlayRenderer
+var zone_overlay_pending_physics_snap: bool = false
+
 
 func build_from_disk(
 	meta: Dictionary,
@@ -242,6 +251,186 @@ func apply_lod(tier: int, flags: Dictionary) -> void:
 		_poi_mmi.visible = p_on and near
 	if _debug_logic_mi != null:
 		_debug_logic_mi.visible = dbg_on and near
+	if _zone_overlay != null:
+		_zone_overlay.set_lod_tier(tier)
+
+
+func is_world_xz_inside(wx: float, wz: float) -> bool:
+	return absf(wx - center_xz.x) <= 250.5 and absf(wz - center_xz.y) <= 250.5
+
+
+func sample_terrain_y_local(lx: float, lz: float) -> float:
+	if not _terrain_heights_loaded:
+		_terrain_heights_loaded = true
+		if not _chunk_dir.is_empty():
+			_terrain_heights = WorldDataLoader.load_terrain_heights(_chunk_dir.path_join("terrain_mesh.bin"))
+	if _terrain_heights.size() != 101 * 101:
+		return 0.0
+	var gx := clampf((lx + 250.0) / 5.0, 0.0, 100.0)
+	var gz := clampf((lz + 250.0) / 5.0, 0.0, 100.0)
+	var c0 := mini(99, int(floor(gx)))
+	var r0 := mini(99, int(floor(gz)))
+	var tx := gx - float(c0)
+	var tz := gz - float(r0)
+	var y00 := _terrain_heights[r0 * 101 + c0]
+	var y10 := _terrain_heights[r0 * 101 + (c0 + 1)]
+	var y01 := _terrain_heights[(r0 + 1) * 101 + c0]
+	var y11 := _terrain_heights[(r0 + 1) * 101 + (c0 + 1)]
+	var ya := lerpf(y00, y10, tx)
+	var yb := lerpf(y01, y11, tx)
+	return lerpf(ya, yb, tz)
+
+
+func sample_surface_y_world(wx: float, wz: float, space_state: PhysicsDirectSpaceState3D = null) -> float:
+	if collisions_enabled and space_state != null:
+		var q := PhysicsRayQueryParameters3D.create(
+			Vector3(wx, 350.0, wz),
+			Vector3(wx, -30.0, wz),
+			3
+		)
+		q.hit_from_inside = false
+		var hit := space_state.intersect_ray(q)
+		if not hit.is_empty():
+			return float((hit["position"] as Vector3).y)
+
+	# Fallback sin colisionadores activos: usa cota de acera/paseo mas cercana si esta encima (<1.6m) o MDT05
+	var ped := ensure_pedestrian_surfaces_loaded()
+	var best_y := 0.0
+	var found_ped := false
+	var best_d2 := 2.6 * 2.6
+	for wk in ped.get("walkways", []):
+		var pts: Array = wk.get("points_world_xz", [])
+		var ys: Array = wk.get("points_y", [])
+		for i in range(pts.size() - 1):
+			var a: Vector2 = pts[i]
+			var b: Vector2 = pts[i + 1]
+			var d2 := _pt_seg_dist2_xz(wx, wz, a.x, a.y, b.x, b.y)
+			if d2 < best_d2:
+				best_d2 = d2
+				found_ped = true
+				var ab := b - a
+				var l2 := ab.length_squared()
+				var t := clampf((Vector2(wx - a.x, wz - a.y).dot(ab)) / maxf(l2, 1e-6), 0.0, 1.0)
+				best_y = lerpf(float(ys[i]), float(ys[i + 1]), t)
+	if found_ped:
+		return best_y
+
+	var pt2 := Vector2(wx, wz)
+	for ar in ped.get("areas", []):
+		var ring: Array = ar.get("outer_ring_world_xz", [])
+		if ring.size() >= 3 and Geometry2D.is_point_in_polygon(pt2, PackedVector2Array(ring)):
+			return maxf(float(ar.get("avg_y", 0.0)), sample_terrain_y_local(wx - center_xz.x, wz - center_xz.y))
+
+	return sample_terrain_y_local(wx - center_xz.x, wz - center_xz.y)
+
+
+func ensure_facades_loaded() -> Dictionary:
+	if not _facades_loaded:
+		_facades_loaded = true
+		if not _chunk_dir.is_empty() and building_count > 0:
+			var b_raw: Variant = WorldDataLoader.load_json(_chunk_dir.path_join("buildings_and_pois.json"))
+			if b_raw is Dictionary:
+				_facades_cache = FacadeBuilder.extract_chunk_facades(b_raw as Dictionary, center_xz)
+	if _facades_cache.is_empty():
+		return {"faces_by_id": {}, "faces_list": [], "building_footprints": []}
+	return _facades_cache
+
+
+func ensure_pedestrian_surfaces_loaded() -> Dictionary:
+	if not _ped_surfaces_loaded:
+		_ped_surfaces_loaded = true
+		if not _chunk_dir.is_empty():
+			_ped_surfaces_cache = WorldDataLoader.load_chunk_pedestrian_surfaces(
+				_chunk_dir.path_join("pedestrian_zones.json"),
+				chunk_id,
+				center_xz
+			)
+	if _ped_surfaces_cache.is_empty():
+		return {"areas": [], "areas_by_id": {}, "walkways": [], "walkways_by_id": {}}
+	return _ped_surfaces_cache
+
+
+func is_point_on_road_world(wx: float, wz: float, margin: float = 0.6) -> bool:
+	for seg in get_road_segments():
+		var min_xz: Vector2 = seg["min_xz"]
+		var max_xz: Vector2 = seg["max_xz"]
+		var r := 0.5 * float(seg["width_m"]) + margin
+		if wx < min_xz.x - r or wx > max_xz.x + r or wz < min_xz.y - r or wz > max_xz.y + r:
+			continue
+		var pts: PackedVector3Array = seg["pts"]
+		var r2 := r * r
+		for i in range(pts.size() - 1):
+			if _pt_seg_dist2_xz(wx, wz, pts[i].x, pts[i].z, pts[i + 1].x, pts[i + 1].z) <= r2:
+				return true
+	return false
+
+
+func is_point_in_building_world(wx: float, wz: float) -> bool:
+	var fd := ensure_facades_loaded()
+	var pt := Vector2(wx, wz)
+	for poly in fd.get("building_footprints", []):
+		if Geometry2D.is_point_in_polygon(pt, poly):
+			return true
+	return false
+
+
+func rebuild_zone_overlay(
+	interpreter: ZoneMapInterpreter,
+	catalog: AssetCatalog,
+	space_state: PhysicsDirectSpaceState3D,
+	fallback_sampler: Callable = Callable(),
+	vis_range_m: float = 1500.0,
+	near_only: bool = true
+) -> void:
+	if _zone_overlay != null:
+		_zone_overlay.clear_overlay()
+	if interpreter == null or catalog == null or not interpreter.has_entries_for_chunk(self):
+		zone_overlay_pending_physics_snap = false
+		return
+
+	if _zone_overlay == null:
+		_zone_overlay = ZoneOverlayRenderer.new()
+		add_child(_zone_overlay)
+	_zone_overlay.configure(vis_range_m, near_only)
+
+	var res := interpreter.build_chunk_overlay(self, catalog, space_state, fallback_sampler)
+	_zone_overlay.apply_build_result(catalog, res, center_xz)
+	_zone_overlay.set_lod_tier(lod_tier)
+	zone_overlay_pending_physics_snap = not collisions_enabled
+
+
+func get_zone_stats() -> Dictionary:
+	if _zone_overlay == null:
+		return {"instances": 0, "mm_groups": 0, "surface_meshes": 0}
+	return {
+		"instances": _zone_overlay.instance_count,
+		"mm_groups": _zone_overlay.multimesh_group_count,
+		"surface_meshes": _zone_overlay.surface_mesh_count,
+	}
+
+
+func clear_zone_overlay() -> void:
+	if _zone_overlay != null:
+		_zone_overlay.clear_overlay()
+	zone_overlay_pending_physics_snap = false
+
+
+func get_placed_zone_items() -> Array[Dictionary]:
+	if _zone_overlay == null:
+		return []
+	return _zone_overlay.placed_items
+
+
+func _pt_seg_dist2_xz(px: float, pz: float, ax: float, az: float, bx: float, bz: float) -> float:
+	var vx := bx - ax
+	var vz := bz - az
+	var l2 := vx * vx + vz * vz
+	if l2 <= 1e-8:
+		return (px - ax) * (px - ax) + (pz - az) * (pz - az)
+	var t := clampf(((px - ax) * vx + (pz - az) * vz) / l2, 0.0, 1.0)
+	var qx := ax + t * vx
+	var qz := az + t * vz
+	return (px - qx) * (px - qx) + (pz - qz) * (pz - qz)
 
 
 func _poi_color(cat: String) -> Color:

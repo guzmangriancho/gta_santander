@@ -13,12 +13,12 @@ const WHEEL_LOCAL_POS: Array[Vector3] = [
 
 @export var rest_length_m: float = 0.38
 @export var wheel_radius_m: float = 0.33
-@export var spring_stiffness_front: float = 32500.0
-@export var spring_stiffness_rear: float = 29500.0
-@export var damper_bump: float = 2900.0
-@export var damper_rebound: float = 3650.0
-@export var antiroll_front: float = 8500.0
-@export var antiroll_rear: float = 7200.0
+@export var spring_stiffness_front: float = 46000.0
+@export var spring_stiffness_rear: float = 43000.0
+@export var damper_bump: float = 4600.0
+@export var damper_rebound: float = 5200.0
+@export var antiroll_front: float = 12000.0
+@export var antiroll_rear: float = 10500.0
 
 @export var max_engine_force_n: float = 13200.0
 @export var max_brake_force_n: float = 19500.0
@@ -29,7 +29,7 @@ var skidmark_system: SkidmarkSystem
 
 var _driving_active: bool = true
 var _steer_angle: float = 0.0
-var _rear_grip_mult: float = 1.26
+var _rear_grip_mult: float = 2.45
 var _prev_comp: Array[float] = [0.12, 0.12, 0.12, 0.12]
 var _wheel_grounded: Array[bool] = [false, false, false, false]
 var _wheel_roll_angle: Array[float] = [0.0, 0.0, 0.0, 0.0]
@@ -225,7 +225,7 @@ func teleport_to(world_pos: Vector3, yaw_rad: float) -> void:
 	global_position = world_pos + Vector3(0.0, 1.4, 0.0)
 	global_rotation = Vector3(0.0, yaw_rad, 0.0)
 	_steer_angle = 0.0
-	_rear_grip_mult = 1.26
+	_rear_grip_mult = 2.45
 	for i in range(4):
 		_prev_comp[i] = 0.12
 		if skidmark_system != null:
@@ -233,6 +233,7 @@ func teleport_to(world_pos: Vector3, yaw_rad: float) -> void:
 	_settle_world_pos = world_pos
 	_settle_yaw = yaw_rad
 	_settle_frames = 2
+	reset_physics_interpolation()
 
 
 func reset_upright(fallback_pos: Vector3, fallback_yaw: float) -> void:
@@ -301,6 +302,7 @@ func _physics_process(delta: float) -> void:
 			linear_velocity = Vector3.ZERO
 			angular_velocity = Vector3.ZERO
 			freeze = false
+			reset_physics_interpolation()
 		return
 
 	_read_inputs()
@@ -316,21 +318,22 @@ func _physics_process(delta: float) -> void:
 
 	# Speed-sensitive steering curve + gentle keyboard counter-steer assist
 	var speed_t := clampf((absf(fwd_speed) - 10.0) / 36.0, 0.0, 1.0)
-	var max_steer := lerpf(0.62, 0.13, pow(speed_t, 0.85))  # ~35.5 deg urban -> ~7.5 deg @ 165+ km/h
-	var steer_rate := lerpf(6.5, 2.3, speed_t)
+	var max_steer := lerpf(0.50, 0.11, pow(speed_t, 0.72))  # ~28.6 deg urban -> ~6.3 deg @ 165+ km/h
+	var steer_rate := 7.5 if absf(_steer_in) < 0.05 else lerpf(4.8, 2.2, speed_t)
 
 	var target_steer := _steer_in * max_steer
 	if _driving_active and fwd_speed > 6.5:
 		var slip := atan2(lat_speed, maxf(absf(fwd_speed), 1.0))
 		if absf(slip) > 0.10:
 			var assist := clampf(-slip * (0.42 if _handbrake_in else 0.25), -0.35, 0.35)
-			target_steer = clampf(target_steer + assist, -0.68, 0.68)
+			target_steer = clampf(target_steer + assist, -0.58, 0.58)
 
 	_steer_angle = move_toward(_steer_angle, target_steer, steer_rate * delta)
 
-	# Handbrake progression: releases rear tail smoothly and recovers cleanly
-	var target_rear_grip := 0.42 if (_driving_active and _handbrake_in) else 1.26
-	_rear_grip_mult = move_toward(_rear_grip_mult, target_rear_grip, (8.5 if _handbrake_in else 5.2) * delta)
+	# High rail-like rear lateral grip in normal driving; Space triggers controlled drift
+	var target_rear_grip := 0.62 if (_driving_active and _handbrake_in) else 2.45
+	var grip_rate := 6.2 if _handbrake_in else 3.8
+	_rear_grip_mult = move_toward(_rear_grip_mult, target_rear_grip, grip_rate * delta)
 
 	# 1. Independent 4-wheel raycast suspension + anti-roll bars
 	var space_state := get_world_3d().direct_space_state
@@ -341,7 +344,7 @@ func _physics_process(delta: float) -> void:
 	var base_loads: Array[float] = [0.0, 0.0, 0.0, 0.0]
 	var grounded_cnt := 0
 
-	var max_spring_cap := (mass * 9.81 / 4.0) * 2.55
+	var max_spring_cap := (mass * 9.81 / 4.0) * 3.1
 	var excl: Array[RID] = [get_rid()]
 
 	for i in range(4):
@@ -419,8 +422,8 @@ func _physics_process(delta: float) -> void:
 	_is_braking_lights = brake_req or (_handbrake_in and _driving_active and speed > 1.2)
 	_update_lights(_is_braking_lights, _is_reversing)
 
-	# Compute pitch/roll-aware lever point 0.28m below CoM for natural brake dive & corner roll
-	var weight_arm_offset := -up * 0.48
+	# Compute pitch/roll-aware lever point 0.24m below hub mount for clean roll without inside-wheel lift
+	var weight_arm_offset := -up * 0.24
 	var any_skid := false
 
 	# 3. Per-wheel tire longitudinal & lateral forces
@@ -433,7 +436,7 @@ func _physics_process(delta: float) -> void:
 					skidmark_system.break_wheel_trail(i)
 				continue
 
-			var hit_nrm := wheel_norms[i]
+			var hit_nrm: Vector3 = wheel_norms[i]
 			avg_nrm += hit_nrm
 			var normal_load := maxf(total_loads[i], (mass * 9.81) * 0.08)
 			var is_front := i < 2
@@ -451,19 +454,19 @@ func _physics_process(delta: float) -> void:
 			var v_long := v_road.dot(w_fwd)
 			var v_lat := v_road.dot(w_right)
 
-			# Lateral friction (velocity-clamped to prevent stationary oscillation on slopes)
-			var mu_lat := 1.24 if is_front else _rear_grip_mult
-			var load_sens := clampf(1.10 - 0.000035 * normal_load, 0.80, 1.12)
+			# High lateral grip + cornering stiffness (rails on normal turns; progressive drift on handbrake)
+			var mu_lat := 2.25 if is_front else _rear_grip_mult
+			var load_sens := clampf(1.06 - 0.08 * (normal_load / 4000.0), 0.90, 1.06)
 			var max_lat_f := mu_lat * load_sens * normal_load
-			var desired_lat := -v_lat * maxf(4600.0, 1.45 * normal_load)
-			var lat_arrest_cap := absf(v_lat) * share_mass * 0.72 / maxf(delta, 0.001)
+			var desired_lat := -v_lat * maxf(13500.0, 3.6 * normal_load)
+			var lat_arrest_cap := absf(v_lat) * share_mass * 0.88 / maxf(delta, 0.001)
 			var lat_f := clampf(desired_lat, -max_lat_f, max_lat_f)
 			lat_f = clampf(lat_f, -lat_arrest_cap, lat_arrest_cap)
 
 			# Longitudinal force: 25% front / 75% rear drive split; 60/40 braking split; handbrake locks rear
 			var long_f := 0.0
-			var max_long_f := 1.32 * normal_load
-			var long_arrest_cap := absf(v_long) * share_mass * 0.72 / maxf(delta, 0.001)
+			var max_long_f := 1.42 * normal_load
+			var long_arrest_cap := absf(v_long) * share_mass * 0.82 / maxf(delta, 0.001)
 
 			if not is_front and _handbrake_in and _driving_active:
 				long_f = clampf(-v_long * 9000.0, -max_long_f, max_long_f)
@@ -485,12 +488,12 @@ func _physics_process(delta: float) -> void:
 			var force_pos_world := mount_world + weight_arm_offset
 			apply_force(total_tire_f, force_pos_world - global_position)
 
-			# Progressive drift kick on handbrake at speed + tire skidmark trails
+			# Only mark skid trails during intentional handbrake drift, emergency braking, or heavy lateral slip
 			var slip_ratio := absf(v_lat) / maxf(speed, 1.0)
-			var skidding := speed > 4.2 and (
+			var skidding := speed > 5.0 and (
 				(not is_front and _handbrake_in)
-				or absf(v_lat) > 3.6
 				or (brake_req and absf(v_long) > 12.0 and _brake_in > 0.85)
+				or (absf(v_lat) > 6.5 and speed > 10.0)
 			)
 			if skidding and skidmark_system != null:
 				any_skid = true
@@ -499,30 +502,32 @@ func _physics_process(delta: float) -> void:
 			elif skidmark_system != null:
 				skidmark_system.break_wheel_trail(i)
 
-		# Subtle yaw-rate ceiling damper & downforce when grounded
+		# Subtle yaw-rate stability control (ESP when not handbraking) & aerodynamic downforce
 		if grounded_cnt >= 2:
 			var surf_nrm := avg_nrm.normalized()
 			_slope_percent = clampf((fwd.dot(Vector3.UP) / maxf(sqrt(maxf(0.05, 1.0 - fwd.y * fwd.y)), 0.15)) * 100.0, -45.0, 45.0)
-			# High-speed aerodynamic downforce & drag
 			if speed > 0.5:
 				var drag_mag := (0.34 * speed * speed + 95.0)
 				if _in_water:
 					drag_mag += 1400.0 * speed
 				apply_central_force(-linear_velocity.normalized() * drag_mag)
 				apply_central_force(-surf_nrm * (0.45 * speed * speed))
-			# Keep yaw drifts catchy and help initiate clean handbrake swings on keyboard
+			var yaw_rate := angular_velocity.dot(up)
 			if _handbrake_in and _driving_active and fwd_speed > 7.5 and absf(_steer_in) > 0.1:
 				apply_torque(up * (_steer_in * minf(fwd_speed * 195.0, 4200.0)))
-			var yaw_rate := angular_velocity.dot(up)
-			if absf(yaw_rate) > 2.25:
-				apply_torque(-up * (yaw_rate - signf(yaw_rate) * 2.25) * 3200.0)
+			elif _driving_active and absf(fwd_speed) > 2.5:
+				var target_yaw_rate := clampf((fwd_speed * tan(_steer_angle)) / 2.64, -2.2, 2.2)
+				var excess_yaw := yaw_rate - target_yaw_rate
+				apply_torque(-up * (excess_yaw * 4200.0))
+			if absf(yaw_rate) > 2.35:
+				apply_torque(-up * (yaw_rate - signf(yaw_rate) * 2.35) * 3600.0)
 	else:
 		_slope_percent = clampf(fwd.y * 100.0, -45.0, 45.0)
 		for i in range(4):
 			if skidmark_system != null:
 				skidmark_system.break_wheel_trail(i)
 
-	_is_drifting = any_skid or (grounded_cnt >= 2 and speed > 6.0 and absf(lat_speed) > 3.4)
+	_is_drifting = any_skid or (grounded_cnt >= 2 and speed > 8.0 and absf(lat_speed) > 6.0)
 	_update_gearbox(fwd_speed)
 
 

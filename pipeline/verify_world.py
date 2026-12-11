@@ -133,7 +133,9 @@ def main() -> int:
     baked_ped_penetrations = 0
     cut_buildings = floating = buried = underwater = 0
     broken_road_refs = broken_lane_dirs = broken_nav_refs = ped_veh_leaks = missing_shop_access = 0
+    crossing_ped_leaks = 0
     bad_shop_normals = 0
+    spot_markings_vc: dict[str, int] = {}
 
     road_probe_world: list[tuple[float, float]] = []
     road_probe_y: list[float] = []
@@ -250,6 +252,8 @@ def main() -> int:
                                 baked_asphalt_penetrations += int((ys_m[non_tun] < (tz_m[non_tun] + 0.04)).sum())
                             else:
                                 baked_sidewalk_penetrations += int((ys_m < (tz_m + 0.14)).sum())
+                    elif g == 3 and ch["id"] in ("c_31_14", "c_33_13", "c_29_12"):
+                        spot_markings_vc[ch["id"]] = int(vc)
                     off += 2 * p_b + c_b + i_b
             _assert(off == len(rb), f"{ch['id']} GTAR v3 byte mismatch", failures)
 
@@ -264,6 +268,11 @@ def main() -> int:
         for wk in ped_doc["walkways"]:
             if wk.get("kind") in veh_excl:
                 ped_veh_leaks += 1
+            if wk.get("kind") == "crossing":
+                crossing_ped_leaks += 1
+        for ar in ped_doc["areas"]:
+            if ar.get("zone_type") == "crossing":
+                crossing_ped_leaks += 1
         ng_doc = ped_doc.get("nav_graph", {})
         nav_ids = {nd["id"] for nd in ng_doc.get("nodes", [])}
         for ne in ng_doc.get("edges", []):
@@ -388,14 +397,30 @@ def main() -> int:
     _assert(broken_lane_dirs == 0, f"Invalid lane_graph entries: {broken_lane_dirs}", failures)
     _assert(broken_nav_refs == 0, f"Broken pedestrian nav_graph refs: {broken_nav_refs}", failures)
     _assert(ped_veh_leaks == 0, f"Vehicular highways leaked into pedestrian walkways: {ped_veh_leaks}", failures)
+    _assert(crossing_ped_leaks == 0, f"Crossing geometries leaked into elevated pedestrian meshes: {crossing_ped_leaks}", failures)
     _assert(missing_shop_access == 0, f"Commercial buildings missing shop_access: {missing_shop_access}", failures)
     _assert(bad_shop_normals == 0, f"Shop access non-unit normals: {bad_shop_normals}", failures)
+
+    r_rep = report.get("roads", {})
+    _assert(float(params["roads"].get("boolean_zebra_bias_m", 0.0)) >= 0.030, "boolean_zebra_bias_m must be >= 0.030 m", failures)
+    _assert(int(ub.get("zebra_bars_emitted", 0)) > 15000, f"Low zebra_bars_emitted: {ub.get('zebra_bars_emitted')}", failures)
+    _assert(all(spot_markings_vc.get(k, 0) > 0 for k in ("c_31_14", "c_33_13", "c_29_12")), f"Missing RoadMarkings group 3 in key chunks: {spot_markings_vc}", failures)
+    _assert(int(r_rep.get("parking_aprons_count", 0)) > 0 and float(r_rep.get("parking_aprons_area_m2", 0.0)) > 50000.0, f"Missing continuous parking aprons: {r_rep.get('parking_aprons_count')} / {r_rep.get('parking_aprons_area_m2')}", failures)
+    _assert(int(r_rep.get("median_fills_count", 0)) > 0, f"Missing parallel avenue median fills: {r_rep.get('median_fills_count')}", failures)
+    _assert(int(ub.get("sidewalk_bridges_chunks", 0)) > 0, f"Missing sidewalk-curb bridges: {ub.get('sidewalk_bridges_chunks')}", failures)
+    print(
+        f"  Urban continuity -> parking aprons={r_rep.get('parking_aprons_count')} ({r_rep.get('parking_aprons_area_m2')} m2) | "
+        f"medians={r_rep.get('median_fills_count')} ({r_rep.get('median_fills_area_m2')} m2) | "
+        f"sidewalk bridge chunks={ub.get('sidewalk_bridges_chunks')} | spot markings verts={spot_markings_vc}"
+    )
 
     print("=== 4. GODOT PROJECT, ADAPTIVE CAMERA CLIP & DEBUG [L] CHECKS ===")
     game_dir = repo_root / "game"
     pg = (game_dir / "project.godot").read_text(encoding="utf-8")
     _assert('run/main_scene="res://scenes/world/WorldRoot.tscn"' in pg, "Wrong main_scene", failures)
     _assert('physics_engine="Jolt Physics"' in pg, "Missing Jolt Physics", failures)
+    _assert("physics_ticks_per_second=120" in pg, "Missing 120 Hz physics ticks in project.godot", failures)
+    _assert("physics_interpolation=true" in pg, "Missing physics_interpolation=true in project.godot", failures)
 
     for tscn in game_dir.rglob("*.tscn"):
         txt = tscn.read_text(encoding="utf-8")
@@ -406,28 +431,52 @@ def main() -> int:
     _assert("near =" in cam_txt and "clampf" in cam_txt, "FreeFlyCamera missing adaptive near clip", failures)
     root_txt = (game_dir / "scripts/world/WorldRoot.gd").read_text(encoding="utf-8")
     _assert("KEY_L" in root_txt and "debug_logic" in root_txt, "WorldRoot missing [L] debug_logic toggle", failures)
-    for req_tok in ("KEY_F", "KEY_TAB", "KEY_R", "KEY_1", "KEY_6", "TELEPORT_SPOTS", "CarController", "PedestrianController"):
-        _assert(req_tok in root_txt, f"WorldRoot missing PoC 4 symbol/key {req_tok}", failures)
+    for req_tok in ("KEY_F", "KEY_TAB", "KEY_R", "KEY_1", "KEY_6", "KEY_F5", "KEY_F6", "KEY_K", "TELEPORT_SPOTS", "CarController", "PedestrianController", "AssetInspector"):
+        _assert(req_tok in root_txt, f"WorldRoot missing symbol/key {req_tok}", failures)
 
     ldr_txt = (game_dir / "scripts/loaders/WorldDataLoader.gd").read_text(encoding="utf-8")
     _assert("GTAR" in ldr_txt and "GTAD" in ldr_txt, "WorldDataLoader missing GTAR/GTAD binary readers", failures)
     _assert("load_chunk_road_segments" in ldr_txt, "WorldDataLoader missing load_chunk_road_segments", failures)
+    _assert("load_terrain_heights" in ldr_txt and "load_chunk_pedestrian_surfaces" in ldr_txt, "WorldDataLoader missing asset height/surface helpers", failures)
 
     for rel_player in (
         "scripts/player/SkidmarkSystem.gd",
         "scripts/player/CarController.gd",
         "scripts/player/ChaseCamera.gd",
         "scripts/player/PedestrianController.gd",
+        "scripts/assets/AssetCatalog.gd",
+        "scripts/assets/FacadeBuilder.gd",
+        "scripts/assets/ZoneOverlayRenderer.gd",
+        "scripts/assets/ZoneMapInterpreter.gd",
+        "scripts/ui/AssetInspector.gd",
+        "scripts/tests/AssetPipelineTest.gd",
+        "scenes/tests/AssetPipelineTest.tscn",
+        "config/asset_streaming.json",
     ):
-        _assert((game_dir / rel_player).exists(), f"Missing PoC 4 script {rel_player}", failures)
+        _assert((game_dir / rel_player).exists(), f"Missing file {rel_player}", failures)
+    _assert(not (game_dir / "scripts/assets/BaseSurfaceMaterials.gd").exists(), "Removed BaseSurfaceMaterials.gd still present", failures)
+
+    cat_gd_txt = (game_dir / "scripts/assets/AssetCatalog.gd").read_text(encoding="utf-8")
+    _assert("invert_normal_y" not in cat_gd_txt, "AssetCatalog.gd must not invert OpenGL +Y normal green channel", failures)
+    _assert("append_from_buffer" in cat_gd_txt and "load_png_from_buffer" in cat_gd_txt, "AssetCatalog.gd must load GLB/PNG via buffers", failures)
 
     wc_txt = (game_dir / "scripts/world/WorldChunk.gd").read_text(encoding="utf-8")
     _assert("set_collisions_enabled" in wc_txt and "StaticBody3D" in wc_txt, "WorldChunk missing dynamic colliders", failures)
+    _assert("rebuild_zone_overlay" in wc_txt and "sample_surface_y_world" in wc_txt, "WorldChunk missing zone overlay/snapping", failures)
     ap_txt = (game_dir / "scripts/world/AirportGen.gd").read_text(encoding="utf-8")
     _assert("ParayasRunwayCollider" in ap_txt and "is_on_runway" in ap_txt, "AirportGen missing runway collider/detection", failures)
     wm_txt = (game_dir / "scripts/world/WorldManager.gd").read_text(encoding="utf-8")
-    for wm_tok in ("predict_xz", "find_current_street", "find_nearest_poi", "collision_chunks"):
-        _assert(wm_tok in wm_txt, f"WorldManager missing PoC 4 streaming/HUD helper {wm_tok}", failures)
+    for wm_tok in ("predict_xz", "find_current_street", "find_nearest_poi", "collision_chunks", "reload_asset_zones", "identify_world_hit", "asset_streaming.json"):
+        _assert(wm_tok in wm_txt, f"WorldManager missing streaming/asset helper {wm_tok}", failures)
+
+    cc_txt = (game_dir / "scripts/player/CarController.gd").read_text(encoding="utf-8")
+    _assert("reset_physics_interpolation()" in cc_txt, "CarController missing reset_physics_interpolation()", failures)
+    _assert("2.25" in cc_txt and "2.45" in cc_txt, "CarController missing high-grip normal lateral calibration", failures)
+    chase_txt = (game_dir / "scripts/player/ChaseCamera.gd").read_text(encoding="utf-8")
+    _assert("func _physics_process" in chase_txt and "func _process(" not in chase_txt, "ChaseCamera must run in _physics_process, not _process", failures)
+    _assert("reset_physics_interpolation()" in chase_txt, "ChaseCamera missing reset_physics_interpolation()", failures)
+    ped_txt = (game_dir / "scripts/player/PedestrianController.gd").read_text(encoding="utf-8")
+    _assert("reset_physics_interpolation()" in ped_txt, "PedestrianController missing reset_physics_interpolation()", failures)
 
     # Verify all 6 PoC 4 teleport spots map onto active chunks in world_index.json
     wb = world_idx["world_bounds_xz"]
@@ -456,6 +505,90 @@ def main() -> int:
                 before = txt[max(0, m.start() - 120) : m.start()]
                 if "func " in before:
                     failures.append(f"CoW hazard in {gd.name}: {pname}")
+
+    print("=== 5. ASSET SYNC, CLEAN ZONAS, TYPING & AGENT GUIDE CHECKS ===")
+    cat_idx_path = repo_root / "assets/biblioteca/catalogo/indice.json"
+    _assert(cat_idx_path.exists(), "Missing assets/biblioteca/catalogo/indice.json", failures)
+    cat_idx = json.loads(cat_idx_path.read_text(encoding="utf-8"))
+    cat_missing = []
+    runtime_missing = []
+    runtime_dir = game_dir / "assets_runtime"
+    _assert((runtime_dir / "biblioteca/catalogo/indice.json").exists(), "Missing synced game/assets_runtime/biblioteca/catalogo/indice.json (run pipeline/sync_game_assets.py)", failures)
+    for k, relp in (cat_idx.get("catalogos") or {}).items():
+        if not (repo_root / relp).exists():
+            cat_missing.append(f"catalogos.{k}: {relp}")
+        if relp.startswith("assets/") and not (runtime_dir / relp[7:]).exists():
+            runtime_missing.append(relp)
+    rec = cat_idx.get("recursos") or {}
+    for bucket in ("modelos", "texturas", "materiales", "conjuntos"):
+        for rid, relp in (rec.get(bucket) or {}).items():
+            if not (repo_root / relp).exists():
+                cat_missing.append(f"{bucket}.{rid}: {relp}")
+            if relp.startswith("assets/") and not (runtime_dir / relp[7:]).exists():
+                runtime_missing.append(relp)
+    _assert(not cat_missing, f"Missing asset catalog paths ({len(cat_missing)}): {cat_missing[:5]}", failures)
+    _assert(not runtime_missing, f"Missing synced runtime assets ({len(runtime_missing)}): {runtime_missing[:5]}", failures)
+
+    # Verifica que assets/mapa/zonas/ quede vacio y limpio
+    z_idx_path = repo_root / "assets/mapa/indice_zonas.json"
+    _assert(z_idx_path.exists(), "Missing assets/mapa/indice_zonas.json", failures)
+    if z_idx_path.exists():
+        z_idx = json.loads(z_idx_path.read_text(encoding="utf-8"))
+        _assert(z_idx.get("zonas") == [], f"assets/mapa/indice_zonas.json must start clean with zonas=[], found {z_idx.get('zonas')}", failures)
+    zonas_dir = repo_root / "assets/mapa/zonas"
+    _assert(zonas_dir.exists(), "Missing assets/mapa/zonas directory", failures)
+    if zonas_dir.exists():
+        zonas_contents = list(zonas_dir.iterdir())
+        _assert(not zonas_contents, f"assets/mapa/zonas/ must stay empty, found {[p.name for p in zonas_contents]}", failures)
+
+    # Verifica IDs estables sin colisiones en docs_agente_assets/
+    guide_dir = repo_root / "docs_agente_assets"
+    for g_rel in ("README.md", "indice_zonas_guia.json", "zonas/sardinero_el_camello.md", "chunks/c_33_13.json"):
+        _assert((guide_dir / g_rel).exists(), f"Missing docs_agente_assets/{g_rel}", failures)
+    if (guide_dir / "indice_zonas_guia.json").exists():
+        gidx = json.loads((guide_dir / "indice_zonas_guia.json").read_text(encoding="utf-8"))
+        gtot = gidx.get("totals", {})
+        wtot = world_idx.get("totals", {})
+        _assert(int(gtot.get("buildings", 0)) == int(wtot.get("buildings", 0)), f"Guide buildings mismatch {gtot.get('buildings')} != {wtot.get('buildings')}", failures)
+        _assert(int(gtot.get("faces", 0)) > 100000 and int(gtot.get("plazas", 0)) > 0 and int(gtot.get("aceras", 0)) > 0, "Guide missing faces/plazas/aceras totals", failures)
+
+    all_face_ids: set[str] = set()
+    face_collisions = 0
+    total_guide_faces = 0
+    for cjson in (guide_dir / "chunks").glob("*.json"):
+        cp = json.loads(cjson.read_text(encoding="utf-8"))
+        for f in cp.get("faces", []):
+            total_guide_faces += 1
+            fid = f.get("face_id", "")
+            _assert(fid.startswith("edif_") and "_cara_" not in fid, f"Unstable face_id format {fid}", failures)
+            if fid in all_face_ids:
+                face_collisions += 1
+            else:
+                all_face_ids.add(fid)
+    _assert(face_collisions == 0, f"Detected {face_collisions} geometry face_id collisions across island", failures)
+
+    # Auditoria estatica Godot 4.7 de inferencias peligrosas `var x := dict_or_untyped_arr[k]`
+    for asset_gd in (
+        game_dir / "scripts/assets/AssetCatalog.gd",
+        game_dir / "scripts/assets/FacadeBuilder.gd",
+        game_dir / "scripts/assets/ZoneOverlayRenderer.gd",
+        game_dir / "scripts/assets/ZoneMapInterpreter.gd",
+        game_dir / "scripts/ui/AssetInspector.gd",
+        game_dir / "scripts/tests/AssetPipelineTest.gd",
+        game_dir / "scripts/player/CarController.gd",
+        game_dir / "scripts/player/ChaseCamera.gd",
+        game_dir / "scripts/player/PedestrianController.gd",
+    ):
+        gd_lines = asset_gd.read_text(encoding="utf-8").splitlines()
+        for ln_no, ln in enumerate(gd_lines, 1):
+            m_inf = re.search(r"\bvar\s+(\w+)\s*:=\s*(.+)$", ln)
+            if not m_inf:
+                continue
+            rhs = m_inf.group(2).strip()
+            if re.match(r"^[a-zA-Z_]\w*\[", rhs) and not re.match(r"^(dirs|pts|tris|verts|norms|uvs|raw_areas|raw_wks|items|bars|_wheel_pivots|WHEEL_LOCAL_POS|TELEPORT_SPOTS)\[", rhs):
+                failures.append(f"Godot 4.7 untyped subscript inference in {asset_gd.name}:{ln_no}: {ln.strip()}")
+
+    print(f"  Asset sync ({len(rec.get('modelos', {}))} GLB), empty zonas/, {total_guide_faces} unique face IDs (0 collisions), and Godot typing verified.")
 
     total_bytes = sum(f.stat().st_size for f in out_dir.rglob("*") if f.is_file())
     print(f"  Output disk footprint: {total_bytes / (1024 * 1024):.1f} MB")

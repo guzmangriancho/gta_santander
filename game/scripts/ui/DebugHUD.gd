@@ -7,6 +7,9 @@ extends CanvasLayer
 @onready var info_label: Label = $Panel/Margin/InfoLabel
 @onready var speed_value_label: Label = $SpeedPanel/Margin/VBox/SpeedValueLabel
 @onready var gear_state_label: Label = $SpeedPanel/Margin/VBox/GearStateLabel
+@onready var crosshair: Label = $Crosshair
+@onready var inspector_panel: PanelContainer = $InspectorPanel
+@onready var inspector_label: Label = $InspectorPanel/Margin/InspectorLabel
 
 
 func update_hud(
@@ -37,7 +40,16 @@ func update_hud(
 		]
 
 	var lines: Array[String] = []
-	lines.append("GTA SANTANDER 1:1 · PoC 4 Jugable | FPS: %d | Modo: %s" % [fps, mode_str])
+	var frame_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+	lines.append(
+		"GTA SANTANDER 1:1 | FPS: %d (%.1f ms) | Modo: %s | Assets: %d inst (%d MM)" % [
+			fps,
+			frame_ms,
+			mode_str,
+			int(stats.get("asset_instances", 0)),
+			int(stats.get("asset_mm_groups", 0)),
+		]
+	)
 	lines.append(
 		"Zona: %s | Chunk: (%d, %d) [Col: %d | Chunks: %d/%d]" % [
 			preset_name,
@@ -65,10 +77,18 @@ func update_hud(
 			"ON" if bool(flags.get("debug_logic", false)) else "OFF",
 		]
 	)
-	lines.append("[1-6] Zonas | [WASD] Mover | [Espacio] Derrape/Saltar | [F] Coche/Peaton | [Tab] Cam. Libre | [R] Reiniciar")
+	lines.append("[1-6] Zonas | [F5] Recargar Assets | [F6] Inspector [K] Copiar | [F] Coche/Peaton | [Tab] Cam. Libre | [R] Reiniciar")
 	if not notice.is_empty():
 		lines.append("> %s" % notice)
 	info_label.text = "\n".join(lines)
+
+	var insp_active := bool(tele.get("inspector_active", false))
+	if crosshair != null:
+		crosshair.visible = insp_active
+	if inspector_panel != null:
+		inspector_panel.visible = insp_active
+		if insp_active and inspector_label != null:
+			inspector_label.text = _format_inspector_text(tele.get("inspector_data", {}))
 
 	if speed_value_label != null:
 		speed_value_label.text = "%d km/h" % int(round(speed_kmh))
@@ -105,3 +125,53 @@ func _category_es(cat: String) -> String:
 			return "Servicio"
 		_:
 			return "POI"
+
+
+func _format_inspector_text(data: Dictionary) -> String:
+	if data.is_empty():
+		return "[F6] Inspector activo · apunta (<160 m) a fachada, plaza, acera o terreno"
+	var pos: Vector3 = data.get("hit_pos", Vector3.ZERO) as Vector3
+	var local_xz: Vector2 = data.get("chunk_local_xz", Vector2(pos.x, pos.z)) as Vector2
+	var kind := str(data.get("kind", "terreno"))
+	var lines: Array[String] = []
+	lines.append("[F6] INSPECTOR (%s) · chunk: %s · [K] Copiar JSON" % [kind.to_upper(), str(data.get("chunk_id", "?"))])
+	lines.append("Local chunk (x, z): (%.2f, %.2f) | Mundo: (%.2f, %.2f, %.2f) | %.1f m" % [
+		local_xz.x, local_xz.y, pos.x, pos.y, pos.z, float(data.get("distance_m", 0.0))
+	])
+	match kind:
+		"fachada":
+			lines.append("face_id: %s" % str(data.get("face_id", "")))
+			lines.append("Medidas: %.2f x %.2f m | %d plantas | Orient: %s" % [
+				float(data.get("width_m", 0.0)),
+				float(data.get("height_m", 0.0)),
+				int(data.get("floors", 1)),
+				str(data.get("cardinal", "?")),
+			])
+			var pois: Array = data.get("pois", [])
+			if not pois.is_empty():
+				var names: Array[String] = []
+				for p in pois:
+					names.append(str(p.get("name", "")))
+				lines.append("POIs: %s" % ", ".join(names))
+		"plaza":
+			lines.append("surface_id: %s (%s, %.0f m2)" % [
+				str(data.get("surface_id", "")),
+				str(data.get("zone_type", "plaza")),
+				float(data.get("area_m2", 0.0)),
+			])
+		"acera":
+			lines.append("walkway_id: %s | %s (%.1f m)" % [
+				str(data.get("walkway_id", "")),
+				str(data.get("name", data.get("kind_osm", "footway"))),
+				float(data.get("width_m", 2.0)),
+			])
+		"calzada":
+			lines.append("Calle: %s" % str(data.get("street", "")))
+	var placed: Dictionary = data.get("placed_item", {})
+	if not placed.is_empty():
+		lines.append("Asset cercano [%s]: %s (%s)" % [
+			str(placed.get("layer", "")),
+			str(placed.get("id", "")),
+			str(placed.get("zone", "")),
+		])
+	return "\n".join(lines)

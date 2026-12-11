@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at_utc": "2026-12-10T21:08:11.985757+00:00",
+  "generated_at_utc": "2026-12-11T17:13:14.067199+00:00",
   "crs_source": "EPSG:25830",
   "north_up": true,
   "scale_m_per_unit": 1.0,
@@ -42,12 +42,12 @@
     "buildings": 13846,
     "building_parts": 95946,
     "road_edges_in_chunks": 24515,
-    "lanes_in_chunks": 42524,
-    "junctions": 10642,
+    "lanes_in_chunks": 42454,
+    "junctions": 10610,
     "commercial_pois": 5028,
     "shop_access_doors": 2281,
-    "ped_nav_nodes": 71148,
-    "ped_nav_edges": 45059
+    "ped_nav_nodes": 71702,
+    "ped_nav_edges": 45281
   },
   "landmarks": [
     {
@@ -580,7 +580,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 23,
-      "lane_count": 46,
+      "lane_count": 45,
       "junction_count": 7,
       "poi_count": 4
     },
@@ -602,7 +602,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 39,
-      "lane_count": 77,
+      "lane_count": 76,
       "junction_count": 17,
       "poi_count": 6
     },
@@ -624,7 +624,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 141,
-      "lane_count": 246,
+      "lane_count": 245,
       "junction_count": 70,
       "poi_count": 11
     },
@@ -646,7 +646,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 228,
-      "lane_count": 351,
+      "lane_count": 350,
       "junction_count": 110,
       "poi_count": 139
     },
@@ -668,7 +668,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 152,
-      "lane_count": 269,
+      "lane_count": 268,
       "junction_count": 74,
       "poi_count": 4
     },
@@ -690,7 +690,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 75,
-      "lane_count": 136,
+      "lane_count": 135,
       "junction_count": 43,
       "poi_count": 3
     },
@@ -866,7 +866,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 104,
-      "lane_count": 185,
+      "lane_count": 184,
       "junction_count": 55,
       "poi_count": 8
     },
@@ -1416,7 +1416,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 13,
-      "lane_count": 25,
+      "lane_count": 24,
       "junction_count": 2,
       "poi_count": 0
     },
@@ -1542,7 +1542,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": false,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 0,
@@ -1680,7 +1680,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 4,
-      "lane_count": 6,
+      "lane_count": 7,
       "junction_count": 0,
       "poi_count": 0
     },
@@ -1988,7 +1988,7 @@
       "building_count": 5,
       "part_count": 32,
       "road_edge_count": 15,
-      "lane_count": 28,
+      "lane_count": 27,
       "junction_count": 5,
       "poi_count": 1
     },
@@ -2098,7 +2098,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 55,
-      "lane_count": 74,
+      "lane_count": 72,
       "junction_count": 25,
       "poi_count": 12
     },
@@ -2120,7 +2120,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 31,
-      "lane_count": 58,
+      "lane_count": 57,
       "junction_count": 10,
       "poi_count": 2
     },
@@ -2136,7 +2136,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 8,
@@ -2158,7 +2158,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": false,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 0,
@@ -2230,7 +2230,7 @@
       "building_count": 6,
       "part_count": 129,
       "road_edge_count": 78,
-      "lane_count": 146,
+      "lane_count": 144,
       "junction_count": 24,
       "poi_count": 2
     },
@@ -2252,7 +2252,7 @@
       "building_count": 163,
       "part_count": 334,
       "road_edge_count": 85,
-      "lane_count": 145,
+      "lane_count": 143,
       "junction_count": 41,
       "poi_count": 2
     },
@@ -2318,7 +2318,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 145,
-      "lane_count": 189,
+      "lane_count": 188,
       "junction_count": 65,
       "poi_count": 0
     },
@@ -2356,7 +2356,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 1,
@@ -2796,7 +2796,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 12,
@@ -2824,7 +2824,7 @@
       "building_count": 43,
       "part_count": 666,
       "road_edge_count": 155,
-      "lane_count": 258,
+      "lane_count": 256,
       "junction_count": 73,
       "poi_count": 10
     },
@@ -3286,7 +3286,7 @@
       "building_count": 45,
       "part_count": 549,
       "road_edge_count": 88,
-      "lane_count": 146,
+      "lane_count": 145,
       "junction_count": 42,
       "poi_count": 4
     },
@@ -3390,7 +3390,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 116,
@@ -3478,7 +3478,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 84,
@@ -3506,7 +3506,7 @@
       "building_count": 102,
       "part_count": 441,
       "road_edge_count": 150,
-      "lane_count": 268,
+      "lane_count": 267,
       "junction_count": 67,
       "poi_count": 4
     },
@@ -3616,7 +3616,7 @@
       "building_count": 29,
       "part_count": 133,
       "road_edge_count": 68,
-      "lane_count": 120,
+      "lane_count": 119,
       "junction_count": 34,
       "poi_count": 10
     },
@@ -3676,7 +3676,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 1,
@@ -3764,7 +3764,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 32,
@@ -3902,7 +3902,7 @@
       "building_count": 0,
       "part_count": 0,
       "road_edge_count": 44,
-      "lane_count": 62,
+      "lane_count": 61,
       "junction_count": 27,
       "poi_count": 5
     },
@@ -4094,7 +4094,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 18,
@@ -4276,7 +4276,7 @@
       "building_count": 52,
       "part_count": 134,
       "road_edge_count": 54,
-      "lane_count": 100,
+      "lane_count": 98,
       "junction_count": 24,
       "poi_count": 4
     },
@@ -4364,7 +4364,7 @@
       "building_count": 62,
       "part_count": 138,
       "road_edge_count": 134,
-      "lane_count": 240,
+      "lane_count": 239,
       "junction_count": 49,
       "poi_count": 40
     },
@@ -4562,7 +4562,7 @@
       "building_count": 92,
       "part_count": 469,
       "road_edge_count": 73,
-      "lane_count": 122,
+      "lane_count": 121,
       "junction_count": 34,
       "poi_count": 3
     },
@@ -4820,7 +4820,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 41,
@@ -4892,7 +4892,7 @@
       "building_count": 29,
       "part_count": 173,
       "road_edge_count": 32,
-      "lane_count": 58,
+      "lane_count": 57,
       "junction_count": 17,
       "poi_count": 0
     },
@@ -5024,7 +5024,7 @@
       "building_count": 44,
       "part_count": 917,
       "road_edge_count": 177,
-      "lane_count": 323,
+      "lane_count": 322,
       "junction_count": 90,
       "poi_count": 19
     },
@@ -5068,7 +5068,7 @@
       "building_count": 109,
       "part_count": 558,
       "road_edge_count": 150,
-      "lane_count": 279,
+      "lane_count": 277,
       "junction_count": 62,
       "poi_count": 25
     },
@@ -5090,7 +5090,7 @@
       "building_count": 36,
       "part_count": 354,
       "road_edge_count": 141,
-      "lane_count": 277,
+      "lane_count": 276,
       "junction_count": 49,
       "poi_count": 13
     },
@@ -5134,7 +5134,7 @@
       "building_count": 177,
       "part_count": 752,
       "road_edge_count": 175,
-      "lane_count": 294,
+      "lane_count": 292,
       "junction_count": 72,
       "poi_count": 62
     },
@@ -5178,7 +5178,7 @@
       "building_count": 133,
       "part_count": 1761,
       "road_edge_count": 185,
-      "lane_count": 321,
+      "lane_count": 320,
       "junction_count": 82,
       "poi_count": 180
     },
@@ -5398,7 +5398,7 @@
       "building_count": 54,
       "part_count": 209,
       "road_edge_count": 19,
-      "lane_count": 33,
+      "lane_count": 32,
       "junction_count": 7,
       "poi_count": 1
     },
@@ -5618,7 +5618,7 @@
       "building_count": 12,
       "part_count": 40,
       "road_edge_count": 18,
-      "lane_count": 31,
+      "lane_count": 30,
       "junction_count": 8,
       "poi_count": 0
     },
@@ -5722,7 +5722,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 18,
@@ -5744,13 +5744,13 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 25,
       "part_count": 602,
       "road_edge_count": 75,
-      "lane_count": 139,
+      "lane_count": 138,
       "junction_count": 26,
       "poi_count": 0
     },
@@ -5816,7 +5816,7 @@
       "building_count": 37,
       "part_count": 632,
       "road_edge_count": 201,
-      "lane_count": 332,
+      "lane_count": 331,
       "junction_count": 101,
       "poi_count": 25
     },
@@ -5860,7 +5860,7 @@
       "building_count": 102,
       "part_count": 593,
       "road_edge_count": 157,
-      "lane_count": 271,
+      "lane_count": 270,
       "junction_count": 74,
       "poi_count": 24
     },
@@ -5882,7 +5882,7 @@
       "building_count": 89,
       "part_count": 404,
       "road_edge_count": 219,
-      "lane_count": 386,
+      "lane_count": 383,
       "junction_count": 106,
       "poi_count": 33
     },
@@ -5970,8 +5970,8 @@
       "building_count": 260,
       "part_count": 2301,
       "road_edge_count": 267,
-      "lane_count": 425,
-      "junction_count": 109,
+      "lane_count": 427,
+      "junction_count": 82,
       "poi_count": 264
     },
     {
@@ -5992,8 +5992,8 @@
       "building_count": 153,
       "part_count": 1845,
       "road_edge_count": 162,
-      "lane_count": 264,
-      "junction_count": 57,
+      "lane_count": 266,
+      "junction_count": 52,
       "poi_count": 343
     },
     {
@@ -6382,7 +6382,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 45,
@@ -6476,7 +6476,7 @@
       "building_count": 79,
       "part_count": 386,
       "road_edge_count": 72,
-      "lane_count": 130,
+      "lane_count": 129,
       "junction_count": 39,
       "poi_count": 4
     },
@@ -6492,7 +6492,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 26,
@@ -6520,7 +6520,7 @@
       "building_count": 40,
       "part_count": 526,
       "road_edge_count": 60,
-      "lane_count": 113,
+      "lane_count": 111,
       "junction_count": 26,
       "poi_count": 3
     },
@@ -6586,7 +6586,7 @@
       "building_count": 104,
       "part_count": 650,
       "road_edge_count": 91,
-      "lane_count": 174,
+      "lane_count": 173,
       "junction_count": 42,
       "poi_count": 3
     },
@@ -6696,7 +6696,7 @@
       "building_count": 110,
       "part_count": 395,
       "road_edge_count": 184,
-      "lane_count": 320,
+      "lane_count": 317,
       "junction_count": 84,
       "poi_count": 18
     },
@@ -6718,7 +6718,7 @@
       "building_count": 154,
       "part_count": 867,
       "road_edge_count": 224,
-      "lane_count": 400,
+      "lane_count": 399,
       "junction_count": 103,
       "poi_count": 41
     },
@@ -6740,7 +6740,7 @@
       "building_count": 188,
       "part_count": 1301,
       "road_edge_count": 315,
-      "lane_count": 594,
+      "lane_count": 592,
       "junction_count": 134,
       "poi_count": 89
     },
@@ -6762,7 +6762,7 @@
       "building_count": 296,
       "part_count": 1752,
       "road_edge_count": 188,
-      "lane_count": 276,
+      "lane_count": 274,
       "junction_count": 74,
       "poi_count": 183
     },
@@ -7048,7 +7048,7 @@
       "building_count": 30,
       "part_count": 477,
       "road_edge_count": 41,
-      "lane_count": 82,
+      "lane_count": 83,
       "junction_count": 18,
       "poi_count": 0
     },
@@ -7158,7 +7158,7 @@
       "building_count": 39,
       "part_count": 382,
       "road_edge_count": 67,
-      "lane_count": 110,
+      "lane_count": 109,
       "junction_count": 38,
       "poi_count": 3
     },
@@ -7378,7 +7378,7 @@
       "building_count": 74,
       "part_count": 253,
       "road_edge_count": 84,
-      "lane_count": 160,
+      "lane_count": 158,
       "junction_count": 36,
       "poi_count": 2
     },
@@ -7466,7 +7466,7 @@
       "building_count": 48,
       "part_count": 515,
       "road_edge_count": 124,
-      "lane_count": 244,
+      "lane_count": 243,
       "junction_count": 53,
       "poi_count": 26
     },
@@ -7554,7 +7554,7 @@
       "building_count": 120,
       "part_count": 1171,
       "road_edge_count": 212,
-      "lane_count": 381,
+      "lane_count": 380,
       "junction_count": 95,
       "poi_count": 25
     },
@@ -7576,7 +7576,7 @@
       "building_count": 150,
       "part_count": 1267,
       "road_edge_count": 144,
-      "lane_count": 215,
+      "lane_count": 214,
       "junction_count": 67,
       "poi_count": 35
     },
@@ -8016,7 +8016,7 @@
       "building_count": 27,
       "part_count": 120,
       "road_edge_count": 39,
-      "lane_count": 71,
+      "lane_count": 70,
       "junction_count": 14,
       "poi_count": 1
     },
@@ -8126,7 +8126,7 @@
       "building_count": 86,
       "part_count": 568,
       "road_edge_count": 187,
-      "lane_count": 346,
+      "lane_count": 343,
       "junction_count": 77,
       "poi_count": 6
     },
@@ -8148,7 +8148,7 @@
       "building_count": 44,
       "part_count": 451,
       "road_edge_count": 216,
-      "lane_count": 400,
+      "lane_count": 398,
       "junction_count": 88,
       "poi_count": 5
     },
@@ -8170,7 +8170,7 @@
       "building_count": 38,
       "part_count": 497,
       "road_edge_count": 176,
-      "lane_count": 356,
+      "lane_count": 355,
       "junction_count": 64,
       "poi_count": 9
     },
@@ -8214,7 +8214,7 @@
       "building_count": 13,
       "part_count": 238,
       "road_edge_count": 162,
-      "lane_count": 296,
+      "lane_count": 293,
       "junction_count": 82,
       "poi_count": 16
     },
@@ -8236,7 +8236,7 @@
       "building_count": 131,
       "part_count": 1090,
       "road_edge_count": 187,
-      "lane_count": 334,
+      "lane_count": 333,
       "junction_count": 85,
       "poi_count": 35
     },
@@ -8692,7 +8692,7 @@
       "has_terrain_mesh": true,
       "has_buildings_mesh": true,
       "has_roads_mesh": true,
-      "has_pedestrian_mesh": true,
+      "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
       "building_count": 30,
@@ -8764,7 +8764,7 @@
       "building_count": 46,
       "part_count": 1261,
       "road_edge_count": 287,
-      "lane_count": 524,
+      "lane_count": 523,
       "junction_count": 106,
       "poi_count": 6
     },
@@ -8786,7 +8786,7 @@
       "building_count": 48,
       "part_count": 1646,
       "road_edge_count": 256,
-      "lane_count": 433,
+      "lane_count": 434,
       "junction_count": 112,
       "poi_count": 29
     },
@@ -9028,7 +9028,7 @@
       "building_count": 236,
       "part_count": 899,
       "road_edge_count": 289,
-      "lane_count": 537,
+      "lane_count": 535,
       "junction_count": 114,
       "poi_count": 27
     },
@@ -9490,7 +9490,7 @@
       "building_count": 5,
       "part_count": 16,
       "road_edge_count": 33,
-      "lane_count": 54,
+      "lane_count": 52,
       "junction_count": 15,
       "poi_count": 1
     },

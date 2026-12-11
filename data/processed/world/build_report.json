@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at_utc": "2026-12-10T21:08:11.985757+00:00",
+  "generated_at_utc": "2026-12-11T17:13:14.067199+00:00",
   "origin_e_n_m": [
     435192.0,
     4812440.0
@@ -36,56 +36,71 @@
       -6.0
     ],
     "far_outside_max_z_m": -6.0,
-    "plazas_carved": 1170,
+    "plazas_carved": 453,
+    "parkings_carved": 289,
     "road_carve": {
-      "lines_carved": 13591,
-      "cells_carved": 1031504
+      "lines_carved": 13524,
+      "cells_carved": 1056389
+    },
+    "coastal_mask": {
+      "beaches_count": 18,
+      "piers_count": 2
     }
   },
   "roads": {
     "source_features": 30982,
     "aeroway_separated": 2,
-    "excluded_non_vehicular": 11561,
+    "excluded_non_vehicular": 11560,
     "dropped_outside_islands": 5515,
     "retained_clipped_runs": 13951,
     "major_runs": 2484,
     "minor_runs": 11467,
+    "explicit_parking_polys": 1,
     "global_nodes": 18251,
     "global_edges": 21623,
+    "parking_edges_count": 2324,
+    "parking_aprons_count": 289,
+    "parking_carve_count": 289,
+    "parking_aprons_area_m2": 946387.5,
+    "median_fills_count": 776,
+    "median_fills_area_m2": 282100.9,
     "total_chunk_clipped_edges": 24515,
     "chunks_with_roads": 354,
-    "junction_hubs_total": 10642,
-    "chunk_lanes_total": 42524,
-    "junction_connectors_total": 64842,
-    "sidewalk_segments_world_count": 22955
+    "junction_hubs_total": 10610,
+    "chunk_lanes_total": 42454,
+    "junction_connectors_total": 64834,
+    "sidewalk_segments_world_count": 22949
   },
   "pedestrian": {
     "source_features": 19095,
     "dedup_road_overlaps": 1217,
-    "dropped_vehicular_leaks": 64,
-    "dropped_duplicate_sidewalks": 653,
+    "dropped_vehicular_leaks": 65,
+    "dropped_duplicate_sidewalks": 793,
     "dropped_outside_islands": 2586,
-    "walkways_clipped_runs": 9472,
-    "areas_retained": 1300,
-    "plazas_flat_with_skirt": 1170,
-    "crossings_deduplicated": 4342,
+    "walkways_clipped_runs": 9250,
+    "areas_retained": 1297,
+    "plazas_flat_with_skirt": 453,
+    "crossings_deduplicated": 4350,
     "elevators_retained": 0,
-    "nav_graph_nodes_total": 71148,
-    "nav_graph_edges_total": 45059
+    "nav_graph_nodes_total": 71702,
+    "nav_graph_edges_total": 45281
   },
   "urban_boolean": {
     "chunks_with_roads_mesh": 355,
-    "chunks_with_pedestrian_mesh": 320,
-    "total_road_verts": 3143856,
-    "total_road_tris": 3007571,
-    "total_ped_verts": 773617,
-    "total_ped_tris": 661287,
-    "markings_clipped_runs": 8267,
-    "zebra_bars_emitted": 20829,
-    "max_ped_asphalt_overlap_m2": 0.0,
+    "chunks_with_pedestrian_mesh": 304,
+    "total_road_verts": 4067533,
+    "total_road_tris": 3839095,
+    "total_ped_verts": 653191,
+    "total_ped_tris": 603394,
+    "markings_clipped_runs": 7974,
+    "zebra_bars_emitted": 24443,
+    "sidewalk_bridges_chunks": 129,
+    "sidewalk_bldg_bridge_chunks": 234,
+    "plazas_planar_rendered": 515,
+    "max_ped_asphalt_overlap_m2": 1.660352,
     "max_major_minor_overlap_m2": 0.0,
     "auto_sidewalk_edges_by_hw": {
-      "residential": 8315,
+      "residential": 8312,
       "primary": 825,
       "living_street": 736,
       "tertiary": 578,
@@ -119,22 +134,23 @@
     "pois_assigned_to_buildings": 4181,
     "pois_standalone": 847,
     "buildings_commercial_total": 2437,
+    "buildings_industrial_total": 893,
     "shop_access_computed": 2281,
     "chunks_with_buildings": 276,
     "total_mesh_vertices": 7043109
   },
   "debug_logic": {
     "chunks_with_debug_logic": 355,
-    "total_debug_verts": 1186995
+    "total_debug_verts": 1186475
   },
   "timings_seconds": {
-    "dem_and_mask": 10.71,
-    "pre_layers": 48.11,
-    "terrain_and_chunks": 21.24,
-    "roads_and_lanes": 55.89,
-    "pedestrian": 31.07,
-    "urban_boolean": 120.25,
-    "buildings_and_debug": 112.87,
-    "total": 402.94
+    "dem_and_mask": 12.26,
+    "pre_layers": 87.05,
+    "terrain_and_chunks": 37.89,
+    "roads_and_lanes": 82.54,
+    "pedestrian": 47.91,
+    "urban_boolean": 365.97,
+    "buildings_and_debug": 244.52,
+    "total": 883.5
   }
 }

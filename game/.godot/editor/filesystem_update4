@@ -7,3 +7,12 @@ res://scripts/loaders/WorldDataLoader.gd
 res://scripts/world/WorldChunk.gd
 res://scripts/world/WorldManager.gd
 res://scripts/world/AirportGen.gd
+res://scripts/world/OverviewTerrain.gd
+res://scripts/assets/AssetCatalog.gd
+res://scripts/assets/FacadeBuilder.gd
+res://scripts/assets/ZoneMapInterpreter.gd
+res://scripts/assets/ZoneOverlayRenderer.gd
+res://scripts/ui/AssetInspector.gd
+res://scripts/player/CarController.gd
+res://scripts/player/ChaseCamera.gd
+res://scripts/player/PedestrianController.gd

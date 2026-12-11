@@ -22,6 +22,7 @@ var _pivot_pos: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	near = 0.25
 	far = 18000.0
 	fov = base_fov
@@ -39,7 +40,8 @@ func snap_behind_target() -> void:
 	_time_since_mouse = 5.0
 	_smoothed_dist = follow_distance_m
 	_pivot_pos = target.global_position + Vector3(0.0, follow_height_m, 0.0)
-	_apply_transform(1.0)
+	_apply_transform(1.0, true)
+	reset_physics_interpolation()
 
 
 func set_camera_active(active: bool) -> void:
@@ -74,7 +76,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_time_since_mouse = 0.0
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not current or target == null:
 		return
 
@@ -94,27 +96,27 @@ func _process(delta: float) -> void:
 		var v_flat := Vector2(vel.x, vel.z)
 		if v_flat.length_squared() > 0.25:
 			var vel_yaw := atan2(-v_flat.x, -v_flat.y)
-			desired_yaw = lerp_angle(car_yaw, vel_yaw, 0.42)
+			desired_yaw = lerp_angle(car_yaw, vel_yaw, 0.35)
 
-	var lag_rate := lerpf(3.8, 6.2, clampf(speed / 40.0, 0.0, 1.0))
-	_follow_yaw = lerp_angle(_follow_yaw, desired_yaw, clampf(lag_rate * delta, 0.0, 1.0))
+	var lag_rate := lerpf(4.5, 7.2, clampf(speed / 40.0, 0.0, 1.0))
+	_follow_yaw = lerp_angle(_follow_yaw, desired_yaw, 1.0 - exp(-lag_rate * delta))
 
 	# Auto-recenter mouse orbit after 1.6s idle while driving
 	if _time_since_mouse > 1.6 and speed > 2.5 and not _rmb_dragging:
-		_orbit_yaw_offset = lerp_angle(_orbit_yaw_offset, 0.0, clampf(3.0 * delta, 0.0, 1.0))
-		_orbit_pitch = lerpf(_orbit_pitch, -0.20, clampf(2.4 * delta, 0.0, 1.0))
+		_orbit_yaw_offset = lerp_angle(_orbit_yaw_offset, 0.0, 1.0 - exp(-3.2 * delta))
+		_orbit_pitch = lerpf(_orbit_pitch, -0.20, 1.0 - exp(-2.6 * delta))
 
 	# Speed-based FOV boost + subtle speed pullout
 	var spd_t := clampf((speed - 4.0) / 50.0, 0.0, 1.0)
 	var target_fov := lerpf(base_fov, max_speed_fov, pow(spd_t, 0.90))
-	fov = lerpf(fov, target_fov, clampf(4.5 * delta, 0.0, 1.0))
+	fov = lerpf(fov, target_fov, 1.0 - exp(-5.0 * delta))
 
 	var target_pivot := target.global_position + Vector3(0.0, follow_height_m, 0.0)
-	_pivot_pos = _pivot_pos.lerp(target_pivot, clampf(18.0 * delta, 0.0, 1.0))
-	_apply_transform(delta)
+	_pivot_pos = _pivot_pos.lerp(target_pivot, 1.0 - exp(-22.0 * delta))
+	_apply_transform(delta, false)
 
 
-func _apply_transform(delta: float) -> void:
+func _apply_transform(delta: float, snap_immediate: bool = false) -> void:
 	if target == null:
 		return
 	var speed := target.linear_velocity.length()
@@ -126,7 +128,7 @@ func _apply_transform(delta: float) -> void:
 	var offset_vec := rot_basis * Vector3(0.0, 0.0, wanted_dist)
 	var ideal_pos := _pivot_pos + offset_vec
 
-	# Pull camera forward if obstructed by terrain or buildings
+	# Pull camera forward if obstructed by terrain or buildings (physics tick safe!)
 	var space := get_world_3d().direct_space_state
 	var q := PhysicsRayQueryParameters3D.create(_pivot_pos, ideal_pos, 1 | 2 | 4, [target.get_rid()])
 	var hit := space.intersect_ray(q)
@@ -134,7 +136,10 @@ func _apply_transform(delta: float) -> void:
 	if not hit.is_empty():
 		clipped_dist = clampf(_pivot_pos.distance_to(hit["position"] as Vector3) - 0.35, 1.5, wanted_dist)
 
-	_smoothed_dist = lerpf(_smoothed_dist, clipped_dist, clampf(16.0 * delta, 0.0, 1.0))
+	if snap_immediate:
+		_smoothed_dist = clipped_dist
+	else:
+		_smoothed_dist = lerpf(_smoothed_dist, clipped_dist, 1.0 - exp(-18.0 * delta))
 	var final_pos := _pivot_pos + rot_basis * Vector3(0.0, 0.0, _smoothed_dist)
 	global_position = final_pos
 	look_at(_pivot_pos + Vector3(0.0, 0.15, 0.0), Vector3.UP)

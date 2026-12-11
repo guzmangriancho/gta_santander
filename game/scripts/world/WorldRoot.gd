@@ -37,6 +37,8 @@ var _cached_street: String = "Paseo de Pereda"
 var _cached_poi: Dictionary = {}
 var _notice_text: String = ""
 var _notice_timer: float = 0.0
+var _inspector_active: bool = false
+var _inspected_data: Dictionary = {}
 
 
 func _ready() -> void:
@@ -90,6 +92,10 @@ func _process(delta: float) -> void:
 		_world_mgr.update_proximity_poi_labels(focus_pos)
 		_cached_street = _world_mgr.find_current_street(focus_pos)
 		_cached_poi = _world_mgr.find_nearest_poi(focus_pos, 20.0)
+		if _inspector_active:
+			_inspected_data = AssetInspector.inspect_from_camera(_get_active_camera(), _world_mgr)
+		else:
+			_inspected_data = {}
 		_refresh_hud()
 
 
@@ -129,6 +135,23 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_F4:
 				_world_mgr.toggle_layer("pois")
 				_refresh_hud()
+			KEY_F5:
+				_handle_hot_reload()
+			KEY_F6:
+				_inspector_active = not _inspector_active
+				if not _inspector_active:
+					_inspected_data = {}
+					_set_notice("Inspector [F6] desactivado", 1.5)
+				else:
+					_inspected_data = AssetInspector.inspect_from_camera(_get_active_camera(), _world_mgr)
+					_set_notice("Inspector [F6] activado · apunta y pulsa [K] para copiar JSON", 2.5)
+				_refresh_hud()
+			KEY_K:
+				if _inspector_active and not _inspected_data.is_empty():
+					var snippet := AssetInspector.build_clipboard_snippet(_inspected_data)
+					DisplayServer.clipboard_set(snippet)
+					_set_notice("Snippet JSON copiado al portapapeles (%s)" % str(_inspected_data.get("kind", "")), 2.5)
+					_refresh_hud()
 			KEY_O:
 				_world_mgr.toggle_layer("overview")
 				_refresh_hud()
@@ -343,5 +366,33 @@ func _refresh_hud() -> void:
 		"handbrake": _car.is_handbrake() if _mode == ControlMode.MODE_CAR else false,
 		"in_water": _car.is_in_water() if _mode == ControlMode.MODE_CAR else false,
 		"notice": _notice_text,
+		"inspector_active": _inspector_active,
+		"inspector_data": _inspected_data,
 	}
 	hud.update_hud(_world_mgr.get_stats(), _world_mgr.get_layer_flags(), tele, _last_preset)
+
+
+func _handle_hot_reload() -> void:
+	if _world_mgr == null:
+		return
+	var stats := _world_mgr.reload_asset_zones()
+	_set_notice(
+		"Hot-Reload [F5]: %d zonas, %d reglas (%d chunks en %.1f ms)" % [
+			int(stats.get("zones", 0)),
+			int(stats.get("rules", 0)),
+			int(stats.get("chunks_rebuilt", 0)),
+			float(stats.get("reload_ms", 0.0)),
+		],
+		3.2
+	)
+	_refresh_hud()
+
+
+func _get_active_camera() -> Camera3D:
+	match _mode:
+		ControlMode.MODE_CAR:
+			return _chase_camera
+		ControlMode.MODE_PEDESTRIAN:
+			return _pedestrian.get_camera()
+		_:
+			return camera

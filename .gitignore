@@ -1,0 +1,7 @@
+# Runtime staged assets synced from ../assets/ (do not edit here)
+game/assets_runtime/
+game/.godot/
+
+# Python caches
+__pycache__/
+*.py[cod]

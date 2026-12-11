@@ -11,9 +11,19 @@ from pathlib import Path
 from typing import Any, Sequence
 
 import numpy as np
+import shapely
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
+from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Point, Polygon
+from shapely.geometry.base import BaseGeometry
+from shapely.strtree import STRtree
 
-from .coords import Point2D, WorldProjection, clip_polyline3d_to_rect_xz
+from .coords import (
+    Point2D,
+    WorldProjection,
+    clip_polyline3d_to_rect_xz,
+    normalize_ring_winding,
+    ring_signed_area_xz,
+)
 from .island_mask import IslandMask
 from .terrain import TerrainData
 
@@ -189,6 +199,314 @@ class GlobalRoadNetwork:
     included_osm_ids: set[str]
     pre_stats: dict[str, Any]
     carve_corridors: list[dict[str, Any]]
+    parking_apron_polys: list[Polygon]
+    median_fill_polys: list[Polygon]
+    median_fill_is_major: list[bool]
+
+
+def _extract_polygons_simple(geom: BaseGeometry | None, min_area: float = 1.0) -> list[Polygon]:
+    if geom is None or geom.is_empty:
+        return []
+    out: list[Polygon] = []
+    stack: list[BaseGeometry] = [geom]
+    while stack:
+        g = stack.pop()
+        if g.is_empty:
+            continue
+        if isinstance(g, Polygon):
+            if g.area >= min_area:
+                out.append(g)
+        elif isinstance(g, (MultiPolygon, GeometryCollection)):
+            stack.extend(g.geoms)
+    return out
+
+
+def _fill_small_holes(poly: Polygon, max_hole_area: float) -> BaseGeometry:
+    if not poly.interiors or max_hole_area <= 0.0:
+        return poly
+    kept_holes = [h for h in poly.interiors if Polygon(h).area > max_hole_area]
+    if len(kept_holes) == len(poly.interiors):
+        return poly
+    out = Polygon(poly.exterior, kept_holes)
+    return out if out.is_valid else shapely.make_valid(out)
+
+
+def _subtract_polys_with_tree(
+    polys: Sequence[Polygon],
+    sub_tree: STRtree | None,
+    sub_geoms: Sequence[Polygon],
+    min_area: float = 4.0,
+) -> list[Polygon]:
+    if not polys:
+        return []
+    if sub_tree is None or not sub_geoms:
+        return [p for p in polys if p.area >= min_area]
+    out: list[Polygon] = []
+    for p in polys:
+        idxs = sub_tree.query(p, predicate="intersects")
+        cur: BaseGeometry = p
+        if len(idxs) > 0:
+            cands = [sub_geoms[int(i)] for i in idxs]
+            diff_u = shapely.unary_union(cands) if len(cands) > 1 else cands[0]
+            try:
+                cur = cur.difference(diff_u)
+            except Exception:
+                cur = shapely.make_valid(cur).difference(shapely.make_valid(diff_u))
+        out.extend(_extract_polygons_simple(cur, min_area=min_area))
+    return out
+
+
+def _load_surface_parking_pois_xz(
+    repo_root: Path,
+    params: dict[str, Any],
+    proj: WorldProjection,
+    island_mask: IslandMask,
+) -> list[Point]:
+    poi_path = repo_root / params["world"]["vector_dir"] / "pois_comercios_osm.geojson"
+    if not poi_path.exists():
+        return []
+    feats = json.loads(poi_path.read_text(encoding="utf-8"))["features"]
+    excl_types = {"underground", "multi-storey", "street_side", "lane", "rooftop"}
+    pts: list[Point] = []
+    for feat in feats:
+        props = feat.get("properties") or {}
+        if props.get("amenity") != "parking":
+            continue
+        if props.get("parking") in excl_types:
+            continue
+        geom = feat.get("geometry") or {}
+        if geom.get("type") == "Point":
+            ux, uy = float(geom["coordinates"][0]), float(geom["coordinates"][1])
+            if island_mask.point_island_id_exact(ux, uy) > 0:
+                wx, wz = proj.utm_to_xz(ux, uy)
+                pts.append(Point(wx, wz))
+    return pts
+
+
+def _build_island_land_eroded_xz(island_mask: IslandMask, proj: WorldProjection, erode_m: float = 1.5) -> BaseGeometry:
+    polys: list[Polygon] = []
+    for ring_utm in (island_mask.main_ring_utm, island_mask.somo_ring_utm):
+        xz = normalize_ring_winding(proj.utm_ring_to_xz(ring_utm.tolist()), clockwise=True)
+        if len(xz) >= 3:
+            p = Polygon(xz)
+            if not p.is_valid:
+                p = shapely.make_valid(p)
+            for sp in _extract_polygons_simple(p, min_area=100.0):
+                er = sp.buffer(-erode_m, quad_segs=2) if erode_m > 0.0 else sp
+                polys.extend(_extract_polygons_simple(er, min_area=100.0))
+    if not polys:
+        return GeometryCollection()
+    return polys[0] if len(polys) == 1 else shapely.unary_union(polys)
+
+
+def _identify_parking_and_build_aprons(
+    global_edges: list[dict[str, Any]],
+    explicit_parking_polys: list[Polygon],
+    surface_poi_pts: list[Point],
+    land_eroded_xz: BaseGeometry,
+    sub_tree: STRtree | None,
+    sub_geoms: list[Polygon],
+    r_cfg: dict[str, Any],
+) -> tuple[set[int], list[Polygon]]:
+    """
+    Detect parking-lot service edges (explicit `parking_aisle` or non-driveway service loops near
+    surface parking POIs), fuse parallel aisles via morphological closing, fill internal grass islands,
+    and clip cleanly to landmass / buildings / parks.
+    """
+    close_buf = float(r_cfg.get("parking_close_buffer_m", 11.0))
+    erode_buf = float(r_cfg.get("parking_erode_buffer_m", 7.0))
+    hole_max_a = float(r_cfg.get("parking_fill_hole_max_area_m2", 2500.0))
+    poi_rad = float(r_cfg.get("parking_poi_match_radius_m", 22.0))
+    non_parking_srv = {"driveway", "alley", "emergency_access", "slipway", "drive-through"}
+
+    poi_tree = STRtree(surface_poi_pts) if surface_poi_pts else None
+    adj_service: dict[int, list[int]] = defaultdict(list)
+    seed_ids: set[int] = set()
+    edge_ls: dict[int, LineString] = {}
+
+    for e in global_edges:
+        if e["structure"] != "ground" or e["highway"] != "service":
+            continue
+        srv = e.get("service_type")
+        if srv in non_parking_srv:
+            continue
+        eid = e["id"]
+        ls = LineString(e["pts_w2d"])
+        edge_ls[eid] = ls
+        adj_service[e["from_node"]].append(eid)
+        adj_service[e["to_node"]].append(eid)
+
+        if srv == "parking_aisle":
+            seed_ids.add(eid)
+        elif poi_tree is not None and len(poi_tree.query(ls, predicate="dwithin", distance=poi_rad)) > 0:
+            seed_ids.add(eid)
+
+    # Propagate up to 2 topological hops along untagged `service` connectors within local cluster bounds
+    parking_ids = set(seed_ids)
+    seed_centroids = [edge_ls[eid].centroid for eid in seed_ids]
+    seed_tree = STRtree(seed_centroids) if seed_centroids else None
+    frontier = set(seed_ids)
+    for _ in range(2):
+        nxt: set[int] = set()
+        for eid in frontier:
+            ed = global_edges[eid]
+            for nid in (ed["from_node"], ed["to_node"]):
+                for nb_eid in adj_service.get(nid, ()):
+                    if nb_eid in parking_ids:
+                        continue
+                    nb_ls = edge_ls[nb_eid]
+                    if seed_tree is not None and len(seed_tree.query(nb_ls.centroid, predicate="dwithin", distance=110.0)) > 0:
+                        nxt.add(nb_eid)
+        parking_ids.update(nxt)
+        frontier = nxt
+        if not frontier:
+            break
+
+    apron_candidates: list[Polygon] = []
+    if parking_ids:
+        bufs = [
+            edge_ls[eid].buffer(close_buf, quad_segs=3, cap_style="round", join_style="mitre", mitre_limit=2.0)
+            for eid in parking_ids
+        ]
+        closed = shapely.unary_union(bufs).buffer(-erode_buf, quad_segs=3, join_style="round")
+        if not closed.is_valid:
+            closed = shapely.make_valid(closed)
+        apron_candidates.extend(_extract_polygons_simple(closed, min_area=12.0))
+
+    for ep in explicit_parking_polys:
+        ep_v = ep if ep.is_valid else shapely.make_valid(ep)
+        apron_candidates.extend(_extract_polygons_simple(ep_v, min_area=12.0))
+
+    if not apron_candidates:
+        return parking_ids, []
+
+    merged = shapely.unary_union(apron_candidates)
+    if not merged.is_valid:
+        merged = shapely.make_valid(merged)
+    if not land_eroded_xz.is_empty:
+        merged = merged.intersection(land_eroded_xz)
+
+    filled_polys: list[Polygon] = []
+    for p in _extract_polygons_simple(merged, min_area=16.0):
+        filled_polys.extend(_extract_polygons_simple(_fill_small_holes(p, hole_max_a), min_area=16.0))
+    clean_polys = _subtract_polys_with_tree(filled_polys, sub_tree, sub_geoms, min_area=16.0)
+    return parking_ids, clean_polys
+
+
+def _build_parallel_median_fills(
+    global_edges: list[dict[str, Any]],
+    sub_tree: STRtree | None,
+    sub_geoms: list[Polygon],
+    r_cfg: dict[str, Any],
+) -> tuple[set[int], list[Polygon], list[Polygon]]:
+    """
+    Bridge narrow (< dual_carriageway_max_sep_m) untagged medians between parallel same-name oneway
+    carriageways, preserving any explicit parks/gardens/buildings between them.
+    Returns (dual_edge_ids, major_median_polys, minor_median_polys).
+    """
+    max_sep = float(r_cfg.get("dual_carriageway_max_sep_m", 14.0))
+    dual_hw = {"primary", "secondary", "tertiary", "residential", "trunk"}
+
+    by_name: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for e in global_edges:
+        if e["structure"] != "ground" or e["is_roundabout"] or e["oneway"] == "bidirectional":
+            continue
+        if e["highway"] not in dual_hw:
+            continue
+        nm = (e.get("name") or "").strip().lower()
+        if not nm:
+            continue
+        by_name[nm].append(e)
+
+    dual_edge_ids: set[int] = set()
+    maj_quads: list[Polygon] = []
+    min_quads: list[Polygon] = []
+
+    for edges_nm in by_name.values():
+        if len(edges_nm) < 2:
+            continue
+        lss = [LineString(e["pts_w2d"]) for e in edges_nm]
+        tree = STRtree(lss)
+        n_grp = len(edges_nm)
+        for i in range(n_grp):
+            ei = edges_nm[i]
+            lsi = lss[i]
+            pts_i = ei["pts_w2d"]
+            cand_idxs = tree.query(lsi, predicate="dwithin", distance=max_sep)
+            for j_raw in cand_idxs:
+                j = int(j_raw)
+                if j <= i:
+                    continue
+                ej = edges_nm[j]
+                lsj = lss[j]
+                if lsi.length < 2.0 or lsj.length < 2.0:
+                    continue
+
+                is_maj = ei["tier"] == "major" or ej["tier"] == "major"
+                dst_buf = maj_quads if is_maj else min_quads
+                matched_pair = False
+
+                for k in range(len(pts_i) - 1):
+                    a0 = pts_i[k]
+                    a1 = pts_i[k + 1]
+                    dx_a = a1[0] - a0[0]
+                    dz_a = a1[1] - a0[1]
+                    seg_len = math.hypot(dx_a, dz_a)
+                    if seg_len < 0.8:
+                        continue
+                    tax, taz = dx_a / seg_len, dz_a / seg_len
+
+                    s0 = lsj.project(Point(a0))
+                    s1 = lsj.project(Point(a1))
+                    if abs(s1 - s0) < 0.40 * seg_len:
+                        continue
+
+                    pb0 = lsj.interpolate(s0)
+                    pb1 = lsj.interpolate(s1)
+                    b0 = (float(pb0.x), float(pb0.y))
+                    b1 = (float(pb1.x), float(pb1.y))
+
+                    d0 = math.hypot(b0[0] - a0[0], b0[1] - a0[1])
+                    d1 = math.hypot(b1[0] - a1[0], b1[1] - a1[1])
+                    if not (1.5 <= d0 <= max_sep and 1.5 <= d1 <= max_sep):
+                        continue
+
+                    bdx, bdz = b1[0] - b0[0], b1[1] - b0[1]
+                    blen = math.hypot(bdx, bdz)
+                    if blen < 0.5 or blen > max(2.2 * seg_len, seg_len + 8.0):
+                        continue
+                    dot_t = abs(tax * (bdx / blen) + taz * (bdz / blen))
+                    if dot_t < 0.72:
+                        continue
+
+                    lat_cross = abs(tax * ((b0[1] - a0[1]) / d0) - taz * ((b0[0] - a0[0]) / d0))
+                    if lat_cross < 0.55:
+                        continue
+
+                    quad = Polygon([a0, a1, b1, b0])
+                    if not quad.is_valid:
+                        quad = shapely.make_valid(quad)
+                    for qpoly in _extract_polygons_simple(quad, min_area=1.0):
+                        if qpoly.area <= (max_sep + 2.0) * seg_len * 1.35:
+                            dst_buf.append(qpoly)
+                            matched_pair = True
+
+                if matched_pair:
+                    dual_edge_ids.add(ei["id"])
+                    dual_edge_ids.add(ej["id"])
+
+    def _clean_medians(raw_list: list[Polygon]) -> list[Polygon]:
+        if not raw_list:
+            return []
+        u = shapely.unary_union(raw_list)
+        if not u.is_valid:
+            u = shapely.make_valid(u)
+        polys = _extract_polygons_simple(u, min_area=1.0)
+        return _subtract_polys_with_tree(polys, sub_tree, sub_geoms, min_area=1.0)
+
+    maj_clean = _clean_medians(maj_quads)
+    min_clean = _clean_medians(min_quads)
+    return dual_edge_ids, maj_clean, min_clean
 
 
 def prepare_global_road_network(
@@ -197,6 +515,8 @@ def prepare_global_road_network(
     proj: WorldProjection,
     island_mask: IslandMask,
     init_terrain: TerrainData,
+    building_footprints_xz: Sequence[Polygon] = (),
+    green_area_polys_xz: Sequence[Polygon] = (),
 ) -> GlobalRoadNetwork:
     """
     Phase 1 (pre-terrain): Filter calles_osm.geojson, build global topological nodes & subdivided edges,
@@ -216,9 +536,12 @@ def prepare_global_road_network(
     default_speeds = r_cfg["default_maxspeed_by_highway"]
 
     lane_width_m = float(r_cfg["lane_width_m"])
+    shoulder_total_m = float(r_cfg.get("road_shoulder_total_m", 0.6))
+    min_road_w = float(r_cfg.get("min_road_width_m", 3.8))
     service_width_m = float(r_cfg["service_width_m"])
     living_width_m = float(r_cfg["living_street_width_m"])
     track_width_m = float(r_cfg.get("track_width_m", 3.5))
+    close_buf = float(r_cfg.get("parking_close_buffer_m", 11.0))
     sub_step = float(r_cfg.get("subdivide_step_m", 6.0))
     sw_maj_w = float(r_cfg.get("sidewalk_major_width_m", 2.0))
     sw_min_w = float(r_cfg.get("sidewalk_minor_width_m", 1.6))
@@ -231,6 +554,7 @@ def prepare_global_road_network(
 
     raw_ways: list[dict[str, Any]] = []
     aeroway_features: list[dict[str, Any]] = []
+    explicit_parking_polys: list[Polygon] = []
     included_osm_ids: set[str] = set()
 
     stats = {
@@ -241,7 +565,10 @@ def prepare_global_road_network(
         "retained_clipped_runs": 0,
         "major_runs": 0,
         "minor_runs": 0,
+        "explicit_parking_polys": 0,
     }
+
+    excl_parking_types = {"underground", "multi-storey", "street_side", "lane", "rooftop"}
 
     for feat in features:
         props = feat["properties"]
@@ -254,6 +581,36 @@ def prepare_global_road_network(
         hw = props.get("highway")
         geom = feat["geometry"]
         gtype = geom["type"]
+
+        if (
+            props.get("amenity") == "parking"
+            and props.get("parking") not in excl_parking_types
+            and gtype in ("Polygon", "MultiPolygon")
+        ):
+            raw_ps = [geom["coordinates"]] if gtype == "Polygon" else geom["coordinates"]
+            for poly_coords in raw_ps:
+                if not poly_coords or len(poly_coords[0]) < 3:
+                    continue
+                ou_arr = np.asarray(poly_coords[0], dtype=np.float64)[:, :2]
+                cu_e, cu_n = float(ou_arr[:, 0].mean()), float(ou_arr[:, 1].mean())
+                if island_mask.point_island_id_exact(cu_e, cu_n) == 0:
+                    continue
+                outer_cw = normalize_ring_winding(proj.utm_ring_to_xz(poly_coords[0]), clockwise=True)
+                holes_ccw = [
+                    normalize_ring_winding(proj.utm_ring_to_xz(h), clockwise=False)
+                    for h in poly_coords[1:]
+                    if len(h) >= 3
+                ]
+                holes_ccw = [h for h in holes_ccw if len(h) >= 3 and abs(ring_signed_area_xz(h)) > 1.0]
+                if len(outer_cw) >= 3 and ring_signed_area_xz(outer_cw) > 1.0:
+                    sp = Polygon(outer_cw, holes_ccw)
+                    if not sp.is_valid:
+                        sp = shapely.make_valid(sp)
+                    for valid_p in _extract_polygons_simple(sp, min_area=12.0):
+                        explicit_parking_polys.append(valid_p)
+                        stats["explicit_parking_polys"] += 1
+            continue
+
         if (
             hw is None
             or hw in excluded_hw
@@ -308,16 +665,18 @@ def prepare_global_road_network(
             lanes_bwd = max(1, lanes - lanes_fwd)
 
         width_parsed = _parse_float(props.get("width"))
-        if width_parsed is not None and width_parsed > 0.5:
-            width_m = round(width_parsed, 2)
-        elif hw == "service":
-            width_m = service_width_m
+        if hw == "service":
+            calc_w = service_width_m
         elif hw == "living_street":
-            width_m = living_width_m
+            calc_w = living_width_m
         elif hw == "track":
-            width_m = track_width_m
+            calc_w = track_width_m
         else:
-            width_m = round(max(3.4, lanes * lane_width_m), 2)
+            calc_w = round(max(min_road_w, lanes * lane_width_m + shoulder_total_m), 2)
+        if width_parsed is not None and width_parsed > 0.5:
+            width_m = round(max(width_parsed, calc_w) if hw not in ("service", "living_street", "track") else width_parsed, 2)
+        else:
+            width_m = calc_w
 
         speed_parsed = _parse_int(props.get("maxspeed"))
         maxspeed_kmh = speed_parsed if (speed_parsed is not None and speed_parsed > 0) else int(default_speeds.get(hw, 30))
@@ -371,6 +730,7 @@ def prepare_global_road_network(
                         "name": props.get("name"),
                         "ref": props.get("ref"),
                         "highway": hw,
+                        "service_type": props.get("service"),
                         "tier": tier,
                         "surface": props.get("surface"),
                         "oneway": oneway,
@@ -498,16 +858,6 @@ def prepare_global_road_network(
             sw_max = max(w["sw_left_w"], w["sw_right_w"])
             corridor_hw = 0.5 * w["width_m"] + sw_max + grid_pad
 
-            if w["structure"] == "ground" and w["highway"] in carve_hw:
-                pts_utm = [proj.xz_to_utm(px, pz) for px, pz in pts_sub]
-                carve_corridors.append(
-                    {
-                        "pts_utm": pts_utm,
-                        "z_target_arr": z_target.astype(np.float32),
-                        "corridor_half_w": corridor_hw,
-                    }
-                )
-
             global_edges.append(
                 {
                     "id": edge_id,
@@ -518,6 +868,7 @@ def prepare_global_road_network(
                     "name": w["name"],
                     "ref": w["ref"],
                     "highway": w["highway"],
+                    "service_type": w["service_type"],
                     "tier": w["tier"],
                     "surface": w["surface"],
                     "oneway": w["oneway"],
@@ -542,8 +893,87 @@ def prepare_global_road_network(
                 }
             )
 
+    # Build combined subtraction index (non-courtyard buildings + explicit parks/gardens/grass)
+    sub_geoms: list[Polygon] = []
+    for bp in building_footprints_xz:
+        bp_use = bp if bp.is_valid else shapely.make_valid(bp)
+        sub_geoms.extend(_extract_polygons_simple(bp_use.buffer(0.35, quad_segs=2), min_area=1.0))
+    for gp in green_area_polys_xz:
+        gp_use = gp if gp.is_valid else shapely.make_valid(gp)
+        sub_geoms.extend(_extract_polygons_simple(gp_use, min_area=1.0))
+    sub_tree = STRtree(sub_geoms) if sub_geoms else None
+
+    surface_poi_pts = _load_surface_parking_pois_xz(repo_root, params, proj, island_mask)
+    land_eroded_xz = _build_island_land_eroded_xz(island_mask, proj, erode_m=1.5)
+    parking_edge_ids, parking_apron_polys = _identify_parking_and_build_aprons(
+        global_edges=global_edges,
+        explicit_parking_polys=explicit_parking_polys,
+        surface_poi_pts=surface_poi_pts,
+        land_eroded_xz=land_eroded_xz,
+        sub_tree=sub_tree,
+        sub_geoms=sub_geoms,
+        r_cfg=r_cfg,
+    )
+    dual_edge_ids, med_maj, med_min = _build_parallel_median_fills(
+        global_edges=global_edges,
+        sub_tree=sub_tree,
+        sub_geoms=sub_geoms,
+        r_cfg=r_cfg,
+    )
+    median_fill_polys = [*med_maj, *med_min]
+    median_fill_is_major = [True] * len(med_maj) + [False] * len(med_min)
+
+    for e in global_edges:
+        eid = e["id"]
+        is_park = eid in parking_edge_ids
+        is_dual = eid in dual_edge_ids
+        e["is_parking"] = is_park
+        e["in_dual_pair"] = is_dual
+        if e["structure"] == "ground" and (e["highway"] in carve_hw or is_park):
+            hw_carve = float(e["corridor_half_w"])
+            if is_park:
+                hw_carve = max(hw_carve, close_buf + 4.0)
+            if is_dual:
+                hw_carve = max(hw_carve, 0.5 * e["width_m"] + 5.5)
+            e["corridor_half_w"] = hw_carve
+            pts_utm = [proj.xz_to_utm(px, pz) for px, pz in e["pts_w2d"]]
+            carve_corridors.append(
+                {
+                    "pts_utm": pts_utm,
+                    "z_target_arr": np.asarray(e["y_arr"], dtype=np.float32),
+                    "corridor_half_w": hw_carve,
+                }
+            )
+
+    # Also carve any aisle-less explicit amenity=parking polygons
+    if explicit_parking_polys:
+        park_line_geoms = [LineString(global_edges[eid]["pts_w2d"]) for eid in parking_edge_ids]
+        pl_tree = STRtree(park_line_geoms) if park_line_geoms else None
+        for ep in explicit_parking_polys:
+            rp = ep.representative_point()
+            if pl_tree is not None and len(pl_tree.query(rp, predicate="dwithin", distance=12.0)) > 0:
+                continue
+            bx0, bz0, bx1, bz1 = ep.bounds
+            span = max(bx1 - bx0, bz1 - bz0)
+            pts_carve = [(bx0 + 2.0, 0.5 * (bz0 + bz1)), (bx1 - 2.0, 0.5 * (bz0 + bz1))] if (bx1 - bx0) >= (bz1 - bz0) else [(0.5 * (bx0 + bx1), bz0 + 2.0), (0.5 * (bx0 + bx1), bz1 - 2.0)]
+            pts_sub_c, _ = _subdivide_pts_2d(pts_carve, max_step=5.0)
+            z_c = np.asarray(init_terrain.sample_xz_batch(pts_sub_c), dtype=np.float32)
+            z_c[:] = float(np.median(z_c))
+            carve_corridors.append(
+                {
+                    "pts_utm": [proj.xz_to_utm(px, pz) for px, pz in pts_sub_c],
+                    "z_target_arr": z_c,
+                    "corridor_half_w": max(8.0, min(0.5 * span, 28.0)),
+                }
+            )
+
     stats["global_nodes"] = len(global_nodes)
     stats["global_edges"] = len(global_edges)
+    stats["parking_edges_count"] = len(parking_edge_ids)
+    stats["parking_aprons_count"] = len(parking_apron_polys)
+    stats["parking_aprons_area_m2"] = round(sum(p.area for p in parking_apron_polys), 1)
+    stats["median_fills_count"] = len(median_fill_polys)
+    stats["median_fills_area_m2"] = round(sum(p.area for p in median_fill_polys), 1)
     return GlobalRoadNetwork(
         global_nodes=global_nodes,
         global_edges=global_edges,
@@ -551,6 +981,9 @@ def prepare_global_road_network(
         included_osm_ids=included_osm_ids,
         pre_stats=stats,
         carve_corridors=carve_corridors,
+        parking_apron_polys=parking_apron_polys,
+        median_fill_polys=median_fill_polys,
+        median_fill_is_major=median_fill_is_major,
     )
 
 
@@ -951,7 +1384,7 @@ def finalize_and_export_roads(
         pts = e["pts_w2d"]
         m = len(pts)
         hw = 0.5 * e["width_m"] + max(e["sw_left_w"], e["sw_right_w"])
-        is_surface = e["structure"] in ("ground", "building_passage")
+        is_surface = e["structure"] != "tunnel"
         for i in range(m):
             cx, cz = pts[i]
             edge_probe_pts.append((cx, cz))
@@ -1526,6 +1959,9 @@ def finalize_and_export_roads(
         "global_edges": edges,
         "junction_hubs_world": junction_hubs_world,
         "bridge_tunnel_edges_by_chunk": bridge_tunnel_edges_by_chunk,
+        "parking_apron_polys": road_net.parking_apron_polys,
+        "median_fill_polys": road_net.median_fill_polys,
+        "median_fill_is_major": road_net.median_fill_is_major,
     }
     summary = {
         **road_net.pre_stats,

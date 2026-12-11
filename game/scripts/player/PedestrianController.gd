@@ -171,6 +171,11 @@ func teleport_to(world_pos: Vector3, yaw_rad: float) -> void:
 	_settle_yaw = yaw_rad
 	_settle_frames = 2
 	_sync_camera()
+	reset_physics_interpolation()
+	if _cam_pivot != null:
+		_cam_pivot.reset_physics_interpolation()
+	if _camera != null:
+		_camera.reset_physics_interpolation()
 
 
 func get_speed_kmh() -> float:
@@ -232,6 +237,11 @@ func _physics_process(delta: float) -> void:
 			if _visual_root != null:
 				_visual_root.rotation = Vector3(0.0, _settle_yaw, 0.0)
 			_sync_camera()
+			reset_physics_interpolation()
+			if _cam_pivot != null:
+				_cam_pivot.reset_physics_interpolation()
+			if _camera != null:
+				_camera.reset_physics_interpolation()
 		return
 
 	# Read horizontal input relative to orbit camera yaw
