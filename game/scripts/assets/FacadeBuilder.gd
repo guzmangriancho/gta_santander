@@ -6,6 +6,7 @@ extends RefCounted
 ## inferior del vano sobre el plano del muro.
 
 const MIN_FACE_WIDTH_M := 1.5
+const MIN_NARROW_WALL_WIDTH_M := 0.15
 const MIN_FACE_HEIGHT_M := 2.0
 
 
@@ -50,7 +51,13 @@ static func _dist_pt_to_seg_sq_2d(px: float, pz: float, ax: float, az: float, bx
 	return (px - qx) * (px - qx) + (pz - qz) * (pz - qz)
 
 
-static func extract_chunk_facades(b_data: Dictionary, chunk_center_xz: Vector2) -> Dictionary:
+static func extract_chunk_facades(
+	b_data: Dictionary,
+	chunk_center_xz: Vector2,
+	narrow_wall_bkeys: Dictionary = {}
+) -> Dictionary:
+	# Los paños estrechos solo se buscan si hay reglas de textura explícitas.
+	var narrow_only := not narrow_wall_bkeys.is_empty()
 	var faces_by_id: Dictionary = {}
 	var faces_list: Array[Dictionary] = []
 	var building_footprints: Array[PackedVector2Array] = []
@@ -67,7 +74,7 @@ static func extract_chunk_facades(b_data: Dictionary, chunk_center_xz: Vector2) 
 		if raw_key.is_empty():
 			raw_key = str(b.get("id", ""))
 		var b_key: String = clean_key(raw_key)
-		if b_key.is_empty():
+		if b_key.is_empty() or (narrow_only and not narrow_wall_bkeys.has(b_key)):
 			continue
 
 		var ground_pois_v: Variant = b.get("ground_floor_pois", [])
@@ -126,7 +133,10 @@ static func extract_chunk_facades(b_data: Dictionary, chunk_center_xz: Vector2) 
 				var b_pt: Vector2 = ring[(i + 1) % n]
 				var d: Vector2 = b_pt - a
 				var width: float = d.length()
-				if width < MIN_FACE_WIDTH_M:
+				if narrow_only:
+					if width < MIN_NARROW_WALL_WIDTH_M or width >= MIN_FACE_WIDTH_M:
+						continue
+				elif width < MIN_FACE_WIDTH_M:
 					continue
 
 				var nx: float = (d.y / width) if is_cw else (-d.y / width)
@@ -201,7 +211,7 @@ static func extract_chunk_facades(b_data: Dictionary, chunk_center_xz: Vector2) 
 			seen_fids[fid] = true
 			b_unique_faces.append(fc)
 
-		for poiv in ground_pois:
+		for poiv in ([] if narrow_only else ground_pois):
 			if not (poiv is Dictionary):
 				continue
 			var poi: Dictionary = poiv as Dictionary

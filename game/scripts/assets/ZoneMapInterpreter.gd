@@ -21,6 +21,7 @@ var _superficies_by_surface_id: Dictionary = {}
 var _superficies_by_walkway_id: Dictionary = {}
 var _areas_by_chunk: Dictionary = {}
 var _fachadas_by_face_id: Dictionary = {}
+var _narrow_wall_bkeys: Dictionary = {}
 var _active_facade_bkeys: Dictionary = {}
 
 var active_zones: Array[String] = []
@@ -51,6 +52,7 @@ func reload_all(world_idx: Dictionary, override_mapa_dir: String = "") -> Dictio
 	_areas_by_chunk.clear()
 	_fachadas_by_face_id.clear()
 	_active_facade_bkeys.clear()
+	_narrow_wall_bkeys.clear()
 	active_zones.clear()
 	total_rules_loaded = 0
 
@@ -190,13 +192,23 @@ func build_chunk_overlay(
 	if not _fachadas_by_face_id.is_empty() and chunk.building_count > 0:
 		var fdata := chunk.ensure_facades_loaded()
 		var by_id: Dictionary = fdata.get("faces_by_id", {})
+		if not _narrow_wall_bkeys.is_empty():
+			var narrow_by_id := chunk.get_narrow_wall_faces(_narrow_wall_bkeys)
+			if not narrow_by_id.is_empty():
+				by_id = by_id.merged(narrow_by_id)
 		for face_id_v in by_id.keys():
 			var face_id := str(face_id_v)
 			if _fachadas_by_face_id.has(face_id):
 				var rule: Dictionary = _fachadas_by_face_id[face_id] as Dictionary
 				var fdict: Dictionary = by_id[face_id] as Dictionary
+				# Los paños estrechos son revestimiento, nunca vanos o portales.
+				var dressing := rule
+				if float(fdict["width_m"]) < FacadeBuilder.MIN_FACE_WIDTH_M:
+					if not bool(rule.get("pano_estrecho", false)):
+						continue
+					dressing = {"pisos_material": rule.get("pisos_material", ""), "color": rule.get("color", "#FFFFFF")}
 				FacadeBuilder.build_facade_dressing(
-					fdict, rule, catalog, sampler, overlay_meshes, instances
+					fdict, dressing, catalog, sampler, overlay_meshes, instances
 				)
 				placed_items.append({
 					"layer": "fachadas",
@@ -300,7 +312,10 @@ func _load_zone_folder(zone_rel: String, z_dir: String) -> void:
 			var body := fid.substr(5)
 			var us_idx := body.find("_")
 			if us_idx > 0:
-				_active_facade_bkeys[body.substr(0, us_idx)] = true
+				var bkey := body.substr(0, us_idx)
+				_active_facade_bkeys[bkey] = true
+				if bool(fac.get("pano_estrecho", false)):
+					_narrow_wall_bkeys[bkey] = true
 		total_rules_loaded += 1
 
 	for sup_v in _read_layer_items(z_dir.path_join("superficies.json"), "superficies"):

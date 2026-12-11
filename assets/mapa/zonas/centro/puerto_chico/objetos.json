@@ -1,0 +1,256 @@
+{
+ "items": [
+  {
+   "id": "banco_00",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    -12.31,
+    40.31
+   ],
+   "rot_deg": -158.6
+  },
+  {
+   "id": "banco_01",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    5.33,
+    39.94
+   ],
+   "rot_deg": 174.9
+  },
+  {
+   "id": "banco_02",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    21.69,
+    44.29
+   ],
+   "rot_deg": -156.3
+  },
+  {
+   "id": "banco_03",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    38.91,
+    39.92
+   ],
+   "rot_deg": -174.7
+  },
+  {
+   "id": "banco_04",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    56.82,
+    38.23
+   ],
+   "rot_deg": -167.4
+  },
+  {
+   "id": "banco_05",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    74.46,
+    35.28
+   ],
+   "rot_deg": 175.1
+  },
+  {
+   "id": "banco_06",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    92.01,
+    32.76
+   ],
+   "rot_deg": -164.4
+  },
+  {
+   "id": "banco_07",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    109.77,
+    30.0
+   ],
+   "rot_deg": -172.7
+  },
+  {
+   "id": "banco_08",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    127.47,
+    27.35
+   ],
+   "rot_deg": -164.3
+  },
+  {
+   "id": "banco_09",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    145.08,
+    23.88
+   ],
+   "rot_deg": -172.5
+  },
+  {
+   "id": "banco_10",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    162.36,
+    19.2
+   ],
+   "rot_deg": -172.1
+  },
+  {
+   "id": "banco_11",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    180.2,
+    17.42
+   ],
+   "rot_deg": 173.7
+  },
+  {
+   "id": "banco_12",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    197.36,
+    15.32
+   ],
+   "rot_deg": -153.2
+  },
+  {
+   "id": "banco_13",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    214.92,
+    11.98
+   ],
+   "rot_deg": -172.0
+  },
+  {
+   "id": "banco_14",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    232.45,
+    11.91
+   ],
+   "rot_deg": -146.9
+  },
+  {
+   "id": "banco_15",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    249.03,
+    7.08
+   ],
+   "rot_deg": -179.6
+  },
+  {
+   "id": "banco_16",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    266.96,
+    5.89
+   ],
+   "rot_deg": -173.3
+  },
+  {
+   "id": "banco_17",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    284.2,
+    8.88
+   ],
+   "rot_deg": 159.0
+  },
+  {
+   "id": "papelera_00",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    -1.08,
+    40.74
+   ],
+   "rot_deg": 174.9
+  },
+  {
+   "id": "papelera_01",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    36.51,
+    41.54
+   ],
+   "rot_deg": -174.8
+  },
+  {
+   "id": "papelera_02",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    76.03,
+    36.79
+   ],
+   "rot_deg": 175.2
+  },
+  {
+   "id": "papelera_03",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    115.33,
+    30.98
+   ],
+   "rot_deg": -177.2
+  },
+  {
+   "id": "papelera_04",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    154.35,
+    23.05
+   ],
+   "rot_deg": -160.1
+  },
+  {
+   "id": "papelera_05",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    193.45,
+    18.79
+   ],
+   "rot_deg": -153.6
+  },
+  {
+   "id": "papelera_06",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    232.16,
+    13.65
+   ],
+   "rot_deg": -146.9
+  },
+  {
+   "id": "papelera_07",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    270.54,
+    6.86
+   ],
+   "rot_deg": -173.2
+  },
+  {
+   "id": "aparcabicis_1",
+   "asset_id": "aparcabicis_u_alto",
+   "pos_xz": [
+    55.6,
+    37.18
+   ],
+   "rot_deg": 100.0
+  },
+  {
+   "id": "mupi_embarcadero",
+   "asset_id": "mupi_sin_publicidad",
+   "pos_xz": [
+    -120.0,
+    60.0
+   ],
+   "rot_deg": 190.0
+  }
+ ]
+}

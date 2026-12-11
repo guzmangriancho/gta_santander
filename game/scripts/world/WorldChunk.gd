@@ -336,6 +336,16 @@ func ensure_facades_loaded() -> Dictionary:
 	return _facades_cache
 
 
+func get_narrow_wall_faces(building_keys: Dictionary) -> Dictionary:
+	if building_keys.is_empty() or _chunk_dir.is_empty() or building_count <= 0:
+		return {}
+	var b_raw: Variant = WorldDataLoader.load_json(_chunk_dir.path_join("buildings_and_pois.json"))
+	if not (b_raw is Dictionary):
+		return {}
+	var narrow := FacadeBuilder.extract_chunk_facades(b_raw as Dictionary, center_xz, building_keys)
+	return narrow["faces_by_id"] as Dictionary
+
+
 func ensure_pedestrian_surfaces_loaded() -> Dictionary:
 	if not _ped_surfaces_loaded:
 		_ped_surfaces_loaded = true
