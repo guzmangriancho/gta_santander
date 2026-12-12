@@ -48,7 +48,7 @@ class Mesh:
  def box(self,m,p,s,dy=0.):
   x,y,z=p; a,b,c=np.asarray(s)/2.; co,si=math.cos(dy),math.sin(dy)
   def pt(ix,iy,iz): return (x+co*ix*a+si*iz*c,y+iy*b,z-si*ix*a+co*iz*c)
-  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
+  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,-1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
   for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
    self.face(m,[q[i] for i in f])
  def beam(self,m,a,b,w,d=None):
@@ -99,7 +99,9 @@ def walls_with_texture(A,C,parts,base):
    if np.linalg.norm(b-a)<.05: continue
    n=norm(np.array([b[1]-a[1],0,-(b[0]-a[0])]))
    pts=[(a[0],y0,a[1]),(b[0],y0,b[1]),(b[0],y1,b[1]),(a[0],y1,a[1])]
-   uv=[(a[0]/3.2,y0/3.2),(b[0]/3.2,y0/3.2),(b[0]/3.2,y1/3.2),(a[0]/3.2,y1/3.2)]
+   # Use wall distance, not world X (which collapses north/south walls).
+   repeat=max(1,round(float(np.linalg.norm(b-a))/3.2))
+   uv=[(0.,y0/3.2),(repeat,y0/3.2),(repeat,y1/3.2),(0.,y1/3.2)]
    A.face('facade',pts,uv,normal=n)
    C.face('physics',pts,normal=n)
   A.polygon('roofred' if hid<17 else 'slate',poly,y1,uvscale=.35)
