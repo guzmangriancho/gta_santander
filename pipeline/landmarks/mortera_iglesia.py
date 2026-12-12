@@ -69,6 +69,12 @@ class Mesh:
   q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
   for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
    self.face(m,[q[i] for i in f])
+ def box_outward(self,m,p,s):
+  """Closed visual box with explicit exterior normals; never changes physics meshes."""
+  x,y,z=p; a,b,c=np.asarray(s)/2.
+  q=[(x+u*a,y+v*b,z+w*c) for u,v,w in ((-1,-1,-1),(1,-1,-1),(1,-1,1),(-1,-1,1),(-1,1,-1),(1,1,-1),(1,1,1),(-1,1,1))]
+  for f,n in (((0,1,2,3),(0,-1,0)),((4,7,6,5),(0,1,0)),((0,4,5,1),(0,0,-1)),((1,5,6,2),(1,0,0)),((2,6,7,3),(0,0,1)),((3,7,4,0),(-1,0,0))):
+   self.face(m,[q[i] for i in f],normal=n)
  def beam(self,m,a,b,w,d=None):
   a,b=np.array(a),np.array(b); d=d or w; v=norm(b-a)
   if np.linalg.norm(b-a)<1e-5:return

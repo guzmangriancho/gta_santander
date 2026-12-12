@@ -8,3 +8,5 @@ Recreación exterior en San José, Santander. Incluye las tres naves, ábside, t
 - Google Maps y Street View, agosto de 2026: 15 San José (`uh18L37px6DlZWtBN4QAmw`) y 23 Rualasal (`Cr85e4p1txAITYkR0wg4iw`). Consultados como referencia, no redistribuidos.
 
 Generación: `python pipeline/landmarks/sagrado_corazon.py` (NumPy, Pillow y Shapely 2.1), más `python pipeline/sync_game_assets.py --mode link`. `--trim-native` se aplica solo a la malla original; retira 391 triángulos de la iglesia y del pequeño volumen genérico que interfería con la escalinata. `SagradoCorazonSmokeTest.gd`: accesos con el controlador peatonal, comprobación de puerta cerrada y carga y descarga manteniendo las dos capas del Arrabal. `SagradoCorazonCapture.gd`: comparación PNOA y vistas a pie de calle.
+
+La revisión de geometría corrigió caras interiores en cajas de la malla visual (naves, torre y remates) y fijó las normales del ábside según el sentido real de su contorno. Se conserva el GLB de colisión sin cambios. Las ocho comprobaciones de acceso, carga y recarga siguen pasando. Las capas ajenas de calzada y fachada del entorno se revisan por separado.

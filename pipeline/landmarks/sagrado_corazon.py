@@ -50,16 +50,17 @@ def surface(x,z,grid):
 
 def build():
     a,c=Mesh(),Mesh(); stone='sc_stone'; trim='sc_trim'; wall='sc_wall'; roof='sc_tile'; dark='sc_glass'
-    body=a.box
+    body=a.box_outward
     def block(m,x0,x1,y0,y1,z0,z1,physical=False):
         p=((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); s=(x1-x0,y1-y0,z1-z0)
-        a.box(m,p,s)
+        body(m,p,s)
         if physical: c.box('physics',p,s)
     def face(m,pts,n): a.face(m,pts,normal=n)
     def solid_ring(m,pts,y0,y1,physical=False):
+        winding = 1 if Polygon(pts).exterior.is_ccw else -1
         for p,q in zip(pts,pts[1:]+pts[:1]):
             v=[(p[0],y0,p[1]), (q[0],y0,q[1]),(q[0],y1,q[1]),(p[0],y1,p[1])]
-            a.face(m,v)
+            a.face(m,v,normal=(winding*(q[1]-p[1]),0,winding*(p[0]-q[0])))
             if physical: c.face('physics',v)
         a.polygon(m,Polygon(pts),y1)
         if physical: c.polygon('physics',Polygon(pts),y1)
