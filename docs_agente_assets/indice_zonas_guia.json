@@ -9,14 +9,14 @@
   },
   "totals": {
     "chunks_with_entities": 349,
-    "buildings": 13846,
-    "faces": 471649,
-    "faces_with_poi": 3553,
+    "buildings": 13844,
+    "faces": 471635,
+    "faces_with_poi": 3552,
     "plazas": 1297,
     "aceras": 9251
   },
   "catalog_summary": {
-    "modelos": 361,
+    "modelos": 370,
     "texturas": 9,
     "materiales": 8,
     "conjuntos": 1
@@ -2644,7 +2644,7 @@
       ],
       "guide_json": "chunks/c_21_10.json",
       "buildings": 125,
-      "faces": 3145,
+      "faces": 3144,
       "faces_with_poi": 12,
       "plazas": 15,
       "aceras": 97
@@ -3213,9 +3213,9 @@
         190.0
       ],
       "guide_json": "chunks/c_28_11.json",
-      "buildings": 153,
-      "faces": 8715,
-      "faces_with_poi": 260,
+      "buildings": 151,
+      "faces": 8701,
+      "faces_with_poi": 259,
       "plazas": 40,
       "aceras": 195
     },
@@ -4519,7 +4519,7 @@
       ],
       "guide_json": "chunks/c_28_14.json",
       "buildings": 38,
-      "faces": 2166,
+      "faces": 2167,
       "faces_with_poi": 7,
       "plazas": 35,
       "aceras": 149

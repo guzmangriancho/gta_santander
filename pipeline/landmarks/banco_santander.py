@@ -169,14 +169,16 @@ def cad_parts():
 
 def trim_merged_buildings(shell_local):
  from shapely import affinity
- cc=json.loads((CH/'buildings_and_pois.json').read_text())['chunk_center_world_xz']
- shell_chunk=affinity.translate(shell_local,xoff=float(ANCHOR[0]-cc[0]),yoff=float(ANCHOR[1]-cc[1]))
- zone=shell_chunk.buffer(.055);prepare(zone); removed=0
+ removed=0
  for cid in CHUNKS_TRIM:
-  path=ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin'
+  chunk=ROOT/'data/processed/world/chunks'/cid
+  path=chunk/'buildings_mesh.bin'
   if not path.exists(): continue
+  cc=json.loads((chunk/'buildings_and_pois.json').read_text())['chunk_center_world_xz']
+  zone=affinity.translate(shell_local,xoff=float(ANCHOR[0]-cc[0]),yoff=float(ANCHOR[1]-cc[1])).buffer(.055)
+  prepare(zone)
   src=path.read_bytes(); magic,ver,count=struct.unpack_from('<4sII',src);at=12
-  assert (magic,ver)==(b'GTAB',2) and count in (3,4)
+  assert (magic,ver)==(b'GTAB',2) and count in (3,4,12)
   out=bytearray(src[:12])
   for _ in range(count):
    nv,ni=struct.unpack_from('<II',src,at);at+=8

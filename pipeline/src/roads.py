@@ -13,8 +13,9 @@ from typing import Any, Sequence
 import numpy as np
 import shapely
 from scipy.ndimage import gaussian_filter1d, maximum_filter1d
-from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Point, Polygon
+from shapely.geometry import GeometryCollection, LineString, MultiLineString, MultiPolygon, Point, Polygon
 from shapely.geometry.base import BaseGeometry
+from shapely.ops import linemerge
 from shapely.strtree import STRtree
 
 from .coords import (
@@ -202,6 +203,8 @@ class GlobalRoadNetwork:
     parking_apron_polys: list[Polygon]
     median_fill_polys: list[Polygon]
     median_fill_is_major: list[bool]
+    median_divider_lines: list[LineString]
+    median_dashed_lines: list[LineString]
 
 
 def _extract_polygons_simple(geom: BaseGeometry | None, min_area: float = 1.0) -> list[Polygon]:
@@ -398,11 +401,12 @@ def _build_parallel_median_fills(
     sub_tree: STRtree | None,
     sub_geoms: list[Polygon],
     r_cfg: dict[str, Any],
-) -> tuple[set[int], list[Polygon], list[Polygon]]:
+) -> tuple[set[int], list[Polygon], list[Polygon], list[LineString], list[LineString]]:
     """
     Bridge narrow (< dual_carriageway_max_sep_m) untagged medians between parallel same-name oneway
-    carriageways, preserving any explicit parks/gardens/buildings between them.
-    Returns (dual_edge_ids, major_median_polys, minor_median_polys).
+    carriageways, preserving any explicit parks/gardens/buildings between them, and extract exact
+    center divider polylines (double-solid for opposing directions, dashed for same-direction pairs).
+    Returns (dual_edge_ids, major_median_polys, minor_median_polys, divider_lines, dashed_lines).
     """
     max_sep = float(r_cfg.get("dual_carriageway_max_sep_m", 14.0))
     dual_hw = {"primary", "secondary", "tertiary", "residential", "trunk"}
@@ -421,6 +425,8 @@ def _build_parallel_median_fills(
     dual_edge_ids: set[int] = set()
     maj_quads: list[Polygon] = []
     min_quads: list[Polygon] = []
+    opp_center_segs: list[LineString] = []
+    same_center_segs: list[LineString] = []
 
     for edges_nm in by_name.values():
         if len(edges_nm) < 2:
@@ -432,6 +438,7 @@ def _build_parallel_median_fills(
             ei = edges_nm[i]
             lsi = lss[i]
             pts_i = ei["pts_w2d"]
+            travel_i = 1 if ei["oneway"] == "forward" else -1
             cand_idxs = tree.query(lsi, predicate="dwithin", distance=max_sep)
             for j_raw in cand_idxs:
                 j = int(j_raw)
@@ -444,6 +451,7 @@ def _build_parallel_median_fills(
 
                 is_maj = ei["tier"] == "major" or ej["tier"] == "major"
                 dst_buf = maj_quads if is_maj else min_quads
+                travel_j = 1 if ej["oneway"] == "forward" else -1
                 matched_pair = False
 
                 for k in range(len(pts_i) - 1):
@@ -490,6 +498,15 @@ def _build_parallel_median_fills(
                         if qpoly.area <= (max_sep + 2.0) * seg_len * 1.35:
                             dst_buf.append(qpoly)
                             matched_pair = True
+                            m0 = (0.5 * (a0[0] + b0[0]), 0.5 * (a0[1] + b0[1]))
+                            m1 = (0.5 * (a1[0] + b1[0]), 0.5 * (a1[1] + b1[1]))
+                            if math.hypot(m1[0] - m0[0], m1[1] - m0[1]) >= 0.6:
+                                is_opposing = (travel_i * travel_j * (1 if s1 > s0 else -1)) < 0
+                                if is_opposing:
+                                    opp_center_segs.append(LineString([m0, m1]))
+                                else:
+                                    same_center_segs.append(LineString([m0, m1]))
+                            break
 
                 if matched_pair:
                     dual_edge_ids.add(ei["id"])
@@ -506,7 +523,38 @@ def _build_parallel_median_fills(
 
     maj_clean = _clean_medians(maj_quads)
     min_clean = _clean_medians(min_quads)
-    return dual_edge_ids, maj_clean, min_clean
+    all_clean = [*maj_clean, *min_clean]
+
+    def _clean_centerlines(segs: list[LineString]) -> list[LineString]:
+        if not segs or not all_clean:
+            return []
+        valid_mask = shapely.unary_union(all_clean).buffer(0.8, quad_segs=2)
+        u_lines = shapely.unary_union(segs).intersection(valid_mask)
+        if u_lines.is_empty:
+            return []
+        raw_ls: list[LineString] = []
+        stack: list[BaseGeometry] = [u_lines]
+        while stack:
+            g = stack.pop()
+            if g.is_empty:
+                continue
+            if isinstance(g, LineString) and g.length >= 1.2:
+                raw_ls.append(g)
+            elif isinstance(g, (MultiLineString, GeometryCollection)):
+                stack.extend(g.geoms)
+        if not raw_ls:
+            return []
+        merged = linemerge(raw_ls)
+        candidates = [merged] if isinstance(merged, LineString) else list(getattr(merged, "geoms", ()))
+        return [
+            ls.simplify(0.08, preserve_topology=True)
+            for ls in candidates
+            if isinstance(ls, LineString) and ls.length >= 2.0
+        ]
+
+    divider_lines = _clean_centerlines(opp_center_segs)
+    dashed_lines = _clean_centerlines(same_center_segs)
+    return dual_edge_ids, maj_clean, min_clean, divider_lines, dashed_lines
 
 
 def prepare_global_road_network(
@@ -914,7 +962,7 @@ def prepare_global_road_network(
         sub_geoms=sub_geoms,
         r_cfg=r_cfg,
     )
-    dual_edge_ids, med_maj, med_min = _build_parallel_median_fills(
+    dual_edge_ids, med_maj, med_min, median_divider_lines, median_dashed_lines = _build_parallel_median_fills(
         global_edges=global_edges,
         sub_tree=sub_tree,
         sub_geoms=sub_geoms,
@@ -974,6 +1022,8 @@ def prepare_global_road_network(
     stats["parking_aprons_area_m2"] = round(sum(p.area for p in parking_apron_polys), 1)
     stats["median_fills_count"] = len(median_fill_polys)
     stats["median_fills_area_m2"] = round(sum(p.area for p in median_fill_polys), 1)
+    stats["median_divider_lines_count"] = len(median_divider_lines)
+    stats["median_dashed_lines_count"] = len(median_dashed_lines)
     return GlobalRoadNetwork(
         global_nodes=global_nodes,
         global_edges=global_edges,
@@ -984,6 +1034,8 @@ def prepare_global_road_network(
         parking_apron_polys=parking_apron_polys,
         median_fill_polys=median_fill_polys,
         median_fill_is_major=median_fill_is_major,
+        median_divider_lines=median_divider_lines,
+        median_dashed_lines=median_dashed_lines,
     )
 
 
@@ -1204,9 +1256,11 @@ def _emit_dashed_centerline(
         tx, tz = dx / seg_len, dz / seg_len
         lx, lz = tz * half_w, -tx * half_w
         pos_in_seg = 0.0
-        while pos_in_seg < seg_len:
+        while pos_in_seg < seg_len - 1e-6:
             mod = acc_s % period
-            if mod < dash_len:
+            if mod >= period - 1e-6:
+                mod = 0.0
+            if mod < dash_len - 1e-6:
                 take = min(dash_len - mod, seg_len - pos_in_seg)
                 if take >= 0.4:
                     t0 = pos_in_seg / seg_len
@@ -1224,6 +1278,8 @@ def _emit_dashed_centerline(
                     idx_buf.extend([db, db + 1, db + 2, db, db + 2, db + 3])
             else:
                 take = min(period - mod, seg_len - pos_in_seg)
+            if take <= 1e-6:
+                take = min(1e-3, seg_len - pos_in_seg)
             pos_in_seg += take
             acc_s += take
 
@@ -1962,6 +2018,8 @@ def finalize_and_export_roads(
         "parking_apron_polys": road_net.parking_apron_polys,
         "median_fill_polys": road_net.median_fill_polys,
         "median_fill_is_major": road_net.median_fill_is_major,
+        "median_divider_lines": road_net.median_divider_lines,
+        "median_dashed_lines": road_net.median_dashed_lines,
     }
     summary = {
         **road_net.pre_stats,

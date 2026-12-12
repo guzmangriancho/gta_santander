@@ -165,6 +165,11 @@ def filter_whole_buildings(
     rel_min_floors = int(b_cfg.get("outlier_rel_min_floors", 14))
     rel_mult = float(b_cfg.get("outlier_rel_multiplier", 2.5))
 
+    excluded_refs: set[str] = set()
+    pereda_cut_path = repo_root / "config" / "pereda_cutout.json"
+    if pereda_cut_path.exists() and (repo_root / "assets" / "mapa" / "zonas" / "centro" / "pereda").exists():
+        excluded_refs = set(json.loads(pereda_cut_path.read_text(encoding="utf-8")).get("exclude_catastro_refs", []))
+
     ed_feats = json.loads((vec_dir / "edificios_catastro.geojson").read_text(encoding="utf-8"))["features"]
     pt_feats = json.loads((vec_dir / "partes_edificios_catastro.geojson").read_text(encoding="utf-8"))["features"]
 
@@ -196,6 +201,10 @@ def filter_whole_buildings(
         muni = str(bp.get("codigo_catastro_municipio", ""))
         bid = str(bp.get("inspire_id", ""))
         ref_edif = str(bp.get("referencia_edificio", bid))
+        if ref_edif in excluded_refs:
+            stats["rejected_buildings"] += 1
+            stats["rejection_reasons"]["custom_zone_replaced"] += 1
+            continue
         raw_parts = parts_by_parent.get((muni, bid), [])
 
         parent_polys_utm = _extract_polygons_utm_with_holes(bf["geometry"])
@@ -409,7 +418,7 @@ def _write_buildings_bin(
     path: Path,
     groups: list[tuple[list[list[float]], list[list[float]], list[int]]],
 ) -> None:
-    """Write GTAB v2 indexed binary merged buildings mesh (3 groups: generic, commercial, skirt)."""
+    """Write GTAB v2 indexed binary merged buildings mesh (12 architectural material groups)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "wb") as f:
         f.write(struct.pack("<4sII", b"GTAB", 2, len(groups)))
@@ -423,6 +432,176 @@ def _write_buildings_bin(
             f.write(np.asarray(pos, dtype=np.float32).tobytes())
             f.write(np.asarray(nrm, dtype=np.float32).tobytes())
             f.write(np.asarray(idx, dtype=np.int32).tobytes())
+
+
+BUILDING_MATERIAL_GROUP_COUNT = 12
+
+
+def fnv1a_32(text: str) -> int:
+    """Canonical 32-bit FNV-1a hash matching GDScript FacadeBuilder.fnv1a_32."""
+    h = 0x811C9DC5
+    for b in text.encode("ascii", errors="ignore"):
+        h ^= b
+        h = (h * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+def _weighted_group_pick(seed: int, weights: list[tuple[int, int]]) -> int:
+    total = sum(w for _, w in weights)
+    pick = seed % max(1, total)
+    acc = 0
+    for grp, w in weights:
+        acc += w
+        if pick < acc:
+            return grp
+    return weights[-1][0]
+
+
+def classify_building_groups(
+    b_key: str,
+    max_floors: int,
+    year_built: Any,
+    usage: str | None,
+    is_commercial: bool = False,
+) -> tuple[int, int]:
+    """
+    Deterministically pick (wall_group_idx in 0..8, roof_group_idx in {10, 11})
+    for a building matching Cantabrian architectural archetypes.
+    """
+    u = str(usage or "").strip().lower()
+    if (
+        "industr" in u
+        or "agricul" in u
+        or "almacen" in u
+        or "agrario" in u
+        or "transporte" in u
+        or "estacionamiento" in u
+    ):
+        return 8, 11
+
+    try:
+        yr = int(year_built) if year_built is not None else 0
+    except (TypeError, ValueError):
+        yr = 0
+
+    b_seed = fnv1a_32(b_key)
+    is_civic = ("public" in u) or ("cultur" in u) or ("hotel" in u)
+    is_office = ("office" in u) or ("oficina" in u)
+
+    if (0 < yr <= 1955) or is_civic:
+        wall_g = _weighted_group_pick(b_seed, [(4, 24), (5, 16), (0, 22), (1, 18), (3, 12), (2, 8)])
+        roof_g = 10 if (max_floors <= 8 and not is_office) else 11
+        return wall_g, roof_g
+
+    if 1950 <= yr <= 1995 and max_floors >= 3:
+        wall_g = _weighted_group_pick(b_seed, [(6, 26), (7, 16), (0, 20), (1, 16), (2, 14), (4, 8)])
+        roof_g = 10 if max_floors <= 6 else 11
+        return wall_g, roof_g
+
+    if yr >= 1985 or max_floors >= 8 or is_office:
+        wall_g = _weighted_group_pick(b_seed, [(2, 30), (0, 20), (6, 16), (7, 12), (4, 12), (1, 10)])
+        roof_g = 10 if (max_floors <= 5 and ((b_seed >> 6) & 3) == 0 and not is_office) else 11
+        return wall_g, roof_g
+
+    if max_floors <= 3:
+        wall_g = _weighted_group_pick(b_seed, [(0, 26), (1, 20), (5, 18), (4, 14), (3, 12), (6, 10)])
+        return wall_g, 10
+
+    if is_commercial:
+        wall_g = _weighted_group_pick(b_seed, [(0, 24), (1, 20), (4, 18), (6, 16), (2, 12), (3, 10)])
+    else:
+        wall_g = _weighted_group_pick(b_seed, [(0, 24), (1, 18), (6, 16), (4, 14), (3, 10), (2, 10), (7, 8)])
+    roof_g = 10 if max_floors <= 6 else 11
+    return wall_g, roof_g
+
+
+def compute_zocalo_top_y(base_y: float, top_y: float, tz_max: float) -> float:
+    """Compute top elevation of the stone zocalo/foundation band without adding extra triangles."""
+    if top_y - base_y <= 1.2:
+        return base_y
+    target = max(base_y + 0.55, min(tz_max + 0.35, base_y + 2.40))
+    return min(top_y - 0.45, target)
+
+
+def build_chunk_buildings_gtab_groups(
+    c_bldgs: list[dict[str, Any]],
+    ccx: float,
+    ccz: float,
+    holes_local_by_part_id: dict[str, list[Ring2D]] | None = None,
+) -> tuple[list[tuple[list[list[float]], list[list[float]], list[int]]], int, int]:
+    """
+    Build 12-group GTAB v2 geometry for all buildings in one chunk.
+    Groups 0..8 = wall archetypes, 9 = stone zocalo/skirt, 10 = terracotta roof, 11 = slate/gravel roof.
+    Returns (groups, parts_with_holes_cnt, hole_bridge_failures_cnt).
+    """
+    groups: list[tuple[list[list[float]], list[list[float]], list[int]]] = [
+        ([], [], []) for _ in range(BUILDING_MATERIAL_GROUP_COUNT)
+    ]
+    parts_with_holes_cnt = 0
+    hole_bridge_failures_cnt = 0
+
+    for b in c_bldgs:
+        parts = b.get("parts", [])
+        if not parts:
+            continue
+        raw_k = str(b.get("ref_catastro") or b.get("id") or "").strip()
+        b_key = raw_k.replace(" ", "_").replace("/", "_").replace("\\", "_")
+        max_floors = max(1, max(int(pt.get("floors_cleaned", 1) or 1) for pt in parts))
+        wall_g, roof_g = classify_building_groups(
+            b_key,
+            max_floors,
+            b.get("year_built"),
+            b.get("usage_catastro"),
+            bool(b.get("is_commercial", False)),
+        )
+        w_pos, w_nrm, w_idx = groups[wall_g]
+        s_pos, s_nrm, s_idx = groups[9]
+        r_pos, r_nrm, r_idx = groups[roof_g]
+
+        for pt in parts:
+            if pt.get("is_ground_or_courtyard"):
+                continue
+
+            if "outer_ring_local" in pt:
+                outer_loc = [(float(p[0]), float(p[1])) for p in pt["outer_ring_local"]]
+            else:
+                outer_loc = [(round(p[0] - ccx, 3), round(p[1] - ccz, 3)) for p in pt["outer_xz"]]
+
+            if "holes_xz" in pt:
+                holes_loc = [
+                    [(round(p[0] - ccx, 3), round(p[1] - ccz, 3)) for p in h]
+                    for h in pt["holes_xz"]
+                ]
+            elif holes_local_by_part_id is not None:
+                holes_loc = holes_local_by_part_id.get(str(pt.get("part_id", "")), [])
+            else:
+                holes_loc = []
+
+            base_y = float(pt["base_elevation_m"])
+            hm = float(pt["height_m"])
+            top_y = base_y + hm
+            sk_bot = float(pt["foundation_bottom_y_m"])
+            tz_max = float(pt.get("terrain_z_max_m", base_y))
+            zoc_top = compute_zocalo_top_y(base_y, top_y, tz_max)
+
+            _append_ring_walls(outer_loc, sk_bot, zoc_top, s_pos, s_nrm, s_idx)
+            _append_ring_walls(outer_loc, zoc_top, top_y, w_pos, w_nrm, w_idx)
+            for h_loc in holes_loc:
+                _append_ring_walls(h_loc, sk_bot, zoc_top, s_pos, s_nrm, s_idx)
+                _append_ring_walls(h_loc, zoc_top, top_y, w_pos, w_nrm, w_idx)
+
+            if holes_loc:
+                parts_with_holes_cnt += 1
+                bridged, ok = bridge_polygon_holes(outer_loc, holes_loc, area_tol=0.5)
+                if not ok:
+                    hole_bridge_failures_cnt += 1
+                tri_idx = triangulate_polygon_xz(bridged)
+                _append_roof_tris(bridged, tri_idx, top_y, r_pos, r_nrm, r_idx)
+            else:
+                tri_idx = triangulate_polygon_xz(outer_loc)
+                _append_roof_tris(outer_loc, tri_idx, top_y, r_pos, r_nrm, r_idx)
+
+    return groups, parts_with_holes_cnt, hole_bridge_failures_cnt
 
 
 def export_chunked_buildings_and_pois(
@@ -694,26 +873,12 @@ def export_chunked_buildings_and_pois(
         chunk_dir = out_dir / "chunks" / f"c_{cx:02d}_{cy:02d}"
         chunk_dir.mkdir(parents=True, exist_ok=True)
 
-        gen_pos: list[list[float]] = []
-        gen_nrm: list[list[float]] = []
-        gen_idx: list[int] = []
-        com_pos: list[list[float]] = []
-        com_nrm: list[list[float]] = []
-        com_idx: list[int] = []
-        skt_pos: list[list[float]] = []
-        skt_nrm: list[list[float]] = []
-        skt_idx: list[int] = []
-
         bldgs_json: list[dict[str, Any]] = []
         chunk_parts_cnt = 0
         chunk_pois_cnt = len(c_stand)
 
         for b in c_bldgs:
             is_comm = b["is_commercial"]
-            up_pos = com_pos if is_comm else gen_pos
-            up_nrm = com_nrm if is_comm else gen_nrm
-            up_idx = com_idx if is_comm else gen_idx
-
             pois_loc = []
             b_shop_access = None
             for p in b["ground_floor_pois"]:
@@ -753,33 +918,9 @@ def export_chunked_buildings_and_pois(
             parts_json: list[dict[str, Any]] = []
             for pt in b["parts"]:
                 outer_loc = [(round(p[0] - ccx, 3), round(p[1] - ccz, 3)) for p in pt["outer_xz"]]
-                holes_loc = [
-                    [(round(p[0] - ccx, 3), round(p[1] - ccz, 3)) for p in h]
-                    for h in pt["holes_xz"]
-                ]
-
                 base_y = float(pt["base_elevation_m"])
                 hm = float(pt["height_m"])
-                top_y = base_y + hm
                 sk_bot = float(pt["foundation_bottom_y_m"])
-
-                if not pt["is_ground_or_courtyard"]:
-                    _append_ring_walls(outer_loc, base_y, top_y, up_pos, up_nrm, up_idx)
-                    _append_ring_walls(outer_loc, sk_bot, base_y, skt_pos, skt_nrm, skt_idx)
-                    for h_loc in holes_loc:
-                        _append_ring_walls(h_loc, base_y, top_y, up_pos, up_nrm, up_idx)
-                        _append_ring_walls(h_loc, sk_bot, base_y, skt_pos, skt_nrm, skt_idx)
-
-                    if holes_loc:
-                        stats["parts_with_holes"] += 1
-                        bridged, ok = bridge_polygon_holes(outer_loc, holes_loc, area_tol=0.5)
-                        if not ok:
-                            stats["hole_bridge_failures"] += 1
-                        tri_idx = triangulate_polygon_xz(bridged)
-                        _append_roof_tris(bridged, tri_idx, top_y, up_pos, up_nrm, up_idx)
-                    else:
-                        tri_idx = triangulate_polygon_xz(outer_loc)
-                        _append_roof_tris(outer_loc, tri_idx, top_y, up_pos, up_nrm, up_idx)
 
                 chunk_parts_cnt += 1
                 parts_json.append(
@@ -816,6 +957,10 @@ def export_chunked_buildings_and_pois(
                 bldg_entry["shop_access"] = b_shop_access
             bldgs_json.append(bldg_entry)
 
+        groups, c_holes, c_hole_fails = build_chunk_buildings_gtab_groups(c_bldgs, ccx, ccz)
+        stats["parts_with_holes"] += c_holes
+        stats["hole_bridge_failures"] += c_hole_fails
+
         bp_doc = {
             "chunk": [cx, cy],
             "chunk_center_world_xz": [ccx, ccz],
@@ -827,18 +972,11 @@ def export_chunked_buildings_and_pois(
         }
         (chunk_dir / "buildings_and_pois.json").write_text(json.dumps(bp_doc, ensure_ascii=False), encoding="utf-8")
 
-        has_b_mesh = bool(gen_idx or com_idx or skt_idx)
+        has_b_mesh = any(bool(g_idx) for _, _, g_idx in groups)
         if has_b_mesh:
             stats["chunks_with_buildings"] += 1
-            stats["total_mesh_vertices"] += len(gen_pos) + len(com_pos) + len(skt_pos)
-            _write_buildings_bin(
-                chunk_dir / "buildings_mesh.bin",
-                [
-                    (gen_pos, gen_nrm, gen_idx),
-                    (com_pos, com_nrm, com_idx),
-                    (skt_pos, skt_nrm, skt_idx),
-                ],
-            )
+            stats["total_mesh_vertices"] += sum(len(g_pos) for g_pos, _, _ in groups)
+            _write_buildings_bin(chunk_dir / "buildings_mesh.bin", groups)
 
         chunk_counts_out[(cx, cy)] = {
             "buildings": len(bldgs_json),

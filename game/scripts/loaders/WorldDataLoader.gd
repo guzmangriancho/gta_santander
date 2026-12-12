@@ -203,7 +203,7 @@ static func _read_buildings_raw(bin_path: String) -> Dictionary:
 	for g in range(num_groups):
 		var vc := int(f.get_32())
 		var ic := int(f.get_32()) if ver >= 2 else 0
-		if vc <= 0 or (ver >= 2 and ic <= 0):
+		if vc <= 0:
 			continue
 		var byte_len := vc * 12
 		var verts := f.get_buffer(byte_len).to_vector3_array()
@@ -211,6 +211,8 @@ static func _read_buildings_raw(bin_path: String) -> Dictionary:
 		var idx := PackedInt32Array()
 		if ver >= 2 and ic > 0:
 			idx = f.get_buffer(ic * 4).to_int32_array()
+		if ver >= 2 and ic <= 0:
+			continue
 		groups.append({
 			"g": g,
 			"verts": verts,

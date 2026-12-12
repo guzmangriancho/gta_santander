@@ -218,15 +218,12 @@ def prepare_pedestrian_plazas(
 
             plane_abc = None
             ref_utm = None
-            if extent_m <= 120.0:
-                plane_abc, ref_utm, _ = _fit_plaza_plane(
-                    outer_utm, poly[1:], outer_cw, holes_ccw, init_terrain, proj.origin_x, proj.origin_y
-                )
+            if extent_m <= 160.0 and (ztype in ("plaza", "pedestrian_area") or extent_m <= 120.0):
                 plaza_carve_polys.append(
                     {
                         "outer_utm": outer_utm,
-                        "plane_abc": plane_abc,
-                        "ref_utm": ref_utm,
+                        "holes_utm": poly[1:],
+                        "zone_type": ztype,
                     }
                 )
 
@@ -551,7 +548,8 @@ def export_chunked_pedestrian(
             if not kept_line:
                 stats["dropped_outside_islands"] += 1
 
-    # 2. Finalize Plazas against carved terrain (zero penetration + vertical perimeter skirts!)
+    # 2. Finalize Plazas directly from harmonic-smoothed sculpted terrain (+sw_y_bias so 0 step vs sidewalks)
+    sw_y_bias = float(params["roads"].get("boolean_asphalt_clearance_m", 0.085)) + float(params["roads"].get("sidewalk_height_m", 0.15))
     for pz_rec in ped_pre.plazas_retained:
         cx, cy = pz_rec["chunk"]
         ccx, ccz = proj.chunk_center_xz(cx, cy)
@@ -560,36 +558,20 @@ def export_chunked_pedestrian(
         extent_m = pz_rec["extent_m"]
         outer_loc = [[round(p[0] - ccx, 3), round(p[1] - ccz, 3)] for p in outer_cw]
 
-        if extent_m <= 120.0 and pz_rec["plane_abc"] is not None:
+        if extent_m <= 120.0:
             bridged, _ = bridge_polygon_holes(outer_cw, holes_ccw)
             tri_idx = triangulate_polygon_xz(bridged)
-            p_abc = pz_rec["plane_abc"]
-            ref_u = pz_rec["ref_utm"]
 
-            # Sample terrain across polygon vertices & interior grid to guarantee plane sits >= tri_z + 0.08m
-            check_pts: list[Point2D] = list(bridged)
-            xs = [p[0] for p in outer_cw]
-            zs = [p[1] for p in outer_cw]
-            xmin, xmax = min(xs), max(xs)
-            zmin, zmax = min(zs), max(zs)
-            for gx in (0.2, 0.4, 0.6, 0.8):
-                for gz in (0.2, 0.4, 0.6, 0.8):
-                    px_s = xmin + gx * (xmax - xmin)
-                    pz_s = zmin + gz * (zmax - zmin)
-                    if point_in_polygon_xz(px_s, pz_s, outer_cw, holes_ccw):
-                        check_pts.append((px_s, pz_s))
-
-            tri_zs = terrain.sample_mesh_tri_xz_batch(check_pts)
-            plane_ys = np.array([_eval_plane_y(pt[0], pt[1], p_abc, ref_u, proj) for pt in check_pts], dtype=np.float32)
-            req_lift = float(np.max((tri_zs + 0.08) - plane_ys))
-            lift = max(0.0, req_lift)
-            p_abc_final = (p_abc[0], p_abc[1], p_abc[2] + lift)
-
-            bridged_y = [round(_eval_plane_y(p[0], p[1], p_abc_final, ref_u, proj), 3) for p in bridged]
-            outer_y = [round(_eval_plane_y(p[0], p[1], p_abc_final, ref_u, proj), 3) for p in outer_cw]
-            holes_y = [[round(_eval_plane_y(p[0], p[1], p_abc_final, ref_u, proj), 3) for p in h] for h in holes_ccw]
+            bridged_z = terrain.sample_mesh_tri_xz_batch(bridged)
+            outer_z = terrain.sample_mesh_tri_xz_batch(outer_cw)
+            bridged_y = [round(float(y) + sw_y_bias, 3) for y in bridged_z]
+            outer_y = [round(float(y) + sw_y_bias, 3) for y in outer_z]
+            holes_y = [
+                [round(float(y) + sw_y_bias, 3) for y in terrain.sample_mesh_tri_xz_batch(h)] if h else []
+                for h in holes_ccw
+            ]
             holes_loc = [[[round(p[0] - ccx, 3), round(p[1] - ccz, 3)] for p in h] for h in holes_ccw]
-            skirt_floor = round(float(tri_zs.min()) - plaza_skirt, 3)
+            skirt_floor = round(float(outer_z.min()) - plaza_skirt, 3)
 
             bridged_loc = [[round(p[0] - ccx, 3), round(p[1] - ccz, 3)] for p in bridged]
 
@@ -615,7 +597,7 @@ def export_chunked_pedestrian(
             )
             stats["plazas_flat_with_skirt"] += 1
         else:
-            outer_y = [round(float(y) + 0.14, 3) for y in terrain.sample_mesh_tri_xz_batch(outer_cw)]
+            outer_y = [round(float(y) + sw_y_bias, 3) for y in terrain.sample_mesh_tri_xz_batch(outer_cw)]
             chunk_areas[(cx, cy)].append(
                 {
                     "osm_id": pz_rec["osm_id"],

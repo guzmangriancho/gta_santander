@@ -173,7 +173,7 @@ def cad_frame():
 def trim_merged_buildings(shell):
  """Remove only GTAB triangles on the aligned parcel, retaining all other indices and source records."""
  path=CH/'buildings_mesh.bin';src=path.read_bytes(); magic,ver,count=struct.unpack_from('<4sII',src);at=12
- assert (magic,ver)==(b'GTAB',2) and count in (3,4)
+ assert (magic,ver)==(b'GTAB',2) and count in (3,4,12)
  out=bytearray(src[:12]); zone=Polygon(shell.exterior).buffer(.055);prepare(zone); removed=0
  for _ in range(count):
   nv,ni=struct.unpack_from('<II',src,at);at+=8

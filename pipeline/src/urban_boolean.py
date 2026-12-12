@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import math
 import os
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Sequence
@@ -14,7 +15,7 @@ import shapely
 from shapely import box
 from shapely.geometry import GeometryCollection, LineString, MultiLineString, MultiPolygon, Point, Polygon
 from shapely.geometry.base import BaseGeometry
-from shapely.ops import nearest_points, triangulate as shapely_delaunay_triangulate
+from shapely.ops import linemerge, nearest_points, triangulate as shapely_delaunay_triangulate
 from shapely.strtree import STRtree
 
 from .coords import (
@@ -291,7 +292,7 @@ def _emit_boolean_skirts(
     max_step_m: float = 10.0,
     skip_polys: Sequence[Polygon] | None = None,
     skip_dist: float = 0.18,
-    simplify_tol_m: float = 0.10,
+    simplify_tol_m: float = 0.0,
 ) -> None:
     """Emit compact shared-station downward skirts on non-cut perimeter rings & holes."""
     if skirt_depth_m <= 0.01 or geom.is_empty:
@@ -690,7 +691,7 @@ def _emit_boolean_surface(
         if y_bias < 0.15:
             ridge_tol, valley_tol, diag_tol = 0.022, 0.028, 0.045
         else:
-            ridge_tol, valley_tol, diag_tol = 0.120, 0.160, 0.280
+            ridge_tol, valley_tol, diag_tol = 0.090, 0.130, 0.200
 
         ok10_grid = (max_pos10 <= ridge_tol) & (max_neg10 <= valley_tol)
         diag_grid = diag_diff5 > diag_tol
@@ -1085,6 +1086,58 @@ def _subdivide_pts_3d_xy(pts: Sequence[Sequence[float]], max_step: float = 5.0) 
     return out
 
 
+def _emit_solid_centerline(
+    pts_local: Sequence[Sequence[float]],
+    lateral_offset: float,
+    half_w: float,
+    y_bias: float,
+    rgba: tuple[float, float, float, float],
+    pos_buf: list[list[float]],
+    nrm_buf: list[list[float]],
+    col_buf: list[list[float]],
+    idx_buf: list[int],
+) -> None:
+    """Emit a continuous shared-station stripe along pts_local (CW from +Y)."""
+    n = len(pts_local)
+    if n < 2:
+        return
+    c_list = [rgba[0], rgba[1], rgba[2], rgba[3]]
+    up = [0.0, 1.0, 0.0]
+    sb = len(pos_buf)
+    for i in range(n):
+        cx, cy, cz = float(pts_local[i][0]), float(pts_local[i][1]) + y_bias, float(pts_local[i][2])
+        dx = dz = 0.0
+        if i > 0:
+            vx, vz = cx - float(pts_local[i - 1][0]), cz - float(pts_local[i - 1][2])
+            vl = math.hypot(vx, vz)
+            if vl > 1e-4:
+                dx += vx / vl
+                dz += vz / vl
+        if i < n - 1:
+            vx, vz = float(pts_local[i + 1][0]) - cx, float(pts_local[i + 1][2]) - cz
+            vl = math.hypot(vx, vz)
+            if vl > 1e-4:
+                dx += vx / vl
+                dz += vz / vl
+        dl = math.hypot(dx, dz)
+        tx, tz = (dx / dl, dz / dl) if dl > 1e-4 else (1.0, 0.0)
+        lx_u, lz_u = tz, -tx
+        off_l = lateral_offset + half_w
+        off_r = lateral_offset - half_w
+        pos_buf.extend([
+            [cx + lx_u * off_l, cy, cz + lz_u * off_l],
+            [cx + lx_u * off_r, cy, cz + lz_u * off_r],
+        ])
+        nrm_buf.extend([up, up])
+        col_buf.extend([c_list, c_list])
+    for i in range(n - 1):
+        a0 = sb + 2 * i
+        b0 = a0 + 1
+        a1 = a0 + 2
+        b1 = a0 + 3
+        idx_buf.extend([a0, a1, b1, a0, b1, b0])
+
+
 def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
     """Worker entrypoint (top-level picklable) for per-chunk 2D booleans and mesh baking."""
     cxmin = float(task["cxmin"])
@@ -1112,6 +1165,8 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
     rnd_polys = task["rnd_polys"]
     proc_sw_polys = task["proc_sw_polys"]
     marking_lines = task["marking_lines"]
+    bidir_marking_lines = task["bidir_marking_lines"]
+    double_divider_lines = task["double_divider_lines"]
     osm_sw_polys = task["osm_sw_polys"]
     osm_wk_polys = task["osm_wk_polys"]
     plaza_list = task["plaza_list"]
@@ -1124,6 +1179,7 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
     osm_sw_lines = task["osm_sw_lines"]
     bldg_polys = task["bldg_polys"]
     curb_bridge_max_m = float(task["curb_bridge_max_m"])
+    jardines_excl_poly = task.get("jardines_excl_poly")
 
     maj_col = (0.20, 0.21, 0.24, 1.0)
     min_col = (0.26, 0.27, 0.30, 1.0)
@@ -1269,6 +1325,14 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
     if not parks_clean.is_empty and not sidewalks_clean.is_empty:
         parks_clean = _safe_diff(parks_clean, sidewalks_clean, min_area=0.35)
 
+    if jardines_excl_poly is not None and not jardines_excl_poly.is_empty:
+        if not plazas_clean.is_empty:
+            plazas_clean = _safe_diff(plazas_clean, jardines_excl_poly, min_area=0.35)
+        if not parks_clean.is_empty:
+            parks_clean = _safe_diff(parks_clean, jardines_excl_poly, min_area=0.35)
+        if not sidewalks_clean.is_empty:
+            sidewalks_clean = _safe_diff(sidewalks_clean, jardines_excl_poly, min_area=0.35)
+
     ov_pa = 0.0
     if not asp_union_c.is_empty:
         for pg in (plazas_clean, sidewalks_clean, parks_clean):
@@ -1287,7 +1351,7 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
             asp_union_c, cxmin, czmin, cxmax, czmax, ccx, ccz,
             hm_101, cell_m, asphalt_clr, asp_skirt, asp_sk_col,
             min_pos, min_nrm, min_col_b, min_idx,
-            max_step_m=10.0, skip_polys=ped_skip_polys, skip_dist=0.18,
+            max_step_m=12.0, skip_polys=ped_skip_polys, skip_dist=0.18, simplify_tol_m=0.04,
         )
 
     if not sidewalks_clean.is_empty:
@@ -1385,9 +1449,10 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
             mk_idx,
         )
 
-    # E. Clip dashed centerlines cleanly outside intersections, roundabouts & crosswalks (+2.0 cm)
+    # E. Clip dashed lane dividers & double-solid opposing road centerlines (+2.6 cm)
     markings_emitted = 0
-    if marking_lines:
+    double_dividers_emitted = 0
+    if marking_lines or bidir_marking_lines or double_divider_lines:
         excl_parts: list[BaseGeometry] = list(hub_discs)
         for rp in rnd_polys:
             excl_parts.append(rp.buffer(1.8, quad_segs=3))
@@ -1397,21 +1462,54 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
                 excl_parts.append(Point(cr["cx"], cr["cz"]).buffer(r_cr, quad_segs=4))
         marking_excl = _clean_union(excl_parts, min_area=0.10) if excl_parts else GeometryCollection()
 
-        for ls in marking_lines:
-            trimmed = ls.intersection(chunk_box)
-            if not marking_excl.is_empty:
-                trimmed = trimmed.difference(marking_excl)
-            for mls in _extract_linestrings(trimmed, min_len=1.5):
-                pts2 = _subdivide_pts_3d_xy(list(mls.coords), max_step=5.0)
-                if len(pts2) < 2:
+        def _clip_marking_ls(src_lines: Sequence[LineString]) -> list[LineString]:
+            res_ls: list[LineString] = []
+            for ls in src_lines:
+                try:
+                    tr = ls.intersection(chunk_box)
+                    if not marking_excl.is_empty:
+                        tr = tr.difference(marking_excl)
+                    if not asp_union_c.is_empty:
+                        tr = tr.intersection(asp_union_c)
+                except Exception:
                     continue
-                ys = _sample_chunk_hm_batch(hm_101, cxmin, czmin, cell_m, pts2) + marking_y_bias
-                pts_loc = [[wx - ccx, float(py), wz - ccz] for (wx, wz), py in zip(pts2, ys)]
-                _emit_dashed_centerline(
-                    pts_loc, 3.0, 4.0, 0.09, 0.0, stripe_col,
-                    mk_pos, mk_nrm, mk_col_b, mk_idx,
-                )
-                markings_emitted += 1
+                res_ls.extend(_extract_linestrings(tr, min_len=1.5))
+            return res_ls
+
+        for mls in _clip_marking_ls(double_divider_lines):
+            pts2 = _subdivide_pts_3d_xy(list(mls.coords), max_step=5.0)
+            if len(pts2) < 2:
+                continue
+            ys = _sample_chunk_hm_batch(hm_101, cxmin, czmin, cell_m, pts2) + marking_y_bias
+            pts_loc = [[wx - ccx, float(py), wz - ccz] for (wx, wz), py in zip(pts2, ys)]
+            _emit_solid_centerline(pts_loc, -0.13, 0.055, 0.0, stripe_col, mk_pos, mk_nrm, mk_col_b, mk_idx)
+            _emit_solid_centerline(pts_loc, +0.13, 0.055, 0.0, stripe_col, mk_pos, mk_nrm, mk_col_b, mk_idx)
+            double_dividers_emitted += 1
+            markings_emitted += 1
+
+        for mls in _clip_marking_ls(bidir_marking_lines):
+            pts2 = _subdivide_pts_3d_xy(list(mls.coords), max_step=5.0)
+            if len(pts2) < 2:
+                continue
+            ys = _sample_chunk_hm_batch(hm_101, cxmin, czmin, cell_m, pts2) + marking_y_bias
+            pts_loc = [[wx - ccx, float(py), wz - ccz] for (wx, wz), py in zip(pts2, ys)]
+            _emit_dashed_centerline(
+                pts_loc, 3.0, 3.8, 0.10, 0.0, stripe_col,
+                mk_pos, mk_nrm, mk_col_b, mk_idx,
+            )
+            markings_emitted += 1
+
+        for mls in _clip_marking_ls(marking_lines):
+            pts2 = _subdivide_pts_3d_xy(list(mls.coords), max_step=5.0)
+            if len(pts2) < 2:
+                continue
+            ys = _sample_chunk_hm_batch(hm_101, cxmin, czmin, cell_m, pts2) + marking_y_bias
+            pts_loc = [[wx - ccx, float(py), wz - ccz] for (wx, wz), py in zip(pts2, ys)]
+            _emit_dashed_centerline(
+                pts_loc, 3.0, 4.0, 0.09, 0.0, stripe_col,
+                mk_pos, mk_nrm, mk_col_b, mk_idx,
+            )
+            markings_emitted += 1
 
     roads_bin_path = chunk_dir / "roads_mesh.bin"
     has_roads = bool(maj_idx or min_idx or sw_idx or mk_idx)
@@ -1443,6 +1541,7 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
         "ped_verts": len(ped_pos) if has_ped else 0,
         "ped_tris": (len(ped_idx) // 3) if has_ped else 0,
         "markings_emitted": markings_emitted,
+        "double_dividers_emitted": double_dividers_emitted,
         "zebra_bars_emitted": zebra_bars_emitted,
         "had_sw_bridge": had_sw_bridge,
         "ov_pa": ov_pa,
@@ -1489,16 +1588,70 @@ def bake_boolean_urban_meshes(
     parking_apron_polys = road_boolean_inputs.get("parking_apron_polys", [])
     median_fill_polys = road_boolean_inputs.get("median_fill_polys", [])
     median_fill_is_major = road_boolean_inputs.get("median_fill_is_major", [])
+    median_divider_lines = road_boolean_inputs.get("median_divider_lines", [])
+    median_dashed_lines = road_boolean_inputs.get("median_dashed_lines", [])
 
     ground_walkways = ped_boolean_inputs["ground_walkways_world"]
     bridge_walkways_by_chunk = ped_boolean_inputs["bridge_walkways_by_chunk"]
     plaza_polys_world = ped_boolean_inputs["plaza_polys_world"]
     crossings_by_chunk = ped_boolean_inputs["crossings_by_chunk"]
 
+    jardines_excl_poly: Polygon | None = None
+    jardines_excl_bounds: tuple[float, float, float, float] | None = None
+    repo_root = Path(__file__).resolve().parents[2]
+    pereda_cut_path = repo_root / "config" / "pereda_cutout.json"
+    if pereda_cut_path.exists() and (repo_root / "assets" / "mapa" / "zonas" / "centro" / "pereda").exists():
+        p_cut = json.loads(pereda_cut_path.read_text(encoding="utf-8"))
+        j_ring = p_cut.get("jardines_exclusion_ring_xz", [])
+        if len(j_ring) >= 3:
+            jp = Polygon([(float(c[0]), float(c[1])) for c in j_ring])
+            if not jp.is_valid:
+                jp = shapely.make_valid(jp)
+            j_polys = _extract_polygons(jp, min_area=10.0)
+            if j_polys:
+                jardines_excl_poly = max(j_polys, key=lambda g: g.area)
+                jardines_excl_bounds = jardines_excl_poly.bounds
+
     mvz = terrain.mesh_vertex_z
     assert mvz is not None
 
-    # 1. Pre-build global STRtree spatial indexes for ground entities (validated once up front)
+    # 1. Pre-build global STRtree spatial indexes with node degrees for square dead-end caps
+    road_node_deg: Counter[int] = Counter()
+    sw_node_deg: Counter[int] = Counter()
+    road_node_r: dict[int, float] = {}
+    road_node_tier: dict[int, str] = {}
+    sw_node_r: dict[int, float] = {}
+    node_xy: dict[int, Point2D] = {}
+
+    for e in global_edges:
+        if e["structure"] not in ("ground", "building_passage"):
+            continue
+        pts2 = e["pts_w2d"]
+        if len(pts2) < 2:
+            continue
+        fn_id, tn_id = int(e["from_node"]), int(e["to_node"])
+        node_xy[fn_id] = pts2[0]
+        node_xy[tn_id] = pts2[-1]
+        road_node_deg[fn_id] += 1
+        road_node_deg[tn_id] += 1
+        hw_e = 0.5 * e["width_m"]
+        road_node_r[fn_id] = max(road_node_r.get(fn_id, 0.0), hw_e)
+        road_node_r[tn_id] = max(road_node_r.get(tn_id, 0.0), hw_e)
+        if e["tier"] == "major":
+            road_node_tier[fn_id] = "major"
+            road_node_tier[tn_id] = "major"
+        else:
+            road_node_tier.setdefault(fn_id, "minor")
+            road_node_tier.setdefault(tn_id, "minor")
+
+        sw_max_e = max(float(e["sw_left_w"]), float(e["sw_right_w"]))
+        if sw_max_e > 0.0:
+            sw_node_deg[fn_id] += 1
+            sw_node_deg[tn_id] += 1
+            r_sw = hw_e + sw_max_e
+            sw_node_r[fn_id] = max(sw_node_r.get(fn_id, 0.0), r_sw)
+            sw_node_r[tn_id] = max(sw_node_r.get(tn_id, 0.0), r_sw)
+
     road_records: list[dict[str, Any]] = []
     road_geoms: list[BaseGeometry] = []
     seen_sw_edges: set[int] = set()
@@ -1515,6 +1668,7 @@ def bake_boolean_urban_meshes(
             continue
 
         # In (wx, wz), +d single-sided buffer lies on the RIGHT side of travel (roundabout exterior)
+        # Square/flat caps eliminate semicircular protruding ends on terminated sidewalks & cul-de-sacs.
         sw_polys_edge: list[Polygon] = []
         if e["sw_left_w"] > 0.0 or e["sw_right_w"] > 0.0:
             if e["id"] not in seen_sw_edges:
@@ -1525,8 +1679,9 @@ def bake_boolean_urban_meshes(
                 sw_g = ls.buffer(
                     hw_r + max(e["sw_left_w"], e["sw_right_w"]),
                     quad_segs=quad_segs,
-                    cap_style="round",
-                    join_style="round",
+                    cap_style="flat",
+                    join_style="mitre",
+                    mitre_limit=2.0,
                 )
                 if not sw_g.is_valid:
                     sw_g = shapely.make_valid(sw_g)
@@ -1537,7 +1692,9 @@ def bake_boolean_urban_meshes(
                         +(hw_r + e["sw_right_w"]),
                         single_sided=True,
                         quad_segs=quad_segs,
-                        join_style="round",
+                        cap_style="flat",
+                        join_style="mitre",
+                        mitre_limit=2.0,
                     )
                     if not sw_g.is_valid:
                         sw_g = shapely.make_valid(sw_g)
@@ -1547,13 +1704,16 @@ def bake_boolean_urban_meshes(
                         -(hw_r + e["sw_left_w"]),
                         single_sided=True,
                         quad_segs=quad_segs,
-                        join_style="round",
+                        cap_style="flat",
+                        join_style="mitre",
+                        mitre_limit=2.0,
                     )
                     if not sw_g.is_valid:
                         sw_g = shapely.make_valid(sw_g)
                     sw_polys_edge.extend(_extract_polygons(sw_g, min_area=0.05))
 
-        asp_g = ls.buffer(0.5 * e["width_m"], quad_segs=quad_segs, cap_style="round", join_style="round")
+        asp_cap = "flat" if (road_node_deg[int(e["from_node"])] <= 1 or road_node_deg[int(e["to_node"])] <= 1) else "round"
+        asp_g = ls.buffer(0.5 * e["width_m"], quad_segs=quad_segs, cap_style=asp_cap, join_style="round")
         if not asp_g.is_valid:
             asp_g = shapely.make_valid(asp_g)
 
@@ -1569,8 +1729,26 @@ def bake_boolean_urban_meshes(
 
     road_tree = STRtree(road_geoms) if road_geoms else None
 
-    wk_records: list[dict[str, Any]] = []
-    wk_geoms: list[BaseGeometry] = []
+    sw_joint_polys: list[Polygon] = []
+    for nid, deg in sw_node_deg.items():
+        if deg >= 2 and nid in node_xy and sw_node_r.get(nid, 0.0) > 0.5:
+            jp_sw = Point(node_xy[nid]).buffer(sw_node_r[nid], quad_segs=2)
+            sw_joint_polys.extend(_extract_polygons(jp_sw, min_area=0.10))
+    sw_joint_tree = STRtree(sw_joint_polys) if sw_joint_polys else None
+
+    road_joint_maj_polys: list[Polygon] = []
+    road_joint_min_polys: list[Polygon] = []
+    for nid, deg in road_node_deg.items():
+        if deg >= 2 and nid in node_xy and road_node_r.get(nid, 0.0) > 0.5:
+            jp_rd = Point(node_xy[nid]).buffer(road_node_r[nid], quad_segs=2)
+            dst_j = road_joint_maj_polys if road_node_tier.get(nid) == "major" else road_joint_min_polys
+            dst_j.extend(_extract_polygons(jp_rd, min_area=0.10))
+    road_joint_maj_tree = STRtree(road_joint_maj_polys) if road_joint_maj_polys else None
+    road_joint_min_tree = STRtree(road_joint_min_polys) if road_joint_min_polys else None
+
+    # Merge contiguous ground walkways by (kind, width_m) before buffering with flat/square caps
+    wk_grouped_lines: dict[tuple[str, float], list[LineString]] = defaultdict(list)
+    osm_sw_line_records: list[LineString] = []
     for wk in ground_walkways:
         pts2 = wk["pts_w2d"]
         if len(pts2) < 2:
@@ -1578,12 +1756,28 @@ def bake_boolean_urban_meshes(
         ls = LineString(pts2)
         if ls.length < 0.2:
             continue
-        buf = ls.buffer(0.5 * wk["width_m"], quad_segs=min(quad_segs, 3), cap_style="round", join_style="round")
-        if not buf.is_valid:
-            buf = shapely.make_valid(buf)
-        wk_geoms.append(buf)
-        wk_records.append({"kind": wk["kind"], "poly": buf, "ls": ls})
+        if wk["kind"] == "sidewalk":
+            osm_sw_line_records.append(ls)
+        wk_grouped_lines[(str(wk["kind"]), round(float(wk["width_m"]), 2))].append(ls)
+
+    wk_records: list[dict[str, Any]] = []
+    wk_geoms: list[BaseGeometry] = []
+    for (wk_kind, wk_w), seg_list in wk_grouped_lines.items():
+        merged_wk = linemerge(seg_list) if len(seg_list) > 1 else seg_list[0]
+        merged_ls_list = (
+            [merged_wk] if isinstance(merged_wk, LineString)
+            else list(getattr(merged_wk, "geoms", ()))
+        )
+        for mls in merged_ls_list:
+            if not isinstance(mls, LineString) or mls.length < 0.2:
+                continue
+            buf = mls.buffer(0.5 * wk_w, quad_segs=2, cap_style="flat", join_style="mitre", mitre_limit=2.0)
+            if not buf.is_valid:
+                buf = shapely.make_valid(buf)
+            wk_geoms.append(buf)
+            wk_records.append({"kind": wk_kind, "poly": buf, "ls": mls})
     wk_tree = STRtree(wk_geoms) if wk_geoms else None
+    osm_sw_line_tree = STRtree(osm_sw_line_records) if osm_sw_line_records else None
 
     plaza_records: list[dict[str, Any]] = []
     plaza_geoms: list[BaseGeometry] = []
@@ -1602,6 +1796,8 @@ def bake_boolean_urban_meshes(
 
     park_apron_tree = STRtree(parking_apron_polys) if parking_apron_polys else None
     median_tree = STRtree(median_fill_polys) if median_fill_polys else None
+    med_div_tree = STRtree(median_divider_lines) if median_divider_lines else None
+    med_dash_tree = STRtree(median_dashed_lines) if median_dashed_lines else None
     bldg_valid = [b if b.is_valid else shapely.make_valid(b) for b in building_footprints_xz]
     bldg_tree = STRtree(bldg_valid) if bldg_valid else None
 
@@ -1625,6 +1821,8 @@ def bake_boolean_urban_meshes(
         proc_sw_polys: list[BaseGeometry] = []
         urban_asp_polys: list[BaseGeometry] = []
         marking_lines: list[LineString] = []
+        bidir_marking_lines: list[LineString] = []
+        double_divider_lines: list[LineString] = []
 
         if road_tree is not None:
             for ridx in road_tree.query(query_box):
@@ -1655,14 +1853,37 @@ def bake_boolean_urban_meshes(
                     if swp.intersects(chunk_box):
                         proc_sw_polys.append(swp)
 
-                if (
-                    e["lanes"] >= 2
-                    and e["highway"] not in ("track", "service", "living_street")
+                has_line_cand = (
+                    e["structure"] == "ground"
                     and not e["is_roundabout"]
-                    and e["structure"] == "ground"
+                    and hw_e not in ("track", "service", "living_street")
+                    and (e["lanes"] >= 2 or (e["oneway"] == "bidirectional" and e["width_m"] >= 5.6))
                     and rec["ls"].intersects(chunk_box)
-                ):
-                    marking_lines.append(rec["ls"])
+                )
+                if has_line_cand:
+                    if e["oneway"] == "bidirectional":
+                        if e["lanes"] >= 4 and hw_e in ("trunk", "primary", "secondary"):
+                            double_divider_lines.append(rec["ls"])
+                        else:
+                            bidir_marking_lines.append(rec["ls"])
+                    else:
+                        marking_lines.append(rec["ls"])
+
+        if sw_joint_tree is not None:
+            for jidx in sw_joint_tree.query(chunk_box):
+                jp = sw_joint_polys[int(jidx)]
+                if jp.intersects(chunk_box):
+                    proc_sw_polys.append(jp)
+        if road_joint_maj_tree is not None:
+            for jidx in road_joint_maj_tree.query(chunk_box):
+                jp = road_joint_maj_polys[int(jidx)]
+                if jp.intersects(chunk_box):
+                    maj_polys.append(jp)
+        if road_joint_min_tree is not None:
+            for jidx in road_joint_min_tree.query(chunk_box):
+                jp = road_joint_min_polys[int(jidx)]
+                if jp.intersects(chunk_box):
+                    min_polys.append(jp)
 
         if park_apron_tree is not None:
             for pidx in park_apron_tree.query(chunk_box):
@@ -1683,19 +1904,34 @@ def bake_boolean_urban_meshes(
                 if mp.intersects(urb_box):
                     urban_asp_polys.append(mp)
 
+        if med_div_tree is not None:
+            for didx in med_div_tree.query(chunk_box):
+                dls = median_divider_lines[int(didx)]
+                if dls.intersects(chunk_box):
+                    double_divider_lines.append(dls)
+        if med_dash_tree is not None:
+            for didx in med_dash_tree.query(chunk_box):
+                dls = median_dashed_lines[int(didx)]
+                if dls.intersects(chunk_box):
+                    marking_lines.append(dls)
+
         osm_sw_polys: list[BaseGeometry] = []
         osm_sw_lines: list[LineString] = []
         osm_wk_polys: list[BaseGeometry] = []
         if wk_tree is not None:
-            for widx in wk_tree.query(sw_line_box):
+            for widx in wk_tree.query(chunk_box):
                 wrec = wk_records[int(widx)]
+                if not wrec["poly"].intersects(chunk_box):
+                    continue
                 if wrec["kind"] == "sidewalk":
-                    if wrec["poly"].intersects(chunk_box):
-                        osm_sw_polys.append(wrec["poly"])
-                    if wrec["ls"].intersects(sw_line_box):
-                        osm_sw_lines.extend(_extract_linestrings(wrec["ls"].intersection(sw_line_box), min_len=0.25))
-                elif wrec["poly"].intersects(chunk_box):
+                    osm_sw_polys.append(wrec["poly"])
+                else:
                     osm_wk_polys.append(wrec["poly"])
+        if osm_sw_line_tree is not None:
+            for sidx in osm_sw_line_tree.query(sw_line_box):
+                sls = osm_sw_line_records[int(sidx)]
+                if sls.intersects(sw_line_box):
+                    osm_sw_lines.extend(_extract_linestrings(sls.intersection(sw_line_box), min_len=0.25))
 
         plaza_list: list[BaseGeometry] = []
         park_list: list[BaseGeometry] = []
@@ -1761,6 +1997,12 @@ def bake_boolean_urban_meshes(
         r0_glob = (proj.grid_ny - 1 - cy) * 100
         hm_101 = mvz[r0_glob : r0_glob + 101, c0_glob : c0_glob + 101].copy()
 
+        chunk_jard_excl = None
+        if jardines_excl_poly is not None and jardines_excl_bounds is not None:
+            jb = jardines_excl_bounds
+            if not (cxmax < jb[0] or cxmin > jb[2] or czmax < jb[1] or czmin > jb[3]):
+                chunk_jard_excl = jardines_excl_poly
+
         tasks.append(
             {
                 "cxmin": cxmin,
@@ -1787,6 +2029,8 @@ def bake_boolean_urban_meshes(
                 "proc_sw_polys": proc_sw_polys,
                 "urban_asp_polys": urban_asp_polys,
                 "marking_lines": marking_lines,
+                "bidir_marking_lines": bidir_marking_lines,
+                "double_divider_lines": double_divider_lines,
                 "osm_sw_polys": osm_sw_polys,
                 "osm_sw_lines": osm_sw_lines,
                 "osm_wk_polys": osm_wk_polys,
@@ -1797,6 +2041,7 @@ def bake_boolean_urban_meshes(
                 "near_crossings": near_crossings,
                 "bt_edges": bt_edges,
                 "bridge_wks": bridge_wks,
+                "jardines_excl_poly": chunk_jard_excl,
             }
         )
 
@@ -1808,6 +2053,7 @@ def bake_boolean_urban_meshes(
     total_ped_verts = 0
     total_ped_tris = 0
     markings_emitted = 0
+    double_dividers_emitted = 0
     zebra_bars_emitted = 0
     sidewalk_bridges_chunks = 0
     max_ped_asphalt_overlap_m2 = 0.0
@@ -1821,7 +2067,7 @@ def bake_boolean_urban_meshes(
         def _accumulate(res: dict[str, Any]) -> None:
             nonlocal chunks_with_roads, chunks_with_ped
             nonlocal total_road_verts, total_road_tris, total_ped_verts, total_ped_tris
-            nonlocal markings_emitted, zebra_bars_emitted, sidewalk_bridges_chunks
+            nonlocal markings_emitted, double_dividers_emitted, zebra_bars_emitted, sidewalk_bridges_chunks
             nonlocal max_ped_asphalt_overlap_m2, max_major_minor_overlap_m2
             if res["has_roads"]:
                 chunks_with_roads += 1
@@ -1832,6 +2078,7 @@ def bake_boolean_urban_meshes(
                 total_ped_verts += res["ped_verts"]
                 total_ped_tris += res["ped_tris"]
             markings_emitted += res["markings_emitted"]
+            double_dividers_emitted += res.get("double_dividers_emitted", 0)
             zebra_bars_emitted += res["zebra_bars_emitted"]
             sidewalk_bridges_chunks += res.get("had_sw_bridge", 0)
             if res["ov_pa"] > max_ped_asphalt_overlap_m2:
@@ -1871,6 +2118,7 @@ def bake_boolean_urban_meshes(
         "total_ped_verts": total_ped_verts,
         "total_ped_tris": total_ped_tris,
         "markings_clipped_runs": markings_emitted,
+        "double_dividers_emitted": double_dividers_emitted,
         "zebra_bars_emitted": zebra_bars_emitted,
         "sidewalk_bridges_chunks": sidewalk_bridges_chunks,
         "max_ped_asphalt_overlap_m2": round(max_ped_asphalt_overlap_m2, 6),

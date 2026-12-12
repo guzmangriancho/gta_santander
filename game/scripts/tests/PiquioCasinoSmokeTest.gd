@@ -46,7 +46,7 @@ func _test() -> void:
 	for i in range(55):
 		await physics_frame
 	_check(w._mode == WorldRoot.ControlMode.MODE_PEDESTRIAN and w._pedestrian.is_on_floor(), "Shift+9 spawns a grounded pedestrian on the plaza")
-	_check(absf(w._pedestrian.global_position.y - 9.89) < 0.2, "pedestrian stands at plaza level (%.3f)" % w._pedestrian.global_position.y)
+	_check(absf(w._pedestrian.global_position.y - 9.25) < 0.2, "pedestrian stands at plaza level (%.3f)" % w._pedestrian.global_position.y)
 
 	# --- Zone overlay and colliders in chunk (32,14)
 	var wm: WorldManager = w._world_mgr
@@ -70,7 +70,11 @@ func _test() -> void:
 		_check(absf(y - float(g[2])) < 0.3, "%s at %.3f (expect %.1f)" % [g[3], y, g[2]])
 	# Plaza de Italia pavement.
 	var py := _ray_down(state, 1500.0, -1100.0, 2 | 4)
-	_check(absf(py - 9.89) < 0.2, "plaza pavement at %.3f (expect 9.89)" % py)
+	_check(absf(py - 9.25) < 0.2, "plaza pavement at %.3f (expect 9.25)" % py)
+	# The textured apron fills a former gap between restored paths without a step.
+	var apron := _ray_down(state, 1506.0, -1087.0, 4)
+	var approach := _ray_down(state, 1506.0, -1091.0, 1 | 2 | 4)
+	_check(apron > 8.5 and absf(apron - approach) < 0.24, "Casino apron joins pavement (%.3f / %.3f)" % [apron, approach])
 	# Casino facade is a solid wall at piano nobile height.
 	var q := PhysicsRayQueryParameters3D.create(Vector3(1494.0, 12.0, -1100.0), Vector3(1494.0, 12.0, -1060.0), 4)
 	var wall := state.intersect_ray(q)

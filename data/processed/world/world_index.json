@@ -1,6 +1,6 @@
 {
   "schema_version": "3.0",
-  "generated_at_utc": "2026-12-11T17:13:14.067199+00:00",
+  "generated_at_utc": "2026-12-12T02:14:01.986556+00:00",
   "crs_source": "EPSG:25830",
   "north_up": true,
   "scale_m_per_unit": 1.0,
@@ -39,15 +39,15 @@
   },
   "totals": {
     "active_chunks": 429,
-    "buildings": 13846,
-    "building_parts": 95946,
+    "buildings": 13844,
+    "building_parts": 95944,
     "road_edges_in_chunks": 24515,
-    "lanes_in_chunks": 42454,
-    "junctions": 10610,
+    "lanes_in_chunks": 42450,
+    "junctions": 10642,
     "commercial_pois": 5028,
-    "shop_access_doors": 2281,
-    "ped_nav_nodes": 71702,
-    "ped_nav_edges": 45281
+    "shop_access_doors": 2280,
+    "ped_nav_nodes": 71133,
+    "ped_nav_edges": 44784
   },
   "landmarks": [
     {
@@ -5970,8 +5970,8 @@
       "building_count": 260,
       "part_count": 2301,
       "road_edge_count": 267,
-      "lane_count": 427,
-      "junction_count": 82,
+      "lane_count": 425,
+      "junction_count": 109,
       "poi_count": 264
     },
     {
@@ -5989,11 +5989,11 @@
       "has_pedestrian_mesh": true,
       "has_lane_graph": true,
       "has_debug_logic_mesh": true,
-      "building_count": 153,
-      "part_count": 1845,
+      "building_count": 151,
+      "part_count": 1843,
       "road_edge_count": 162,
-      "lane_count": 266,
-      "junction_count": 52,
+      "lane_count": 264,
+      "junction_count": 57,
       "poi_count": 343
     },
     {
@@ -6227,7 +6227,7 @@
       ],
       "has_terrain_mesh": true,
       "has_buildings_mesh": false,
-      "has_roads_mesh": true,
+      "has_roads_mesh": false,
       "has_pedestrian_mesh": false,
       "has_lane_graph": true,
       "has_debug_logic_mesh": false,

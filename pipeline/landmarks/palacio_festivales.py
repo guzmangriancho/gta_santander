@@ -204,7 +204,7 @@ def trim_merged_buildings(shell_local):
   path=ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin'
   if not path.exists(): continue
   src=path.read_bytes(); magic,ver,count=struct.unpack_from('<4sII',src);at=12
-  assert (magic,ver)==(b'GTAB',2) and count in (3,4)
+  assert (magic,ver)==(b'GTAB',2) and count in (3,4,12)
   out=bytearray(src[:12])
   for _ in range(count):
    nv,ni=struct.unpack_from('<II',src,at);at+=8

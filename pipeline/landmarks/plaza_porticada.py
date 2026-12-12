@@ -184,8 +184,6 @@ def arch_ring(A,C,cx,half_w,ybase,nrm,depth=.9,mat='stone'):
   prev=pt
 
 def terrace():
- pr=Path('/tmp/piq0/data/processed/world/chunks/c_28_11/terrain_heightmap.bin')
- if pr.exists(): (CH/'terrain_heightmap.bin').write_bytes(pr.read_bytes())
  arr=np.frombuffer((CH/'terrain_heightmap.bin').read_bytes(),dtype='<f4').reshape(101,101).copy()
  d=json.loads((CH/'buildings_and_pois.json').read_text()); cx,cz=d['chunk_center_world_xz']
  ix0=int(round((X0-(cx-250))/5)); ix1=int(round((X1-(cx-250))/5))
@@ -263,7 +261,7 @@ def trim_blocks(shells_local):
  prepare(zone); removed=0
  path=CH/'buildings_mesh.bin'
  src=path.read_bytes(); magic,ver,count=struct.unpack_from('<4sII',src);at=12
- assert (magic,ver)==(b'GTAB',2) and count in (3,4)
+ assert (magic,ver)==(b'GTAB',2) and count in (3,4,12)
  out=bytearray(src[:12])
  for _ in range(count):
   nv,ni=struct.unpack_from('<II',src,at);at+=8

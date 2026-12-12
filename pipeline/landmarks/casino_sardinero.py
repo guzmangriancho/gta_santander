@@ -189,7 +189,7 @@ def cad_parts():
 
 def trim_merged_buildings(shell_world):
  path=CH/'buildings_mesh.bin';src=path.read_bytes(); magic,ver,count=struct.unpack_from('<4sII',src);at=12
- assert (magic,ver)==(b'GTAB',2) and count in (3,4)
+ assert (magic,ver)==(b'GTAB',2) and count in (3,4,12)
  out=bytearray(src[:12]); zone=Polygon(shell_world.exterior).buffer(.055);prepare(zone); removed=0
  for _ in range(count):
   nv,ni=struct.unpack_from('<II',src,at);at+=8
@@ -290,16 +290,57 @@ PLAZA_RING=[[1569.0,-1059.6],[1567.1,-1066.1],[1526.9,-1113.9],[1522.3,-1119.2],
 
 def plaza(A,C,union):
  ring=Polygon(PLAZA_RING).buffer(0)
- pav=ring.difference(union.buffer(.8))
- y=9.05
- for g in getattr(pav,'geoms',[pav]):
-  if g.area<3: continue
-  A.polygon('plaza',g,y,uvscale=.25); C.polygon('physics',g,y)
- # dark granite bands across the plaza, as in the renovated square
- for i,x in enumerate(np.arange(1462,1560,13.5)):
-  band=Polygon([(x-.5,-1150),(x+.5,-1150),(x+.5,-1050),(x-.5,-1050)]).intersection(pav)
-  for g in getattr(band,'geoms',[band]):
-   if g.area>2: A.polygon('plazaband',g,y+.015)
+ # Keep the restored shoulders/paths and asphalt. Only close the gaps inside
+ # the existing Casino plaza footprint, at the same height as the new bake.
+ covered=[]
+ for cid in ('c_32_13','c_32_14'):
+  chunk=CH.with_name(cid)
+  center=json.loads((chunk/'road_graph.json').read_text())['chunk_center_world_xz']
+  def collect(raw,off,nv,ni):
+   pos=np.frombuffer(raw,'<f4',offset=off,count=3*nv).reshape(-1,3)
+   normal=np.frombuffer(raw,'<f4',offset=off+12*nv,count=3*nv).reshape(-1,3)
+   ix=np.frombuffer(raw,'<i4',offset=off+40*nv,count=ni).reshape(-1,3)
+   xz=pos[:,[0,2]]+center
+   lo_x,lo_z,hi_x,hi_z=ring.bounds
+   xyz=xz[ix]
+   sel=(normal[ix,1].min(1)>.5)&(xyz[:,:,0].max(1)>=lo_x)&(xyz[:,:,0].min(1)<=hi_x)&(xyz[:,:,1].max(1)>=lo_z)&(xyz[:,:,1].min(1)<=hi_z)
+   for tri in xyz[sel]:
+    polygon=Polygon(tri)
+    if polygon.area>1e-7: covered.append(polygon)
+  raw=(chunk/'pedestrian_mesh.bin').read_bytes()
+  _,_,_,nv,ni=struct.unpack_from('<4s4I',raw)
+  collect(raw,20,nv,ni)
+  raw=(chunk/'roads_mesh.bin').read_bytes(); off=12
+  for _ in range(3):
+   nv,ni=struct.unpack_from('<II',raw,off); off+=8
+   collect(raw,off,nv,ni); off+=nv*40+ni*4
+ paved=ring.difference(union.buffer(.05)).difference(union_all(covered))
+ roads=json.loads((ROOT/'config/pipeline_params.json').read_text())['roads']
+ bias=float(roads['boolean_asphalt_clearance_m'])+float(roads['sidewalk_height_m'])
+ for cid in ('c_32_13','c_32_14'):
+  chunk=CH.with_name(cid)
+  cx,cz=json.loads((chunk/'road_graph.json').read_text())['chunk_center_world_xz']
+  gx,gz=cx-250,cz-250
+  patch=paved.intersection(rect(gx,gz,gx+500,gz+500))
+  if patch.is_empty: continue
+  x0,z0,x1,z1=patch.bounds
+  grid=np.fromfile(chunk/'terrain_heightmap.bin',dtype='<f4').reshape(101,101)
+  for iz in range(max(0,int((z0-gz)//5)),min(100,int((z1-gz)//5)+1)):
+   for ix in range(max(0,int((x0-gx)//5)),min(100,int((x1-gx)//5)+1)):
+    x,z=gx+5*ix,gz+5*iz
+    a,b,c,d=grid[iz,ix],grid[iz,ix+1],grid[iz+1,ix],grid[iz+1,ix+1]
+    tri_cells=[(Polygon([(x,z),(x+5,z),(x+5,z+5)]),lambda X,Z:a+(b-a)*(X-x)/5+(d-b)*(Z-z)/5),
+               (Polygon([(x,z),(x+5,z+5),(x,z+5)]),lambda X,Z:a+(d-c)*(X-x)/5+(c-a)*(Z-z)/5)]
+    for cell,sample in tri_cells:
+     region=patch.intersection(cell)
+     for poly in getattr(region,'geoms',[region]):
+      if poly.geom_type!='Polygon' or poly.area<1.e-4: continue
+      for t in constrained_delaunay_triangles(poly).geoms:
+       uv=list(t.exterior.coords)[:3]
+       pts=[(X,sample(X,Z)+bias,Z) for X,Z in uv]
+       n=np.cross(np.subtract(pts[1],pts[0]),np.subtract(pts[2],pts[0])); n*=1 if n[1]>0 else -1
+       A.face('plaza',pts,[(X*.25,Z*.25) for X,Z in uv],normal=n)
+       C.face('physics',pts,normal=n)
  return ring
 
 def zone_files(ring):

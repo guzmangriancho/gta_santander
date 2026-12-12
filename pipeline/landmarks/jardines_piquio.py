@@ -445,10 +445,15 @@ def clip_legacy_paving(park):
     new_xyz.extend(w@xyz[tri]); new_normal.extend(w@normals[tri]); new_col.extend(w@colors[tri])
   if keep.all(): continue
   n=len(new_xyz)
+  normal_array=np.array(new_normal,dtype='<f4').reshape(-1,3)
+  normal_array/=np.maximum(1e-9,np.linalg.norm(normal_array,axis=1,keepdims=True))
   remaining=np.concatenate((indices[keep].ravel(),np.arange(nv,nv+n,dtype='<i4')))
-  path.write_bytes(struct.pack('<4s4I',magic,ver,groups,nv+n,len(remaining))+
-      xyz.tobytes()+np.array(new_xyz,dtype='<f4').tobytes()+normals.tobytes()+np.array(new_normal,dtype='<f4').tobytes()+
-      colors.tobytes()+np.array(new_col,dtype='<f4').tobytes()+remaining.astype('<i4').tobytes())
+  used, remapped=np.unique(remaining,return_inverse=True)
+  path.write_bytes(struct.pack('<4s4I',magic,ver,groups,len(used),len(remapped))+
+      np.vstack((xyz,np.asarray(new_xyz,dtype='<f4').reshape(-1,3)))[used].tobytes()+
+      np.vstack((normals,normal_array))[used].tobytes()+
+      np.vstack((colors,np.asarray(new_col,dtype='<f4').reshape(-1,4)))[used].tobytes()+
+      remapped.astype('<i4').tobytes())
   print(chunk.name,'legacy paving triangles clipped:',int((~keep).sum()))
 
 def zone_files(park):

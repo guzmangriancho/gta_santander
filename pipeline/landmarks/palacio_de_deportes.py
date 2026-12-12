@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 from shapely import constrained_delaunay_triangles, intersects_xy, prepare, union_all
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Polygon, shape as geojson_shape
 from PIL import Image, ImageDraw
 
 import el_sardinero as mesh
@@ -336,7 +336,7 @@ def trim_catastro():
     prepare(shape)
     path=CHUNK/'buildings_mesh.bin'; src=path.read_bytes()
     magic, ver, count=struct.unpack_from('<4sII',src); off=12
-    assert (magic,ver)==(b'GTAB',2) and count in (3,4)
+    assert (magic,ver)==(b'GTAB',2) and count in (3,4,12)
     out=bytearray(src[:off]); removed=0
     for _ in range(count):
         nv,ni=struct.unpack_from('<II',src,off); off+=8
@@ -365,7 +365,7 @@ def fill_plaza_paving(removed_building):
     a=next(o for o in data['areas'] if o['osm_id']==PLAZA_ID)
     xz=np.asarray(a['outer_ring_local']); ys=np.asarray(a['outer_ring_y'])
     fit=np.linalg.lstsq(np.column_stack([np.ones(len(xz)),xz]),ys,rcond=None)[0]
-    assert np.max(np.abs(fit[0]+xz@fit[1:]-ys))<.004
+    is_planar = np.max(np.abs(fit[0]+xz@fit[1:]-ys))<.004
     plaza=Polygon(a['outer_ring_local'],a['holes_local'])
     path=CHUNK/'pedestrian_mesh.bin'; raw=path.read_bytes()
     magic,ver,groups,nv,ni=struct.unpack_from('<4s4I',raw)
@@ -379,26 +379,48 @@ def fill_plaza_paving(removed_building):
     for t in inds[relevant]:
         shape=Polygon(src[t][:,[0,2]])
         if shape.area>.002:surfaces.append(shape)
-    gaps=plaza.intersection(removed_building.buffer(.16)).difference(union_all(surfaces)).buffer(0)
+    footprint=removed_building.buffer(.16)
+    if not is_planar:
+        footprint=geojson_shape(json.loads(Path(__file__).with_name("palacio_de_deportes_paving.json").read_text())["geometry"])
+    gaps=plaza.intersection(footprint).difference(union_all(surfaces)).buffer(0)
     polys=[p for p in getattr(gaps,'geoms',[gaps]) if p.geom_type=='Polygon' and p.area>.2]
     if not polys: return
-    assert sum(p.area for p in polys)<550
-    out=[]
-    # GTAP uses clockwise-facing triangles. Match nearby plaza vertex colors.
-    plane=fit[0]+src[:,0]*fit[1]+src[:,2]*fit[2]
-    keep=(np.abs(src[:,1]-plane)<.015)&(np.abs(src[:,0]+130)<85)&(np.abs(src[:,2]+182)<90)
+    assert sum(p.area for p in polys)<550, [(round(p.area),p.bounds) for p in polys]
+    out=[]; nn=[]
+    # GTAP uses clockwise-facing triangles. The recovered plaza follows the MDT.
     colors=np.frombuffer(raw,dtype='<f4',offset=20+nv*24,count=nv*4).reshape(-1,4)
+    plane=fit[0]+src[:,0]*fit[1]+src[:,2]*fit[2]
+    keep=(np.abs(src[:,1]-plane)<(.015 if is_planar else .65))&(np.abs(src[:,0]+130)<85)&(np.abs(src[:,2]+182)<90)
     assert np.any(keep)
     samples=np.unique(colors[keep],axis=0)
     color=samples[np.argmax(samples[:,:3].sum(axis=1))].astype('<f4')
-    for p in polys:
-        for t in constrained_delaunay_triangles(p).geoms:
+    grid=np.fromfile(CHUNK/'terrain_heightmap.bin',dtype='<f4').reshape(101,101)
+    def add(poly, y):
+        for t in constrained_delaunay_triangles(poly).geoms:
             coords=list(t.exterior.coords)[:3]
             if not t.exterior.is_ccw: coords.reverse()
-            for x,z in coords: out.append((x,fit[0]+x*fit[1]+z*fit[2],z))
+            v=np.array([(x,y(x,z),z) for x,z in coords]); out.extend(v)
+            norm=np.cross(v[2]-v[0],v[1]-v[0]); norm/=np.linalg.norm(norm)
+            nn.extend([norm]*3)
+    params=json.loads((ROOT/'config/pipeline_params.json').read_text())['roads']
+    bias=params.get('boolean_asphalt_clearance_m',.085)+params.get('sidewalk_height_m',.15)
+    for p in polys:
+        if is_planar:
+            add(p,lambda x,z: fit[0]+x*fit[1]+z*fit[2]); continue
+        x0,z0,x1,z1=p.bounds
+        for iz in range(max(0,int((z0+250)//5)),min(100,int((z1+250)//5)+1)):
+            for ix in range(max(0,int((x0+250)//5)),min(100,int((x1+250)//5)+1)):
+                x,z=ix*5-250,iz*5-250
+                a,b,c,d=grid[iz,ix],grid[iz,ix+1],grid[iz+1,ix],grid[iz+1,ix+1]
+                triangles=[(Polygon([(x,z),(x+5,z),(x+5,z+5)]),lambda X,Z:a+(b-a)*(X-x)/5+(d-b)*(Z-z)/5+bias),
+                           (Polygon([(x,z),(x+5,z+5),(x,z+5)]),lambda X,Z:a+(d-c)*(X-x)/5+(c-a)*(Z-z)/5+bias)]
+                for tri,sample in triangles:
+                    part=tri.intersection(p)
+                    for face in getattr(part,'geoms',[part]):
+                        if face.geom_type=='Polygon' and face.area>1.e-6: add(face,sample)
     verts=np.asarray(out,dtype='<f4'); n=len(verts)
-    norm=np.array([-fit[1],1.,-fit[2]]); norm/=np.linalg.norm(norm)
-    normals=np.repeat(norm[None,:],n,axis=0).astype('<f4')
+    if not n: return
+    normals=np.asarray(nn,dtype='<f4')
     newcols=np.repeat(color[None,:],n,axis=0)
     blob=(struct.pack('<4s4I',magic,ver,groups,nv+n,ni+n)+
           raw[20:20+nv*12]+verts.tobytes()+
