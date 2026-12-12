@@ -27,8 +27,15 @@ AXES = np.array([[math.cos(ANGLE), math.sin(ANGLE)], [-math.sin(ANGLE), math.cos
 U_W = np.array([math.cos(ANGLE), math.sin(ANGLE)])   # world dir of local +u
 V_W = np.array([-math.sin(ANGLE), math.cos(ANGLE)])  # world dir of local +v
 
-LEVELS = [(-60.0, -8.0, 15.8), (-8.0, 28.0, 14.2), (28.0, 60.0, 12.6)]
-def level_y(u: float) -> float:
+LEVELS = [(-60.0, 8.0, 15.8), (8.0, 28.0, 14.2), (28.0, 60.0, 12.6)]
+STAIR_RUN = 3.24
+STAIR_HALF_WIDTH = 4.0
+def level_y(u: float, v: float = 100.) -> float:
+    if abs(v) <= STAIR_HALF_WIDTH + .6:
+        for i in range(2):
+            edge = LEVELS[i][1]
+            if edge-STAIR_RUN <= u < edge:
+                return LEVELS[i][2] + (LEVELS[i+1][2]-LEVELS[i][2])*(u-edge+STAIR_RUN)/STAIR_RUN
     for u0, u1, y in LEVELS:
         if u0 <= u < u1:
             return y
@@ -212,7 +219,8 @@ def build_layout():
  A=Mesh(); C=Mesh()
  park=park_polygon_local()
  parterres=[]  # (poly, level_y) grass beds for zone planting exclusion/reference
- def lvl_poly(u0,u1): return park.intersection(rect(u0-2,-40,u1+2,40))
+ def lvl_poly(u0,u1): return park.intersection(rect(u0,-40,u1,40))
+ slots=[rect(edge-STAIR_RUN,-4.6,edge,4.6) for _,edge,_ in LEVELS[:2]]
  def ellipse(cu,cv,ru,rv,n=40):
   t=np.linspace(0,2*math.pi,n,endpoint=False)
   return Polygon([(cu+ru*math.cos(a),cv+rv*math.sin(a)) for a in t])
@@ -223,8 +231,9 @@ def build_layout():
   'mid':[ellipse(9,9.5,9,5.5),ellipse(9,-9.5,9,5.5)],
   'bow':[ellipse(29,8,4,2.5),ellipse(29,-8,4,2.5)],
  }
- for u0,u1,y in LEVELS:
+ for i,(u0,u1,y) in enumerate(LEVELS):
   lp=lvl_poly(u0,u1)
+  if i<2: lp=lp.difference(slots[i])
   if lp.is_empty: continue
   key='upper' if y==15.8 else ('mid' if y==14.2 else 'bow')
   beds_here=[b.intersection(lp) for b in beds[key]]
@@ -248,11 +257,13 @@ def build_layout():
  for u in (-38,-20):
   band=rect(u-.55,-16,u+.55,16).intersection(lvl_poly(-60,-8))
   for g in getattr(band,'geoms',[band]):
-   if g.area>1: A.polygon('band',g,15.8+.02)
+   if g.area>1: A.polygon('band',g,LEVELS[0][2]+.02)
 
  # --- Round plaza with the Bola del Mundo (u=-2, v=0, upper level)
  cy=15.8
- A.ring('band',(-2,0),7.6,9.0,cy+.02)
+ accent=Point(-2,0).buffer(9.).difference(Point(-2,0).buffer(7.6)).difference(slots[0])
+ for g in getattr(accent,'geoms',[accent]):
+  A.polygon('band',g,cy+.02)
  grass=Point(-2,0).buffer(5.2,resolution=40)
  A.polygon('grass',grass,cy+.14); C.polygon('physics',grass,cy+.14)
  rr=list(grass.exterior.coords)
@@ -260,22 +271,31 @@ def build_layout():
  scallop_border(A,C,rr,cy+.14)
  # Bola del Mundo placed as the reusable asset bola_mundo (see build_assets).
 
- # --- Grand stairs between levels (axis, 8 m wide, brick treads, white cheeks)
- def stairs(u_start,y_high,y_low,width=8.0):
-  drop=y_high-y_low; n=max(2,round(drop/.178)); run=.36
+ # --- Grand stairs between levels (axis, 9.2 m wide, brick treads, white cheeks)
+ def stairs(u_start,y_high,y_low,width=9.2):
+  drop=y_high-y_low; n=max(2,round(drop/.178)); run=STAIR_RUN/n
   for i in range(n):
    y=y_high-(i+1)*drop/n; u0=u_start+i*run; u1=u0+run+.02
-   A.box('brick',((u0+u1)/2,y+drop/n/2,0),(u1-u0,drop/n,width))
-   A.face('white',[(u0,y+drop/n+.001,-width/2),(u1,y+drop/n+.001,-width/2),(u1,y+drop/n+.001,width/2),(u0,y+drop/n+.001,width/2)],normal=(0,1,0))
+   A.box('brick',((u0+u1)/2,y-.14,0),(u1-u0,.28,width))
+   A.face('white',[(u1-.075,y+.002,-width/2),(u1,y+.002,-width/2),(u1,y+.002,width/2),(u1-.075,y+.002,width/2)],normal=(0,1,0))
   total=n*run
-  C.face('physics',[(u_start,y_high,-width/2),(u_start+total,y_low,-width/2),(u_start+total,y_low,width/2),(u_start,y_high,width/2)],normal=(0,.94,.33))
-  # side cheeks with white caps
-  for s in (-1,1):
-   A.box('stone',(u_start+total/2,y_low+drop/2-.1,s*(width/2+.3)),(total,drop+.2,.6))
-   C.box('physics',(u_start+total/2,y_low+drop/2+.55,s*(width/2+.3)),(total,.3,.5))
-   A.box('white',(u_start+total/2,y_low+drop/2+.42,s*(width/2+.3)),(total+.2,.16,.68))
- stairs(-6,15.8,14.2)
- stairs(24,14.2,12.6)
+  C.face('physics',[(u_start,y_high,-width/2),(u_start+total,y_low,-width/2),(u_start+total,y_low,width/2),(u_start,y_high,width/2)],normal=(drop,total,0))
+  # Sloping faces close the sides. The high terrace outside the slot
+  # meets solid retaining walls, with no floating ledges.
+  for side in (-1,1):
+   v=side*4.6
+   cheek=[(u_start,y_high-.05,v),(u_start+total,y_low-.05,v),(u_start+total,y_high,v),(u_start,y_high+.05,v)]
+   for obj,mat in ((A,'stone'),(C,'physics')): obj.face(mat,cheek,normal=(0,0,-side))
+   A.beam('white',(u_start,y_high+.075,v),(u_start+total,y_high+.075,v),.14)
+ for i,(lo,edge,y_high) in enumerate(LEVELS[:2]):
+  y_low=LEVELS[i+1][2]
+  stairs(edge-STAIR_RUN,y_high,y_low)
+  cuts=park.intersection(LineString([(edge,-40),(edge,-4.60)])).union(park.intersection(LineString([(edge,4.60),(edge,40)])))
+  for segment in getattr(cuts,'geoms',[cuts]):
+   if segment.geom_type!='LineString' or segment.length<.05: continue
+   a,b=segment.coords[0],segment.coords[-1]
+   wall=[(edge,y_low,a[1]),(edge,y_low,b[1]),(edge,y_high,b[1]),(edge,y_high,a[1])]
+   A.face('stone',wall,normal=(1,0,0)); C.face('physics',wall,normal=(1,0,0))
 
  # --- Mesa Zodiacal at the bow terrace (u=36, v=0, bow level)
  by=12.6
@@ -323,13 +343,13 @@ def build_layout():
     cur=[a,b]
    else: cur.append(b)
   if len(cur)>1: railing(cur,y)
- boundary_rail(24,62,12.6)         # bow terrace edges (sea sides + tip)
- boundary_rail(-8,24,14.2,7.0)     # mid level side edges
- boundary_rail(-62,-8,15.8,7.0)    # upper level side edges; entrance stays open
+ boundary_rail(28,62,12.6)         # bow terrace edges (sea sides + tip)
+ boundary_rail(8,28,14.2,7.0)     # mid level side edges
+ boundary_rail(-62,8,15.8,7.0)    # upper level side edges; entrance stays open
  return A,C,park,parterres
 
 def terrace_terrain(park):
- """Set the 5 m MDT grid inside the gardens to the designed terrace levels, with an outer blend."""
+ """Lower 5 m MDT samples only where they would rise through the terraces."""
  # park.exterior is local; convert back to world
  ringw=[tuple(ORIGIN+np.array(p)@AXES) for p in park.exterior.coords]
  parkw=Polygon(ringw)
@@ -343,25 +363,19 @@ def terrace_terrain(park):
   pts=grid[:,:,0:3:2].reshape(-1,2)+off  # world x,z
   changed=0
   newy=grid[:,:,1].copy()
+  shelf=parkw.intersection(Polygon([ORIGIN+np.array(uv)@AXES for uv in [(-60.,-40.),(60.,-40.),(60.,40.),(-60.,40.)]])).buffer(1.2)
   for idx,(wx,wz) in enumerate(pts):
    p=Point(wx,wz)
-   d=parkw.boundary.distance(p)
-   if not parkw.contains(p) and d>6.0: continue
-   inside=parkw.contains(p)
-   f=min(1.0,d/5.0) if inside else 0.0
-   if not inside and d<=6.0:
-    # outside blend ring: pull slightly toward nearest terrace
-    near=parkw.exterior.interpolate(parkw.exterior.project(p))
-    lv=level_y(float((np.array([near.x,near.y])-ORIGIN)@AXES.T@[1,0]))-.10
-    tgt=lv
-    f=-min(1.0,d/6.0)*0.5  # partial pull outside
-    newy.flat[idx]=grid[:,:,1].flat[idx]*(1+f)+tgt*(-f)
-    continue
-   loc=(np.array([wx,wz])-ORIGIN)@AXES.T
-   tgt=level_y(float(loc[0]))-.10
-   newy.flat[idx]=grid[:,:,1].flat[idx]*(1-f)+tgt*f
+   if not shelf.contains(p): continue
+   u,v=(np.array([wx,wz])-ORIGIN)@AXES.T
+   if abs(v)>37.0: continue  # terrace model occupies the headland, not surrounding slopes
+   tgt=min(level_y(float(u+du),float(v+dv)) for du in (-3.55,0.,3.55) for dv in (-3.55,0.,3.55))-.26
+   # Blended exterior skirt is still terrain, not a horizontal overhang.
+   if not parkw.contains(p): tgt=.7*tgt+.3*float(grid[:,:,1].flat[idx])
+   # Avoid terrain poking through the overlay or collision ramp; do not raise it.
+   newy.flat[idx]=min(float(grid[:,:,1].flat[idx]),tgt)
    changed+=1
-  old=grid[:,:,1]; grid[:,:,1]=newy
+  old=grid[:,:,1].copy(); grid[:,:,1]=newy
   normals=np.frombuffer(src,dtype='<f4',offset=16+w*h*12,count=w*h*3).copy().reshape(h,w,3)
   gz,gx=np.gradient(grid[:,:,1],5.,5.); nn=np.stack((-gx,np.ones_like(gx),-gz),axis=-1);nn/=np.linalg.norm(nn,axis=-1,keepdims=True)
   mask=(np.abs(newy-old)>1e-4)
@@ -371,6 +385,71 @@ def terrace_terrain(park):
   path.write_bytes(src[:16]+grid.astype('<f4').tobytes()+normals.astype('<f4').tobytes())
   path.with_name('terrain_heightmap.bin').write_bytes(grid[:,:,1].astype('<f4').tobytes())
   print(chunk.name,'terraced samples:',changed)
+
+def clip_legacy_paving(park):
+ """Keep the original sidewalks up to the new garden, with no overlapping faces."""
+ patch=park.intersection(rect(-60,-40,60,40))
+ for chunk in CHUNKS:
+  path=chunk/'pedestrian_mesh.bin'
+  if not path.exists(): continue
+  raw=path.read_bytes(); magic,ver,groups,nv,ni=struct.unpack_from('<4s4I',raw)
+  assert (magic,ver)==(b'GTAP',2) and len(raw)==20+nv*40+ni*4
+  xyz=np.frombuffer(raw,dtype='<f4',offset=20,count=nv*3).reshape(-1,3)
+  normals=np.frombuffer(raw,dtype='<f4',offset=20+nv*12,count=nv*3).reshape(-1,3)
+  colors=np.frombuffer(raw,dtype='<f4',offset=20+nv*24,count=nv*4).reshape(-1,4)
+  indices=np.frombuffer(raw,dtype='<i4',offset=20+nv*40,count=ni).reshape(-1,3)
+  offset=np.asarray(json.loads((chunk/'buildings_and_pois.json').read_text())['chunk_center_world_xz'])
+  loc=(xyz[:,[0,2]]+offset-ORIGIN)@AXES.T
+  corners=loc[indices]; a,b,c,d=patch.bounds
+  picked=(corners[:,:,0].max(axis=1)>=a)&(corners[:,:,0].min(axis=1)<=c)&(corners[:,:,1].max(axis=1)>=b)&(corners[:,:,1].min(axis=1)<=d)
+  keep=np.ones(len(indices),dtype=bool); new_xyz=[]; new_normal=[]; new_col=[]
+  for ix in np.flatnonzero(picked):
+   tri=indices[ix]; xy=loc[tri]; poly=Polygon(xy)
+   if poly.area<1e-6:
+    # OSM pedestrian retaining walls are vertical. Their plan-view area is
+    # zero; preserve the portions outside our surveyed replacement footprint.
+    vdist=np.sum((xy[:,None,:]-xy[None,:,:])**2,axis=2)
+    ai,bi=np.unravel_index(np.argmax(vdist),vdist.shape)
+    if vdist[ai,bi]<1e-10: continue
+    base,span=xy[ai],xy[bi]-xy[ai]
+    line=LineString([base,base+span]); remainder=line.difference(patch)
+    if line.length-remainder.length<1e-5: continue
+    keep[ix]=False
+    t=(xy-base)@span/(span@span)
+    def cut_at(points, edge, sign):
+     out=[]
+     for p,q in zip(points,points[1:]+points[:1]):
+      dp,dq=(p@t-edge)*sign,(q@t-edge)*sign
+      if dp>=-1e-8: out.append(p)
+      if dp*dq< -1e-16: out.append(p+(q-p)*dp/(dp-dq))
+     return out
+    for part in getattr(remainder,'geoms',[remainder]):
+     if part.is_empty or part.geom_type!='LineString' or part.length<1e-5: continue
+     lo,hi=sorted((np.asarray(part.coords)[[0,-1]]-base)@span/(span@span))
+     w=cut_at(cut_at(list(np.eye(3)),lo,1),hi,-1)
+     for j in range(1,len(w)-1):
+      m=np.asarray([w[0],w[j],w[j+1]])
+      new_xyz.extend(m@xyz[tri]); new_normal.extend(m@normals[tri]); new_col.extend(m@colors[tri])
+    continue
+   if not poly.intersects(patch): continue
+   remainder=poly.difference(patch)
+   if poly.area-remainder.area<1e-5: continue
+   keep[ix]=False
+   if remainder.is_empty: continue
+   src=np.row_stack([xy.T,np.ones(3)]); inv=np.linalg.inv(src)
+   for face in constrained_delaunay_triangles(remainder).geoms:
+    if face.area<1e-5: continue
+    points=list(face.exterior.coords)[:3]
+    if face.exterior.is_ccw!=poly.exterior.is_ccw: points.reverse()
+    w=(inv@np.column_stack((points,np.ones(3))).T).T
+    new_xyz.extend(w@xyz[tri]); new_normal.extend(w@normals[tri]); new_col.extend(w@colors[tri])
+  if keep.all(): continue
+  n=len(new_xyz)
+  remaining=np.concatenate((indices[keep].ravel(),np.arange(nv,nv+n,dtype='<i4')))
+  path.write_bytes(struct.pack('<4s4I',magic,ver,groups,nv+n,len(remaining))+
+      xyz.tobytes()+np.array(new_xyz,dtype='<f4').tobytes()+normals.tobytes()+np.array(new_normal,dtype='<f4').tobytes()+
+      colors.tobytes()+np.array(new_col,dtype='<f4').tobytes()+remaining.astype('<i4').tobytes())
+  print(chunk.name,'legacy paving triangles clipped:',int((~keep).sum()))
 
 def zone_files(park):
  """Emit assets/mapa/zonas/sardinero/piquio/{zona,objetos}.json and register catalog+index."""
@@ -456,6 +535,7 @@ def main():
  conf={'origen_local_xz':[round(float(ORIGIN[0]),3),round(float(ORIGIN[1]),3)],'giro_y_grados':round(-math.degrees(ANGLE),2),'ref':'OSM leisure=park Jardines de Piquío'}
  OUT.mkdir(parents=True,exist_ok=True); (OUT/'origen.json').write_text(json.dumps(conf,ensure_ascii=False,indent=2)+"\n")
  terrace_terrain(park)
+ clip_legacy_paving(park)
  zone_files(park)
 
 if __name__=='__main__':main()
