@@ -1,0 +1,859 @@
+{
+ "items": [
+  {
+   "id": "pombo_quiosco",
+   "asset_id": "pombo_quiosco",
+   "pos_xz": [
+    -79.46000000000001,
+    -55.09375
+   ],
+   "snap_to_ground": false,
+   "is_building": true,
+   "collision_asset_id": "pombo_quiosco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pombo_caseta_1",
+   "asset_id": "pombo_caseta_1",
+   "pos_xz": [
+    -142.2,
+    -59.9
+   ],
+   "snap_to_ground": false,
+   "is_building": true,
+   "collision_asset_id": "pombo_caseta_1_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pombo_caseta_2",
+   "asset_id": "pombo_caseta_2",
+   "pos_xz": [
+    -45.9,
+    -72.1
+   ],
+   "snap_to_ground": false,
+   "is_building": true,
+   "collision_asset_id": "pombo_caseta_2_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pombo_arbol_01",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -136,
+    -38.5
+   ],
+   "rot_deg": 0,
+   "scale": 1.05,
+   "snap_to_ground": false,
+   "y_offset": 5.091
+  },
+  {
+   "id": "pombo_arbol_02",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -118,
+    -38.2
+   ],
+   "rot_deg": 53,
+   "scale": 1.05,
+   "snap_to_ground": false,
+   "y_offset": 5.022
+  },
+  {
+   "id": "pombo_arbol_03",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -100,
+    -37.9
+   ],
+   "rot_deg": 106,
+   "scale": 1.05,
+   "snap_to_ground": false,
+   "y_offset": 4.971
+  },
+  {
+   "id": "pombo_arbol_04",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -82,
+    -37.6
+   ],
+   "rot_deg": 159,
+   "scale": 1.05,
+   "snap_to_ground": false,
+   "y_offset": 4.825
+  },
+  {
+   "id": "pombo_arbol_05",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -64,
+    -37.3
+   ],
+   "rot_deg": 212,
+   "scale": 1.05,
+   "snap_to_ground": false,
+   "y_offset": 4.817
+  },
+  {
+   "id": "pombo_arbol_06",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -46,
+    -37.0
+   ],
+   "rot_deg": 265,
+   "scale": 1.05,
+   "snap_to_ground": false,
+   "y_offset": 4.835
+  },
+  {
+   "id": "pombo_arbol_07",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -28,
+    -36.7
+   ],
+   "rot_deg": 318,
+   "scale": 1.05,
+   "snap_to_ground": false,
+   "y_offset": 4.821
+  },
+  {
+   "id": "pombo_arbol_08",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -131,
+    -58
+   ],
+   "rot_deg": 11,
+   "scale": 1.2,
+   "snap_to_ground": false,
+   "y_offset": 5.717
+  },
+  {
+   "id": "pombo_arbol_09",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -124,
+    -47
+   ],
+   "rot_deg": 64,
+   "scale": 1.2,
+   "snap_to_ground": false,
+   "y_offset": 5.469
+  },
+  {
+   "id": "pombo_arbol_10",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -136,
+    -70
+   ],
+   "rot_deg": 117,
+   "scale": 1.2,
+   "snap_to_ground": false,
+   "y_offset": 5.915
+  },
+  {
+   "id": "pombo_arbol_11",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -128,
+    -78
+   ],
+   "rot_deg": 170,
+   "scale": 1.2,
+   "snap_to_ground": false,
+   "y_offset": 6.254
+  },
+  {
+   "id": "pombo_arbol_12",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -30,
+    -46
+   ],
+   "rot_deg": 223,
+   "scale": 1.2,
+   "snap_to_ground": false,
+   "y_offset": 4.985
+  },
+  {
+   "id": "pombo_arbol_13",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -22,
+    -38
+   ],
+   "rot_deg": 276,
+   "scale": 1.2,
+   "snap_to_ground": false,
+   "y_offset": 4.811
+  },
+  {
+   "id": "pombo_arbol_14",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -38,
+    -56
+   ],
+   "rot_deg": 329,
+   "scale": 1.2,
+   "snap_to_ground": false,
+   "y_offset": 5.453
+  },
+  {
+   "id": "pombo_arbol_15",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -18,
+    -50
+   ],
+   "rot_deg": 22,
+   "scale": 1.2,
+   "snap_to_ground": false,
+   "y_offset": 4.938
+  },
+  {
+   "id": "pombo_banco_s_1",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -128,
+    -41.5
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 5.252
+  },
+  {
+   "id": "pombo_banco_s_2",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -110,
+    -41.5
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 5.198
+  },
+  {
+   "id": "pombo_banco_s_3",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -92,
+    -41.5
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 5.098
+  },
+  {
+   "id": "pombo_banco_s_4",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -74,
+    -41.5
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 4.979
+  },
+  {
+   "id": "pombo_banco_s_5",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -56,
+    -41.5
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 4.942
+  },
+  {
+   "id": "pombo_banco_s_6",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -38,
+    -41.5
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 4.905
+  },
+  {
+   "id": "pombo_banco_p_1",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -98,
+    -66
+   ],
+   "rot_deg": 95,
+   "snap_to_ground": false,
+   "y_offset": 5.985
+  },
+  {
+   "id": "pombo_banco_p_2",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -60,
+    -66
+   ],
+   "rot_deg": 85,
+   "snap_to_ground": false,
+   "y_offset": 5.848
+  },
+  {
+   "id": "pombo_banco_p_3",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -98,
+    -48
+   ],
+   "rot_deg": 275,
+   "snap_to_ground": false,
+   "y_offset": 5.438
+  },
+  {
+   "id": "pombo_banco_p_4",
+   "asset_id": "banco_azul_moderno",
+   "pos_xz": [
+    -60,
+    -48
+   ],
+   "rot_deg": 265,
+   "snap_to_ground": false,
+   "y_offset": 5.249
+  },
+  {
+   "id": "pombo_farola_1",
+   "asset_id": "farola_globos_pareja",
+   "pos_xz": [
+    -112,
+    -44
+   ],
+   "rot_deg": 0,
+   "snap_to_ground": false,
+   "y_offset": 5.33
+  },
+  {
+   "id": "pombo_farola_2",
+   "asset_id": "farola_globos_pareja",
+   "pos_xz": [
+    -46,
+    -44
+   ],
+   "rot_deg": 40,
+   "snap_to_ground": false,
+   "y_offset": 5.014
+  },
+  {
+   "id": "pombo_farola_3",
+   "asset_id": "farola_globos_pareja",
+   "pos_xz": [
+    -112,
+    -70
+   ],
+   "rot_deg": 80,
+   "snap_to_ground": false,
+   "y_offset": 6.051
+  },
+  {
+   "id": "pombo_farola_4",
+   "asset_id": "farola_globos_pareja",
+   "pos_xz": [
+    -46,
+    -70
+   ],
+   "rot_deg": 120,
+   "snap_to_ground": false,
+   "y_offset": 5.811
+  },
+  {
+   "id": "pombo_farola_5",
+   "asset_id": "farola_globos_pareja",
+   "pos_xz": [
+    -79,
+    -36.5
+   ],
+   "rot_deg": 160,
+   "snap_to_ground": false,
+   "y_offset": 4.773
+  },
+  {
+   "id": "pombo_farola_6",
+   "asset_id": "farola_globos_pareja",
+   "pos_xz": [
+    -18,
+    -57
+   ],
+   "rot_deg": 200,
+   "snap_to_ground": false,
+   "y_offset": 5.122
+  },
+  {
+   "id": "pombo_papelera_1",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    -120,
+    -41.5
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 5.231
+  },
+  {
+   "id": "pombo_papelera_2",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    -70,
+    -41.5
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 4.972
+  },
+  {
+   "id": "pombo_papelera_3",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    -20,
+    -41.2
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 4.836
+  },
+  {
+   "id": "pombo_papelera_4",
+   "asset_id": "papelera_listones",
+   "pos_xz": [
+    -86,
+    -36.2
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 4.821
+  },
+  {
+   "id": "pombo_terraza_mesa_1",
+   "asset_id": "mesa_terraza_cuadrada",
+   "pos_xz": [
+    -24,
+    -66
+   ],
+   "rot_deg": 0,
+   "snap_to_ground": false,
+   "y_offset": 5.398
+  },
+  {
+   "id": "pombo_terraza_somb_1",
+   "asset_id": "parasol_terraza_marfil",
+   "pos_xz": [
+    -24,
+    -66
+   ],
+   "rot_deg": 0,
+   "snap_to_ground": false,
+   "y_offset": 5.398
+  },
+  {
+   "id": "pombo_terraza_silla_1_1",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -22.9,
+    -66.0
+   ],
+   "rot_deg": 90,
+   "snap_to_ground": false,
+   "y_offset": 5.378
+  },
+  {
+   "id": "pombo_terraza_silla_1_2",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -25.1,
+    -66.0
+   ],
+   "rot_deg": 270,
+   "snap_to_ground": false,
+   "y_offset": 5.418
+  },
+  {
+   "id": "pombo_terraza_mesa_2",
+   "asset_id": "mesa_terraza_cuadrada",
+   "pos_xz": [
+    -24,
+    -71
+   ],
+   "rot_deg": 25,
+   "snap_to_ground": false,
+   "y_offset": 5.452
+  },
+  {
+   "id": "pombo_terraza_somb_2",
+   "asset_id": "parasol_terraza_marfil",
+   "pos_xz": [
+    -24,
+    -71
+   ],
+   "rot_deg": 25,
+   "snap_to_ground": false,
+   "y_offset": 5.452
+  },
+  {
+   "id": "pombo_terraza_silla_2_1",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -22.9,
+    -71.0
+   ],
+   "rot_deg": 90,
+   "snap_to_ground": false,
+   "y_offset": 5.431
+  },
+  {
+   "id": "pombo_terraza_silla_2_2",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -25.1,
+    -71.0
+   ],
+   "rot_deg": 270,
+   "snap_to_ground": false,
+   "y_offset": 5.472
+  },
+  {
+   "id": "pombo_terraza_mesa_3",
+   "asset_id": "mesa_terraza_cuadrada",
+   "pos_xz": [
+    -24,
+    -61
+   ],
+   "rot_deg": 50,
+   "snap_to_ground": false,
+   "y_offset": 5.322
+  },
+  {
+   "id": "pombo_terraza_somb_3",
+   "asset_id": "parasol_terraza_marfil",
+   "pos_xz": [
+    -24,
+    -61
+   ],
+   "rot_deg": 50,
+   "snap_to_ground": false,
+   "y_offset": 5.322
+  },
+  {
+   "id": "pombo_terraza_silla_3_1",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -22.9,
+    -61.0
+   ],
+   "rot_deg": 90,
+   "snap_to_ground": false,
+   "y_offset": 5.299
+  },
+  {
+   "id": "pombo_terraza_silla_3_2",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -25.1,
+    -61.0
+   ],
+   "rot_deg": 270,
+   "snap_to_ground": false,
+   "y_offset": 5.345
+  },
+  {
+   "id": "pombo_terraza_mesa_4",
+   "asset_id": "mesa_terraza_cuadrada",
+   "pos_xz": [
+    -59,
+    -31.5
+   ],
+   "rot_deg": 75,
+   "snap_to_ground": false,
+   "y_offset": 4.763
+  },
+  {
+   "id": "pombo_terraza_somb_4",
+   "asset_id": "parasol_terraza_marfil",
+   "pos_xz": [
+    -59,
+    -31.5
+   ],
+   "rot_deg": 75,
+   "snap_to_ground": false,
+   "y_offset": 4.763
+  },
+  {
+   "id": "pombo_terraza_silla_4_1",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -57.9,
+    -31.5
+   ],
+   "rot_deg": 90,
+   "snap_to_ground": false,
+   "y_offset": 4.765
+  },
+  {
+   "id": "pombo_terraza_silla_4_2",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -60.1,
+    -31.5
+   ],
+   "rot_deg": 270,
+   "snap_to_ground": false,
+   "y_offset": 4.761
+  },
+  {
+   "id": "pombo_terraza_mesa_5",
+   "asset_id": "mesa_terraza_cuadrada",
+   "pos_xz": [
+    -64,
+    -31.5
+   ],
+   "rot_deg": 100,
+   "snap_to_ground": false,
+   "y_offset": 4.753
+  },
+  {
+   "id": "pombo_terraza_somb_5",
+   "asset_id": "parasol_terraza_marfil",
+   "pos_xz": [
+    -64,
+    -31.5
+   ],
+   "rot_deg": 100,
+   "snap_to_ground": false,
+   "y_offset": 4.753
+  },
+  {
+   "id": "pombo_terraza_silla_5_1",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -62.9,
+    -31.5
+   ],
+   "rot_deg": 90,
+   "snap_to_ground": false,
+   "y_offset": 4.756
+  },
+  {
+   "id": "pombo_terraza_silla_5_2",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -65.1,
+    -31.5
+   ],
+   "rot_deg": 270,
+   "snap_to_ground": false,
+   "y_offset": 4.752
+  },
+  {
+   "id": "pombo_terraza_mesa_6",
+   "asset_id": "mesa_terraza_cuadrada",
+   "pos_xz": [
+    -69,
+    -31.5
+   ],
+   "rot_deg": 125,
+   "snap_to_ground": false,
+   "y_offset": 4.745
+  },
+  {
+   "id": "pombo_terraza_somb_6",
+   "asset_id": "parasol_terraza_marfil",
+   "pos_xz": [
+    -69,
+    -31.5
+   ],
+   "rot_deg": 125,
+   "snap_to_ground": false,
+   "y_offset": 4.745
+  },
+  {
+   "id": "pombo_terraza_silla_6_1",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -67.9,
+    -31.5
+   ],
+   "rot_deg": 90,
+   "snap_to_ground": false,
+   "y_offset": 4.747
+  },
+  {
+   "id": "pombo_terraza_silla_6_2",
+   "asset_id": "silla_terraza_listones",
+   "pos_xz": [
+    -70.1,
+    -31.5
+   ],
+   "rot_deg": 270,
+   "snap_to_ground": false,
+   "y_offset": 4.742
+  },
+  {
+   "id": "pombo_fila_sur_00",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -129,
+    -38.5
+   ],
+   "rot_deg": 0,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 5.106
+  },
+  {
+   "id": "pombo_fila_sur_01",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -120,
+    -38.27
+   ],
+   "rot_deg": 31,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 5.042
+  },
+  {
+   "id": "pombo_fila_sur_02",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -111,
+    -38.05
+   ],
+   "rot_deg": 62,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 5.008
+  },
+  {
+   "id": "pombo_fila_sur_03",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -102,
+    -37.83
+   ],
+   "rot_deg": 93,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.97
+  },
+  {
+   "id": "pombo_fila_sur_04",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -93,
+    -37.6
+   ],
+   "rot_deg": 124,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.921
+  },
+  {
+   "id": "pombo_fila_sur_05",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -84,
+    -37.38
+   ],
+   "rot_deg": 155,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.847
+  },
+  {
+   "id": "pombo_fila_sur_06",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -75,
+    -37.15
+   ],
+   "rot_deg": 186,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.789
+  },
+  {
+   "id": "pombo_fila_sur_07",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -66,
+    -36.92
+   ],
+   "rot_deg": 217,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.803
+  },
+  {
+   "id": "pombo_fila_sur_08",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -57,
+    -36.7
+   ],
+   "rot_deg": 248,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.807
+  },
+  {
+   "id": "pombo_fila_sur_09",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -48,
+    -36.48
+   ],
+   "rot_deg": 279,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.825
+  },
+  {
+   "id": "pombo_fila_sur_10",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -39,
+    -36.25
+   ],
+   "rot_deg": 310,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.836
+  },
+  {
+   "id": "pombo_fila_sur_11",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -30,
+    -36.02
+   ],
+   "rot_deg": 341,
+   "scale": 1.28,
+   "snap_to_ground": false,
+   "y_offset": 4.824
+  },
+  {
+   "id": "pombo_pavimento",
+   "asset_id": "pombo_pavimento",
+   "pos_xz": [
+    -79.46000000000001,
+    -55.09375
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "pombo_pavimento_colision",
+   "collision_layer": 2
+  }
+ ]
+}
