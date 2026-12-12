@@ -4,7 +4,7 @@ Run at any path: python pipeline/landmarks/plaza_porticada.py
 Build-only requirements: numpy, shapely>=2.1, Pillow + DejaVu Sans Bold.
 Real plaza: OSM relation 16328474 (porticoed square, 1940s herreriano). The in-game
 open court follows the surveyed pedestrian polygon and the adjacent Catastro blocks.
-The continuous plaza paving covers the central routing line without changing terrain or navigation.
+The plaza keeps its original ground and routes; the arcade meshes contain only architecture.
 """
 from __future__ import annotations
 import json, math, struct
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from shapely import union_all, constrained_delaunay_triangles, intersects_xy, prepare
-from shapely.geometry import Polygon, Point, box as rect
+from shapely.geometry import LineString, Polygon, Point, box as rect
 from shapely.geometry.polygon import orient
 
 import sys
@@ -203,21 +203,8 @@ def surveyed_courtyard():
 def build():
  A=Mesh(); C=Mesh()
  site=surveyed_courtyard()
- # Render the inner court as continuous paving, as in the Cantabrian ortho.
- # Its OSM living_street is a routable line across the square, not an asphalt strip.
- # Cover only the courtyard portion at the actual road level. Do not alter routing.
- road=json.loads((CH/'road_graph.json').read_text())
- c=np.asarray(road['chunk_center_world_xz'])-ANCHOR
- from shapely.geometry import LineString
- for r in road['edges']:
-  if str(r.get('osm_id'))!='4340007': continue
-  pts=r['spline_points_local']
-  line=LineString([(x+c[0],z+c[1]) for x,y,z in pts]); strip=line.buffer(3.9).intersection(site)
-  for poly in getattr(strip,'geoms',[strip]):
-   if not isinstance(poly,Polygon) or poly.area<.1: continue
-   A.polygon('stone',poly,max(p[1] for p in pts)+.18)
- # Put covered arcades against the inner facades, never across the access.
-
+ # Keep the native ground and road. The old raised strip was detached from both.
+ # Arcades are architectural geometry; no replacement carriageway is generated.
  ring=list(site.exterior.coords)
  for a,b in zip(ring,ring[1:]):
   a=np.asarray(a); b=np.asarray(b); v=b-a; L=float(np.linalg.norm(v)); dx,dz=v/L
@@ -226,11 +213,11 @@ def build():
   nrm=(-dz,0.,dx); nx,nz=nrm[0],nrm[2]
   n=max(2,int(round(L/4.4))); ex,ez=(a+b)/2; yaw=math.atan2(-dz,dx)
   A.box('slate',(ex+nx*.8,LEVEL+6.05,ez+nz*.8),(L,.18,2.1),dy=yaw)
-  A.box('facade',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),(L,1.5,.5),dy=yaw)
+  A.box('liso',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),(L,1.5,.5),dy=yaw)
   C.box('physics',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),(L,1.5,.5),dy=yaw)
   pts=[a+v*i/n+np.array([nx,nz])*1.6 for i in range(n+1)]
   for px,pz in pts:
-   A.box('facade',(px,LEVEL+2.25,pz),(1.1,4.5,1.1)); C.box('physics',(px,LEVEL+2.25,pz),(1.1,4.5,1.1))
+   A.box('liso',(px,LEVEL+2.25,pz),(1.1,4.5,1.1)); C.box('physics',(px,LEVEL+2.25,pz),(1.1,4.5,1.1))
   for (p0,p1) in zip(pts,pts[1:]):
    mx,mz=(p0+p1)/2
    arch_ring(A,C,(mx,LEVEL+2.85,mz),(L/n-1.1)/2,LEVEL+2.85,nrm)
@@ -250,69 +237,144 @@ def ring_blocks():
   if parts: out.append((b['ref_catastro'],parts))
  return out
 
+def open_arch(a, c, left, right, base, span, spring, depth, direction, height):
+ # A capped arch profile, with paired fronts and vault. No geometry on the road.
+ normal = norm(direction)
+ t = norm(np.subtract(right,left))
+ middle = (np.asarray(left) + right) / 2.
+ outer = np.linalg.norm(np.subtract(right,left)) / 2.
+ def vertex(u,h,d):
+  x,z = middle + t*u + normal*d
+  return (x,base+h,z)
+ def emit(mat,v,n):
+  a.face(mat,v,normal=n); c.face('physics',v,normal=n)
+ ticks = np.linspace(-span, span, 25)
+ levels = [spring + min(span,2.6)*math.sqrt(max(0.,1-(u/span)**2)) for u in ticks]
+ for d,sg in ((0,-1),(depth,1)):
+  n = (sg*normal[0],0,sg*normal[1])
+  for u0,u1 in ((-outer,-span),(span,outer)):
+   emit('liso',[vertex(u0,-.5,d),vertex(u1,-.5,d),vertex(u1,height,d),vertex(u0,height,d)],n)
+  for u,v,y,z in zip(ticks,ticks[1:],levels,levels[1:]):
+   emit('liso',[vertex(u,y,d),vertex(v,z,d),vertex(v,height,d),vertex(u,height,d)],n)
+ for u,v,y,z in zip(ticks,ticks[1:],levels,levels[1:]):
+  emit('liso',[vertex(u,y,0),vertex(v,z,0),vertex(v,z,depth),vertex(u,y,depth)],(0,-1,0))
+
+
+PORTALS = {
+ '4827325VP3142F': ('359817689', (-439.44,-23.61), (-450.38,-22.37), 2.38, 4.45),
+ '4827314VP3142F': ('705232926', (-386.61,-29.54), (-375.26,-30.33), 1.97, 2.15),
+}
+
+
 def build_blocks(A,C):
- from shapely.geometry import Point as _Pt
- void=rect(X0-ANCHOR[0],Z0-ANCHOR[1],X1-ANCHOR[0],Z1-ANCHOR[1])
+ # The original complete north and west shell footprints remain, with masonry
+ # textures and real-sized inset openings on the upper floors, not UV windows.
  shells=[]
  for ref,parts in ring_blocks():
   for y0,h,poly in parts:
    y1=y0+h
    ring=list(orient(poly,sign=1.).exterior.coords)
    for a,b in zip(ring,ring[1:]):
-    a,b=np.array(a),np.array(b)
-    if np.linalg.norm(b-a)<.05: continue
-    n=norm(np.array([b[1]-a[1],0,-(b[0]-a[0])]))
-    mxz=_Pt((a[0]+b[0])/2+n[0]*2.0,(a[1]+b[1])/2+n[2]*2.0)
-    mat='oca' if void.buffer(12).contains(mxz) else 'tan'
-    pts=[(a[0],y0,a[1]),(b[0],y0,b[1]),(b[0],y1,b[1]),(a[0],y1,a[1])]
-    uv=[(a[0]/3.2,y0/3.2),(b[0]/3.2,y0/3.2),(b[0]/3.2,y1/3.2),(a[0]/3.2,y1/3.2)]
-    A.face(mat,pts,uv,normal=n)
-    C.face('physics',pts,normal=n)
+    a,b=np.array(a),np.array(b); length=np.linalg.norm(b-a)
+    if length<.05: continue
+    t=(b-a)/length; n=np.array([t[1],0,-t[0]])
+    def vert(u,y,offset=0.):
+     x,z=a+t*u+n[[0,2]]*offset
+     return (x,y,z)
+    def wall(u,v,y,z):
+     if v-u<.015 or z-y<.015: return
+     pts=[vert(u,y),vert(v,y),vert(v,z),vert(u,z)]
+     A.face('tan',pts,normal=n);C.face('physics',pts,normal=n)
+    cut=None
+    if ref=='4827325VP3142F':
+     _,start,end,half,spring=PORTALS[ref]
+     axis=norm(np.subtract(end,start)); local_start=np.asarray(start)-ANCHOR
+     crossing=abs(float(np.dot(axis,t)))<.52
+     if crossing and abs(np.dot((a+b)*.5-local_start,axis)-5.5)<6.1:
+      # The perpendicular projection stays stable on subdivided jambs.
+      perp=np.array([-axis[1],axis[0]]); denom=float(np.dot(t,perp))
+      if abs(denom)>.5:
+       u0=(-half-np.dot(a-local_start,perp))/denom
+       u1=(half-np.dot(a-local_start,perp))/denom
+       lo,hi=max(0.,min(u0,u1)),min(length,max(u0,u1))
+       if hi-lo>.015: cut=(lo,hi)
+    if cut:
+     lo,hi=cut;wall(0,lo,y0,y1);wall(hi,length,y0,y1);wall(lo,hi,11.90,y1)
+    else:
+     wall(0,length,y0,y1)
+     q=(a+b)/2+n[[0,2]]*1.3
+     if length>=2.35 and np.dot(n[[0,2]], -(a+b)/2)>0 and surveyed_courtyard().buffer(2.5).covers(Point(q)):
+      for height in (y0+6.45,y0+9.65,y0+12.85,y0+16.05):
+       if height+1.1>y1: break
+       for u in ((np.arange(max(1,round(length/3.1)))+.5)*length/max(1,round(length/3.1))):
+        A.face('glass',[vert(u-.47,height-.72,.022),vert(u+.47,height-.72,.022),vert(u+.47,height+.72,.022),vert(u-.47,height+.72,.022)],normal=n)
+        A.beam('liso',vert(u-.61,height-.75,.065),vert(u+.61,height-.75,.065),.12)
    A.polygon('tan',poly,y1-.05)
   shells.append(union_all([p for _,_,p in parts]).buffer(.6))
  return shells
 
-def trim_blocks(shells_local):
- from shapely import affinity
- cc=json.loads((CH/'buildings_and_pois.json').read_text())['chunk_center_world_xz']
- zone=union_all([affinity.translate(s,xoff=float(ANCHOR[0]-cc[0]),yoff=float(ANCHOR[1]-cc[1])) for s in shells_local]).buffer(.055)
- prepare(zone); removed=0
- path=CH/'buildings_mesh.bin'
- src=path.read_bytes(); magic,ver,count=struct.unpack_from('<4sII',src);at=12
- assert (magic,ver)==(b'GTAB',2) and count in (3,4,12)
- out=bytearray(src[:12])
- for _ in range(count):
-  nv,ni=struct.unpack_from('<II',src,at);at+=8
+
+def connecting_portals(A,C):
+ for _,start,end,half,spring in PORTALS.values():
+  t=norm(np.subtract(end,start)); u=np.array([-t[1],t[0]])
+  depth=np.linalg.norm(np.subtract(end,start)); start=np.asarray(start)-ANCHOR
+  # Minor slope between the sidewalk and the two mouths is the native road's.
+  y=5.40 if half>2 else 5.02
+  left,right=start-u*(half+.69), start+u*(half+.69)
+  open_arch(A,C,left,right,y,half,spring,depth,t,spring+min(half,2.6)+1.08 if half>2 else 11.5)
+
+
+def trim_east_portal():
+ # Remove only the two transverse end walls of the mapped eastern passage.
+ # This keeps the stock roof, jambs and every other building intact.
+ data=json.loads((CH/'buildings_and_pois.json').read_text())
+ row=next(b for b in data['buildings'] if b['ref_catastro']=='4827314VP3142F')
+ ring=np.asarray(next(q for q in row['parts'] if q['part_id'].endswith('_part9'))['outer_ring_local'])
+ assert len(ring)==11
+ ends=[LineString([ring[a],ring[b]]).buffer(.064,cap_style='square') for a,b in ((0,5),(6,8))]
+ sides=[LineString([ring[a],ring[b]]).buffer(.064,cap_style='square') for a,b in ((0,6),(5,8))]
+ path=CH/'buildings_mesh.bin'; src=path.read_bytes(); magic,ver,count=struct.unpack_from('<4sII',src)
+ assert (magic,ver)==(b'GTAB',2)
+ at=12; out=bytearray(src[:12]); removed=0
+ for group in range(count):
+  nv,ni=struct.unpack_from('<II',src,at); at+=8
   vs=np.frombuffer(src,dtype='<f4',offset=at,count=nv*3).reshape(-1,3)
-  xyz=src[at:at+24*nv];at+=24*nv
-  ind=np.frombuffer(src,dtype='<i4',offset=at,count=ni).reshape(-1,3);at+=ni*4
-  flag=intersects_xy(zone,vs[:,0],vs[:,2]); filt=flag[ind].all(axis=1); removed+=int(filt.sum()); clean=ind[~filt]
+  xyz=src[at:at+24*nv]; at+=24*nv
+  ind=np.frombuffer(src,dtype='<i4',offset=at,count=ni).reshape(-1,3); at+=ni*4
+  cut=np.zeros(len(ind),dtype=bool)
+  if group in (5,9):
+   for line in ends: cut|=intersects_xy(line,vs[:,0],vs[:,2])[ind].all(axis=1)
+   for line in sides: cut&=~intersects_xy(line,vs[:,0],vs[:,2])[ind].all(axis=1)
+  clean=ind[~cut]; removed+=int(cut.sum())
   out+=struct.pack('<II',nv,clean.size)+xyz+clean.astype('<i4').tobytes()
- assert at==len(src)
- path.write_bytes(out)
- assert removed>100,removed
- print('Removed ring-block faces:',removed)
+ assert at==len(src) and removed in (0,28),removed
+ if removed: path.write_bytes(out)
+ print('East portal end-wall triangles removed:',removed)
 
 def zone_files():
  zdir=ROOT/'assets/mapa/zonas/centro/plaza_porticada'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"centro/plaza_porticada","nombre":"Plaza Porticada (Plaza de Pedro Velarde)","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
- items=[{"id":"plaza_porticada","asset_id":"plaza_porticada","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"plaza_colision","collision_layer":4}]
+ items=[{"id":"plaza_porticada","asset_id":"plaza_porticada","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"is_building":True,"collision_asset_id":"plaza_colision","collision_layer":4}]
  (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
  m=idx['recursos']['modelos']
  m['plaza_porticada']='assets/biblioteca/local/centro/plaza_porticada/modelos/plaza_porticada.glb'
  m['plaza_colision']='assets/biblioteca/local/centro/plaza_porticada/modelos/plaza_colision.glb'
- ipath.write_text(json.dumps(idx,ensure_ascii=False,indent=1)+"\n")
+ if idx!=json.loads(ipath.read_text()): ipath.write_text(json.dumps(idx,ensure_ascii=False,indent=1)+"\n")
  zpath=ROOT/'assets/mapa/indice_zonas.json'; zi=json.loads(zpath.read_text())
  if 'centro/plaza_porticada' not in zi['zonas']: zi['zonas'].append('centro/plaza_porticada')
  zpath.write_text(json.dumps(zi,ensure_ascii=False,indent=2)+"\n")
  print('plaza zone items:',len(items))
 
 def main():
+ import argparse
+ parser=argparse.ArgumentParser(); parser.add_argument('--trim-east-portal',action='store_true'); opts=parser.parse_args()
+ if opts.trim_east_portal: trim_east_portal()
  outdir=ROOT/'assets/biblioteca/local/centro/plaza_porticada/modelos'; outdir.mkdir(parents=True,exist_ok=True)
  A,C=build()
  # Adjacent custom shells continue replacing the original cadastral duplicate.
  build_blocks(A,C)
+ connecting_portals(A,C)
  imgs=pngs()
  glb(outdir/'plaza_porticada.glb',A,imgs,'gta_santander: Plaza Porticada')
  glb(outdir/'plaza_colision.glb',C,imgs,'gta_santander: Plaza Porticada (colision)')

@@ -75,10 +75,20 @@ func _test() -> void:
 		_check(y > 15.0, "catedral mass blocks a ray at %.3f" % y)
 
 	if _want("porticada"):
-		# --- Plaza Porticada: terrace at 5.10 m inside the void.
 		await _stream_to(w, wm, Vector3(-419, 12, -23))
-		y = _ray_down(state, -419.0, 12.0, -23.0, 0.0)
-		_check(y > 4.0 and y < 6.5, "plaza porticada terrace at %.3f (expect ~5.1)" % y)
+		var floor_query := PhysicsRayQueryParameters3D.create(Vector3(-419,12,-23),Vector3(-419,0,-23),3)
+		floor_query.hit_back_faces = true
+		var floor_hit := state.intersect_ray(floor_query)
+		_check(not floor_hit.is_empty() and absf(floor_hit.position.y-5.1)<0.6, "Porticada uses the native floor, not a collisionless raised strip")
+		for side in [[Vector3(-432,7.1,-24.5),Vector3(-453,7.1,-22.05),"Juan de Herrera"], [Vector3(-397,6.5,-28.6),Vector3(-371,6.5,-30.6),"Plaza del Príncipe"]]:
+			var arch := PhysicsRayQueryParameters3D.create(side[0],side[1],4)
+			arch.hit_back_faces = true
+			var hit := state.intersect_ray(arch)
+			if not hit.is_empty(): print("portal obstruction ",side[2],": ",hit.position," ",hit.collider)
+			_check(hit.is_empty(), "head-height route through " + side[2])
+			arch.from.y = 12.5
+			arch.to.y = 12.5
+			_check(not state.intersect_ray(arch).is_empty(), "masonry above " + side[2])
 
 	if _want("muralla"):
 		# --- Muralla Medieval access (chunk 28,11): glazed lift, closed stair balustrade, totem.
