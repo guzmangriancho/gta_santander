@@ -9,6 +9,8 @@ enum ControlMode {
 	MODE_FREEFLY,
 }
 
+const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
+
 const TELEPORT_SPOTS: Array[Dictionary] = [
 	{"name": "[1] Paseo de Pereda / Centro", "pos": Vector3(68.5, 4.01, 16.1), "dir": Vector2(7.23, -0.89)},
 	{"name": "[2] Plaza de Cañadío", "pos": Vector3(-27.7, 6.15, -158.1), "dir": Vector2(-5.54, -4.71)},
@@ -16,6 +18,7 @@ const TELEPORT_SPOTS: Array[Dictionary] = [
 	{"name": "[4] Pista Aeropuerto de Parayas", "pos": Vector3(-2574.4, 3.75, 3489.7), "dir": Vector2(2169.92, 820.13)},
 	{"name": "[5] Somo / El Puntal", "pos": Vector3(4415.6, 4.06, 906.1), "dir": Vector2(7.21, -1.51)},
 	{"name": "[6] Mortera / Liencres", "pos": Vector3(-11582.4, 91.38, 1139.9), "dir": Vector2(2.74, -6.57)},
+	{"name": "[7] Campos de Sport de El Sardinero", "pos": Vector3(570.0, 8.65, -1543.5), "dir": Vector2(0.36147, 0.93238)},
 ]
 
 @onready var camera: FreeFlyCamera = $FreeFlyCamera
@@ -117,6 +120,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				jump_to_spot(4)
 			KEY_6:
 				jump_to_spot(5)
+			KEY_7:
+				jump_to_spot(6)
+				if ek.shift_pressed:
+					_apply_mode(ControlMode.MODE_PEDESTRIAN)
+					var d := Sardinero.PITCH_HEADING
+					_pedestrian.teleport_to(Sardinero.PITCH_ENTRY, atan2(-d.x, -d.y))
+					_set_notice("Campos de Sport: césped", 2.0)
 			KEY_F:
 				_toggle_enter_exit_car()
 			KEY_TAB:

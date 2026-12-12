@@ -20,6 +20,9 @@ var pois: Array[Dictionary] = []
 var collisions_enabled: bool = false
 
 var _terrain_mi: MeshInstance3D
+const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
+var _sardinero: Sardinero
+
 var _buildings_mi: MeshInstance3D
 var _roads_major_mi: MeshInstance3D
 var _roads_minor_mi: MeshInstance3D
@@ -85,6 +88,11 @@ func build_from_disk(
 	_poi_box_mesh = poi_box_mesh
 	_debug_mat = debug_mat
 	_has_debug_mesh = bool(meta.get("has_debug_logic_mesh", false))
+
+	if chunk_id == Sardinero.CHUNK_ID:
+		_sardinero = Sardinero.new()
+		_sardinero.name = "CamposDeSportElSardinero"
+		add_child(_sardinero)
 
 	if bool(meta.get("has_terrain_mesh", false)):
 		var t_mesh := WorldDataLoader.load_terrain_mesh(
@@ -177,6 +185,8 @@ func set_collisions_enabled(enabled: bool) -> void:
 	if collisions_enabled == enabled:
 		return
 	collisions_enabled = enabled
+	if _sardinero != null:
+		_sardinero.set_physics_active(enabled)
 	if _zone_overlay != null:
 		_zone_overlay.set_collisions_enabled(enabled)
 	if not enabled:
@@ -239,6 +249,9 @@ func apply_lod(tier: int, flags: Dictionary) -> void:
 
 	if _buildings_mi != null:
 		_buildings_mi.visible = b_on
+	if _sardinero != null:
+		_sardinero.visible = b_on
+		_sardinero.set_near(near)
 	if _roads_major_mi != null:
 		_roads_major_mi.visible = r_on
 	if _roads_minor_mi != null:
