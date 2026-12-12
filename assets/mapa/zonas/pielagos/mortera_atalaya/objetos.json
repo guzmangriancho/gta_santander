@@ -1,0 +1,42 @@
+{
+ "items": [
+  {
+   "id": "mortera_atalaya",
+   "asset_id": "mortera_atalaya",
+   "pos_xz": [
+    -10284.8514,
+    1661.3808
+   ],
+   "y_offset": 0,
+   "rot_deg": 0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "mortera_atalaya_colision",
+   "collision_layer": 2
+  },
+  {
+   "id": "atalaya_banco_0",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -10290.4,
+    1666.55
+   ],
+   "y_offset": 68.1049145507813,
+   "snap_to_ground": false,
+   "rot_deg": 171,
+   "scale": 1.0
+  },
+  {
+   "id": "atalaya_banco_1",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -10276.8,
+    1664.8
+   ],
+   "y_offset": 67.35369753281834,
+   "snap_to_ground": false,
+   "rot_deg": 171,
+   "scale": 1.0
+  }
+ ]
+}
