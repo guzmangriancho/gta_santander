@@ -3,12 +3,11 @@
 Run at any path: python pipeline/landmarks/plaza_porticada.py
 Build-only requirements: numpy, shapely>=2.1, Pillow + DejaVu Sans Bold.
 Real plaza: OSM relation 16328474 (porticoed square, 1940s herreriano). The in-game
-void (open ground between the surrounding Catastro blocks) is x -437..-401, z -40..-6,
-terrain ~5.1m. Built: round-arch colonnade ring facing inward + stone repave; the
-terrain under the square is terraced flat to 5.10m.
+open court follows the surveyed pedestrian polygon and the adjacent Catastro blocks.
+The continuous plaza paving covers the central routing line without changing terrain or navigation.
 """
 from __future__ import annotations
-import json, math, os, struct
+import json, math, struct
 from collections import defaultdict
 from pathlib import Path
 
@@ -53,7 +52,7 @@ class Mesh:
  def box(self,m,p,s,dy=0.):
   x,y,z=p; a,b,c=np.asarray(s)/2.; co,si=math.cos(dy),math.sin(dy)
   def pt(ix,iy,iz): return (x+co*ix*a+si*iz*c,y+iy*b,z-si*ix*a+co*iz*c)
-  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
+  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,-1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
   for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
    self.face(m,[q[i] for i in f])
  def beam(self,m,a,b,w,d=None):
@@ -192,29 +191,48 @@ def terrace():
  (CH/'terrain_heightmap.bin').write_bytes(arr.astype('<f4').tobytes())
  print('terraced',ix0,ix1,iz0,iz1)
 
+def surveyed_courtyard():
+ # OSM 16328474 includes the southern entrance apron. Use the inner court's
+ # five wall runs (north/east/west plus either side of the open south entrance).
+ data=json.loads((CH/'pedestrian_zones.json').read_text())
+ center=np.asarray(data['chunk_center_world_xz'])-ANCHOR
+ site=max((a for a in data['areas'] if a['osm_id']=='16328474'),key=lambda a: Polygon(a['outer_ring_local']).area)
+ outline=orient(Polygon(np.asarray(site['outer_ring_local'])+center).simplify(1.0),sign=1.)
+ return outline
+
 def build():
  A=Mesh(); C=Mesh()
- # repave slab
- cxp,czp=(X0+X1)/2-ANCHOR[0],(Z0+Z1)/2-ANCHOR[1]
- A.box('stone',(cxp,LEVEL-.06,czp),(X1-X0,.16,Z1-Z0))
- C.box('physics',(cxp,LEVEL-.06,czp),(X1-X0,.16,Z1-Z0))
- # colonnade ring: solid-backed porticoes - back wall at the building line, arcade
- # (piers + round arches + fascia) 1.6m into the square, flat roof over the walkway.
- edges=[((X0,Z0),(X0,Z1),(1,0,0)),((X1,Z0),(X1,Z1),(-1,0,0)),((X0,Z0),(X1,Z0),(0,0,1)),((X0,Z1),(X1,Z1),(0,0,-1))]
- for (ax,az),(bx,bz),nrm in edges:
-  L=math.hypot(bx-ax,bz-az); dx,dz=(bx-ax)/L,(bz-az)/L
-  nx,nz=nrm[0],nrm[2]
-  n=max(2,int(round(L/4.4)))
-  ex,ez=(ax+bx)/2-ANCHOR[0],(az+bz)/2-ANCHOR[1]
-  roof=(2.1,.18,L) if abs(dx)<.5 else (L,.18,2.1)
-  A.box('slate',(ex+nx*.8,LEVEL+6.05,ez+nz*.8),roof)
-  fascia=(.5,1.5,L) if abs(dx)<.5 else (L,1.5,.5)
-  A.box('facade',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),fascia); C.box('physics',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),fascia)
-  pts=[(ax+dx*L*i/n+nx*1.6-ANCHOR[0], az+dz*L*i/n+nz*1.6-ANCHOR[1]) for i in range(n+1)]
+ site=surveyed_courtyard()
+ # Render the inner court as continuous paving, as in the Cantabrian ortho.
+ # Its OSM living_street is a routable line across the square, not an asphalt strip.
+ # Cover only the courtyard portion at the actual road level. Do not alter routing.
+ road=json.loads((CH/'road_graph.json').read_text())
+ c=np.asarray(road['chunk_center_world_xz'])-ANCHOR
+ from shapely.geometry import LineString
+ for r in road['edges']:
+  if str(r.get('osm_id'))!='4340007': continue
+  pts=r['spline_points_local']
+  line=LineString([(x+c[0],z+c[1]) for x,y,z in pts]); strip=line.buffer(3.9).intersection(site)
+  for poly in getattr(strip,'geoms',[strip]):
+   if not isinstance(poly,Polygon) or poly.area<.1: continue
+   A.polygon('stone',poly,max(p[1] for p in pts)+.18)
+ # Put covered arcades against the inner facades, never across the access.
+
+ ring=list(site.exterior.coords)
+ for a,b in zip(ring,ring[1:]):
+  a=np.asarray(a); b=np.asarray(b); v=b-a; L=float(np.linalg.norm(v)); dx,dz=v/L
+  # The southern spur is the open passage out to the street, not a building face.
+  if L>18.5 and min(a[1],b[1])>30.: continue
+  nrm=(-dz,0.,dx); nx,nz=nrm[0],nrm[2]
+  n=max(2,int(round(L/4.4))); ex,ez=(a+b)/2; yaw=math.atan2(-dz,dx)
+  A.box('slate',(ex+nx*.8,LEVEL+6.05,ez+nz*.8),(L,.18,2.1),dy=yaw)
+  A.box('facade',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),(L,1.5,.5),dy=yaw)
+  C.box('physics',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),(L,1.5,.5),dy=yaw)
+  pts=[a+v*i/n+np.array([nx,nz])*1.6 for i in range(n+1)]
   for px,pz in pts:
    A.box('facade',(px,LEVEL+2.25,pz),(1.1,4.5,1.1)); C.box('physics',(px,LEVEL+2.25,pz),(1.1,4.5,1.1))
   for (p0,p1) in zip(pts,pts[1:]):
-   mx,mz=(p0[0]+p1[0])/2,(p0[1]+p1[1])/2
+   mx,mz=(p0+p1)/2
    arch_ring(A,C,(mx,LEVEL+2.85,mz),(L/n-1.1)/2,LEVEL+2.85,nrm)
   A.beam('white',(pts[0][0],LEVEL+6.0,pts[0][1]),(pts[-1][0],LEVEL+6.0,pts[-1][1]),.5,.3)
  return A,C
@@ -292,13 +310,9 @@ def zone_files():
 
 def main():
  outdir=ROOT/'assets/biblioteca/local/centro/plaza_porticada/modelos'; outdir.mkdir(parents=True,exist_ok=True)
- if not os.environ.get('NO_RESTORE'):
-  pr=Path('/tmp/piq0/data/processed/world/chunks/c_28_11/buildings_mesh.bin')
-  if pr.exists(): (CH/'buildings_mesh.bin').write_bytes(pr.read_bytes())
- terrace()
  A,C=build()
- shells=build_blocks(A,C)
- trim_blocks(shells)
+ # Adjacent custom shells continue replacing the original cadastral duplicate.
+ build_blocks(A,C)
  imgs=pngs()
  glb(outdir/'plaza_porticada.glb',A,imgs,'gta_santander: Plaza Porticada')
  glb(outdir/'plaza_colision.glb',C,imgs,'gta_santander: Plaza Porticada (colision)')
