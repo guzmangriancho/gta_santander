@@ -85,8 +85,8 @@ void fragment() {
 
 	if (roof_mode == 0) {
 		// Cubierta cantabra de teja ceramica (acanalado + solapes por hiladas).
-		float rib_phase = uv_m.x / 0.28;
-		float course_phase = uv_m.y / 0.42;
+		float rib_phase = uv_m.x / 0.27;
+		float course_phase = uv_m.y / 0.34;
 		float rib_id = floor(rib_phase);
 		float course_id = floor(course_phase);
 		float rib_wave = cos(rib_phase * 6.2831853);
@@ -94,23 +94,23 @@ void fragment() {
 		float course_f = fract(course_phase);
 		float course_lip = smoothstep(0.0, 0.12, course_f);
 		float tile_var = fract(sin(dot(vec2(rib_id, course_id), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-		vec3 tile_tint = tint_color.rgb + vec3(0.055, 0.032, 0.020) * tile_var;
+		vec3 tile_tint = tint_color.rgb * (1.0 + tile_var * 0.10 + macro * 0.12);
 		float tex_luma = dot(base_alb, vec3(0.299, 0.587, 0.114));
 		col = tile_tint * mix(0.84, 1.12, tex_luma);
 		col *= (0.86 + 0.14 * (0.5 + 0.5 * rib_wave)) * (0.82 + 0.18 * course_lip);
-		col *= (1.0 + macro * 0.06);
+		col *= (1.0 + (base_alb.r - 0.43) * 0.18);
 		vec2 proc_nxy = vec2(rib_slope * 0.22, (1.0 - course_lip) * 0.25);
 		final_nrm = clamp(base_nrm + vec3(proc_nxy * 0.5, 0.0), vec3(0.0), vec3(1.0));
 	} else {
-		// Cubierta urbana de pizarra / grava impermeabilizada.
-		vec2 panel_id = floor(uv_m / 2.4);
-		vec2 panel_f = fract(uv_m / 2.4);
-		float seam = min(
-			min(smoothstep(0.0, 0.03, panel_f.x), smoothstep(1.0, 0.97, panel_f.x)),
-			min(smoothstep(0.0, 0.03, panel_f.y), smoothstep(1.0, 0.97, panel_f.y))
-		);
-		float patch_var = fract(sin(dot(panel_id, vec2(27.1, 61.7))) * 19381.2) - 0.5;
-		col *= (0.90 + 0.10 * seam) * (1.0 + patch_var * 0.05 + macro * 0.05);
+		// Las cubiertas planas siguen siendo mates; donde hay inclinación,
+		// se lee una pizarra de piezas solapadas en lugar de paneles grandes.
+		float roof_slope = 1.0 - abs((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y);
+		vec2 piece = uv_m / vec2(0.28, 0.34);
+		piece.x += mod(floor(piece.y), 2.0) * 0.5;
+		vec2 cell = fract(piece);
+		float joint = max(1.0 - smoothstep(0.0, 0.12, cell.y), 1.0 - smoothstep(0.0, 0.08, cell.x));
+		float visual_pitch = smoothstep(0.025, 0.16, roof_slope);
+		col *= (1.0 - joint * 0.13 * visual_pitch) * (1.0 + macro * 0.08);
 	}
 
 	ALBEDO = col;
@@ -381,14 +381,14 @@ func _init_building_materials() -> void:
 		_bldg_roof_shader.code = BUILDING_ROOF_SHADER_SRC
 
 	var wall_specs: Array[Array] = [
-		["tex_revoco", Color(0.955, 0.925, 0.855), 0.86, 0.85, 0.035],
+		["tex_revoco_arena", Color(0.955, 0.925, 0.855), 0.86, 0.85, 0.035],
 		["tex_revoco", Color(0.905, 0.830, 0.715), 0.86, 0.85, 0.040],
 		["tex_revoco", Color(0.900, 0.895, 0.870), 0.82, 0.75, 0.030],
 		["tex_revoco", Color(0.885, 0.770, 0.680), 0.86, 0.85, 0.040],
-		["tex_piedra", Color(0.925, 0.895, 0.845), 0.88, 0.95, 0.045],
+		["tex_silleria_crema", Color(0.925, 0.895, 0.845), 0.88, 0.95, 0.045],
 		["tex_piedra", Color(0.845, 0.795, 0.720), 0.90, 1.00, 0.050],
 		["tex_ladrillo", Color(0.960, 0.918, 0.880), 0.85, 0.95, 0.040],
-		["tex_ladrillo", Color(0.875, 0.790, 0.725), 0.87, 0.95, 0.045],
+		["tex_ladrillo_apagado", Color(0.96, 0.95, 0.94), 0.87, 0.95, 0.045],
 		["tex_revoco", Color(0.810, 0.835, 0.855), 0.88, 0.75, 0.040],
 		["tex_piedra", Color(0.785, 0.760, 0.720), 0.92, 1.00, 0.050],
 	]
@@ -398,8 +398,8 @@ func _init_building_materials() -> void:
 		next_mats.append(
 			_make_or_update_wall_mat(i, str(sp[0]), sp[1] as Color, float(sp[2]), float(sp[3]), float(sp[4]))
 		)
-	next_mats.append(_make_or_update_roof_mat(10, "tex_ladrillo", Color(0.610, 0.305, 0.215), 0.84, 0.95, 0))
-	next_mats.append(_make_or_update_roof_mat(11, "tex_piedra", Color(0.340, 0.365, 0.395), 0.90, 0.80, 1))
+	next_mats.append(_make_or_update_roof_mat(10, "tex_teja_atlantica", Color(0.86, 0.49, 0.34), 0.88, 0.67, 0))
+	next_mats.append(_make_or_update_roof_mat(11, "tex_pizarra_grafito", Color(0.69, 0.72, 0.76), 0.91, 0.55, 1))
 	_bldg_mats = next_mats
 
 
@@ -412,6 +412,7 @@ func _native_ground_material(id: String, rough: float, tint: Color) -> StandardM
 		mat.vertex_color_use_as_albedo = true
 		return mat
 	mat.albedo_color = tint
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	mat.uv1_triplanar = true
 	mat.uv1_world_triplanar = true
 	var tile := asset_catalog.get_material_tile_m(id)
@@ -425,7 +426,9 @@ func _init_shared_resources() -> void:
 	_init_building_materials()
 
 	_road_mat = _native_ground_material("tex_asfalto", 0.84, Color.WHITE)
-	_sidewalk_mat = _native_ground_material("tex_baldosa", 0.88, Color.WHITE)
+	_road_mat.resource_name = "asfalto_calzada"
+	_sidewalk_mat = _native_ground_material("tex_baldosa", 0.88, Color(0.74, 0.71, 0.67))
+	_sidewalk_mat.resource_name = "baldosa_acera"
 
 	_markings_mat = StandardMaterial3D.new()
 	_markings_mat.vertex_color_use_as_albedo = true
@@ -509,18 +512,19 @@ func set_occlusion_enabled(enabled: bool) -> bool:
 	return _occlusion_enabled
 
 
+func _apply_pedestrian_material(chunk: WorldChunk) -> void:
+	chunk.reset_promenade_material()
+	for rule in zone_interpreter.get_pedestrian_material_rules(chunk):
+		var texture_id := str(rule.get("material", ""))
+		var texture := asset_catalog.get_texture_pair(texture_id).get("albedo") as Texture2D
+		if chunk.apply_promenade_material(rule, texture, asset_catalog.get_material_tile_m(texture_id)) > 0:
+			break # A chunk has one replacement surface; never apply twice to the same mesh.
+
+
 func _mount_new_chunk(chunk: WorldChunk, key: Vector2i, d_min: float, defer_heavy_pois: bool = false) -> void:
 	var near_sq := _near_radius * _near_radius
 	var tier := 0 if d_min <= near_sq else 1
-	if chunk.chunk_id == "c_33_13":
-		var entry_v: Variant = WorldDataLoader.load_json(AssetCatalog.resolve_asset_path(
-			"assets/mapa/zonas/sardinero/el_camello/superficies.json"))
-		if entry_v is Dictionary:
-			for rule: Dictionary in (entry_v as Dictionary).get("items", []):
-				if rule.get("aplicacion") == "malla_peatonal" and rule.get("chunk") == chunk.chunk_id:
-					var texture_id := str(rule.get("material", ""))
-					chunk.apply_promenade_material(rule, asset_catalog.get_texture_pair(texture_id).get("albedo") as Texture2D,
-						asset_catalog.get_material_tile_m(texture_id))
+	_apply_pedestrian_material(chunk)
 	chunk.apply_lod(tier, _layer_flags, defer_heavy_pois)
 	add_child(chunk)
 	_loaded_chunks[key] = chunk
@@ -1344,6 +1348,7 @@ func reload_asset_zones(override_mapa_dir: String = "") -> Dictionary:
 
 	for key in _loaded_chunks:
 		var ch: WorldChunk = _loaded_chunks[key]
+		_apply_pedestrian_material(ch)
 		if zone_interpreter.has_entries_for_chunk(ch):
 			ch.rebuild_zone_overlay(
 				zone_interpreter,

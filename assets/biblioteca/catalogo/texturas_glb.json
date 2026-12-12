@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "exportaciones": [
+    {
+      "glb": "local/centro/pereda/modelos/centro_botin.glb",
+      "numero_imagenes": 5,
+      "estado": "legado_con_copia_verificada_sin_generador",
+      "imagenes": [
+        {
+          "indice": 0,
+          "archivo": "local/centro/pereda/texturas/centro_botin/cubierta_clara/cubierta_clara_albedo.png"
+        },
+        {
+          "indice": 1,
+          "archivo": "local/centro/pereda/texturas/centro_botin/ceramica_nacar/ceramica_nacar_albedo.png"
+        },
+        {
+          "indice": 2,
+          "archivo": "local/centro/pereda/texturas/centro_botin/ceramica_nacar/ceramica_nacar_normal.png"
+        },
+        {
+          "indice": 3,
+          "archivo": "local/centro/pereda/texturas/centro_botin/concreto/concreto_albedo.png"
+        },
+        {
+          "indice": 4,
+          "archivo": "local/centro/pereda/texturas/centro_botin/perforado/perforado_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/centro/pereda/modelos/pereda_elementos.glb",
+      "numero_imagenes": 5,
+      "estado": "legado_con_copia_verificada_sin_generador",
+      "imagenes": [
+        {
+          "indice": 0,
+          "archivo": "local/centro/pereda/texturas/pereda_elementos/granito/granito_albedo.png"
+        },
+        {
+          "indice": 1,
+          "archivo": "local/centro/pereda/texturas/pereda_elementos/piedra_blanca/piedra_blanca_albedo.png"
+        },
+        {
+          "indice": 2,
+          "archivo": "local/centro/pereda/texturas/pereda_elementos/agua_estanque/agua_estanque_albedo.png"
+        },
+        {
+          "indice": 3,
+          "archivo": "local/centro/pereda/texturas/pereda_elementos/madera/madera_albedo.png"
+        },
+        {
+          "indice": 4,
+          "archivo": "local/centro/pereda/texturas/pereda_elementos/pizarra/pizarra_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/centro/pereda/modelos/jardines_geometria.glb",
+      "numero_imagenes": 6,
+      "estado": "legado_con_copia_verificada_sin_generador",
+      "imagenes": [
+        {
+          "indice": 0,
+          "archivo": "local/centro/pereda/texturas/jardines_geometria/cesped/cesped_albedo.png"
+        },
+        {
+          "indice": 1,
+          "archivo": "local/centro/pereda/texturas/jardines_geometria/paseo_azul/paseo_azul_albedo.png"
+        },
+        {
+          "indice": 2,
+          "archivo": "local/centro/pereda/texturas/jardines_geometria/caucho_arena/caucho_arena_albedo.png"
+        },
+        {
+          "indice": 3,
+          "archivo": "local/centro/pereda/texturas/jardines_geometria/paseo_gris/paseo_gris_albedo.png"
+        },
+        {
+          "indice": 4,
+          "archivo": "local/centro/pereda/texturas/jardines_geometria/muelle_piedra/muelle_piedra_albedo.png"
+        },
+        {
+          "indice": 5,
+          "archivo": "local/centro/pereda/texturas/jardines_geometria/afloramiento/afloramiento_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/centro/ayuntamiento/modelos/ayuntamiento.glb",
+      "numero_imagenes": 3,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 1,
+          "archivo": "comun/texturas/cubiertas/pizarra_centro/pizarra_centro_albedo.png"
+        },
+        {
+          "indice": 2,
+          "archivo": "comun/texturas/fachadas/piedra_clara_hitos/piedra_clara_hitos_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/centro/banco/modelos/banco_santander.glb",
+      "numero_imagenes": 3,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 1,
+          "archivo": "comun/texturas/cubiertas/pizarra_centro/pizarra_centro_albedo.png"
+        },
+        {
+          "indice": 2,
+          "archivo": "comun/texturas/fachadas/piedra_clara_hitos/piedra_clara_hitos_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/centro/catedral/modelos/catedral_casco.glb",
+      "numero_imagenes": 4,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 2,
+          "archivo": "comun/texturas/cubiertas/pizarra_centro/pizarra_centro_albedo.png"
+        },
+        {
+          "indice": 3,
+          "archivo": "comun/texturas/fachadas/piedra_clara_hitos/piedra_clara_hitos_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/centro/mercado/modelos/mercado_esperanza.glb",
+      "numero_imagenes": 3,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 1,
+          "archivo": "comun/texturas/cubiertas/pizarra_centro/pizarra_centro_albedo.png"
+        },
+        {
+          "indice": 2,
+          "archivo": "comun/texturas/fachadas/piedra_clara_hitos/piedra_clara_hitos_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/centro/plaza_porticada/modelos/plaza_porticada.glb",
+      "numero_imagenes": 5,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 2,
+          "archivo": "comun/texturas/cubiertas/pizarra_centro/pizarra_centro_albedo.png"
+        },
+        {
+          "indice": 3,
+          "archivo": "comun/texturas/fachadas/piedra_clara_hitos/piedra_clara_hitos_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/llamas/parque/modelos/llamas_colision.glb",
+      "numero_imagenes": 0,
+      "estado": "colision_sin_textura",
+      "imagenes": []
+    },
+    {
+      "glb": "local/llamas/parque/modelos/llamas_parque.glb",
+      "numero_imagenes": 1,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 0,
+          "archivo": "local/llamas/parque/texturas/suelos/tarima_llamas/tarima_llamas_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/pielagos/mortera_iglesia/modelos/monolito_condes.glb",
+      "numero_imagenes": 3,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 2,
+          "archivo": "comun/texturas/fachadas/sillar_claro_mortera/sillar_claro_mortera_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/pielagos/mortera_iglesia/modelos/mortera_iglesia.glb",
+      "numero_imagenes": 8,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 5,
+          "archivo": "comun/texturas/fachadas/sillar_claro_mortera/sillar_claro_mortera_albedo.png"
+        },
+        {
+          "indice": 6,
+          "archivo": "comun/texturas/cubiertas/teja_mortera/teja_mortera_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/pielagos/mortera_palacio/modelos/mortera_palacio.glb",
+      "numero_imagenes": 9,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 5,
+          "archivo": "comun/texturas/fachadas/sillar_claro_mortera/sillar_claro_mortera_albedo.png"
+        },
+        {
+          "indice": 7,
+          "archivo": "comun/texturas/cubiertas/teja_mortera/teja_mortera_albedo.png"
+        }
+      ]
+    },
+    {
+      "glb": "local/sardinero/cabo_mayor/modelos/faro_cabo_mayor.glb",
+      "numero_imagenes": 3,
+      "estado": "exportacion",
+      "imagenes": [
+        {
+          "indice": 1,
+          "archivo": "comun/texturas/cubiertas/pizarra_centro/pizarra_centro_albedo.png"
+        }
+      ]
+    }
+  ]
+}

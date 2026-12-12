@@ -19,6 +19,10 @@ from shapely import union_all, constrained_delaunay_triangles, intersects_xy, pr
 from shapely.geometry import Polygon, Point, box as rect
 from shapely.geometry.polygon import orient
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "materiales"))
+from canon import texture, SLATE
+
 ROOT = Path(__file__).resolve().parents[2]
 CH = ROOT/'data/processed/world/chunks/c_31_18'
 CHUNKS_TRIM = ['c_31_18']
@@ -101,11 +105,7 @@ def pngs():
  out['sillar_blanco']=im
  im2=im.crop((0,0,256,52)).resize((256,256))
  out['sillar_liso']=im2
- g=np.uint8(np.clip(np.random.default_rng(7).normal(88,5,(256,256)),0,255)); im=Image.fromarray(np.stack([g*.98,g,g*1.06],2).astype('uint8'))
- dd=ImageDraw.Draw(im)
- for x in range(0,256,32): dd.line((x,0,x,255),fill=(66,72,80),width=3)
- for y in range(0,256,42): dd.line((0,y,255,y),fill=(66,72,80),width=2)
- out['pizarra']=im
+ out['pizarra']=texture(SLATE)
  return out
 
 def glb(path,mesh,images,label):

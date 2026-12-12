@@ -1,0 +1,92 @@
+[
+  {
+    "id": "tex_silleria_crema",
+    "nombre": "Sillería crema",
+    "uso": "fachadas",
+    "metros_uv": [
+      1.8,
+      1.2
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_silleria_crema/tex_silleria_crema_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_silleria_crema/tex_silleria_crema_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_ladrillo_apagado",
+    "nombre": "Ladrillo apagado",
+    "uso": "fachadas",
+    "metros_uv": [
+      1.75,
+      1.8
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_ladrillo_apagado/tex_ladrillo_apagado_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_ladrillo_apagado/tex_ladrillo_apagado_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_revoco_arena",
+    "nombre": "Revoco fino",
+    "uso": "fachadas",
+    "metros_uv": [
+      2.4,
+      2.4
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_revoco_arena/tex_revoco_arena_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_revoco_arena/tex_revoco_arena_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_teja_atlantica",
+    "nombre": "Teja atlántica",
+    "uso": "cubiertas",
+    "metros_uv": [
+      2.5,
+      2.5
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/cubiertas/tex_teja_atlantica/tex_teja_atlantica_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/cubiertas/tex_teja_atlantica/tex_teja_atlantica_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  },
+  {
+    "id": "tex_pizarra_grafito",
+    "nombre": "Pizarra grafito",
+    "uso": "cubiertas",
+    "metros_uv": [
+      2.0,
+      2.0
+    ],
+    "albedo": {
+      "archivo": "assets/biblioteca/comun/texturas/cubiertas/tex_pizarra_grafito/tex_pizarra_grafito_albedo.png",
+      "espacio": "sRGB"
+    },
+    "normal": {
+      "archivo": "assets/biblioteca/comun/texturas/cubiertas/tex_pizarra_grafito/tex_pizarra_grafito_normal.png",
+      "espacio": "lineal",
+      "convencion": "OpenGL +Y"
+    }
+  }
+]

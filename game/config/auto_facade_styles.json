@@ -241,6 +241,89 @@
       "placa_calle_prob": 0.05,
       "rejilla_muro_prob": 0.55,
       "aplique": "aplique_moderno"
+    },
+    {
+      "id": "ensanche_silleria_crema",
+      "weight": 17,
+      "min_floors": 3,
+      "max_floors": 9,
+      "max_year": 1960,
+      "usages": [
+        "residencial",
+        "vivienda",
+        "comercial",
+        ""
+      ],
+      "material": "tex_silleria_crema",
+      "zocalo_material": "tex_piedra",
+      "colors": [
+        "#FFFDF7",
+        "#F8F4E9",
+        "#F8F5EF"
+      ],
+      "ventanas": [
+        "m",
+        "l"
+      ],
+      "separacion_vanos_m": 2.7,
+      "balcon": true,
+      "balcon_prob": 0.62,
+      "alfeizar": true
+    },
+    {
+      "id": "castelar_ladrillo_apagado",
+      "weight": 13,
+      "min_floors": 3,
+      "max_floors": 12,
+      "min_year": 1920,
+      "usages": [
+        "residencial",
+        "vivienda",
+        "comercial"
+      ],
+      "material": "tex_ladrillo_apagado",
+      "zocalo_material": "tex_silleria_crema",
+      "colors": [
+        "#FFF9F1",
+        "#F7EBE7",
+        "#F5E9E1"
+      ],
+      "ventanas": [
+        "m",
+        "l"
+      ],
+      "separacion_vanos_m": 2.85,
+      "balcon": true,
+      "balcon_prob": 0.48,
+      "alfeizar": true
+    },
+    {
+      "id": "centro_revoco_arena",
+      "weight": 18,
+      "min_floors": 2,
+      "max_floors": 10,
+      "usages": [
+        "residencial",
+        "vivienda",
+        "comercial",
+        ""
+      ],
+      "material": "tex_revoco_arena",
+      "zocalo_material": "tex_silleria_crema",
+      "colors": [
+        "#FFEDC9",
+        "#FFF9EC",
+        "#F5F5ED",
+        "#FBE2D6"
+      ],
+      "ventanas": [
+        "m",
+        "l"
+      ],
+      "separacion_vanos_m": 2.7,
+      "balcon": true,
+      "balcon_prob": 0.5,
+      "alfeizar": true
     }
   ]
 }

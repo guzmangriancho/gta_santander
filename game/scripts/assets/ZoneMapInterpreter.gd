@@ -106,6 +106,14 @@ func get_manual_facade_ids() -> Dictionary:
 	return _fachadas_by_face_id
 
 
+func get_pedestrian_material_rules(chunk: WorldChunk) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for rule: Dictionary in _superficies_by_chunk.get(chunk.chunk_id, []):
+		if str(rule.get("aplicacion", "")) == "malla_peatonal":
+			out.append(rule)
+	return out
+
+
 func has_entries_for_chunk(chunk: WorldChunk) -> bool:
 	var cid := chunk.chunk_id
 	if _objetos_by_chunk.has(cid) or _tramos_by_chunk.has(cid) or _superficies_by_chunk.has(cid) or _areas_by_chunk.has(cid):
@@ -347,6 +355,12 @@ func _load_zone_folder(zone_rel: String, z_dir: String) -> void:
 			continue
 		var sup: Dictionary = sup_v as Dictionary
 		sup["_zone"] = zone_rel
+		if str(sup.get("aplicacion", "")) == "malla_peatonal":
+			var mesh_chunk := str(sup.get("chunk", ""))
+			if not mesh_chunk.is_empty():
+				_push_bucket(_superficies_by_chunk, mesh_chunk, sup)
+				total_rules_loaded += 1
+			continue
 		var strip_pts := _extract_2d_array(sup.get("franja_puntos_xz", []))
 		if not strip_pts.is_empty():
 			var cid := _chunk_id_for_xz(strip_pts[0].x, strip_pts[0].y)

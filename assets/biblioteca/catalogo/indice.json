@@ -5,7 +5,8 @@
   "costa_quebrada_v2": "assets/biblioteca/local/costa_quebrada/catalogo_costa_quebrada.json",
   "barandilla_el_camello": "assets/biblioteca/local/sardinero/el_camello/catalogo_barandilla.json",
   "cenefa_el_camello": "assets/biblioteca/local/sardinero/el_camello/catalogo_cenefa.json",
-  "texturas_lote01": "assets/biblioteca/comun/materiales/texturas_lote01.json"
+  "texturas_lote01": "assets/biblioteca/comun/materiales/texturas_lote01.json",
+  "texturas_santander": "assets/biblioteca/comun/materiales/texturas_santander.json"
  },
  "recursos": {
   "modelos": {
@@ -439,7 +440,12 @@
    "tex_asfalto": "assets/biblioteca/comun/texturas/suelos/tex_asfalto/",
    "isabel_ii_rombos": "assets/biblioteca/local/centro/isabel_ii/texturas/suelos/rombos/",
    "rubio_franja_color": "assets/biblioteca/local/centro/rubio_gravina/texturas/suelos/franja/",
-   "camello_cenefa": "assets/biblioteca/local/sardinero/el_camello/texturas/suelos/cenefa_el_camello/"
+   "camello_cenefa": "assets/biblioteca/local/sardinero/el_camello/texturas/suelos/cenefa_el_camello/",
+   "tex_silleria_crema": "assets/biblioteca/comun/texturas/fachadas/tex_silleria_crema/",
+   "tex_ladrillo_apagado": "assets/biblioteca/comun/texturas/fachadas/tex_ladrillo_apagado/",
+   "tex_revoco_arena": "assets/biblioteca/comun/texturas/fachadas/tex_revoco_arena/",
+   "tex_teja_atlantica": "assets/biblioteca/comun/texturas/cubiertas/tex_teja_atlantica/",
+   "tex_pizarra_grafito": "assets/biblioteca/comun/texturas/cubiertas/tex_pizarra_grafito/"
   },
   "materiales": {
    "tex_revoco": "assets/biblioteca/comun/materiales/texturas_lote01.json",
@@ -449,7 +455,12 @@
    "tex_adoquin": "assets/biblioteca/comun/materiales/texturas_lote01.json",
    "tex_asfalto": "assets/biblioteca/comun/materiales/texturas_lote01.json",
    "isabel_ii_rombos": "assets/biblioteca/local/centro/isabel_ii/materiales/rombos.json",
-   "rubio_franja_color": "assets/biblioteca/local/centro/rubio_gravina/materiales/franja.json"
+   "rubio_franja_color": "assets/biblioteca/local/centro/rubio_gravina/materiales/franja.json",
+   "tex_silleria_crema": "assets/biblioteca/comun/materiales/texturas_santander.json",
+   "tex_ladrillo_apagado": "assets/biblioteca/comun/materiales/texturas_santander.json",
+   "tex_revoco_arena": "assets/biblioteca/comun/materiales/texturas_santander.json",
+   "tex_teja_atlantica": "assets/biblioteca/comun/materiales/texturas_santander.json",
+   "tex_pizarra_grafito": "assets/biblioteca/comun/materiales/texturas_santander.json"
   },
   "conjuntos": {
    "camello_barandilla_ejemplo_dos_vanos": "assets/biblioteca/local/sardinero/el_camello/conjuntos/ejemplo_dos_vanos.glb"

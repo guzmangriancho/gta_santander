@@ -111,6 +111,7 @@
       "snap_to_ground": true,
       "aplicacion": "malla_peatonal",
       "chunk": "c_33_13",
+      "walkway_id": "acera_724749838_0d9a36",
       "distancia_centro_m": [
         -0.22,
         2.23

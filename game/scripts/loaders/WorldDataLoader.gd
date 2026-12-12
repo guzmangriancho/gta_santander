@@ -351,10 +351,57 @@ static func build_roads_meshes_from_raw(
 		if not idx.is_empty():
 			arrays[Mesh.ARRAY_INDEX] = idx
 		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		mesh.surface_set_material(0, mats[g])
+		# GTAR v3 uses explicit, uniform bake colors for finished deck classes.
+		# Leave dirt, junction details, curbs and markings with their original tint.
+		var mat := mats[g] as StandardMaterial3D
+		if g < 3 and not idx.is_empty() and mat != null and mat.albedo_texture != null:
+			var keep := PackedInt32Array()
+			var finish := PackedInt32Array()
+			var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+			for i in range(0, idx.size(), 3):
+				var a := idx[i]
+				var b := idx[i + 1]
+				var c := idx[i + 2]
+				if _is_finished_road_deck(colors[a], g) and _is_finished_road_deck(colors[b], g) and _is_finished_road_deck(colors[c], g):
+					finish.append(a)
+					finish.append(b)
+					finish.append(c)
+				else:
+					keep.append(a)
+					keep.append(b)
+					keep.append(c)
+			if not keep.is_empty():
+				arrays[Mesh.ARRAY_INDEX] = keep
+				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+				var flat := StandardMaterial3D.new()
+				flat.vertex_color_use_as_albedo = true
+				flat.roughness = mat.roughness
+				mesh.surface_set_material(0, flat)
+			if not finish.is_empty():
+				arrays[Mesh.ARRAY_INDEX] = finish
+				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+				mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
+		else:
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			if g < 3 and mat != null and mat.albedo_texture != null:
+				var legacy := StandardMaterial3D.new()
+				legacy.vertex_color_use_as_albedo = true
+				legacy.roughness = mat.roughness
+				mesh.surface_set_material(0, legacy)
+			else:
+				mesh.surface_set_material(0, mats[g])
 		out[k] = mesh
 	return out
+
+
+static func _is_finished_road_deck(color: Color, group: int) -> bool:
+	if group == 2:
+		return _same_bake_color(color, Color(0.73, 0.71, 0.67))
+	return _same_bake_color(color, Color(0.20, 0.21, 0.24)) or _same_bake_color(color, Color(0.26, 0.27, 0.30))
+
+
+static func _same_bake_color(a: Color, b: Color) -> bool:
+	return absf(a.r - b.r) < 0.005 and absf(a.g - b.g) < 0.005 and absf(a.b - b.b) < 0.005
 
 
 static func load_roads_meshes(

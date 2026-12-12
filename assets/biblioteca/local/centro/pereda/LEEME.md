@@ -28,3 +28,7 @@ Usa el nombre exacto con el que descargues el archivo. Reinicia el juego: F5 por
 - Geometrías de referencia: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL; [PNOA Máxima Actualidad](https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&request=GetCapabilities), IGN / SCNE, CC BY 4.0; Dirección General del Catastro, Ministerio de Hacienda.
 
 Las fotografías se usaron como referencia y no se incluyen en los modelos. Las texturas de esta ampliación se han creado para el juego.
+
+## Texturas recuperadas
+
+Los PNG en `texturas/` coinciden con la exportación actual de los tres GLB visuales. No existe un generador de su geometría en el repo. Si cambias un PNG, usa la ruta de reempaquetado y la comprobación descritas en `docs/MATERIALES_SANTANDER.md`; evita reexportar la malla desde otra herramienta solo para cambiar una imagen.

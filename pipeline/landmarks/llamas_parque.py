@@ -17,6 +17,10 @@ from PIL import Image, ImageDraw
 from shapely import constrained_delaunay_triangles, prepare, contains_xy
 from shapely.geometry import Polygon
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "materiales"))
+from canon import texture, DECK
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = json.loads((ROOT/'pipeline/landmarks/llamas_osm_data.json').read_text())
 ANCHOR = np.array([-282.0, -1216.0])  # lagoon centroid, chunk c_28_14
@@ -75,16 +79,7 @@ class Mesh:
       self.box('poste',(p0[0],y-th-.55,p0[2]),(.16,1.1,.16))
 
 def pngs():
- out={}
- im=Image.new('RGB',(256,256),(138,107,74)); d=ImageDraw.Draw(im)
- rng=np.random.default_rng(5)
- for xx in range(0,256,32):
-  tone=int(rng.normal(0,6))
-  d.rectangle((xx,0,xx+31,255),fill=(138+tone,107+tone,74+tone//2))
-  d.line((xx,0,xx,255),fill=(96,74,52),width=2)
- for yy in range(0,256,85): d.line((0,yy,255,yy),fill=(105,82,58),width=1)
- out['madera']=im
- return out
+ return {'madera': texture(DECK)}
 
 def glb(path,mesh,images,label,materials=None):
  """Write a landmark mesh using the supplied palette or the Las Llamas defaults."""
@@ -187,7 +182,7 @@ def main():
  for m in list(C.b.keys()):
   C.b[m]=[ (px-ANCHOR[0],py,pz-ANCHOR[1],*rest) for (px,py,pz,*rest) in C.b[m]]
  glb(outdir/'llamas_parque.glb',A,imgs,'gta_santander: Parque de Las Llamas (lamina de agua, carrizal, pasarelas)')
- glb(outdir/'llamas_colision.glb',C,imgs,'gta_santander: Parque de Las Llamas (colision pasarelas)')
+ glb(outdir/'llamas_colision.glb',C,{},'gta_santander: Parque de Las Llamas (colision pasarelas)')
  items.insert(0,{"id":"llamas_parque","asset_id":"llamas_parque","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"llamas_colision","collision_layer":4})
  zdir=ROOT/'assets/mapa/zonas/llamas/parque'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"llamas/parque","nombre":"Parque Atlantico de Las Llamas: laguna, carrizal, pasarelas y arbolado","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")

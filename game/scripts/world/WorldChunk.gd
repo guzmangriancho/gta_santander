@@ -46,6 +46,7 @@ var _roads_minor_mi: MeshInstance3D
 var _sidewalks_mi: MeshInstance3D
 var _markings_mi: MeshInstance3D
 var _pedestrian_mi: MeshInstance3D
+var _pedestrian_base_mesh: ArrayMesh
 var _poi_mmi: MultiMeshInstance3D
 var _debug_logic_mi: MeshInstance3D
 
@@ -179,6 +180,7 @@ func _attach_built_meshes(
 	if p_mesh != null:
 		_pedestrian_mi = MeshInstance3D.new()
 		_pedestrian_mi.name = "Pedestrian"
+		_pedestrian_base_mesh = p_mesh
 		_pedestrian_mi.mesh = p_mesh
 		_pedestrian_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_pedestrian_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
@@ -388,7 +390,8 @@ func set_collisions_enabled(enabled: bool) -> void:
 func _attach_mesh_collider(mi: MeshInstance3D, layer_bits: int, col_name: String) -> void:
 	if mi == null or mi.mesh == null or mi.mesh.get_surface_count() == 0:
 		return
-	var shape := mi.mesh.create_trimesh_shape()
+	var collision_mesh: Mesh = _pedestrian_base_mesh if mi == _pedestrian_mi else mi.mesh
+	var shape := collision_mesh.create_trimesh_shape()
 	if shape == null:
 		return
 	var body := StaticBody3D.new()
@@ -943,10 +946,22 @@ func _poi_color(cat: String) -> Color:
 ## Reparte los indices del paseo existente. Misma geometria, colision y cotas;
 ## solo la cara superior de pavimento, no taludes ni calzada. La regla esta
 ## ligada al tramo recto de El Camello y al color de cubierta GTAP del pipeline.
+func reset_promenade_material() -> void:
+	if _pedestrian_mi != null:
+		_pedestrian_mi.mesh = _pedestrian_base_mesh
+
+
 func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vector2) -> int:
 	if _pedestrian_mi == null or texture == null:
 		return 0
-	var base := _pedestrian_mi.mesh as ArrayMesh
+	var expected_walkway := str(rule.get("walkway_id", ""))
+	if expected_walkway.is_empty():
+		return 0
+	var by_id: Dictionary = ensure_pedestrian_surfaces_loaded().get("walkways_by_id", {})
+	if not by_id.has(expected_walkway):
+		push_warning("No se encontro el itinerario peatonal " + expected_walkway + " en " + chunk_id)
+		return 0
+	var base := _pedestrian_base_mesh
 	if base == null or base.get_surface_count() != 1:
 		return 0
 	var line: Array = rule.get("franja_puntos_xz", [])
@@ -962,6 +977,8 @@ func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vect
 	var limits: Array = rule.get("distancia_centro_m", [-0.2, 2.2])
 	var low := float(limits[0])
 	var high := float(limits[1])
+	if length < 0.1 or high - low < 0.01 or tile_m.x < 0.01:
+		return 0
 	var arrays := base.surface_get_arrays(0)
 	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var norms: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
@@ -977,11 +994,16 @@ func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vect
 		var p := Vector2(mid.x, mid.z) - start
 		var u := p.dot(direction)
 		var v := p.dot(across)
-		var deck := norms[a].y > 0.65 and norms[b].y > 0.65 and norms[c].y > 0.65 and absf(colors[a].r - 0.85) < 0.005
+		var deck := norms[a].y > 0.65 and norms[b].y > 0.65 and norms[c].y > 0.65
+		deck = deck and _is_promenade_deck(colors[a]) and _is_promenade_deck(colors[b]) and _is_promenade_deck(colors[c])
 		if deck and u >= 0.0 and u <= length and v >= low and v <= high:
-			selected.append_array(PackedInt32Array([a, b, c]))
+			selected.append(a)
+			selected.append(b)
+			selected.append(c)
 		else:
-			original.append_array(PackedInt32Array([a, b, c]))
+			original.append(a)
+			original.append(b)
+			original.append(c)
 	if selected.is_empty() or original.is_empty():
 		push_warning("No se encontro el pavimento de El Camello en la malla GTAP")
 		return 0
@@ -989,7 +1011,7 @@ func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vect
 	uv.resize(verts.size())
 	for i in range(verts.size()):
 		var p := Vector2(verts[i].x, verts[i].z) - start
-		uv[i] = Vector2(p.dot(direction) / tile_m.x, (p.dot(across) - low) / (high - low))
+		uv[i] = Vector2(p.dot(direction) / tile_m.x, clampf((p.dot(across) - low) / (high - low), 0.002, 0.998))
 	var mesh := ArrayMesh.new()
 	arrays[Mesh.ARRAY_INDEX] = original
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
@@ -1005,3 +1027,7 @@ func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vect
 	mesh.surface_set_material(1, mat)
 	_pedestrian_mi.mesh = mesh
 	return selected.size() / 3
+
+
+static func _is_promenade_deck(color: Color) -> bool:
+	return absf(color.r - 0.85) < 0.005 and absf(color.g - 0.77) < 0.005 and absf(color.b - 0.66) < 0.005

@@ -21,6 +21,10 @@ from shapely import union_all, constrained_delaunay_triangles, intersects_xy, pr
 from shapely.geometry import Polygon, Point, box as rect
 from shapely.geometry.polygon import orient
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "materiales"))
+from canon import texture, DRESSED_STONE, TILE
+
 ROOT = Path(__file__).resolve().parents[2]
 CH = ROOT/'data/processed/world/chunks/c_08_07'
 CHUNKS_TRIM = ['c_08_07']
@@ -149,13 +153,9 @@ def pngs():
  d.rectangle((108,90,148,170),fill=(120,60,40))
  out['escudo']=im
  # Dressed light stone.
- g=np.uint8(np.clip(np.random.default_rng(11).normal(214,5,(256,256)),0,255)); out['stone']=Image.fromarray(np.stack([g,g*.985,g*.94],2).astype('uint8'))
+ out['stone']=texture(DRESSED_STONE)
  # Red barrel tile.
- g=np.uint8(np.clip(np.random.default_rng(5).normal(150,7,(256,256)),0,255))
- im=Image.fromarray(np.stack([g,g*.55,g*.4],2).astype('uint8')); dd=ImageDraw.Draw(im)
- for yy in range(0,256,18): dd.line((0,yy,255,yy),fill=(110,52,36),width=3)
- for xx in range(0,256,22): dd.line((xx,0,xx,255),fill=(126,60,42),width=2)
- out['teja']=im
+ out['teja']=texture(TILE)
  # Door: dark timber.
  im=Image.new('RGB',(128,256),(52,40,28)); d=ImageDraw.Draw(im)
  d.line((64,0,64,255),fill=(30,22,15),width=4)
