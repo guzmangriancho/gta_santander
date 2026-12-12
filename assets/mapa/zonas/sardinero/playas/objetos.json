@@ -1,0 +1,994 @@
+{
+ "items": [
+  {
+   "id": "prim_sombrilla_00",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1382.39,
+    -1420.39
+   ],
+   "rot_deg": 86.6,
+   "scale": 1.11,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_toalla_00",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1380.08,
+    -1420.54
+   ],
+   "rot_deg": 200.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_sombrilla_01",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1420.89,
+    -1377.84
+   ],
+   "rot_deg": 227.0,
+   "scale": 1.03,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_toalla_01",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1423.0,
+    -1380.67
+   ],
+   "rot_deg": 344.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_sombrilla_02",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1457.38,
+    -1352.49
+   ],
+   "rot_deg": 182.6,
+   "scale": 1.11,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_toalla_02",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1455.48,
+    -1353.56
+   ],
+   "rot_deg": 31.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_sombrilla_03",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1482.23,
+    -1324.73
+   ],
+   "rot_deg": 73.8,
+   "scale": 0.95,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_toalla_03",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1479.72,
+    -1326.53
+   ],
+   "rot_deg": 201.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_sombrilla_04",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1499.5,
+    -1293.37
+   ],
+   "rot_deg": 27.5,
+   "scale": 1.11,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_toalla_04",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1502.39,
+    -1291.93
+   ],
+   "rot_deg": 267.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_sombrilla_05",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1542.8,
+    -1262.24
+   ],
+   "rot_deg": 166.0,
+   "scale": 0.92,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_toalla_05",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1544.49,
+    -1262.01
+   ],
+   "rot_deg": 38.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_sombrilla_06",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1579.56,
+    -1217.79
+   ],
+   "rot_deg": 198.7,
+   "scale": 0.93,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_toalla_06",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1582.18,
+    -1220.45
+   ],
+   "rot_deg": 303.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_sombrilla_07",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1623.79,
+    -1187.99
+   ],
+   "rot_deg": 340.5,
+   "scale": 1.03,
+   "snap_to_ground": true
+  },
+  {
+   "id": "prim_toalla_07",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1622.11,
+    -1188.16
+   ],
+   "rot_deg": 265.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_00",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1142.15,
+    -1825.93
+   ],
+   "rot_deg": 341.0,
+   "scale": 0.91,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_00",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1142.12,
+    -1828.69
+   ],
+   "rot_deg": 128.9,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_01",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1157.25,
+    -1794.72
+   ],
+   "rot_deg": 354.8,
+   "scale": 1.13,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_01",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1158.38,
+    -1797.39
+   ],
+   "rot_deg": 169.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_02",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1168.2,
+    -1761.57
+   ],
+   "rot_deg": 107.4,
+   "scale": 0.92,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_02",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1170.26,
+    -1759.08
+   ],
+   "rot_deg": 332.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_03",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1182.01,
+    -1724.4
+   ],
+   "rot_deg": 22.4,
+   "scale": 1.02,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_03",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1183.57,
+    -1722.86
+   ],
+   "rot_deg": 9.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_04",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1196.07,
+    -1693.29
+   ],
+   "rot_deg": 332.8,
+   "scale": 0.93,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_04",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1195.41,
+    -1693.44
+   ],
+   "rot_deg": 318.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_05",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1217.08,
+    -1656.91
+   ],
+   "rot_deg": 277.9,
+   "scale": 0.92,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_05",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1215.07,
+    -1659.76
+   ],
+   "rot_deg": 345.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_06",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1237.87,
+    -1619.99
+   ],
+   "rot_deg": 136.5,
+   "scale": 1.15,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_06",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1239.14,
+    -1619.38
+   ],
+   "rot_deg": 176.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_07",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1258.14,
+    -1582.29
+   ],
+   "rot_deg": 37.1,
+   "scale": 1.06,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_07",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1256.91,
+    -1583.63
+   ],
+   "rot_deg": 163.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_08",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1277.51,
+    -1556.77
+   ],
+   "rot_deg": 25.5,
+   "scale": 0.9,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_08",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1275.36,
+    -1559.23
+   ],
+   "rot_deg": 316.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_sombrilla_09",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    1300.08,
+    -1528.57
+   ],
+   "rot_deg": 280.5,
+   "scale": 0.94,
+   "snap_to_ground": true
+  },
+  {
+   "id": "segu_toalla_09",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    1302.79,
+    -1529.26
+   ],
+   "rot_deg": 165.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_sombrilla_00",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2659.91,
+    -547.44
+   ],
+   "rot_deg": 276.6,
+   "scale": 0.95,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_toalla_00",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2661.88,
+    -547.87
+   ],
+   "rot_deg": 90.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_sombrilla_01",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2702.91,
+    -546.02
+   ],
+   "rot_deg": 308.9,
+   "scale": 0.98,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_toalla_01",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2705.4,
+    -544.37
+   ],
+   "rot_deg": 349.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_sombrilla_02",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2742.04,
+    -535.0
+   ],
+   "rot_deg": 172.1,
+   "scale": 1.09,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_toalla_02",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2743.73,
+    -534.86
+   ],
+   "rot_deg": 181.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_sombrilla_03",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2779.2,
+    -502.05
+   ],
+   "rot_deg": 136.3,
+   "scale": 1.09,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_toalla_03",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2779.57,
+    -500.81
+   ],
+   "rot_deg": 111.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_sombrilla_04",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2816.63,
+    -473.6
+   ],
+   "rot_deg": 52.2,
+   "scale": 0.99,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_toalla_04",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2818.32,
+    -476.3
+   ],
+   "rot_deg": 328.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_sombrilla_05",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2840.71,
+    -449.51
+   ],
+   "rot_deg": 243.8,
+   "scale": 0.91,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_toalla_05",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2837.84,
+    -448.19
+   ],
+   "rot_deg": 211.1,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_sombrilla_06",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2861.12,
+    -422.41
+   ],
+   "rot_deg": 97.5,
+   "scale": 0.94,
+   "snap_to_ground": true
+  },
+  {
+   "id": "magd_toalla_06",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2863.93,
+    -425.05
+   ],
+   "rot_deg": 185.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "pasarela_primera",
+   "asset_id": "pasarela_madera",
+   "pos_xz": [
+    1500.0,
+    -1300.0
+   ],
+   "rot_deg": -32.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "pasarela_segunda",
+   "asset_id": "pasarela_madera",
+   "pos_xz": [
+    1180.0,
+    -1730.0
+   ],
+   "rot_deg": -25.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "pasarela_magdalena",
+   "asset_id": "pasarela_madera",
+   "pos_xz": [
+    2740.0,
+    -545.0
+   ],
+   "rot_deg": 55.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_00",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1380.0,
+    -1389.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_01",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1420.0,
+    -1345.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_02",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1460.0,
+    -1335.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_03",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1500.0,
+    -1265.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_04",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1540.0,
+    -1229.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_05",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1580.0,
+    -1190.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_06",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1620,
+    -1160.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_07",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1140.0,
+    -1795.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_08",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1160.0,
+    -1745.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_09",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1180.0,
+    -1695.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_10",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1220.0,
+    -1625.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_11",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1260.0,
+    -1555.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_12",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1300,
+    -1500.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_13",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2660.0,
+    -589.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_14",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2700.0,
+    -579.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_15",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2740.0,
+    -559.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_16",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2780.0,
+    -517.5
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_17",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2820.0,
+    -487.5
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_farola_18",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2860,
+    -437.5
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_00",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1380.0,
+    -1387.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_01",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1420.0,
+    -1343.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_02",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1460.0,
+    -1333.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_03",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1500.0,
+    -1263.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_04",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1540.0,
+    -1227.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_05",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1580.0,
+    -1188.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_06",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1620,
+    -1158.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_07",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1140.0,
+    -1793.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_08",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1180.0,
+    -1693.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_09",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1220.0,
+    -1623.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_10",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1260.0,
+    -1553.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_11",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1300,
+    -1498.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_12",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2660.0,
+    -590.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_13",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2700.0,
+    -580.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_14",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2740.0,
+    -560.5
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_15",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2780.0,
+    -519.0
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_16",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2820.0,
+    -489.0
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "paseo_banco_17",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2860,
+    -439.0
+   ],
+   "rot_deg": 180.0,
+   "scale": 1,
+   "snap_to_ground": true
+  }
+ ]
+}

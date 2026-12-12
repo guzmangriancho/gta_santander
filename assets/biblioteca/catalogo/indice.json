@@ -393,7 +393,9 @@
    "pergola_blanca_colision": "assets/biblioteca/comun/modelos/jardin/pergola_blanca_colision.glb",
    "bola_mundo": "assets/biblioteca/comun/modelos/jardin/bola_mundo.glb",
    "bola_mundo_colision": "assets/biblioteca/comun/modelos/jardin/bola_mundo_colision.glb",
-   "banco_azul_jardin": "assets/biblioteca/comun/modelos/banco/banco_azul_jardin.glb"
+   "banco_azul_jardin": "assets/biblioteca/comun/modelos/banco/banco_azul_jardin.glb",
+   "faro_cabo_mayor": "assets/biblioteca/local/sardinero/cabo_mayor/modelos/faro_cabo_mayor.glb",
+   "faro_colision": "assets/biblioteca/local/sardinero/cabo_mayor/modelos/faro_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

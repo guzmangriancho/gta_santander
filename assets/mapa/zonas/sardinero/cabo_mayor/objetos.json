@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "faro_cabo_mayor",
+   "asset_id": "faro_cabo_mayor",
+   "pos_xz": [
+    874.5,
+    -3141.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "faro_colision",
+   "collision_layer": 4
+  }
+ ]
+}
