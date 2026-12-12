@@ -54,6 +54,30 @@ def terrain():
     return at
 
 
+def shopfront_bay(models, pt, face, box, trim, u, y, h, w, sign_y, *, portal, lit, awning):
+    """Ground-floor details from the original Hernán Cortés fronts."""
+    box(trim,u,y+h/2,.105,w+.095,h+.095,.15)
+    face('am_shop',u-w/2,y+.03,u+w/2,y+h,.185)
+    for q in (-.24,.24):
+        face('am_lit' if lit else 'am_window',u+w*q-w*.20,y+(.19 if portal else .41),u+w*q+w*.20,y+h-.12,.19)
+    if portal:
+        box('am_iron',u+w*.09,y+.96,.241,.065,.055,.037)
+        box('am_white',u,sign_y,.116,w+.16,.47,.14)
+    box(trim,u,y+h*.52,.201,.045,h-.04,.05)
+    box('am_stone',u,y+.08,.14,w+.16,.15,.29)
+    if portal:
+        box(trim,u,sign_y,.201,w*.86,.17,.025)
+    elif not awning:
+        box(trim,u,sign_y,.106,w+.10,.32,.17)
+        # Short painted strokes read as a generic shop mark, not present-day branding.
+        for v in (-.23,-.112,0,.112,.23):
+            box('am_white',u+v*w,sign_y,.198,.052,.075,.012)
+    else:
+        for v in np.linspace(-.42,.42,7):
+            color=trim if round(v*100)%2 else 'am_white'
+            models.face(color,[pt(u+(v-.069)*w,sign_y+.08,.14),pt(u+(v+.069)*w,sign_y+.08,.14),pt(u+(v+.069)*w,sign_y-.23,.79),pt(u+(v-.069)*w,sign_y-.23,.79)],normal=(0,1,0))
+
+
 def frontage(parts, lanes, ground, *, origin=ORIGIN, reach=(5.9,10.1,6.5),
              commercial=False, protected=(), owned_ids=None):
     models = Mesh(); areas=[p[1] for p in parts]; tree=STRtree(areas)
@@ -106,27 +130,10 @@ def frontage(parts, lanes, ground, *, origin=ORIGIN, reach=(5.9,10.1,6.5),
                 h=min(y+2.26,sign_y-.14)-y
                 if h<1.65: continue
                 w=min(1.94,span*.86)
-                box(trim,u,y+h/2,.105,w+.095,h+.095,.15)
-                face('am_shop',u-w/2,y+.03,u+w/2,y+h,.185)
                 portal = commercial and j==portal_index and (bays>1 or seed%4==0)
-                for q in (-.24,.24):
-                    face('am_window' if portal or (seed+j)%3 else 'am_lit',u+w*q-w*.20,y+(.19 if portal else .41),u+w*q+w*.20,y+h-.12,.19)
-                if portal:
-                    box('am_iron',u+w*.09,y+.96,.241,.065,.055,.037)
-                    box('am_white',u,sign_y,.116,w+.16,.47,.14)
-                box(trim,u,y+h*.52,.201,.045,h-.04,.05)
-                box('am_stone',u,y+.08,.14,w+.16,.15,.29)
-                if portal:
-                    box(trim,u,sign_y,.201,w*.86,.17,.025)
-                elif (seed+j)%3!=1:
-                    box(trim,u,sign_y,.106,w+.10,.32,.17)
-                    # Short painted strokes read as a generic shop mark, not present-day branding.
-                    for v in (-.23,-.112,0,.112,.23):
-                        box('am_white',u+v*w,sign_y,.198,.052,.075,.012)
-                else:
-                    for v in np.linspace(-.42,.42,7):
-                        color=trim if round(v*100)%2 else 'am_white'
-                        models.face(color,[pt(u+(v-.069)*w,sign_y+.08,.14),pt(u+(v+.069)*w,sign_y+.08,.14),pt(u+(v+.069)*w,sign_y-.23,.79),pt(u+(v-.069)*w,sign_y-.23,.79)],normal=(0,1,0))
+                shopfront_bay(models, pt, face, box, trim, u, y, h, w, sign_y,
+                              portal=portal, lit=not portal and (seed+j)%3==0,
+                              awning=not portal and (seed+j)%3==1)
                 level=0
                 while floor+4.15+level*2.93+1.04<top:
                     wy=floor+4.15+level*2.93
