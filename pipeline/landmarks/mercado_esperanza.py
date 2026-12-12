@@ -160,17 +160,6 @@ def glb(path,mesh,images,label):
  text=json.dumps(g,separators=(',',':')).encode();text+=b' '*((-len(text))%4)
  path.write_bytes(struct.pack('<4sII',b'glTF',2,28+len(text)+len(blob))+struct.pack('<I4s',len(text),b'JSON')+text+struct.pack('<I4s',len(blob),b'BIN\0')+blob)
 
-def arch_ring(A,C,cx,half_w,ybase,nrm,depth=.9,mat='stone'):
- # Semicircular arch ring in the plane perpendicular to nrm.
- nrm=norm(nrm); u=norm(np.cross((0,1,0),nrm))
- seg=12; prev=None
- for i in range(seg+1):
-  th=math.pi*i/seg
-  pt=(cx[0]+u[0]*half_w*math.cos(th), ybase+half_w*math.sin(th), cx[2]+u[2]*half_w*math.cos(th))
-  if prev: A.beam(mat,prev,pt,.8,depth)
-  prev=pt
-
-
 def cad_parts():
  d=json.loads((CH/'buildings_and_pois.json').read_text()); cxz=d['chunk_center_world_xz']
  b=next(b for b in d['buildings'] if b['ref_catastro']==REF)
@@ -217,52 +206,89 @@ def curtain(A,C,a,b,y0,y1,n):
   A.beam('hierro',(px,yp+.7,pz),(px,y1-.4,pz),.12,.18)
   d+=2.2
 
+def portal(A, C, center, tangent, outward, length, y0, y1):
+ # One coordinate frame for the whole recessed entrance. The old boxes used
+ # the opposite rotation to the cadastral wall, so glass and ornaments crossed.
+ tangent = np.array([tangent[0], 0., tangent[1]])
+ center = np.array([center[0], 0., center[1]])
+ def pt(x, y, depth):
+  return center + tangent*x + (0., y, 0.) + outward*depth
+ def flat(mesh, mat, poly, depth, normal):
+  for tri in constrained_delaunay_triangles(poly).geoms:
+   mesh.face(mat, [pt(x,y,depth) for x,y in list(tri.exterior.coords)[:3]], normal=normal)
+ def bridge(mesh, mat, coords, d0, d1):
+  for a,b in zip(coords,coords[1:]):
+   mesh.face(mat,[pt(*a,d0),pt(*b,d0),pt(*b,d1),pt(*a,d1)])
+ def arch(half, foot, spring, rise):
+  return Polygon([(-half,foot),(half,foot)] + [(half*math.cos(math.pi*i/18),spring+rise*math.sin(math.pi*i/18)) for i in range(19)])
+ width=length*.5
+ front=.53
+ door=arch(1.34,y0+.11,y0+2.16,.60)
+ window=arch(.93,y0+4.45,y0+6.18,.79)
+ # The stepped stone crown is attached to the jambs with closed returns.
+ outline=Polygon([(-width,y0),(width,y0),(width,y1+.32),(1.83,y1+.32),
+                  (1.67,y1+.76),(.84,y1+1.02),(.68,y1+1.45),
+                  (-.68,y1+1.45),(-.84,y1+1.02),(-1.67,y1+.76),(-1.83,y1+.32),(-width,y1+.32)])
+ flat(A,'liso',outline.difference(door.union(window)),front,outward)
+ bridge(A,'liso',list(outline.exterior.coords),front,0.)
+ flat(A,'liso',outline.intersection(rect(-width,y1,width,y1+2.0)),0.,-outward)
+ for opening,mat,back in ((door,'door',.24),(window,'glass',.29)):
+  coords=list(opening.exterior.coords)
+  bridge(A,'stone',coords,back,front)
+  flat(A,mat,opening,back,outward)
+ # Archivolts and relieved horizontal courses are bounded by real openings.
+ for inner,outer in ((door,arch(1.60,y0+.10,y0+2.16,.86)),(window,arch(1.18,y0+4.38,y0+6.18,1.04))):
+  trim=outer.difference(inner)
+  flat(A,'stone',trim,front+.11,outward)
+  for g in getattr(trim,'geoms',[trim]):
+   bridge(A,'stone',list(g.exterior.coords),front,front+.11)
+   for hole in g.interiors:
+    bridge(A,'stone',list(hole.coords),front,front+.11)
+ for sx in (-1.,1.):
+  a,b=sorted([sx*1.76,sx*2.16]); panel=rect(a,y0+.20,b,y1+.23)
+  flat(A,'stone',panel,front+.13,outward)
+  bridge(A,'stone',list(panel.exterior.coords),front,front+.13)
+ for ya,yb,half in ((y0+3.16,y0+3.51,1.47),(y0+4.31,y0+4.43,1.23),
+                    (y1+.26,y1+.40,1.63),(y1+1.19,y1+1.47,.55)):
+  panel=rect(-half,ya,half,yb)
+  flat(A,'stone',panel,front+.19,outward)
+  bridge(A,'stone',list(panel.exterior.coords),front,front+.19)
+ for x in (-.51,0.,.51):
+  top=y0+6.18+.79*math.sqrt(1-(x/.93)**2)-.03
+  A.beam('hierro',pt(x,y0+4.47,.37),pt(x,top,.37),.075,.065)
+ for x in (-.77,0.,.77):
+  A.beam('hierro',pt(x,y0+.14,.34),pt(x,y0+2.16+.60*math.sqrt(1-(x/1.34)**2)-.03,.34),.065,.06)
+ # The world has no market interior. Keep the actual stopper at the
+ # recessed threshold; the stone portal profile is the visual opening.
+ flat(C,'physics',outline,.24,outward)
+
+
 def build():
  A=Mesh(); C=Mesh()
  parts,_=cad_parts()
  pid,y0,h,poly=parts[0]; y1=y0+h
  ring=list(orient(poly,sign=1.).exterior.coords)
- south=[]
- for a,b in zip(ring,ring[1:]):
-  a,b=np.array(a),np.array(b)
-  if np.linalg.norm(b-a)<.05: continue
-  n=norm(np.array([b[1]-a[1],0,-(b[0]-a[0])]))
+ center=np.array([poly.centroid.x,poly.centroid.y])
+ edges=[]
+ for ea,eb in zip(ring,ring[1:]):
+  a,b=np.asarray(ea),np.asarray(eb); d=b-a; length=float(np.linalg.norm(d))
+  if length<.05: continue
+  n=norm(np.array([d[1],0,-d[0]]))
+  edges.append((a,b,n,length))
+ def face_distance(edge):
+  a,b,_,_=edge
+  d=b-a; t=float(np.clip((center-a)@d/(d@d),0,1))
+  return float(np.linalg.norm(a+d*t-center))
+ entry=min((edge for edge in edges if edge[2][2]>.3 and edge[3]>3),key=face_distance)
+ for edge in edges:
+  a,b,n,length=edge
+  if edge is entry:
+   portal(A,C,(a+b)*.5,norm(b-a),n,length,y0,y1)
+   continue
   curtain(A,C,a,b,y0,y1,n)
-  if n[2]>.3 and math.hypot(b[0]-a[0],b[1]-a[1])>3: south.append((math.hypot(b[0]-a[0],b[1]-a[1]),a,b,n))
- A.polygon('slate',poly,y1-.05)
- for a,b in zip(ring,ring[1:]):
-  if math.hypot(b[0]-a[0],b[1]-a[1])<.05: continue
   A.beam('stone',(a[0],y1+.15,a[1]),(b[0],y1+.15,b[1]),.55,.4)
- # Central frontispiece on the main south run: the south edge whose line runs
- # closest to the footprint centre; front placed at the centre's projection.
- cen=np.array([poly.centroid.x,poly.centroid.y])
- def linedist(q):
-  L,a,b,n=q; d=b-a
-  t=float(np.clip((cen-a)@d/(d@d),0,1)); proj=a+d*t
-  return float(np.linalg.norm(proj-cen))
- L,ea,eb,fn=min(south,key=linedist)
- el=norm(eb-ea); d=eb-ea
- t=float(np.clip((cen-ea)@d/(d@d),.15,.85)); c=ea+d*t
- dy=math.atan2(el[1],el[0])
- fx,fz=float(c[0]+fn[0]*.45),float(c[1]+fn[2]*.45)
- A.box('liso',(fx+fn[0]*.30,(y0+y1)/2,fz+fn[2]*.30),(9.0,y1-y0,0.6),dy=dy)
- C.box('physics',(fx,(y0+y1)/2,fz),(9.0,y1-y0,0.9),dy=dy)
- A.box('door',(fx+fn[0]*.68,y0+2.5,fz+fn[2]*.68),(3.4,5.0,.18),dy=dy)
- arch_ring(A,C,(fx+fn[0]*.78,y0+3.4,fz+fn[2]*.78),2.1,y0+3.4,fn,depth=.7,mat='white')
- A.box('white',(fx+fn[0]*.68,y0+5.6,fz+fn[2]*.68),(3.6,1.0,.25),dy=dy)   # cartouche
- A.box('glass',(fx+fn[0]*.66,y0+8.0,fz+fn[2]*.66),(2.6,3.0,.18),dy=dy)
- arch_ring(A,C,(fx+fn[0]*.75,y0+9.0,fz+fn[2]*.75),1.5,y0+9.0,fn,depth=.5,mat='white')
- # gable + coat of arms + ball pinnacles
- A.box('liso',(fx,y1+1.4,fz),(7.0,2.8,.9),dy=dy)
- A.face('liso',[(fx-el[0]*3.5,y1+2.8,fz-el[1]*3.5),(fx+el[0]*3.5,y1+2.8,fz+el[1]*3.5),(fx,y1+4.6,fz)],normal=tuple(fn))
- A.face('liso',[(fx+el[0]*3.5,y1+2.8,fz+el[1]*3.5),(fx-el[0]*3.5,y1+2.8,fz-el[1]*3.5),(fx,y1+4.6,fz)],normal=tuple(-fn))
- A.box('white',(fx+fn[0]*.5,y1+1.6,fz+fn[2]*.5),(1.4,1.6,.5),dy=dy)
- for sx in (-3.3,-1.1,1.1,3.3):
-  px=fx+el[0]*sx; pz=fz+el[1]*sx
-  A.box('liso',(px,y1+.5,pz),(.55,1.0,.55))
-  A.cylinder('liso',(px,y1+1.0,pz),.34,.5,n=8)
- shell=poly.buffer(1.0)
- return A,C,shell
+ A.polygon('slate',poly,y1-.05)
+ return A,C,poly.buffer(1.0)
 
 def zone_files(shell):
  zdir=ROOT/'assets/mapa/zonas/centro/mercado'; zdir.mkdir(parents=True,exist_ok=True)
@@ -280,16 +306,23 @@ def zone_files(shell):
  print('mercado zone items:',len(items))
 
 def main():
+ import argparse
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--models-only',action='store_true',help='no cambia los bloques Catastro ni los registros')
+ args=parser.parse_args()
  outdir=ROOT/'assets/biblioteca/local/centro/mercado/modelos'; outdir.mkdir(parents=True,exist_ok=True)
- if not os.environ.get('NO_RESTORE'):
+ if not args.models_only and not os.environ.get('NO_RESTORE'):
   for cid in CHUNKS_TRIM:
    pr=Path(f'/tmp/piq0/data/processed/world/chunks/{cid}/buildings_mesh.bin')
    if pr.exists(): (ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin').write_bytes(pr.read_bytes())
  A,C,shell=build()
- trim_merged_buildings(shell)
+ if not args.models_only:
+  trim_merged_buildings(shell)
  imgs=pngs()
  glb(outdir/'mercado_esperanza.glb',A,imgs,'gta_santander: Mercado de la Esperanza')
  glb(outdir/'mercado_colision.glb',C,imgs,'gta_santander: Mercado de la Esperanza (colision)')
+ if args.models_only:
+  return
  zone_files(shell)
  (ROOT/'game/landmarks/mercado_esperanza').mkdir(parents=True,exist_ok=True)
  (ROOT/'game/landmarks/mercado_esperanza/origen.json').write_text(json.dumps({'origen_local_xz':[float(ANCHOR[0]),float(ANCHOR[1])],'giro_y_grados':0.0,'ref':'Catastro 4627103VP3142F (Mercado de la Esperanza)'},ensure_ascii=False,indent=1)+"\n")
