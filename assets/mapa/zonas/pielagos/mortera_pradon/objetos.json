@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "mortera_pradon",
+   "asset_id": "mortera_pradon",
+   "pos_xz": [
+    -10060.9729,
+    2026.85
+   ],
+   "y_offset": 0,
+   "rot_deg": 0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "mortera_pradon_colision",
+   "collision_layer": 2
+  }
+ ]
+}

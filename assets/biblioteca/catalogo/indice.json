@@ -428,7 +428,9 @@
    "porteria_multideporte": "assets/biblioteca/local/pielagos/comunes/modelos/deporte/porteria_multideporte.glb",
    "porteria_multideporte_colision": "assets/biblioteca/local/pielagos/comunes/modelos/deporte/porteria_multideporte_colision.glb",
    "mortera_atalaya": "assets/biblioteca/local/pielagos/mortera_atalaya/modelos/mortera_atalaya.glb",
-   "mortera_atalaya_colision": "assets/biblioteca/local/pielagos/mortera_atalaya/modelos/mortera_atalaya_colision.glb"
+   "mortera_atalaya_colision": "assets/biblioteca/local/pielagos/mortera_atalaya/modelos/mortera_atalaya_colision.glb",
+   "mortera_pradon": "assets/biblioteca/local/pielagos/mortera_pradon/modelos/mortera_pradon.glb",
+   "mortera_pradon_colision": "assets/biblioteca/local/pielagos/mortera_pradon/modelos/mortera_pradon_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
