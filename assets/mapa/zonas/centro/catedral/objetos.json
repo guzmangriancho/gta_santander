@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "catedral_casco",
+   "asset_id": "catedral_casco",
+   "pos_xz": [
+    -498.0,
+    150.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "catedral_colision",
+   "collision_layer": 4
+  }
+ ]
+}

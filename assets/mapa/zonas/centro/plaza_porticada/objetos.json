@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "plaza_porticada",
+   "asset_id": "plaza_porticada",
+   "pos_xz": [
+    -419.0,
+    -23.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "plaza_colision",
+   "collision_layer": 4
+  }
+ ]
+}

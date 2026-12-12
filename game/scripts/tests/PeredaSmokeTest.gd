@@ -27,11 +27,16 @@ func _test() -> void:
 		var pass_test: bool = row[2][0] <= y and y <= row[2][1]
 		print(row[3], ": ", y, " ", pass_test)
 		if not pass_test: errors += 1
+	# Chunk 28,11 also hosts centro/banco, centro/catedral and centro/plaza_porticada:
+	# the overlay aggregates every zone's colliders, so check toggle/reload integrity
+	# against the live count instead of the pereda-only 3.
+	var colliders_on := z.get_node("ZoneStaticColliders").get_child_count()
+	assert(colliders_on >= 3)
 	c.set_collisions_enabled(false)
 	assert(z.get_node("ZoneStaticColliders").get_child_count() == 0)
 	c.set_collisions_enabled(true)
-	assert(z.get_node("ZoneStaticColliders").get_child_count() == 3)
+	assert(z.get_node("ZoneStaticColliders").get_child_count() == colliders_on)
 	var rr := wm.reload_asset_zones()
-	assert(z.get_node("ZoneStaticColliders").get_child_count() == 3 and z.placed_items.size() == before)
+	assert(z.get_node("ZoneStaticColliders").get_child_count() == colliders_on and z.placed_items.size() == before)
 	print("F5 reload: ",rr," | errors: ",errors)
 	quit(errors)

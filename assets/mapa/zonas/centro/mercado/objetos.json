@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "mercado_esperanza",
+   "asset_id": "mercado_esperanza",
+   "pos_xz": [
+    -714.5,
+    -87.3
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "mercado_colision",
+   "collision_layer": 4
+  }
+ ]
+}

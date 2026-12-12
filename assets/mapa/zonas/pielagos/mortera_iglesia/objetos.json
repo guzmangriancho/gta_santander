@@ -1,0 +1,146 @@
+{
+ "items": [
+  {
+   "id": "mortera_iglesia",
+   "asset_id": "mortera_iglesia",
+   "pos_xz": [
+    -10420.1,
+    1783.7
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "mortera_iglesia_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "monolito_condes",
+   "asset_id": "monolito_condes",
+   "pos_xz": [
+    -10447.0,
+    1792.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 25.0,
+   "scale": 1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_arbol_1",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10406.4,
+    1790.4
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1.1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_arbol_2",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10414.1,
+    1792.4
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 47.0,
+   "scale": 1.1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_arbol_3",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10422.0,
+    1793.8
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 94.0,
+   "scale": 1.1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_arbol_4",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10414.9,
+    1769.8
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 141.0,
+   "scale": 1.1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_arbol_5",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10409.3,
+    1767.5
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 188.0,
+   "scale": 1.1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_arbol_6",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10428.4,
+    1773.7
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 235.0,
+   "scale": 1.1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_arbol_7",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10405.1,
+    1767.7
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 282.0,
+   "scale": 1.1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_banco_1",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    -10445.0,
+    1796.0
+   ],
+   "rot_deg": 205.0,
+   "scale": 1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "campa_banco_2",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    -10449.0,
+    1787.0
+   ],
+   "rot_deg": 115.0,
+   "scale": 1,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  }
+ ]
+}
