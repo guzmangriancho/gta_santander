@@ -4,13 +4,14 @@ Run at any path: python pipeline/landmarks/casino_sardinero.py
 Build-only requirements: numpy, shapely>=2.1, Pillow + DejaVu Sans Bold.
 """
 from __future__ import annotations
-import json, math, random, struct
+import argparse, json, math, random, struct
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from shapely import union_all, constrained_delaunay_triangles, intersects_xy, prepare, distance, points
+from shapely.geometry import box as rect
 from shapely.geometry import Polygon, Point, MultiPolygon
 from shapely.geometry.polygon import orient
 
@@ -218,24 +219,27 @@ def build():
   A.lathe('slate',(c.x,top+1.68,c.y),r*.62,bulb_h,[(0.0,1.0),(0.18,1.05),(0.42,1.0),(0.66,0.8),(0.86,0.5),(0.97,0.16),(1.0,0.05)],16)
   A.cylinder('white',(c.x,top+1.68+bulb_h-.05,c.y),.28,.8,10)
   A.lathe('slate',(c.x,top+2.4+bulb_h,c.y),.34,.5,[(0.0,1.0),(0.6,0.7),(1.0,0.05)],10)
+  A.polygon('white', g, top-.015)
   C.cylinder('physics',(c.x,top,c.y),r+.3,5.0,12)
- # Central pediment bay on the plaza (north, -z) facade, at the footprint center x.
- bb=union.bounds; cx=(bb[0]+bb[2])/2; front=bb[1]  # min z = north facade
- y0=base
+ # Tie the pediment to the main hall rather than stopping at a shallow facade plane.
+ bb=union.bounds; cx=(bb[0]+bb[2])/2; front=bb[1]; y0=base
+ front_face=front-1.85; back=-1060.0
+ assert union.intersection(rect(cx-6.75,front_face,cx+6.75,back)).area>50
  ped_top=y0+15.4
- A.box('facade',(cx,(y0+ped_top)/2,front-.9),(13.5,ped_top-y0,1.8))
- C.box('physics',(cx,(y0+ped_top)/2,front-.9),(13.5,ped_top-y0,1.8))
- # Triangle pediment cap
- w=7.6
- A.face('white',[(cx-w,ped_top,front-1.85),(cx+w,ped_top,front-1.85),(cx,ped_top+2.6,front-1.85)],normal=(0,0,-1))
- A.face('white',[(cx-w,ped_top,front+.0),(cx,ped_top+2.6,front+.0),(cx+w,ped_top,front+.0)],normal=(0,0,1))
- for sgn in (-1,1):
-  A.face('white',[(cx,ped_top+2.6,front-1.85),(cx+sgn*w,ped_top,front-1.85),(cx+sgn*w,ped_top,front+.0),(cx,ped_top+2.6,front+.0)],normal=(0,1,0))
- A.box('white',(cx,ped_top+.12,front-.92),(2*w+.5,.24,2.1))
+ for obj,mat in ((A,'facade'),(C,'physics')):
+  obj.box(mat,(cx,(y0+ped_top)/2,(front_face+back)/2),(13.5,ped_top-y0,back-front_face))
+ # Closed pediment volume with visible flanks at both oblique angles.
+ w=7.0; roof_front=front_face-.18
+ for obj,mat in ((A,'white'),(C,'physics')):
+  obj.face(mat,[(cx-w,ped_top,roof_front),(cx+w,ped_top,roof_front),(cx,ped_top+2.6,roof_front)],normal=(0,0,-1))
+  obj.face(mat,[(cx-w,ped_top,back),(cx,ped_top+2.6,back),(cx+w,ped_top,back)],normal=(0,0,1))
+  for sgn in (-1,1):
+   obj.face(mat,[(cx,ped_top+2.6,roof_front),(cx+sgn*w,ped_top,roof_front),(cx+sgn*w,ped_top,back),(cx,ped_top+2.6,back)],normal=(sgn*2.6,w,0))
+ A.box('white',(cx,ped_top-.03,front_face),(2*w+.35,.30,.48))
  # CASINO sign + rose window + coat of arms
- A.face('sign',[(cx-4.4,ped_top-2.9,front-1.86),(cx+4.4,ped_top-2.9,front-1.86),(cx+4.4,ped_top-.7,front-1.86),(cx-4.4,ped_top-.7,front-1.86)],[(1,1),(0,1),(0,0),(1,0)],normal=(0,0,-1))
- A.box('glass',(cx,ped_top-4.4,front-1.9),(1.9,2.7,.12))
- A.box('white',(cx,ped_top-2.9,front-1.88),(2.3,.3,.14))
+ A.face('sign',[(cx-4.4,ped_top-2.9,front_face-.03),(cx+4.4,ped_top-2.9,front_face-.03),(cx+4.4,ped_top-.7,front_face-.03),(cx-4.4,ped_top-.7,front_face-.03)],[(1,1),(0,1),(0,0),(1,0)],normal=(0,0,-1))
+ A.box('glass',(cx,ped_top-4.4,front_face-.07),(1.9,2.7,.12))
+ A.box('white',(cx,ped_top-2.9,front_face-.05),(2.3,.3,.14))
  # Entrance: double stair to a landing, arched door.
  for s in (-1,1):
   for i in range(6):
@@ -243,19 +247,43 @@ def build():
    A.box('stone',(cx+s*2.6,(y0+y)/2,z),(4.2,y-y0,.44))
   C.face('physics',[(cx+s*4.7,y0,front-2.2),(cx+s*.5,y0,front-2.2),(cx+s*.5,y0+1.68,front-4.9),(cx+s*4.7,y0+1.68,front-4.9)],normal=(0,.86,-.5))
  A.box('stone',(cx,y0+.84,front-5.6),(10.6,1.68,1.9)); C.box('physics',(cx,y0+.84,front-5.6),(10.6,1.68,1.9))
- A.box('door',(cx,y0+2.6,front-1.88),(3.4,3.4,.2))
- A.face('glass',[(cx-1.5,y0+1.0,front-1.9),(cx+1.5,y0+1.0,front-1.9),(cx+1.5,y0+3.9,front-1.9),(cx-1.5,y0+3.9,front-1.9)],normal=(0,0,-1))
+ A.box('door',(cx,y0+2.6,front_face-.05),(3.4,3.4,.2))
+ A.face('glass',[(cx-1.5,y0+1.0,front_face-.07),(cx+1.5,y0+1.0,front_face-.07),(cx+1.5,y0+3.9,front_face-.07),(cx-1.5,y0+3.9,front_face-.07)],normal=(0,0,-1))
  # Three flags on the pediment roof.
  for i,(m0,m1) in enumerate([('flagred','flagyellow'),('flagblue','flagblue'),('flagred','flagyellow')]):
   fx=cx-2.2+i*2.2
-  A.beam('white',(fx,ped_top+2.5,front-.2),(fx,ped_top+5.6,front-.2),.05)
+  A.beam('white',(fx,ped_top+2.6-2.6*abs(fx-cx)/w-.06,front-.2),(fx,ped_top+5.6,front-.2),.05)
   for k in range(4):
-   z0=front-.2; t0=k/4
+   z0=front-.2
    A.face(m0 if not(i==0 and k==1) else m1,[(fx,ped_top+5.5-k*.35,z0),(fx,ped_top+5.5-(k+1)*.35,z0),(fx+1.15,ped_top+5.35-(k+1)*.35,z0-.2),(fx+1.15,ped_top+5.35-k*.35,z0-.2)])
- # Balcony balustrade along the main facade.
- A.beam('white',(bb[0]+1,y0+6.4,front-.28),(bb[2]-1,y0+6.4,front-.28),.18)
- for x in np.arange(bb[0]+1.2,bb[2]-1,.5):
-  A.box('white',(x,y0+6.0,front-.28),(.12,.7,.12))
+ # Each balustrade has its own slab and short returns into the corresponding wing.
+ # Find real front-wall intersections so supports don't stop in front of the walls.
+ from shapely.geometry import LineString
+ body=union_all([p for h,p in wparts if h>=7.9])
+ y_deck=y0+5.40
+ for lo,hi in ((cx-30.,cx-7.25),(cx+7.25,cx+31.)):
+  for xa,xb in zip(np.linspace(lo,hi,8)[:-1],np.linspace(lo,hi,8)[1:]):
+   links=[]
+   for x in (xa,xb):
+    cut=body.intersection(LineString([(x,front-3),(x,front+40)]))
+    if cut.is_empty: break
+    links.append(cut.bounds[1])
+   if len(links)<2: continue
+   za,zb=links
+   if abs(za-zb)>2.5: continue
+   inset=1.15; lip=[(xa,y_deck,za-inset),(xb,y_deck,zb-inset)]
+   back_pts=[(xa,y_deck,za+.35),(xb,y_deck,zb+.35)]
+   for obj,mat in ((A,'white'),(C,'physics')):
+    obj.face(mat,[*lip,*reversed(back_pts)],normal=(0,1,0))
+    obj.face(mat,[tuple(np.subtract(a,(0,.27,0))) for a in [*lip,*reversed(back_pts)]],normal=(0,-1,0))
+    obj.face(mat,[lip[0],lip[1],tuple(np.subtract(lip[1],(0,.27,0))),tuple(np.subtract(lip[0],(0,.27,0)))],normal=(0,0,-1))
+    for q,r,sgn in ((lip[0],back_pts[0],-1),(lip[1],back_pts[1],1)):
+     obj.face(mat,[q,r,tuple(np.subtract(r,(0,.27,0))),tuple(np.subtract(q,(0,.27,0)))],normal=(sgn,0,0))
+   a,b=map(np.array,lip)
+   A.beam('white',a+(0,.84,.065),b+(0,.84,.065),.14)
+   for t in np.linspace(0,1,max(3,round((xb-xa)/.43)),endpoint=False):
+    x,y,z=a*(1-t)+b*t; A.box('white',(x,y+.37,z+.065),(.115,.74,.115))
+   A.box('white',(xb,y_deck+.37,zb-inset+.065),(.13,.74,.13))
  return A,C,union,base,cxz,union_all([p.buffer(.006) for _,p in parts]).buffer(.006)
 
 PLAZA_RING=[[1569.0,-1059.6],[1567.1,-1066.1],[1526.9,-1113.9],[1522.3,-1119.2],[1515.7,-1126.6],[1509.4,-1134.8],[1506.9,-1138.3],[1501.5,-1145.2],[1498.3,-1143.8],[1496.6,-1140.3],[1495.7,-1136.7],[1494.8,-1132.6],[1493.6,-1125.3],[1491.7,-1117.7],[1490.3,-1114.3],[1485.1,-1112.4],[1480.6,-1112.4],[1475.9,-1112.6],[1468.1,-1113.0],[1460.5,-1113.2],[1447.5,-1113.7],[1443.6,-1113.8],[1443.0,-1103.5],[1441.9,-1089.8],[1445.2,-1085.8],[1446.7,-1083.7],[1446.6,-1077.2],[1446.7,-1070.6],[1446.7,-1069.0],[1447.8,-1069.0],[1447.7,-1070.4],[1447.8,-1071.4],[1447.9,-1072.4],[1448.2,-1073.3],[1448.5,-1074.3],[1448.9,-1075.2],[1449.3,-1076.1],[1449.9,-1076.9],[1450.5,-1077.7],[1451.2,-1078.4],[1451.9,-1079.1],[1452.7,-1079.7],[1453.5,-1080.2],[1454.4,-1080.7],[1455.4,-1081.0],[1456.3,-1081.3],[1457.3,-1081.5],[1458.3,-1081.6],[1459.3,-1081.7],[1477.6,-1080.6],[1477.3,-1075.7],[1481.6,-1075.5],[1481.9,-1080.3],[1489.9,-1079.8],[1496.6,-1075.2],[1494.7,-1074.9],[1494.8,-1076.6],[1498.5,-1076.4],[1498.6,-1079.3],[1501.2,-1079.1],[1503.9,-1079.0],[1503.7,-1076.1],[1506.7,-1075.9],[1506.6,-1073.9],[1524.6,-1072.8],[1524.7,-1075.8],[1531.0,-1075.5],[1530.8,-1072.5],[1534.6,-1072.2],[1535.3,-1072.1],[1536.0,-1071.9],[1536.7,-1071.7],[1537.3,-1071.4],[1538.0,-1071.0],[1538.5,-1070.6],[1539.1,-1070.1],[1539.6,-1069.6],[1540.1,-1069.0],[1540.5,-1068.5],[1540.9,-1067.8],[1541.2,-1067.2],[1541.4,-1066.5],[1541.6,-1065.8],[1541.7,-1065.1],[1541.8,-1064.4],[1541.8,-1063.6],[1541.3,-1053.1],[1536.2,-1045.0],[1538.1,-1044.0],[1539.9,-1042.6],[1549.9,-1035.0],[1554.9,-1040.7],[1559.0,-1038.0],[1561.7,-1041.4],[1563.7,-1044.1],[1565.1,-1045.7],[1567.7,-1050.3],[1568.5,-1052.6],[1568.9,-1055.4],[1569.0,-1059.6]]
@@ -306,13 +334,16 @@ def _shift(mesh,ax,az):
 
 def main():
  mdir=ROOT/'assets/biblioteca/local/sardinero/casino/modelos'; mdir.mkdir(parents=True,exist_ok=True)
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--trim-pristine',action='store_true',help='Trim the Catastro building from an original chunk mesh')
+ args=parser.parse_args()
  A,C,union,base,cxz,union_local=build()
  ring=plaza(A,C,union)
  _shift(A,*ANCHOR); _shift(C,*ANCHOR)
  images=pngs()
  glb(mdir/'casino_sardinero.glb',A,images)
  glb(mdir/'casino_colision.glb',C,{})
- trim_merged_buildings(union_local)
+ if args.trim_pristine: trim_merged_buildings(union_local)
  zone_files(ring)
 
 if __name__=='__main__':main()
