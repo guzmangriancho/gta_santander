@@ -1,6 +1,15 @@
 {
  "items": [
   {
+   "id": "casino_plaza",
+   "asset_id": "casino_plaza",
+   "pos_xz": [
+    1494.0,
+    -1058.0
+   ],
+   "snap_to_ground": false
+  },
+  {
    "id": "casino_sardinero",
    "asset_id": "casino_sardinero",
    "pos_xz": [

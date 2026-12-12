@@ -68,6 +68,7 @@ var _facades_cache: Dictionary = {}
 var _ped_surfaces_loaded: bool = false
 var _ped_surfaces_cache: Dictionary = {}
 var _zone_overlay: ZoneOverlayRenderer
+var _buildings_layer_visible := true
 var zone_overlay_pending_physics_snap: bool = false
 
 var _terrain_mesh_near: ArrayMesh
@@ -435,6 +436,9 @@ func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> 
 			_terrain_mi.mesh = wanted_t_mesh
 		_terrain_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+	_buildings_layer_visible = b_on
+	if _occluder_inst != null:
+		_occluder_inst.visible = occluder_enabled and b_on
 	if _buildings_mi != null:
 		_buildings_mi.visible = b_on
 		_buildings_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -456,6 +460,7 @@ func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> 
 	if _debug_logic_mi != null:
 		_debug_logic_mi.visible = dbg_on and near
 	if _zone_overlay != null:
+		_zone_overlay.set_buildings_visible(b_on)
 		_zone_overlay.set_auto_facades_visible(bool(flags.get("auto_facades", true)))
 		_zone_overlay.set_lod_tier(tier)
 
@@ -616,6 +621,7 @@ func rebuild_zone_overlay(
 	_zone_overlay.configure_tiers(tier_cfg, detail_scale)
 
 	var res := interpreter.build_chunk_overlay(self, catalog, space_state, fallback_sampler)
+	_zone_overlay.set_buildings_visible(_buildings_layer_visible)
 	_zone_overlay.apply_build_result(catalog, res, center_xz)
 	_zone_overlay.set_lod_tier(lod_tier)
 	var col_ready := collisions_enabled or _collider_stage >= 3
@@ -670,6 +676,7 @@ func apply_precomputed_auto_facades(
 		_zone_overlay = ZoneOverlayRenderer.new()
 		add_child(_zone_overlay)
 	_zone_overlay.configure_tiers({}, detail_scale)
+	_zone_overlay.set_buildings_visible(_buildings_layer_visible)
 	_zone_overlay.apply_auto_facade_result(
 		catalog,
 		res,
@@ -706,7 +713,7 @@ func set_occluder_enabled(enabled: bool) -> void:
 		if not _occluder_built:
 			_build_occluder()
 		if _occluder_inst != null:
-			_occluder_inst.visible = true
+			_occluder_inst.visible = _buildings_layer_visible
 	else:
 		if _occluder_inst != null:
 			_occluder_inst.visible = false
@@ -871,7 +878,7 @@ func apply_precomputed_occluder(
 	if _occluder_built:
 		occluder_enabled = enable_now
 		if _occluder_inst != null:
-			_occluder_inst.visible = enable_now
+			_occluder_inst.visible = enable_now and _buildings_layer_visible
 		return
 	_occluder_built = true
 	occluder_enabled = enable_now
@@ -881,7 +888,7 @@ func apply_precomputed_occluder(
 		_occluder_inst = OccluderInstance3D.new()
 		_occluder_inst.name = "ChunkOccluder"
 		_occluder_inst.occluder = occ
-		_occluder_inst.visible = enable_now
+		_occluder_inst.visible = enable_now and _buildings_layer_visible
 		add_child(_occluder_inst)
 		occluder_tri_count = int(occ_indices.size() / 3)
 

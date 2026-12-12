@@ -143,7 +143,7 @@ func _run_automated_suite() -> void:
 	var post_mm: MultiMeshInstance3D = mm_root.get_node_or_null("MM_camello_barandilla_poste") as MultiMeshInstance3D
 	var vano_mm: MultiMeshInstance3D = mm_root.get_node_or_null("MM_camello_barandilla_vano_doble") as MultiMeshInstance3D
 	var pretil_mm: MultiMeshInstance3D = mm_root.get_node_or_null("MM_camello_barandilla_pretil_opcional") as MultiMeshInstance3D
-	var frame_mm: MultiMeshInstance3D = mm_root.get_node_or_null("MM_marco_vano_m") as MultiMeshInstance3D
+	var frame_mm: MultiMeshInstance3D = _overlay.get_node_or_null("ManualFacades/MM_marco_vano_m") as MultiMeshInstance3D
 
 	# Tramo 13,44 m: el descomponedor actual da 1 vano doble (6,72 m) + 2 simples
 	# ajustados (2 x 3,36 m) = 4 postes y 3 pretiles (uno por vano).

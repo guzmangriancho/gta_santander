@@ -430,7 +430,8 @@
    "mortera_atalaya": "assets/biblioteca/local/pielagos/mortera_atalaya/modelos/mortera_atalaya.glb",
    "mortera_atalaya_colision": "assets/biblioteca/local/pielagos/mortera_atalaya/modelos/mortera_atalaya_colision.glb",
    "mortera_pradon": "assets/biblioteca/local/pielagos/mortera_pradon/modelos/mortera_pradon.glb",
-   "mortera_pradon_colision": "assets/biblioteca/local/pielagos/mortera_pradon/modelos/mortera_pradon_colision.glb"
+   "mortera_pradon_colision": "assets/biblioteca/local/pielagos/mortera_pradon/modelos/mortera_pradon_colision.glb",
+   "casino_plaza": "assets/biblioteca/local/sardinero/casino/modelos/casino_plaza.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

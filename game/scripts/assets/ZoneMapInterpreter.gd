@@ -117,6 +117,16 @@ func has_entries_for_chunk(chunk: WorldChunk) -> bool:
 	return false
 
 
+# Visual classification only: zone colliders remain independent of the F1 layer.
+const BUILDING_MODELS := {
+	"ayuntamiento": true, "banco_santander": true, "casino_sardinero": true,
+	"catedral_casco": true, "centro_botin": true, "faro_cabo_mayor": true,
+	"mercado_esperanza": true, "mortera_atalaya": true, "mortera_iglesia": true,
+	"mortera_palacio": true, "museo_maritimo": true, "palacio_de_deportes": true,
+	"palacio_festivales": true, "palacio_magdalena": true, "plaza_porticada": true,
+}
+
+
 func build_chunk_overlay(
 	chunk: WorldChunk,
 	catalog: AssetCatalog,
@@ -125,6 +135,8 @@ func build_chunk_overlay(
 ) -> Dictionary:
 	var instances: Dictionary = {}
 	var overlay_meshes: Array = []
+	var facade_meshes: Array = []
+	var facade_instances: Dictionary = {}
 	var placed_items: Array = []
 	var cid := chunk.chunk_id
 
@@ -213,7 +225,7 @@ func build_chunk_overlay(
 						continue
 					dressing = {"pisos_material": rule.get("pisos_material", ""), "color": rule.get("color", "#FFFFFF")}
 				FacadeBuilder.build_facade_dressing(
-					fdict, dressing, catalog, sampler, overlay_meshes, instances, wall_quads
+					fdict, dressing, catalog, sampler, facade_meshes, facade_instances, wall_quads
 				)
 				placed_items.append({
 					"layer": "fachadas",
@@ -221,11 +233,13 @@ func build_chunk_overlay(
 					"zone": str(rule.get("_zone", "")),
 					"pos": fdict.get("mid_world", Vector3.ZERO),
 				})
-		FacadeBuilder.flush_wall_quad_batches(wall_quads, overlay_meshes)
+		FacadeBuilder.flush_wall_quad_batches(wall_quads, facade_meshes)
 
 	return {
 		"instances": instances,
 		"overlay_meshes": overlay_meshes,
+		"facade_meshes": facade_meshes,
+		"facade_instances": facade_instances,
 		"placed_items": placed_items,
 	}
 
@@ -239,6 +253,8 @@ func build_standalone_overlay(
 	## Permite ejecutar pruebas aisladas con caras sinteticas y rampas sin tocar chunk binaries.
 	var instances: Dictionary = {}
 	var overlay_meshes: Array = []
+	var facade_meshes: Array = []
+	var facade_instances: Dictionary = {}
 	var placed_items: Array = []
 
 	for obj_v in (rules_by_layer.get("objetos", []) as Array):
@@ -260,13 +276,15 @@ func build_standalone_overlay(
 		var fid := str(frule.get("face_id", ""))
 		if facades_by_id.has(fid):
 			FacadeBuilder.build_facade_dressing(
-				facades_by_id[fid] as Dictionary, frule, catalog, height_sampler, overlay_meshes, instances
+				facades_by_id[fid] as Dictionary, frule, catalog, height_sampler, facade_meshes, facade_instances
 			)
 			placed_items.append({"layer": "fachadas", "face_id": fid, "zone": "test"})
 
 	return {
 		"instances": instances,
 		"overlay_meshes": overlay_meshes,
+		"facade_meshes": facade_meshes,
+		"facade_instances": facade_instances,
 		"placed_items": placed_items,
 	}
 
@@ -399,6 +417,7 @@ func _build_objeto(
 		"asset_id": asset_id,
 		"zone": str(obj.get("_zone", "")),
 		"pos": Vector3(wx, wy, wz),
+		"is_building": bool(obj.get("is_building", BUILDING_MODELS.has(asset_id))),
 		"collision_asset_id": str(obj.get("collision_asset_id", "")),
 		"collision_layer": int(obj.get("collision_layer", 4)),
 		"transform_world": xf,

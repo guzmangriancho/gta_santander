@@ -62,6 +62,18 @@ func _test() -> void:
 	_check(colliders.get_child_count() >= 1, "Piquio zone collider present (%d)" % colliders.get_child_count())
 	_check(colliders_cas.get_child_count() >= 1, "Casino zone collider present (%d)" % colliders_cas.get_child_count())
 
+	var casino_visual := z_cas.get_node("CustomBuildings") as Node3D
+	var garden_visual := z.get_node("LandmarkModels") as Node3D
+	var f1 := InputEventKey.new()
+	f1.keycode = KEY_F1
+	f1.pressed = true
+	_check(casino_visual.get_child_count() > 0 and casino_visual.is_visible_in_tree(), "Casino is in the visible building layer")
+	w._unhandled_input(f1)
+	_check(not casino_visual.is_visible_in_tree() and garden_visual.is_visible_in_tree(), "F1 hides Casino but keeps Piquio garden visible")
+	_check(colliders_cas.get_child_count() >= 1, "F1 leaves Casino colliders in place")
+	w._unhandled_input(f1)
+	_check(casino_visual.is_visible_in_tree(), "F1 restores Casino")
+
 	var state := w.get_world_3d().direct_space_state
 	# Piquio terraces (garden frame: ORIGIN (1410.545,-1296.704), U (0.3714,-0.9285)); design levels minus .10.
 	var gardens := [[1389.65, -1269.88, 15.8, "upper terrace"], [1420.69, -1309.72, 14.2, "mid terrace"], [1438.82, -1332.99, 12.6, "bow terrace"]]

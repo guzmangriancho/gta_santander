@@ -26,6 +26,9 @@ var auto_wall_count: int = 0
 var _mm_root: Node3D
 var _landmark_mm_root: Node3D
 var _surf_root: Node3D
+var _building_root: Node3D
+var _manual_facade_root: Node3D
+var _buildings_visible := true
 var _auto_mm_root: Node3D
 var _auto_surf_root: Node3D
 var _collision_root: Node3D
@@ -48,6 +51,12 @@ func _init() -> void:
 	_surf_root = Node3D.new()
 	_surf_root.name = "SurfaceOverlays"
 	add_child(_surf_root)
+	_building_root = Node3D.new()
+	_building_root.name = "CustomBuildings"
+	add_child(_building_root)
+	_manual_facade_root = Node3D.new()
+	_manual_facade_root.name = "ManualFacades"
+	add_child(_manual_facade_root)
 	_auto_mm_root = Node3D.new()
 	_auto_mm_root.name = "AutoFacadeModels"
 	add_child(_auto_mm_root)
@@ -79,15 +88,10 @@ func configure_tiers(tier_cfg: Dictionary, detail_scale: float = 1.0) -> void:
 
 
 func clear_overlay() -> void:
-	for c in _mm_root.get_children():
-		_mm_root.remove_child(c)
-		c.queue_free()
-	for c in _landmark_mm_root.get_children():
-		_landmark_mm_root.remove_child(c)
-		c.queue_free()
-	for c in _surf_root.get_children():
-		_surf_root.remove_child(c)
-		c.queue_free()
+	for root_node: Node3D in [_mm_root, _landmark_mm_root, _surf_root, _building_root, _manual_facade_root]:
+		for c in root_node.get_children():
+			root_node.remove_child(c)
+			c.queue_free()
 	_clear_colliders()
 	_collision_specs.clear()
 	instance_count = 0
@@ -120,14 +124,17 @@ func apply_build_result(
 	var chunk_origin := Vector3(chunk_center_world_xz.x, 0.0, chunk_center_world_xz.y)
 
 	var landmark_models: Dictionary = {}
+	var building_models: Dictionary = {}
 	var placed_pre_v: Variant = build_res.get("placed_items", [])
 	if placed_pre_v is Array:
 		for it_pre in (placed_pre_v as Array):
 			if it_pre is Dictionary:
 				var item_pre: Dictionary = it_pre as Dictionary
-				if not str(item_pre.get("collision_asset_id", "")).is_empty():
-					var aid: String = str(item_pre.get("asset_id", ""))
-					if not aid.is_empty():
+				var aid: String = str(item_pre.get("asset_id", ""))
+				if not aid.is_empty():
+					if bool(item_pre.get("is_building", false)):
+						building_models[aid] = true
+					if not str(item_pre.get("collision_asset_id", "")).is_empty():
 						landmark_models[aid] = true
 
 	var instances_v: Variant = build_res.get("instances", {})
@@ -149,7 +156,7 @@ func apply_build_result(
 		var aabb: AABB = catalog.get_model_aabb(mid)
 		var cls := _classify_zone_model(mid, aabb, landmark_models.has(mid))
 		var is_lm: bool = bool(cls["is_landmark"])
-		var target_parent: Node3D = _landmark_mm_root if is_lm else _mm_root
+		var target_parent: Node3D = _building_root if building_models.has(mid) else (_landmark_mm_root if is_lm else _mm_root)
 		_spawn_partitioned_multimeshes(
 			xf_list,
 			chunk_origin,
@@ -164,26 +171,17 @@ func apply_build_result(
 		)
 		instance_count += xf_list.size()
 
-	var overlay_v: Variant = build_res.get("overlay_meshes", [])
-	var overlay_meshes: Array = (overlay_v as Array) if (overlay_v is Array) else []
-	for idx in range(overlay_meshes.size()):
-		var ov_mesh: Mesh = overlay_meshes[idx] as Mesh
-		if ov_mesh == null or ov_mesh.get_surface_count() == 0:
+	var facade_instances: Dictionary = build_res.get("facade_instances", {})
+	for mid: String in facade_instances:
+		var xfs: Array = facade_instances[mid]
+		var facade_mesh := catalog.get_model_mesh(mid)
+		if facade_mesh == null or xfs.is_empty():
 			continue
-		var mi := MeshInstance3D.new()
-		mi.name = "OverlayMesh_%d" % idx
-		mi.mesh = ov_mesh
-		mi.position = -chunk_origin
-		var ov_aabb := ov_mesh.get_aabb()
-		var aabb_r: float = clampf(0.5 * ov_aabb.size.length(), 0.0, 360.0)
-		var base_vis: float = maxf(surface_overlay_vis_m, auto_wall_range_m) if ov_aabb.size.y > 1.8 else surface_overlay_vis_m
-		mi.visibility_range_end = base_vis * _detail_scale + aabb_r
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		mi.set_meta("base_vis_m", base_vis)
-		mi.set_meta("aabb_r", aabb_r)
-		_surf_root.add_child(mi)
-		surface_mesh_count += 1
+		var cls := _classify_zone_model(mid, facade_mesh.get_aabb(), false)
+		_spawn_partitioned_multimeshes(xfs, chunk_origin, facade_mesh, mid, "MM_", float(cls["cell_m"]), float(cls["vis_m"]), false, false, _manual_facade_root)
+		instance_count += xfs.size()
+	_add_overlay_meshes(build_res.get("overlay_meshes", []), chunk_origin, _surf_root)
+	_add_overlay_meshes(build_res.get("facade_meshes", []), chunk_origin, _manual_facade_root)
 
 	var placed_v: Variant = build_res.get("placed_items", [])
 	if placed_v is Array:
@@ -206,6 +204,28 @@ func apply_build_result(
 				_collision_specs.append({"shape": shape, "transform": xf, "layer": int(item["collision_layer"])})
 	_refresh_colliders()
 	_apply_lod_visibility()
+
+
+func _add_overlay_meshes(overlay_meshes: Array, chunk_origin: Vector3, parent_node: Node3D) -> void:
+	for idx in range(overlay_meshes.size()):
+		var ov_mesh: Mesh = overlay_meshes[idx] as Mesh
+		if ov_mesh == null or ov_mesh.get_surface_count() == 0:
+			continue
+		var mi := MeshInstance3D.new()
+		mi.name = "OverlayMesh_%d" % idx
+		mi.mesh = ov_mesh
+		mi.position = -chunk_origin
+		var ov_aabb := ov_mesh.get_aabb()
+		var aabb_r: float = clampf(0.5 * ov_aabb.size.length(), 0.0, 360.0)
+		var base_vis: float = maxf(surface_overlay_vis_m, auto_wall_range_m) if ov_aabb.size.y > 1.8 else surface_overlay_vis_m
+		mi.visibility_range_end = base_vis * _detail_scale + aabb_r
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		mi.set_meta("base_vis_m", base_vis)
+		mi.set_meta("aabb_r", aabb_r)
+		parent_node.add_child(mi)
+		surface_mesh_count += 1
+
 
 
 func apply_auto_facade_result(
@@ -306,6 +326,11 @@ func _refresh_colliders() -> void:
 		_collision_root.add_child(body)
 
 
+func set_buildings_visible(enabled: bool) -> void:
+	_buildings_visible = enabled
+	_apply_lod_visibility()
+
+
 func set_auto_facades_visible(enabled: bool) -> void:
 	_auto_visible = enabled
 	_apply_lod_visibility()
@@ -320,6 +345,8 @@ func set_detail_scale(scale: float) -> void:
 	_detail_scale = clampf(scale, 0.45, 2.0)
 	_refresh_root_detail_scale(_mm_root)
 	_refresh_root_detail_scale(_surf_root)
+	_refresh_root_detail_scale(_building_root)
+	_refresh_root_detail_scale(_manual_facade_root)
 	_refresh_root_detail_scale(_auto_mm_root)
 	_refresh_root_detail_scale(_auto_surf_root)
 
@@ -462,5 +489,7 @@ func _apply_lod_visibility() -> void:
 	_mm_root.visible = (_last_lod_tier == 0) if near_only else (_last_lod_tier <= 1)
 	_surf_root.visible = (_last_lod_tier == 0) if near_only else (_last_lod_tier <= 1)
 	_landmark_mm_root.visible = (_last_lod_tier <= 1)
-	_auto_mm_root.visible = _auto_visible and (_last_lod_tier == 0)
-	_auto_surf_root.visible = _auto_visible and (_last_lod_tier <= 1)
+	_building_root.visible = _buildings_visible and (_last_lod_tier <= 1)
+	_manual_facade_root.visible = _buildings_visible and _surf_root.visible
+	_auto_mm_root.visible = _buildings_visible and _auto_visible and (_last_lod_tier == 0)
+	_auto_surf_root.visible = _buildings_visible and _auto_visible and (_last_lod_tier <= 1)

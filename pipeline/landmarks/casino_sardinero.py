@@ -346,7 +346,8 @@ def plaza(A,C,union):
 def zone_files(ring):
  zdir=ROOT/'assets/mapa/zonas/sardinero/casino'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"sardinero/casino","nombre":"Gran Casino del Sardinero y Plaza de Italia","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
- items=[{"id":"casino_sardinero","asset_id":"casino_sardinero","pos_xz":[1494.0,-1058.0],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"casino_colision","collision_layer":4}]
+ items=[{"id":"casino_plaza","asset_id":"casino_plaza","pos_xz":[1494.0,-1058.0],"snap_to_ground":False},
+        {"id":"casino_sardinero","asset_id":"casino_sardinero","pos_xz":[1494.0,-1058.0],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"casino_colision","collision_layer":4}]
  rng=random.Random(210); pid=0
  # Pollarded plane trees framing the plaza, along its northern edge
  for x in np.arange(1468,1556,11.0):
@@ -360,6 +361,7 @@ def zone_files(ring):
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
  m=idx['recursos']['modelos']
  m['casino_sardinero']='assets/biblioteca/local/sardinero/casino/modelos/casino_sardinero.glb'
+ m['casino_plaza']='assets/biblioteca/local/sardinero/casino/modelos/casino_plaza.glb'
  m['casino_colision']='assets/biblioteca/local/sardinero/casino/modelos/casino_colision.glb'
  ipath.write_text(json.dumps(idx,ensure_ascii=False,indent=1)+"\n")
  zpath=ROOT/'assets/mapa/indice_zonas.json'; zi=json.loads(zpath.read_text())
@@ -379,10 +381,12 @@ def main():
  parser.add_argument('--trim-pristine',action='store_true',help='Trim the Catastro building from an original chunk mesh')
  args=parser.parse_args()
  A,C,union,base,cxz,union_local=build()
- ring=plaza(A,C,union)
- _shift(A,*ANCHOR); _shift(C,*ANCHOR)
+ paving=Mesh()
+ ring=plaza(paving,C,union)
+ _shift(A,*ANCHOR); _shift(C,*ANCHOR); _shift(paving,*ANCHOR)
  images=pngs()
  glb(mdir/'casino_sardinero.glb',A,images)
+ glb(mdir/'casino_plaza.glb',paving,images)
  glb(mdir/'casino_colision.glb',C,{})
  if args.trim_pristine: trim_merged_buildings(union_local)
  zone_files(ring)
