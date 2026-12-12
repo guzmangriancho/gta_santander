@@ -77,7 +77,7 @@ func update_hud(
 			"ON" if bool(flags.get("debug_logic", false)) else "OFF",
 		]
 	)
-	lines.append("[1-9] Zonas | [Mayús+7/8/9] A pie | [F5] Recargar Assets | [F6] Inspector [K] Copiar | [F] Coche/Peaton | [Tab] Cam. Libre | [R] Reiniciar")
+	lines.append("[1-0] Zonas | [Mayús+7/8/9/0] A pie | [F5] Recargar Assets | [F6] Inspector [K] Copiar | [F] Coche/Peaton | [Tab] Cam. Libre | [R] Reiniciar")
 	if not notice.is_empty():
 		lines.append("> %s" % notice)
 	info_label.text = "\n".join(lines)

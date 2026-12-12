@@ -382,7 +382,14 @@
    "piquio_jardines": "assets/biblioteca/local/sardinero/piquio/modelos/piquio_jardines.glb",
    "piquio_colision": "assets/biblioteca/local/sardinero/piquio/modelos/piquio_colision.glb",
    "casino_sardinero": "assets/biblioteca/local/sardinero/casino/modelos/casino_sardinero.glb",
-   "casino_colision": "assets/biblioteca/local/sardinero/casino/modelos/casino_colision.glb"
+   "casino_colision": "assets/biblioteca/local/sardinero/casino/modelos/casino_colision.glb",
+   "palacio_magdalena": "assets/biblioteca/local/magdalena/palacio/modelos/palacio_magdalena.glb",
+   "palacio_colision": "assets/biblioteca/local/magdalena/palacio/modelos/palacio_colision.glb",
+   "galeon_vital_alsar": "assets/biblioteca/comun/modelos/naval/galeon.glb",
+   "galeon_colision": "assets/biblioteca/comun/modelos/naval/galeon_colision.glb",
+   "sombrilla_playa": "assets/biblioteca/comun/modelos/playa/sombrilla_playa.glb",
+   "toalla_playa": "assets/biblioteca/comun/modelos/playa/toalla_playa.glb",
+   "pasarela_madera": "assets/biblioteca/comun/modelos/playa/pasarela_madera.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

@@ -21,6 +21,7 @@ const TELEPORT_SPOTS: Array[Dictionary] = [
 	{"name": "[7] Campos de Sport de El Sardinero", "pos": Vector3(570.0, 8.65, -1543.5), "dir": Vector2(0.36147, 0.93238)},
 	{"name": "[8] Jardines de Piquío", "pos": Vector3(1368.6, 15.4, -1265.5), "dir": Vector2(0.68, -0.73)},
 	{"name": "[9] Gran Casino / Plaza de Italia", "pos": Vector3(1514.9, 9.9, -1139.3), "dir": Vector2(-0.25, 0.97)},
+	{"name": "[0] Palacio de la Magdalena", "pos": Vector3(2827.0, 38.0, -738.0), "dir": Vector2(0.0, -1.0)},
 ]
 
 @onready var camera: FreeFlyCamera = $FreeFlyCamera
@@ -143,6 +144,13 @@ func _unhandled_input(event: InputEvent) -> void:
 					var d9 := Vector2(-0.19, 0.98)
 					_pedestrian.teleport_to(Vector3(1500.0, 10.0, -1100.0), atan2(-d9.x, -d9.y))
 					_set_notice("Plaza de Italia", 2.0)
+			KEY_0:
+				jump_to_spot(9)
+				if ek.shift_pressed:
+					_apply_mode(ControlMode.MODE_PEDESTRIAN)
+					var d0 := Vector2(0.0, -1.0)
+					_pedestrian.teleport_to(Vector3(2827.0, 37.9, -740.0), atan2(-d0.x, -d0.y))
+					_set_notice("Palacio de la Magdalena", 2.0)
 			KEY_F:
 				_toggle_enter_exit_car()
 			KEY_TAB:

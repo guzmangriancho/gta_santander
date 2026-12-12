@@ -1,0 +1,422 @@
+{
+ "items": [
+  {
+   "id": "camino_farola_00",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2546.74,
+    -669.8
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_01",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2515.8,
+    -699.65
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_02",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2475.22,
+    -713.84
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_03",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2444.28,
+    -743.7
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_04",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2537.11,
+    -667.97
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_05",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2507.53,
+    -699.18
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_06",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2467.62,
+    -715.17
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_07",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2438.05,
+    -746.38
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_08",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2765.95,
+    -568.68
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_09",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2732.7,
+    -595.94
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_10",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2691.1,
+    -606.81
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_11",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2657.86,
+    -634.07
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_12",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2616.26,
+    -644.93
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_13",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2583.01,
+    -672.2
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_14",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2541.41,
+    -683.06
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_15",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2508.16,
+    -710.32
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_16",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2466.56,
+    -721.19
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_17",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2433.31,
+    -748.45
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_18",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2621.31,
+    -1097.37
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_19",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2591.27,
+    -1066.61
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_20",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2576.84,
+    -1026.11
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_21",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2546.79,
+    -995.35
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_22",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2532.36,
+    -954.85
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_23",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2502.31,
+    -924.09
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_24",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2487.88,
+    -883.59
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_25",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2457.84,
+    -852.84
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_26",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2443.4,
+    -812.34
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_farola_27",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    2413.36,
+    -781.58
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_00",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2494.08,
+    -713.97
+   ],
+   "rot_deg": 148.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_01",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2486.48,
+    -714.45
+   ],
+   "rot_deg": 145.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_02",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2709.9,
+    -608.46
+   ],
+   "rot_deg": 153.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_03",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2611.88,
+    -658.38
+   ],
+   "rot_deg": 153.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_04",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2513.87,
+    -708.31
+   ],
+   "rot_deg": 153.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_05",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2415.85,
+    -758.24
+   ],
+   "rot_deg": 153.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_06",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2576.83,
+    -1044.98
+   ],
+   "rot_deg": -122.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_07",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2518.58,
+    -951.66
+   ],
+   "rot_deg": -122.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_08",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2460.34,
+    -858.35
+   ],
+   "rot_deg": -122.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "camino_banco_09",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    2402.09,
+    -765.04
+   ],
+   "rot_deg": -122.0,
+   "scale": 1,
+   "snap_to_ground": true
+  }
+ ]
+}
