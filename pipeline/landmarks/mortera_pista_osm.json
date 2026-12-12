@@ -1,0 +1,37 @@
+{
+  "source": "https://www.openstreetmap.org/api/0.6/way/299931138/full",
+  "license": "OpenStreetMap contributors, ODbL",
+  "projection": "ETRS89 / UTM zone 30N, E-435192, 4812440-N",
+  "ways": {
+    "299931138": {
+      "kind": "way",
+      "id": "299931138",
+      "tags": {
+        "leisure": "pitch",
+        "sport": "soccer"
+      },
+      "pts": [
+        [
+          -10675.7,
+          1820.63
+        ],
+        [
+          -10672.79,
+          1840.92
+        ],
+        [
+          -10629.7,
+          1834.77
+        ],
+        [
+          -10632.62,
+          1814.48
+        ],
+        [
+          -10675.7,
+          1820.63
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "items": [
+  {
+   "id": "mortera_pista",
+   "asset_id": "mortera_pista",
+   "pos_xz": [
+    -10652.703,
+    1827.7
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "y_offset": 0.0,
+   "snap_to_ground": false,
+   "collision_asset_id": "mortera_pista_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mortera_porteria_oeste",
+   "asset_id": "porteria_multideporte",
+   "pos_xz": [
+    -10671.512,
+    1830.385
+   ],
+   "rot_deg": 8.1227,
+   "scale": 1,
+   "y_offset": 70.411,
+   "snap_to_ground": false,
+   "collision_asset_id": "porteria_multideporte_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mortera_porteria_este",
+   "asset_id": "porteria_multideporte",
+   "pos_xz": [
+    -10633.893,
+    1825.015
+   ],
+   "rot_deg": 188.1227,
+   "scale": 1,
+   "y_offset": 70.411,
+   "snap_to_ground": false,
+   "collision_asset_id": "porteria_multideporte_colision",
+   "collision_layer": 4
+  }
+ ]
+}

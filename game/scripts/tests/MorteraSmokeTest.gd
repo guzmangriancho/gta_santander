@@ -45,5 +45,23 @@ func _test() -> void:
 	wall.hit_back_faces = true
 	var wh := state.intersect_ray(wall)
 	_check(not wh.is_empty() and palace != null and wh.collider.get_parent() == palace,"estate wall blocks street-side ray")
+	# OSM 299931138: the court just uphill of the cemetery, with a small drainage slope.
+	w.camera.focus_on(Vector3(-10653,71,1828),Vector3(-10630,75,1842))
+	wm.update_streaming(Vector3(-10653,71,1828),true)
+	for i in range(8): await physics_frame
+	var center := _ray(state,Vector3(-10652.7,77,1827.7),Vector3(-10652.7,69,1827.7),5)
+	_check(not center.is_empty() and absf(center.position.y-70.43)<0.06 and center.collider.collision_layer == 4,"court collides above the graded terrain")
+	var fence := _ray(state,Vector3(-10645.92,72,1839.86),Vector3(-10646.76,72,1833.92),4)
+	_check(not fence.is_empty(),"wire fence stops a ray off the gate")
+	var gate := _ray(state,Vector3(-10637.60,72,1838.68),Vector3(-10638.45,72,1832.74),4)
+	_check(gate.is_empty(),"open entrance has no invisible fence")
+	var goal_o := _ray(state,Vector3(-10671.5,76,1830.385),Vector3(-10671.5,71.9,1830.385),4)
+	var goal_e := _ray(state,Vector3(-10633.89,76,1825.015),Vector3(-10633.89,71.9,1825.015),4)
+	_check(not goal_o.is_empty() and not goal_e.is_empty(),"both reusable goals have crossbar collision")
 	print("Mortera failures: ", failures)
 	quit(1 if failures else 0)
+
+func _ray(state: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3, mask_value: int) -> Dictionary:
+	var q := PhysicsRayQueryParameters3D.create(a,b,mask_value)
+	q.hit_back_faces = true
+	return state.intersect_ray(q)

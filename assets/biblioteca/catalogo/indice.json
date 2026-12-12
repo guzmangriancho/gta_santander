@@ -422,7 +422,11 @@
    "palacio_de_deportes": "assets/biblioteca/local/sardinero/palacio_de_deportes/modelos/palacio_de_deportes.glb",
    "palacio_de_deportes_colision": "assets/biblioteca/local/sardinero/palacio_de_deportes/modelos/palacio_de_deportes_colision.glb",
    "mortera_palacio": "assets/biblioteca/local/pielagos/mortera_palacio/modelos/mortera_palacio.glb",
-   "mortera_palacio_colision": "assets/biblioteca/local/pielagos/mortera_palacio/modelos/mortera_palacio_colision.glb"
+   "mortera_palacio_colision": "assets/biblioteca/local/pielagos/mortera_palacio/modelos/mortera_palacio_colision.glb",
+   "mortera_pista": "assets/biblioteca/local/pielagos/mortera_pista/modelos/mortera_pista.glb",
+   "mortera_pista_colision": "assets/biblioteca/local/pielagos/mortera_pista/modelos/mortera_pista_colision.glb",
+   "porteria_multideporte": "assets/biblioteca/local/pielagos/comunes/modelos/deporte/porteria_multideporte.glb",
+   "porteria_multideporte_colision": "assets/biblioteca/local/pielagos/comunes/modelos/deporte/porteria_multideporte_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

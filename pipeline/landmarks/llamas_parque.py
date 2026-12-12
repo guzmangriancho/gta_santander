@@ -86,7 +86,8 @@ def pngs():
  out['madera']=im
  return out
 
-def glb(path,mesh,images,label):
+def glb(path,mesh,images,label,materials=None):
+ """Write a landmark mesh using the supplied palette or the Las Llamas defaults."""
  import io, struct
  blob=bytearray(); g={'asset':{'version':'2.0','generator':label},'scene':0,'scenes':[{'nodes':[0]}],
   'nodes':[{'mesh':0}], 'meshes':[{'primitives':[]}],'materials':[],'bufferViews':[],'accessors':[],'buffers':[]}
@@ -106,7 +107,7 @@ def glb(path,mesh,images,label):
   g['textures']=[*g.get('textures',[]),{'sampler':0,'source':len(g['images'])-1}]
   imap[name]=len(g['textures'])-1
  mid={}
- for m,(hexc,rough,metal,tex) in MATS.items():
+ for m,(hexc,rough,metal,tex) in (MATS if materials is None else materials).items():
   mat={'pbrMetallicRoughness':{'baseColorFactor':rgb(hexc),'roughnessFactor':rough,'metallicFactor':metal},'doubleSided':True}
   if tex and tex in imap:
    mat['pbrMetallicRoughness']['baseColorTexture']={'index':imap[tex]}; mat['pbrMetallicRoughness']['baseColorFactor']=[1,1,1,1]
