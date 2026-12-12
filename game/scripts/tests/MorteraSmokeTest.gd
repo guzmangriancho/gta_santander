@@ -29,5 +29,21 @@ func _test() -> void:
 	q2.hit_back_faces = true
 	var h2 := state.intersect_ray(q2)
 	_check(not h2.is_empty() and h2["position"].y > 80.0, "tower collider rises above the nave roof")
+	# Move the view to the palace independently of the car's physics state.
+	w._apply_mode(WorldRoot.ControlMode.MODE_FREEFLY)
+	w.camera.focus_on(Vector3(-10428,63,2168),Vector3(-10403,69,2198))
+	wm.update_streaming(Vector3(-10428,63,2168),true)
+	for i in range(6): await physics_frame
+	var ch87: WorldChunk = wm._loaded_chunks.get(Vector2i(8,7))
+	var palace: Node = ch87.get_node_or_null("ZoneOverlay/ZoneStaticColliders") if ch87 != null else null
+	_check(palace != null and palace.get_child_count() > 0,"palacio custom collision streams in chunk 8,7")
+	var p := PhysicsRayQueryParameters3D.create(Vector3(-10428,86,2167),Vector3(-10428,57,2167),4)
+	p.hit_back_faces = true
+	var ph := state.intersect_ray(p)
+	_check(not ph.is_empty() and ph.position.y > 65 and palace != null and ph.collider.get_parent() == palace,"main house roof has installed landmark collision")
+	var wall := PhysicsRayQueryParameters3D.create(Vector3(-10412,59.8,2178),Vector3(-10407,59.8,2178),4)
+	wall.hit_back_faces = true
+	var wh := state.intersect_ray(wall)
+	_check(not wh.is_empty() and palace != null and wh.collider.get_parent() == palace,"estate wall blocks street-side ray")
 	print("Mortera failures: ", failures)
 	quit(1 if failures else 0)

@@ -1,0 +1,148 @@
+{
+ "items": [
+  {
+   "id": "mortera_palacio",
+   "asset_id": "mortera_palacio",
+   "pos_xz": [
+    -10428.74,
+    2167.48
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "mortera_palacio_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "palacio_palmera_1",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    -10440,
+    2150
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1.15,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_palmera_2",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    -10436,
+    2190
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 63.0,
+   "scale": 1.15,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_palmera_3",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    -10418,
+    2152
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 126.0,
+   "scale": 1.15,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_palmera_4",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    -10414,
+    2195
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 189.0,
+   "scale": 1.15,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_palmera_5",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    -10433,
+    2140
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 252.0,
+   "scale": 1.15,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_palmera_6",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    -10420,
+    2183
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 315.0,
+   "scale": 1.15,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_palmera_7",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    -10444,
+    2168
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 18.0,
+   "scale": 1.15,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_arbol_1",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10447,
+    2142
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1.2,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_arbol_2",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10413,
+    2162
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 97.0,
+   "scale": 1.2,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  },
+  {
+   "id": "palacio_arbol_3",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10440,
+    2210
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 194.0,
+   "scale": 1.2,
+   "snap_to_ground": true,
+   "collision_layer": 0
+  }
+ ]
+}
