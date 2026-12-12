@@ -15,19 +15,6 @@
    "collision_layer": 4
   },
   {
-   "id": "monolito_condes",
-   "asset_id": "monolito_condes",
-   "pos_xz": [
-    -10440.0,
-    1790.0
-   ],
-   "y_offset": 0.0,
-   "rot_deg": 90.0,
-   "scale": 1,
-   "snap_to_ground": true,
-   "collision_layer": 0
-  },
-  {
    "id": "campa_arbol_1",
    "asset_id": "arbol_pereda",
    "pos_xz": [
@@ -115,30 +102,6 @@
    "y_offset": 0.0,
    "rot_deg": 282.0,
    "scale": 1.1,
-   "snap_to_ground": true,
-   "collision_layer": 0
-  },
-  {
-   "id": "campa_banco_1",
-   "asset_id": "banco_piedra",
-   "pos_xz": [
-    -10441.8,
-    1796.0
-   ],
-   "rot_deg": 250.0,
-   "scale": 1,
-   "snap_to_ground": true,
-   "collision_layer": 0
-  },
-  {
-   "id": "campa_banco_2",
-   "asset_id": "banco_piedra",
-   "pos_xz": [
-    -10441.8,
-    1785.0
-   ],
-   "rot_deg": 290.0,
-   "scale": 1,
    "snap_to_ground": true,
    "collision_layer": 0
   }

@@ -430,18 +430,13 @@ def monolito():
 
 def zone_files(shell):
  zdir=ROOT/'assets/mapa/zonas/pielagos/mortera_iglesia'; zdir.mkdir(parents=True,exist_ok=True)
- (zdir/'zona.json').write_text(json.dumps({"id":"pielagos/mortera_iglesia","nombre":"Iglesia de Mortera y Plaza de los Condes","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
+ (zdir/'zona.json').write_text(json.dumps({"id":"pielagos/mortera_iglesia","nombre":"Iglesia de Mortera","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
  items=[{"id":"mortera_iglesia","asset_id":"mortera_iglesia","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"mortera_iglesia_colision","collision_layer":4}]
- # Plaza de los Condes = bulevar frente a la iglesia (entre la calle Barrio La
- # Puntania, x~-10447.7, y el muro oeste de la iglesia, x~-10434.8).
- items.append({"id":"monolito_condes","asset_id":"monolito_condes","pos_xz":[-10440.0,1790.0],"y_offset":0.0,"rot_deg":90.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
  # Campa trees (local spots -> world), leafy plaza trees around the church.
  spots=[(-12,-9.5),(-4,-9.8),(4,-9.5),(-8,12.5),(-14,13.5),(6,11.5),(-18,12.5)]
  for i,sp in enumerate(spots):
   w=l2w(sp)
   items.append({"id":f"campa_arbol_{i+1}","asset_id":"arbol_pereda","pos_xz":[round(float(w[0]),1),round(float(w[1]),1)],"y_offset":0.0,"rot_deg":float((i*47)%360),"scale":1.1,"snap_to_ground":True,"collision_layer":0})
- items.append({"id":"campa_banco_1","asset_id":"banco_piedra","pos_xz":[-10441.8,1796.0],"rot_deg":250.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
- items.append({"id":"campa_banco_2","asset_id":"banco_piedra","pos_xz":[-10441.8,1785.0],"rot_deg":290.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
  (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
  m=idx['recursos']['modelos']
