@@ -1,0 +1,15 @@
+{
+ "items": [
+  {
+   "id": "muralla_acceso",
+   "asset_id": "muralla_acceso",
+   "pos_xz": [
+    -393.24,
+    8.54
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "muralla_acceso_colision",
+   "collision_layer": 4
+  }
+ ]
+}

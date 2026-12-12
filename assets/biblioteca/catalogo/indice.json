@@ -10,6 +10,8 @@
   },
   "recursos": {
     "modelos": {
+      "muralla_acceso": "assets/biblioteca/local/centro/muralla_medieval/modelos/muralla_acceso.glb",
+      "muralla_acceso_colision": "assets/biblioteca/local/centro/muralla_medieval/modelos/muralla_acceso_colision.glb",
       "mesa_terraza_cuadrada": "assets/biblioteca/comun/modelos/plaza_y_barrio/mesa_terraza_cuadrada.glb",
       "parasol_terraza_marfil": "assets/biblioteca/comun/modelos/plaza_y_barrio/parasol_terraza_marfil.glb",
       "silla_terraza_listones": "assets/biblioteca/comun/modelos/plaza_y_barrio/silla_terraza_listones.glb",
