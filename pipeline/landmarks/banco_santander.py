@@ -8,7 +8,7 @@ pinnacles and statues, the Spanish flag, iron balconettes. South facade faces th
 Jardines de Pereda.
 """
 from __future__ import annotations
-import json, math, struct
+import argparse, json, math, struct
 from collections import defaultdict
 from pathlib import Path
 
@@ -217,43 +217,100 @@ def south_segments(parts, sign=1):
     segs.append((min(a[0],b[0]),max(a[0],b[0]),(a[1]+b[1])/2,y0,y0+h))
  return segs
 
+def passage():
+ # Use the processed OSM through-way and its sampled street elevations.
+ data=json.loads((CH/'pedestrian_zones.json').read_text())
+ walk=next(w for w in data['walkways'] if w['osm_id']=='361346222' and w['is_tunnel'])
+ ends=np.asarray(walk['points_local'],float)[[0,-1]]
+ xz=ends[:,[0,2]]+np.asarray(data['chunk_center_world_xz'])-ANCHOR
+ axis=norm(xz[0]-xz[1]); cross=np.array([axis[1],-axis[0]])
+ return xz[1],cross,axis,float(np.linalg.norm(xz[0]-xz[1])),ends[:,1]
+
+
 def build():
  A=Mesh(); C=Mesh()
  parts,_=cad_parts()
- byid={pid:(y0,h,p) for pid,y0,h,p in parts}
- base=min(y0 for _,y0,_,_ in parts)
- ARCH_X0,ARCH_X1=-191.8-ANCHOR[0],-182.8-ANCHOR[0]   # great arch bay, OSM passage way 361346222
- ARCH_H=11.0
- # Walls: per part, but skip the arch opening on south faces below base+ARCH_H.
- for pid,y0,h,poly in parts:
+ north,cross,axis,length,levels=passage()
+ axc=float((north+axis*length)[0]); ARCH_X0,ARCH_X1=axc-4.1,axc+4.1
+ az=float((north+axis*length)[1]); radius=4.1
+ spring,wye=10.2,1.05
+ # A barrel vault following the passage instead of a rectangular cutout with a floating ring.
+ us=[radius*math.cos(math.pi*i/24) for i in range(25)][::-1]
+ ys=[spring+math.sqrt(max(0.,radius*radius-u*u)) for u in us]
+ clear=Polygon([(us[0],-50),(us[-1],-50),*reversed(list(zip(us,ys)))])
+ def section(u,v,y):
+  x,z=north+cross*u+axis*v
+  return (x,y,z)
+ def solid(mat,pts,n):
+  A.face(mat,pts,normal=n); C.face('physics',pts,normal=n)
+ # Subtract the same, tessellated vault profile from every Catastro wall in the tunnel.
+ # UVs continue to follow the original Catastro walls outside the opening.
+ for _,y0,h,poly in parts:
   y1=y0+h
   ring=list(orient(poly,sign=1.).exterior.coords)
   for a,b in zip(ring,ring[1:]):
-   a,b=np.array(a),np.array(b)
-   if np.linalg.norm(b-a)<.05: continue
-   n=norm(np.array([b[1]-a[1],0,-(b[0]-a[0])]))
-   pts=[(a[0],y0,a[1]),(b[0],y0,b[1]),(b[0],y1,b[1]),(a[0],y1,a[1])]
-   uv=[(a[0]/3.2,y0/3.2),(b[0]/3.2,y0/3.2),(b[0]/3.2,y1/3.2),(a[0]/3.2,y1/3.2)]
-   is_south=n[2]>.7  # arch face = south, toward Paseo de Pereda / Jardines
-   ax0,ax1=min(a[0],b[0]),max(a[0],b[0])
-   zmid=(a[1]+b[1])/2
-   if is_south and ax1>ARCH_X0 and ax0<ARCH_X1:
-    # split the wall around the arch: side pieces full height, lintel above the arch
-    if ax0<ARCH_X0:
-     pts2=[(ax0,y0,zmid),(ARCH_X0,y0,zmid),(ARCH_X0,y1,zmid),(ax0,y1,zmid)]
-     uv2=[(ax0/3.2,y0/3.2),(ARCH_X0/3.2,y0/3.2),(ARCH_X0/3.2,y1/3.2),(ax0/3.2,y1/3.2)]
-     A.face('facade',pts2,uv2,normal=n); C.face('physics',pts2,normal=n)
-    if ax1>ARCH_X1:
-     pts2=[(ARCH_X1,y0,zmid),(ax1,y0,zmid),(ax1,y1,zmid),(ARCH_X1,y1,zmid)]
-     uv2=[(ARCH_X1/3.2,y0/3.2),(ax1/3.2,y0/3.2),(ax1/3.2,y1/3.2),(ARCH_X1/3.2,y1/3.2)]
-     A.face('facade',pts2,uv2,normal=n); C.face('physics',pts2,normal=n)
-    ya=y0+ARCH_H
-    pts2=[(ARCH_X0,ya,zmid),(ARCH_X1,ya,zmid),(ARCH_X1,y1,zmid),(ARCH_X0,y1,zmid)]
-    uv2=[(ARCH_X0/3.2,ya/3.2),(ARCH_X1/3.2,ya/3.2),(ARCH_X1/3.2,y1/3.2),(ARCH_X0/3.2,y1/3.2)]
-    A.face('facade',pts2,uv2,normal=n); C.face('physics',pts2,normal=n)
+   a,b=np.array(a),np.array(b); d=b-a
+   if np.linalg.norm(d)<.05: continue
+   n=norm(np.array([d[1],0,-d[0]]))
+   u0,u1=float((a-north)@cross),float((b-north)@cross)
+   v0,v1=float((a-north)@axis),float((b-north)@axis)
+   def face(points):
+    pts=[]
+    for t,y in points:
+     x,z=a+t*d; pts.append((x,y,z))
+    uv=[(x/3.2,y/3.2) for x,y,z in pts]
+    A.face('facade',pts,uv,normal=n); C.face('physics',pts,normal=n)
+   if max(v0,v1)<-1.2 or min(v0,v1)>length+1.2 or min(u0,u1)>=radius or max(u0,u1)<=-radius:
+    face([(0,y0),(1,y0),(1,y1),(0,y1)]); continue
+   u_span=u1-u0
+   if abs(u_span)<1e-7:
+    top=float(np.interp(u0,us,ys))
+    if y1>max(y0,top): face([(0,max(y0,top)),(1,max(y0,top)),(1,y1),(0,y1)])
     continue
-   A.face('facade',pts,uv,normal=n)
-   C.face('physics',pts,normal=n)
+   cut=Polygon([((u-u0)/u_span,y) for u,y in clear.exterior.coords])
+   wall=rect(0,y0,1,y1).difference(cut)
+   for tri in constrained_delaunay_triangles(wall).geoms:
+    face(list(tri.exterior.coords)[:3])
+ # The two ends are on the OSM-mapped axis. The small extension joins the Catastro reveal.
+ vn,vs=-.25,length+.25
+ for u0,u1,y0,y1 in zip(us,us[1:],ys,ys[1:]):
+  inner=[section(u0,vn,y0),section(u1,vn,y1),section(u1,vs,y1),section(u0,vs,y0)]
+  solid('stone',inner,(-float(cross[0])*(u1+u0)/2,-(y0+y1)/2+spring,-float(cross[1])*(u1+u0)/2))
+ for side in (-1,1):
+  n=(-side*cross[0],0,-side*cross[1])
+  u=side*radius
+  solid('stone',[section(u,vn,levels[1]-.12),section(u,vs,levels[0]-.12),section(u,vs,spring),section(u,vn,spring)],n)
+ # The original ground-level Catastro parts omit the full-height connecting
+ # span above the way. Complete it between the two mapped towers.
+ width=6.35
+ roof=24.66
+ shell=Polygon([(q[0],q[2]) for q in (section(-width,vn,0),section(width,vn,0),section(width,vs,0),section(-width,vs,0))])
+ A.polygon('slate',shell,roof); C.polygon('physics',shell,roof)
+ for side in (-1,1):
+  u=side*width
+  solid('facade',[section(u,vn,4.03),section(u,vs,4.03),section(u,vs,roof),section(u,vn,roof)],(side*cross[0],0,side*cross[1]))
+ for v,sgn in ((vn,-1),(vs,1)):
+  n=(sgn*axis[0],0,sgn*axis[1])
+  mouth=rect(-width,4.03,width,roof).difference(clear)
+  for tri in constrained_delaunay_triangles(mouth).geoms:
+   A.face('facade',[section(u,v,y) for u,y in list(tri.exterior.coords)[:3]],normal=n)
+   C.face('physics',[section(u,v,y) for u,y in list(tri.exterior.coords)[:3]],normal=n)
+  vv=v+sgn*.08
+  for i in range(24):
+   angles=[math.pi*j/24 for j in (i,i+1)]
+   def archpoint(r,t,v0): return section(r*math.cos(t),v0,spring+r*math.sin(t))
+   p0,p1=[archpoint(radius,t,vv) for t in angles]
+   q0,q1=[archpoint(radius+wye,t,vv) for t in angles]
+   A.face('stone',[p0,p1,q1,q0],normal=n)
+   # Join the trim to the vault, instead of leaving visible facing-only edges.
+   A.face('stone',[p0,archpoint(radius,angles[0],v),archpoint(radius,angles[1],v),p1])
+   A.face('stone',[q0,q1,archpoint(radius+wye,angles[1],v),archpoint(radius+wye,angles[0],v)])
+  for side in (-1,1):
+   A.face('stone',[section(side*radius,vv,4.03),section(side*(radius+wye),vv,4.03),section(side*(radius+wye),vv,spring),section(side*radius,vv,spring)],normal=n)
+  A.beam('stone',section(-width,vv,roof-.10),section(width,vv,roof-.10),.46,.36)
+ # A level paved passage follows the OSM grade and meets the existing sidewalks.
+ floor_pts=[section(-radius,vn,levels[1]+.025),section(radius,vn,levels[1]+.025),section(radius,vs,levels[0]+.025),section(-radius,vs,levels[0]+.025)]
+ solid('stone',floor_pts,(0,1,0))
  # Flat slate cap per part + cornice + balustrade on the tall bodies.
  for pid,y0,h,poly in parts:
   if h<7.5: continue
@@ -288,28 +345,13 @@ def build():
    x=x0+1.8
    while x<x1-1.2:
     for yy in (y0+6.4,y0+10.0):
+     u=float((np.array([x,zmid])-north)@cross)
+     if abs(u)<radius+1.5 and yy<spring+radius+2.0: continue
      if yy<y1-2.0: A.box('hierro',(x,yy,zmid+.12*sgn),(1.5,.9,.16))
     x+=3.2
- # The great arch: ring of voussoir beams + recessed passage through the block.
- axc=(ARCH_X0+ARCH_X1)/2; az=11.0-ANCHOR[1]
- r_out=(ARCH_X1-ARCH_X0)/2
- for i in range(12):
-  t0=math.pi*i/12; t1=math.pi*(i+1)/12
-  x0=axc+r_out*math.cos(t0); x1=axc+r_out*math.cos(t1)
-  y0=base+ARCH_H-r_out+r_out*math.sin(t0); y1=base+ARCH_H-r_out+r_out*math.sin(t1)
-  A.beam('stone',(x0,y0,az),(x1,y1,az),.9,.5)
-  A.beam('stone',(x0,y0,az+.9),(x1,y1,az+.9),.9,.9)
- # Passage: floor, side walls, ceiling, dark end.
- A.box('stone',(axc,base+.05,az-12),(r_out*2-.4,.1,26))
- C.box('physics',(axc,base+.05,az-12),(r_out*2-.4,.1,26))
- for sx in (ARCH_X0+.15,ARCH_X1-.15):
-  A.box('facade',(sx,base+ARCH_H/2,az-12),(.3,ARCH_H,26)); C.box('physics',(sx,base+ARCH_H/2,az-12),(.3,ARCH_H,26))
- A.box('white',(axc,base+ARCH_H-.3,az-12),(r_out*2,.6,26))
- C.box('physics',(axc,base+ARCH_H-.3,az-12),(r_out*2,.6,26))
- A.box('door',(axc,base+3.0,az-24.8),(3.2,6.0,.3))
  # Flag anchored on the roof above the arch (relief panel dropped per user feedback).
  tops=[y0+h for pid,y0,h,p in parts if p.distance(_Pt(axc,zedge-3.0))<4.0]
- fbase=max(tops) if tops else y_top
+ fbase=max([roof,*tops])
  A.beam('hierro',(axc,fbase,az-2.5),(axc,fbase+7.5,az-2.5),.12)
  fh=fbase+6.1
  for i,(mat,hh) in enumerate((('flagred',.35),('flagyellow',.7),('flagred',.35))):
@@ -335,11 +377,15 @@ def zone_files(shell):
 
 def main():
  outdir=ROOT/'assets/biblioteca/local/centro/banco/modelos'; outdir.mkdir(parents=True,exist_ok=True)
- for cid in CHUNKS_TRIM:
-  pr=Path(f'/tmp/piq0/data/processed/world/chunks/{cid}/buildings_mesh.bin')
-  if pr.exists(): (ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin').write_bytes(pr.read_bytes())
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--trim-pristine',type=Path,help='Directory with original, untrimmed chunk folders')
+ args=parser.parse_args()
  A,C,shell=build()
- trim_merged_buildings(shell)
+ if args.trim_pristine is not None:
+  original={cid:(args.trim_pristine/cid/'buildings_mesh.bin').read_bytes() for cid in CHUNKS_TRIM}
+  for cid,contents in original.items():
+   (ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin').write_bytes(contents)
+  trim_merged_buildings(shell)
  imgs=pngs()
  glb(outdir/'banco_santander.glb',A,imgs,'gta_santander: Edificio Banco de Santander')
  glb(outdir/'banco_colision.glb',C,imgs,'gta_santander: Banco de Santander (colision)')

@@ -619,132 +619,6 @@
    ]
   },
   {
-   "face_id": "edif_5126101VP3152E_S_1e9d32d5",
-   "pisos_material": "tex_revoco",
-   "color": "#F2EDE2",
-   "zocalo_material": "tex_piedra",
-   "ventanas": "m",
-   "balcon": true,
-   "balcon_cada_pisos": 1,
-   "alfeizar": true,
-   "margen_lateral_m": 0.7,
-   "separacion_vanos_m": 2.6,
-   "planta_baja": {
-    "tipo": "portal"
-   }
-  },
-  {
-   "face_id": "edif_5126101VP3152E_S_3bfd54ec",
-   "pisos_material": "tex_revoco",
-   "color": "#F2EDE2",
-   "zocalo_material": "tex_piedra",
-   "ventanas": "m",
-   "balcon": true,
-   "balcon_cada_pisos": 1,
-   "alfeizar": true,
-   "margen_lateral_m": 0.7,
-   "separacion_vanos_m": 2.6,
-   "planta_baja": {
-    "tipo": "portal"
-   }
-  },
-  {
-   "face_id": "edif_5126101VP3152E_S_506700aa",
-   "pisos_material": "tex_revoco",
-   "color": "#F2EDE2",
-   "zocalo_material": "tex_piedra",
-   "ventanas": "m",
-   "balcon": true,
-   "balcon_cada_pisos": 1,
-   "alfeizar": true,
-   "margen_lateral_m": 0.7,
-   "separacion_vanos_m": 2.6,
-   "planta_baja": {
-    "tipo": "portal"
-   }
-  },
-  {
-   "face_id": "edif_5126101VP3152E_S_5ee89955",
-   "pisos_material": "tex_revoco",
-   "color": "#F2EDE2",
-   "zocalo_material": "tex_piedra",
-   "ventanas": "m",
-   "balcon": true,
-   "balcon_cada_pisos": 1,
-   "alfeizar": true,
-   "margen_lateral_m": 0.45,
-   "separacion_vanos_m": 2.2,
-   "escala_vano": [
-    0.85,
-    1.0
-   ],
-   "vanos": [
-    {
-     "u_m": 0.0,
-     "tipo": "m",
-     "altura_sobre_suelo_m": 1.0,
-     "escala": [
-      1.0,
-      0.75
-     ]
-    }
-   ]
-  },
-  {
-   "face_id": "edif_5126101VP3152E_S_00295514",
-   "pisos_material": "tex_revoco",
-   "color": "#F2EDE2",
-   "zocalo_material": "tex_piedra",
-   "ventanas": "m",
-   "balcon": true,
-   "balcon_cada_pisos": 1,
-   "alfeizar": true,
-   "margen_lateral_m": 0.45,
-   "separacion_vanos_m": 2.2,
-   "escala_vano": [
-    0.85,
-    1.0
-   ],
-   "vanos": [
-    {
-     "u_m": 0.0,
-     "tipo": "m",
-     "altura_sobre_suelo_m": 1.0,
-     "escala": [
-      1.0,
-      0.75
-     ]
-    }
-   ]
-  },
-  {
-   "face_id": "edif_5126101VP3152E_S_762b06a0",
-   "pisos_material": "tex_revoco",
-   "color": "#F2EDE2",
-   "zocalo_material": "tex_piedra",
-   "ventanas": "m",
-   "balcon": true,
-   "balcon_cada_pisos": 1,
-   "alfeizar": true,
-   "margen_lateral_m": 0.45,
-   "separacion_vanos_m": 2.2,
-   "escala_vano": [
-    0.85,
-    1.0
-   ],
-   "vanos": [
-    {
-     "u_m": 0.0,
-     "tipo": "m",
-     "altura_sobre_suelo_m": 1.0,
-     "escala": [
-      1.0,
-      0.75
-     ]
-    }
-   ]
-  },
-  {
    "face_id": "edif_5126101VP3152E_S_5ee9d381",
    "pisos_material": "tex_revoco",
    "color": "#F2EDE2",
@@ -6189,21 +6063,6 @@
    "color": "#E4D8C5"
   },
   {
-   "face_id": "edif_5126101VP3152E_O_701891fe",
-   "pisos_material": "tex_revoco",
-   "color": "#E4D8C5"
-  },
-  {
-   "face_id": "edif_5126101VP3152E_O_915ae144",
-   "pisos_material": "tex_revoco",
-   "color": "#E4D8C5"
-  },
-  {
-   "face_id": "edif_5126101VP3152E_O_b9ba5eb1",
-   "pisos_material": "tex_revoco",
-   "color": "#E4D8C5"
-  },
-  {
    "face_id": "edif_5126101VP3152E_E_1ff6b0bc",
    "pisos_material": "tex_revoco",
    "color": "#E4D8C5"
@@ -6390,21 +6249,6 @@
   },
   {
    "face_id": "edif_5126101VP3152E_E_d9c028fb",
-   "pisos_material": "tex_revoco",
-   "color": "#E4D8C5"
-  },
-  {
-   "face_id": "edif_5126101VP3152E_E_3af423e3",
-   "pisos_material": "tex_revoco",
-   "color": "#E4D8C5"
-  },
-  {
-   "face_id": "edif_5126101VP3152E_E_ec146419",
-   "pisos_material": "tex_revoco",
-   "color": "#E4D8C5"
-  },
-  {
-   "face_id": "edif_5126101VP3152E_E_1e997386",
    "pisos_material": "tex_revoco",
    "color": "#E4D8C5"
   },

@@ -46,6 +46,15 @@ func _test() -> void:
 	var y := _ray_down(state, -187.0, 35.0, 5.0, 0.0)
 	_check(y > 10.0 and y < 30.0, "banco mass blocks a ray at %.3f" % y)
 
+	# OSM way 361346222 runs underneath the full block. A pedestrian-height
+	# ray should pass both portals, but a ray above the arch must hit masonry.
+	var hall := PhysicsRayQueryParameters3D.create(Vector3(-187.60, 6.00, 8.20), Vector3(-190.50, 6.00, -15.60), 4)
+	hall.hit_back_faces = true
+	_check(state.intersect_ray(hall).is_empty(), "banco vault is open through both portals")
+	hall.from.y = 15.2
+	hall.to.y = 15.2
+	_check(not state.intersect_ray(hall).is_empty(), "banco vault retains solid masonry above the arch")
+
 	# --- Catedral + casco viejo (same chunk 28,11): linterna/dome and church body.
 	await _stream_to(w, wm, Vector3(-450, 20, 160))
 	_check(_zone_colliders(wm, Vector2i(28, 11)) >= 1, "chunk 28,11 colliders present at catedral")
