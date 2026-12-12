@@ -2,7 +2,6 @@
 
 Without --aplicar, no files are written. Run verificar_glb.py afterward.
 """
-from pathlib import Path
 import argparse
 import json
 import struct

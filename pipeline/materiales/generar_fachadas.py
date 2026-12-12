@@ -46,7 +46,7 @@ rgb = rgb * h[..., None] + np.array([159, 151, 142]) * (1 - h[..., None])
 save('fachadas', 'tex_ladrillo_apagado', rgb, np.ones_like(X), h + grain(522, .033))
 
 # Matte sand finish: color comes from the preset, not painted shadows in the tile.
-h = grain(38, 0.028) + .017*np.sin(TAU*(7*X+4*Y))*np.sin(TAU*(5*X-8*Y))
+h = grain(38, 0.028) + .005*np.sin(TAU*(7*X+4*Y))*np.sin(TAU*(5*X-8*Y))
 save('fachadas', 'tex_revoco_arena', (234, 229, 218), 0.97 + h * 0.6, h)
 
 # Fired clay base; the world shader adds the channel and lap profile at true scale.

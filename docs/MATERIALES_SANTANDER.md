@@ -10,7 +10,17 @@ Las imágenes sirven para decidir escala, juntas, familias y paleta. Ninguna se 
 - [Rehabilitación del Paseo Pereda 35, Pablo Lastra](https://pablolastra.es/proyecto/rehabilitacion-cubiertas-fachadas-edificio-pereda-35-santander/): documenta mansarda de pizarra, piedra en fachada, galerías de madera y balcones metálicos. La pizarra inclinada es un acabado plausible, no una identificación catastral.
 - [Turismo Santander, Río de la Pila y Paseo Pereda](https://turismo.santander.es/que-hacer/paseos-por-santander/miradores-e-instagramers): referencia para comprobar cubiertas en contexto, desde cotas altas.
 
-Las altas de `texturas_santander.json` usan familias de fachada y cubierta separadas. Las fachadas automáticas combinan probabilidades por edificio, altura, uso y año cuando existe. Los hitos y las reglas manuales conservan prioridad. Las cubiertas de teja y las oscuras tienen albedo, normal y patrón distintos; no se inventa pendiente ni se modifica la forma existente. La cubierta oscura plana mantiene un acabado mate, sin simular tejas.
+Las altas de `texturas_santander.json` usan familias de fachada y cubierta separadas. Las texturas de fachada se asignan a los grupos de muro de la malla, que se eligen por edificio, altura, uso y año cuando existe; no añaden una capa encima. Se conservan los presets de ventanas y ornamentos para no rediseñar fachadas por cambiar su textura. Los hitos y las reglas manuales conservan prioridad. Las cubiertas de teja y las oscuras tienen albedo, normal y patrón distintos; no se inventa pendiente ni se modifica la forma existente. La cubierta oscura plana mantiene un acabado mate, sin simular tejas.
+
+| Grupo de la malla | Acabado | Dónde entra en la selección existente |
+| --- | --- | --- |
+| 0 | `tex_revoco_arena`, revoco fino | Diversos edificios residenciales; aparece también en perfiles cívicos e históricos y en edificios altos o recientes. |
+| 4 | `tex_silleria_crema`, sillería clara | Uno de los acabados con mayor peso en construcciones antiguas o cívicas; también puede aparecer en vivienda y comercio. |
+| 7 | `tex_ladrillo_apagado`, ladrillo mate | Una de las opciones de vivienda urbana de mediados y finales del siglo XX y de bloques más altos/recientes. |
+| 10 | `tex_teja_atlantica`, teja cerámica | Principalmente vivienda de altura baja o media. |
+| 11 | `tex_pizarra_grafito`, cubierta oscura | Bloques altos, oficinas y usos industriales según la malla. Mate en paños planos; juntas de pizarra solo donde la malla ya tiene pendiente. |
+
+Los grupos son elecciones deterministas del pipeline, no una identificación del material real de cada edificio. Las mallas antiguas pueden usar una selección simplificada. Los edificios demuestran acabados seleccionados de forma automática, no asignaciones hechas para la captura.
 
 Las calzadas y aceras reciben acabados en los propios triángulos de tablero GTAR, sin cubrir marcas, bordillos ni pistas de tierra. El Camello usa el ID peatonal estable y el corredor documentado para localizar la plataforma GTAP: la malla cocida aún no etiqueta cada triángulo con su ID OSM. No se amplía el corredor si desaparece el ID al regenerar. Se conserva la malla original para colisiones y para volver al acabado base al desactivar la zona.
 
@@ -19,7 +29,7 @@ Las calzadas y aceras reciben acabados en los propios triángulos de tablero GTA
 - PNG generales en `assets/biblioteca/comun/texturas`; PNG específicos en `assets/biblioteca/local/<zona>/<sitio>/texturas`. Usa el índice maestro y los registros de escala para los materiales del juego. Los exportadores de hitos leen desde `pipeline/materiales/canon.py`.
 - Las Llamas: `tarima_llamas_albedo.png` es el origen; el GLB visual lo empaca. El GLB de colisión ya no lleva imagen. No edites los GLB para cambiar la tarima: ejecuta `python pipeline/landmarks/llamas_parque.py`.
 - Pereda/Botín: `texturas/<modelo>/` conserva los 16 PNG que antes solo estaban accesibles dentro de tres GLB. Los archivos coinciden byte a byte con lo visible; las colisiones no tienen imágenes. Excepción heredada: la malla y el material de los GLB son la única exportación conservada, sin un generador de geometría versionado. `reempacar_glb.py` permite actualizar el PNG en ese GLB sin reexportar la geometría ni inventar un archivo fuente. Conserva la geometría y el ajuste UV existente como referencia.
-- La pizarra y la piedra de varios hitos, y la teja y el sillar de Mortera, se generan desde una sola copia de cada PNG. El manifiesto conserva el mapa de imágenes exportadas. Las imágenes incrustadas de hitos no incluidos en el manifiesto se conservan como legado; el inventario permite identificarlas antes de decidir si merece la pena migrarlas.
+- La pizarra y la piedra de varios hitos, y la teja y el sillar de Mortera, se empaquetan desde una sola copia de cada PNG. El manifiesto conserva el mapa de imágenes exportadas. Las imágenes incrustadas de hitos no incluidos en el manifiesto se conservan como legado; el inventario permite identificarlas antes de decidir si merece la pena migrarlas.
 
 ## Comprobaciones
 
@@ -32,4 +42,4 @@ godot --headless --path game --script res://scripts/tests/CamelloSurfaceSmokeTes
 godot --headless --path game --script res://scripts/tests/AutoFacadeSmokeTest.gd
 ```
 
-Si cambias una textura procedural, regenera con `python pipeline/materiales/generar_fachadas.py` o `python pipeline/materiales/generar_asfalto.py`, según el origen. Revisa en el juego con las mismas cámaras desde la calle y desde el aire.
+Si cambias una textura procedural, regenera con `python pipeline/materiales/generar_fachadas.py` o `python pipeline/materiales/generar_asfalto.py`, según el origen. Revisa en el juego con las mismas cámaras desde la calle y desde el aire. `WorldMaterialCapture.gd` tiene cámaras de El Camello y del centro para repetir estas comparativas.

@@ -27,6 +27,13 @@ func _test() -> void:
 	_check(wm.auto_facade_system.enabled and wm.auto_facade_system.preset_count > 0, "automatic facade styles enabled by default")
 	_check(ch != null and ch.building_count > 0, "Sardinero legacy Catastro chunk streams")
 	_check(wm._bldg_mats[0].get_shader_parameter("albedo_tex").get_width() >= 512, "revoco texture is bound to native building material")
+	var styles := ["tex_revoco_arena", "tex_silleria_crema", "tex_ladrillo_apagado", "tex_teja_atlantica", "tex_pizarra_grafito"]
+	for i in range(styles.size()):
+		var id := str(styles[i])
+		var material_index: int = [0, 4, 7, 10, 11][i]
+		var pair := wm.asset_catalog.get_texture_pair(id)
+		var native := wm._bldg_mats[material_index] as ShaderMaterial
+		_check(pair.get("albedo") != null and pair.get("normal") != null and native.get_shader_parameter("albedo_tex") == pair["albedo"], "native material %s uses its authored texture pair" % id)
 	var until := Time.get_ticks_msec() + 25000
 	while ch != null and not ch.has_auto_facades() and Time.get_ticks_msec() < until:
 		wm.update_streaming(p)

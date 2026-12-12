@@ -24,6 +24,39 @@ func _triangles(mesh: ArrayMesh) -> Dictionary:
 			result[triple] = int(result.get(triple, 0)) + 1
 	return result
 
+func _check_gtar(chunk: WorldChunk) -> void:
+	var raw := WorldDataLoader._read_roads_raw(chunk._chunk_dir.path_join("roads_mesh.bin"))
+	for row: Array in [["RoadsMajor", "major", 0], ["RoadsMinor", "minor", 1], ["Sidewalks", "sidewalks", 2]]:
+		var mi := chunk.get_node_or_null(row[0]) as MeshInstance3D
+		if mi == null:
+			continue
+		var mesh := mi.mesh as ArrayMesh
+		var g: Dictionary = raw[row[1]]
+		var source := ArrayMesh.new()
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = g["verts"]
+		arrays[Mesh.ARRAY_NORMAL] = g["norms"]
+		arrays[Mesh.ARRAY_COLOR] = g["cols"]
+		arrays[Mesh.ARRAY_INDEX] = g["indices"]
+		source.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		_check(_triangles(mesh) == _triangles(source), "%s keeps all original triangles and winding" % [row[0]])
+		var mismatch := 0
+		for surface in range(mesh.get_surface_count()):
+			var a := mesh.surface_get_arrays(surface)
+			var colors: PackedColorArray = a[Mesh.ARRAY_COLOR]
+			var indices: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+			var mat := mesh.surface_get_material(surface) as StandardMaterial3D
+			var has_texture := mat.albedo_texture != null
+			for i in range(0, indices.size(), 3):
+				var deck := true
+				for k in range(3):
+					deck = deck and WorldDataLoader._is_finished_road_deck(colors[indices[i + k]], row[2])
+				if deck != has_texture:
+					mismatch += 1
+		_check(mismatch == 0, "%s textures deck only, not dirt/curbs/junction details" % [row[0]])
+
+
 func _test() -> void:
 	var wm := WorldManager.new()
 	root.add_child(wm)
@@ -34,6 +67,7 @@ func _test() -> void:
 	await physics_frame
 	await physics_frame
 	var chunk: WorldChunk = wm._loaded_chunks[CAMELLO]
+	_check_gtar(chunk)
 	var ped: MeshInstance3D = chunk.get_node("Pedestrian")
 	var mesh := ped.mesh as ArrayMesh
 	var base := chunk._pedestrian_base_mesh

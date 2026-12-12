@@ -257,6 +257,10 @@ func _discover_catalog_additions(catalog: AssetCatalog) -> void:
 	if _auto_discover_mats:
 		var cand_mats: Array[String] = []
 		for m in discovered_materials:
+			# These textures are already used by the actual GTAB wall surfaces.
+			# Do not change window/trim selection when a native wall texture is added.
+			if str(catalog.get_material_spec(m).get("aplicacion", "")) == "muro_nativo":
+				continue
 			cand_mats.append(m)
 		for em in _extra_mat_ids:
 			if catalog.has_material_or_texture(em) and not cand_mats.has(em):

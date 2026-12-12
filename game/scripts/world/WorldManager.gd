@@ -93,13 +93,15 @@ void fragment() {
 		float rib_slope = sin(rib_phase * 6.2831853);
 		float course_f = fract(course_phase);
 		float course_lip = smoothstep(0.0, 0.12, course_f);
-		float tile_var = fract(sin(dot(vec2(rib_id, course_id), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+		// Suppress sub-pixel procedural detail before it becomes aerial moire.
+		float visible_detail = 1.0 - smoothstep(0.15, 0.65, max(fwidth(rib_phase), fwidth(course_phase)));
+		float tile_var = (fract(sin(dot(vec2(rib_id, course_id), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * visible_detail;
 		vec3 tile_tint = tint_color.rgb * (1.0 + tile_var * 0.10 + macro * 0.12);
 		float tex_luma = dot(base_alb, vec3(0.299, 0.587, 0.114));
 		col = tile_tint * mix(0.84, 1.12, tex_luma);
-		col *= (0.86 + 0.14 * (0.5 + 0.5 * rib_wave)) * (0.82 + 0.18 * course_lip);
+		col *= mix(0.91, (0.86 + 0.14 * (0.5 + 0.5 * rib_wave)) * (0.82 + 0.18 * course_lip), visible_detail);
 		col *= (1.0 + (base_alb.r - 0.43) * 0.18);
-		vec2 proc_nxy = vec2(rib_slope * 0.22, (1.0 - course_lip) * 0.25);
+		vec2 proc_nxy = vec2(rib_slope * 0.22, (1.0 - course_lip) * 0.25) * visible_detail;
 		final_nrm = clamp(base_nrm + vec3(proc_nxy * 0.5, 0.0), vec3(0.0), vec3(1.0));
 	} else {
 		// Las cubiertas planas siguen siendo mates; donde hay inclinación,
@@ -110,6 +112,7 @@ void fragment() {
 		vec2 cell = fract(piece);
 		float joint = max(1.0 - smoothstep(0.0, 0.12, cell.y), 1.0 - smoothstep(0.0, 0.08, cell.x));
 		float visual_pitch = smoothstep(0.025, 0.16, roof_slope);
+		visual_pitch *= 1.0 - smoothstep(0.18, 0.70, max(fwidth(piece.x), fwidth(piece.y)));
 		col *= (1.0 - joint * 0.13 * visual_pitch) * (1.0 + macro * 0.08);
 	}
 
@@ -398,7 +401,7 @@ func _init_building_materials() -> void:
 		next_mats.append(
 			_make_or_update_wall_mat(i, str(sp[0]), sp[1] as Color, float(sp[2]), float(sp[3]), float(sp[4]))
 		)
-	next_mats.append(_make_or_update_roof_mat(10, "tex_teja_atlantica", Color(0.86, 0.49, 0.34), 0.88, 0.67, 0))
+	next_mats.append(_make_or_update_roof_mat(10, "tex_teja_atlantica", Color(0.72, 0.39, 0.26), 0.88, 0.67, 0))
 	next_mats.append(_make_or_update_roof_mat(11, "tex_pizarra_grafito", Color(0.69, 0.72, 0.76), 0.91, 0.55, 1))
 	_bldg_mats = next_mats
 

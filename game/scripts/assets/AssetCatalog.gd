@@ -565,6 +565,7 @@ func _register_material_entry(item: Dictionary) -> void:
 		"tile_m": tile_m,
 		"albedo_path": alb_path,
 		"normal_path": nrm_path,
+		"aplicacion": str(item.get("aplicacion", "")),
 		"repeat_u": rep_u,
 		"repeat_v": rep_v,
 	}

@@ -15,7 +15,8 @@
       "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_silleria_crema/tex_silleria_crema_normal.png",
       "espacio": "lineal",
       "convencion": "OpenGL +Y"
-    }
+    },
+    "aplicacion": "muro_nativo"
   },
   {
     "id": "tex_ladrillo_apagado",
@@ -33,7 +34,8 @@
       "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_ladrillo_apagado/tex_ladrillo_apagado_normal.png",
       "espacio": "lineal",
       "convencion": "OpenGL +Y"
-    }
+    },
+    "aplicacion": "muro_nativo"
   },
   {
     "id": "tex_revoco_arena",
@@ -51,7 +53,8 @@
       "archivo": "assets/biblioteca/comun/texturas/fachadas/tex_revoco_arena/tex_revoco_arena_normal.png",
       "espacio": "lineal",
       "convencion": "OpenGL +Y"
-    }
+    },
+    "aplicacion": "muro_nativo"
   },
   {
     "id": "tex_teja_atlantica",
