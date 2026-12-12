@@ -43,8 +43,9 @@ MATS = {
     'glass1': ('45646f', .32, .37, 'glass'),
     'aluminum': ('aab6b9', .37, .55, None),
     'concrete': ('b1aaa0', .90, .06, None),
-    'paving': ('edeced', .95, .00, None),
+    'paving': ('bcbbb5', .95, .00, None),
     'door': ('51504c', .60, .25, 'door'),
+    'tail_door': ('b9b6ac', .56, .18, 'door'),
     'skylight': ('496b7a', .34, .42, None),
     'physics': ('ffffff', 1., 0., None),
 }
@@ -113,9 +114,19 @@ def make_mesh(rays):
         # Preserve down-facing rolled-under skin; its outward component is radial.
         return n if np.dot(n[[0,2]],p[[0,2]]) >= 0 else -n
 
-    axis=np.array([-1.,0.,.16]); axis/=np.linalg.norm(axis)
-    cross=np.array([axis[2],0.,-axis[0]])
-    center=np.array(pt(63,(1.,0.))); face=center+axis*11.45
+    # The 2024 Cantabria orthophoto locates the mouth at the actual tip of
+    # the OSM roof outline, not at its northwest flank. Fit a chord a short
+    # distance inward from the tip; the ground photo controls the recess.
+    outline = Polygon(json.loads((LANDMARK / 'planta_osm.json').read_text())['outline_xz'])
+    tip = np.asarray(min(outline.exterior.coords))
+    direction = tip - C; direction /= np.linalg.norm(direction)
+    side = np.array([direction[1], -direction[0]])
+    at_tip = tip - direction*2.4
+    chord = outline.intersection(LineString([at_tip-side*35, at_tip+side*35]))
+    midpoint = np.asarray(chord.interpolate(.5, normalized=True).coords[0]) - C
+    axis = np.array([direction[0], 0., direction[1]])
+    cross = np.array([side[0], 0., side[1]])
+    face = np.array([midpoint[0], Y, midpoint[1]])
     def local(p): return np.array(p)-face
     def at(u,d,y):
         p=face+cross*u-axis*d; p[1]=y; return p
@@ -134,7 +145,9 @@ def make_mesh(rays):
     fit,offset=plaza_plane()
     def plaza_height(world): return float(fit[0]+(world-offset)@fit[1:])
     rim=boundary((.95,1.55))
-    width,rise,frame=11.3,5.9,1.15
+    assert chord.geom_type == "LineString" and 11.5 < chord.length < 13.4
+    width, rise, frame = chord.length*.5-.64, 4.9, .64
+    rear_scale, recess = .63, 6.0
     n=32
     # Cut the aperture through the sloping steel as well as the glass.
     # Work in a sheared portal frame (s along facade, h above plaza, d inward).
@@ -143,7 +156,7 @@ def make_mesh(rays):
         return np.array([(p-face)@cross, p[1]-yard(p), -(p-face)@axis])
     arc=np.array([(math.cos(math.pi*(1-i/n))*width,
                    math.sin(math.pi*(1-i/n))*rise) for i in range(n+1)])
-    planes=[(np.array([0.,0.,1.]),-24.),(np.array([0.,0.,-1.]),-47.)]
+    planes=[(np.array([0.,0.,1.]),-9.),(np.array([0.,0.,-1.]),-16.)]
     for a,b in zip(arc,arc[1:]):
         dx,dy=b-a; h=np.array([dy,-dx,0.]); planes.append((h,h[:2]@a))
     planes.extend([(np.array([1.,0.,0.]),-width),(np.array([-1.,0.,0.]),-width)])
@@ -209,7 +222,7 @@ def make_mesh(rays):
 
     # The west entrance replaces this sector of concourse. Leaving the ring
     # behind it makes the glazing slice visibly through the arch from the side.
-    portal_start, portal_end = 59, 70
+    portal_start, portal_end = 58, 63
     # Seven entrances distributed around the low public concourse, recessed behind its mullions.
     door_centers = [5, 23, 40, 58, 76, 94, 112]
     for i in range(SEG):
@@ -252,8 +265,10 @@ def make_mesh(rays):
         u=cosine*width; ou=cosine*(width+frame)
         a=at(u,0,0); a[1]=yard(a)+rise*sine
         o=at(ou,0,0); o[1]=yard(o)+(rise+frame)*sine
-        d=max(3.1,back_at(u,rim)); e=at(u,d,yard(at(u,d,0))+(rise-.12)*sine)
-        f=at(u,d,yard(e)+.045)
+        ru = u*rear_scale
+        d = recess
+        f = at(ru,d,0); f[1] = yard(f)+.045
+        e = f + np.array([0.,rise*.57*sine,0.])
         # Connect the curved outer flashing to the first shell face met inward.
         # At the foot the glazing starts below the roof, so meet the concourse.
         hits=ray_shell(o)
@@ -261,20 +276,31 @@ def make_mesh(rays):
         sd=min(hits) if len(hits) else last
         g=at(ou,sd,yard(at(ou,sd,0))+(rise+frame)*sine)
         inner.append(a); outer.append(o); back.append(e); skirt.append(g); floor.append(f)
-    # The OSM plaza ends at the original footprint, leaving the newly recessed
-    # forecourt unpaved. Bridge only the new approach, matching the plaza grade.
-    apron=[at(-width-frame,0,0),at(width+frame,0,0),at(width+frame,back_at(width+frame,rim),0),*(x.copy() for x in floor),at(-width-frame,back_at(-width-frame,rim),0)]
-    apron_plan=Polygon([(x[0],x[2]) for x in apron]).buffer(0)
-    data=json.loads((CHUNK/'pedestrian_zones.json').read_text())
-    plaza=next(a for a in data['areas'] if a['osm_id']==PLAZA_ID)
-    shift=np.asarray(data['chunk_center_world_xz'])-C
-    paving=Polygon(np.asarray(plaza['outer_ring_local'])+shift,[np.asarray(r)+shift for r in plaza['holes_local']])
-    for tri in constrained_delaunay_triangles(apron_plan.difference(paving)).geoms:
-        coords=list(tri.exterior.coords)[:3]
-        q=[np.array([x,0.,z]) for x,z in coords]
-        for point in q: point[1]=yard(point)+.009
-        visual.face('paving',q,normal=(0,1,0))
-        physical.face('physics',q,normal=(0,1,0))
+    # Use the actual surface under the new local apron, not the broad OSM
+    # plaza polygon, which overlaps the approach even when it draws grass.
+    # Match the floor at the recess; never edit the world terrain or chunks.
+    data = json.loads((CHUNK/'pedestrian_zones.json').read_text())
+    chunk_center = np.asarray(data['chunk_center_world_xz'])
+    raw = (CHUNK/'terrain_mesh.bin').read_bytes()
+    assert struct.unpack_from('<4sIII', raw) == (b'GTAT',1,101,101)
+    heights = np.frombuffer(raw,dtype='<f4',offset=16,count=101*101*3).reshape(101,101,3)[:,:,1]
+    def terrain_at(point):
+        x,z = (C + np.asarray(point)[[0,2]] - chunk_center + 250)/5
+        ix,iz = int(x),int(z)
+        u,v = x-ix,z-iz
+        a,b = heights[iz,ix:ix+2]; c,d = heights[iz+1,ix:ix+2]
+        return a + (b-a)*u + (d-b)*v if u>=v else a + (d-c)*u + (c-a)*v
+    def apron(u,t):
+        p = at(u*(1-t+t*width*rear_scale/(width+frame)), -3.1+t*(recess+3.1),0)
+        p[1] = max(yard(p)+.025,terrain_at(p)+.115*(1-t)+.025)
+        return p
+    cols = np.linspace(-width-frame,width+frame,n+1)
+    rows = np.linspace(0,1,9)
+    for a,b in zip(cols,cols[1:]):
+        for t,q in zip(rows,rows[1:]):
+            pts=[apron(a,t),apron(b,t),apron(b,q),apron(a,q)]
+            visual.face('paving',pts,normal=(0,1,0))
+            physical.face('physics',pts,normal=(0,1,0))
     uv=[(0,1),(1,1),(1,0),(0,0)]
     def double_face(obj,mat,q,normal=None):
         obj.face(mat,q,uv,normal=normal)
@@ -320,11 +346,20 @@ def make_mesh(rays):
             double_face(visual,mat,q)
             physical.face('physics',q,uv)
         visual.beam('aluminum',e0,e1,.075)
-    for i in (-1,0,1):
-        u=i*2.7; d=max(3.1,back_at(u,rim))-.14
-        p=at(u,d,0); p[1]=yard(p)+.055
-        high=p+np.array([0.,2.75,0.]); q=[p-cross*1.23,p+cross*1.23,high+cross*1.23,high-cross*1.23]
-        visual.face('door',q,uv,normal=axis)
+    # Lay doors flush with the actual tessellated glazing, not with the
+    # curved footprint sampled only at the middle of each door.
+    jambs=np.array([portal_coord(p)[0] for p in floor])
+    def recess_point(u):
+        j=int(np.clip(np.searchsorted(jambs,u)-1,0,n-1))
+        t=(u-jambs[j])/(jambs[j+1]-jambs[j]); p=(1-t)*floor[j]+t*floor[j+1]
+        return p + axis*.055 + np.array([0.,.01,0.])
+    # Park-side photograph shows a single continuous entry at the center of
+    # the recess. Keep its panels inside the glazed opening, off the apron.
+    left,right=-2.0,2.0
+    breaks=[left]+[float(u) for u in jambs if left<u<right]+[right]
+    for a,b in zip(breaks,breaks[1:]):
+        pa,pb=recess_point(a),recess_point(b); up=np.array([0.,2.03,0.]); qa,qb=(a-left)/(right-left),(b-left)/(right-left)
+        visual.face('tail_door',[pa,pb,pb+up,pa+up],[(qa,1),(qb,1),(qb,0),(qa,0)],normal=axis)
     return visual,physical
 
 

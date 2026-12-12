@@ -33,13 +33,16 @@ func _test() -> void:
 	var plaza := PhysicsRayQueryParameters3D.create(Vector3(502,25,-1498),Vector3(502,5,-1498),4)
 	plaza.hit_back_faces = true
 	_check(state.intersect_ray(plaza).is_empty(), "no stale box over open plaza")
-	var mouth := PhysicsRayQueryParameters3D.create(Vector3(353.6,12,-1489.0),Vector3(449,12,-1495.8),4)
+	# The mouth is centered on the southwestern tip, not the former northwest flank.
+	var outside := Vector3(351.5,12.0,-1475.5)
+	var inside := Vector3(378.0,12.0,-1480.4)
+	var mouth := PhysicsRayQueryParameters3D.create(outside,inside,4)
 	mouth.hit_back_faces = true
 	hit = state.intersect_ray(mouth)
-	_check(not hit.is_empty() and hit.position.distance_to(Vector3(353.6,12,-1489.0)) > 20.0, "portal mouth is clear of shell metal until the recessed glazing")
-	var door := PhysicsRayQueryParameters3D.create(Vector3(353.6,11,-1489.0),Vector3(449,11,-1495.8),4)
-	door.hit_back_faces = true
-	hit = state.intersect_ray(door)
-	_check(not hit.is_empty() and abs(hit.position.y - 11.0) < 3.0, "recessed door wall blocks a ray at entrance height")
+	_check(not hit.is_empty() and hit.position.x > 371.0 and hit.position.x < 375.0 and abs(hit.position.z + 1479.4) < 1.5, "tail approach stays clear until the recessed glass")
+	var apron := PhysicsRayQueryParameters3D.create(Vector3(369,13,-1478.7),Vector3(369,9,-1478.7),4)
+	apron.hit_back_faces = true
+	hit = state.intersect_ray(apron)
+	_check(not hit.is_empty() and hit.position.y > 10.0 and hit.position.y < 11.1, "restored apron provides a collision surface below the arch")
 	print("Palacio de Deportes failures: ",failures)
 	quit(1 if failures else 0)
