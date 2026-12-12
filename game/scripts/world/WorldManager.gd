@@ -403,18 +403,29 @@ func _init_building_materials() -> void:
 	_bldg_mats = next_mats
 
 
+func _native_ground_material(id: String, rough: float, tint: Color) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.roughness = rough
+	var pair := asset_catalog.get_texture_pair(id)
+	mat.albedo_texture = pair.get("albedo") as Texture2D
+	if mat.albedo_texture == null:
+		mat.vertex_color_use_as_albedo = true
+		return mat
+	mat.albedo_color = tint
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = true
+	var tile := asset_catalog.get_material_tile_m(id)
+	mat.uv1_scale = Vector3(1.0 / tile.x, 1.0 / tile.y, 1.0 / tile.y)
+	return mat
+
+
 func _init_shared_resources() -> void:
 	_shared_terrain_indices = WorldDataLoader.build_grid_indices(101, 101)
 	_shared_terrain_indices_mid = WorldDataLoader.build_grid_indices(51, 51)
 	_init_building_materials()
 
-	_road_mat = StandardMaterial3D.new()
-	_road_mat.vertex_color_use_as_albedo = true
-	_road_mat.roughness = 0.84
-
-	_sidewalk_mat = StandardMaterial3D.new()
-	_sidewalk_mat.vertex_color_use_as_albedo = true
-	_sidewalk_mat.roughness = 0.88
+	_road_mat = _native_ground_material("tex_asfalto", 0.84, Color.WHITE)
+	_sidewalk_mat = _native_ground_material("tex_baldosa", 0.88, Color.WHITE)
 
 	_markings_mat = StandardMaterial3D.new()
 	_markings_mat.vertex_color_use_as_albedo = true
@@ -501,6 +512,15 @@ func set_occlusion_enabled(enabled: bool) -> bool:
 func _mount_new_chunk(chunk: WorldChunk, key: Vector2i, d_min: float, defer_heavy_pois: bool = false) -> void:
 	var near_sq := _near_radius * _near_radius
 	var tier := 0 if d_min <= near_sq else 1
+	if chunk.chunk_id == "c_33_13":
+		var entry_v: Variant = WorldDataLoader.load_json(AssetCatalog.resolve_asset_path(
+			"assets/mapa/zonas/sardinero/el_camello/superficies.json"))
+		if entry_v is Dictionary:
+			for rule: Dictionary in (entry_v as Dictionary).get("items", []):
+				if rule.get("aplicacion") == "malla_peatonal" and rule.get("chunk") == chunk.chunk_id:
+					var texture_id := str(rule.get("material", ""))
+					chunk.apply_promenade_material(rule, asset_catalog.get_texture_pair(texture_id).get("albedo") as Texture2D,
+						asset_catalog.get_material_tile_m(texture_id))
 	chunk.apply_lod(tier, _layer_flags, defer_heavy_pois)
 	add_child(chunk)
 	_loaded_chunks[key] = chunk

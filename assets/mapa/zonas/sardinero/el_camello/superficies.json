@@ -109,7 +109,12 @@
       "repetir_u": true,
       "repetir_v": false,
       "snap_to_ground": true,
-      "y_offset": 0.03
+      "aplicacion": "malla_peatonal",
+      "chunk": "c_33_13",
+      "distancia_centro_m": [
+        -0.22,
+        2.23
+      ]
     }
   ]
 }

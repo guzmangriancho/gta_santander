@@ -53,3 +53,7 @@ Se contrastaron en la ortofoto y contra las geometrías OSM: A contiene los tram
 ## Qué se validó
 
 Se abrieron todos los archivos incluidos y se comprobaron EPSG:25830, extensión, tamaño de píxel o geometrías válidas no vacías dentro del bloque, IDs únicos, y coherencia de coordenadas de los POI. Se generó `datos_reales/manifest.json` con recortes, recuentos, resultados y SHA-256. La validación completa queda pendiente solo del MDT02 de 2 m.
+
+## Crear nuevas ubicaciones
+
+Consulta las [reglas de construcción y revisión](docs/CREAR_UBICACIONES.md) antes de añadir o editar un hito.

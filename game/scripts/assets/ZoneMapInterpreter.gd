@@ -545,6 +545,8 @@ func _build_superficie(
 	out_meshes: Array,
 	out_placed: Array
 ) -> void:
+	if str(sup.get("aplicacion", "")) == "malla_peatonal":
+		return # Material de la malla real, no crear otro plano.
 	var mat_id := str(sup.get("material", sup.get("textura_id", "tex_baldosa")))
 	if mat_id.is_empty() or not catalog.has_material_or_texture(mat_id):
 		return

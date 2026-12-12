@@ -938,3 +938,70 @@ func _poi_color(cat: String) -> Color:
 			return Color(0.32, 0.88, 0.62)
 		_:
 			return Color(0.82, 0.82, 0.86)
+
+
+## Reparte los indices del paseo existente. Misma geometria, colision y cotas;
+## solo la cara superior de pavimento, no taludes ni calzada. La regla esta
+## ligada al tramo recto de El Camello y al color de cubierta GTAP del pipeline.
+func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vector2) -> int:
+	if _pedestrian_mi == null or texture == null:
+		return 0
+	var base := _pedestrian_mi.mesh as ArrayMesh
+	if base == null or base.get_surface_count() != 1:
+		return 0
+	var line: Array = rule.get("franja_puntos_xz", [])
+	if line.size() < 2:
+		return 0
+	var first: Array = line.front()
+	var last: Array = line.back()
+	var start := Vector2(float(first[0]), float(first[1])) - center_xz
+	var end := Vector2(float(last[0]), float(last[1])) - center_xz
+	var direction := start.direction_to(end)
+	var across := Vector2(-direction.y, direction.x)
+	var length := start.distance_to(end)
+	var limits: Array = rule.get("distancia_centro_m", [-0.2, 2.2])
+	var low := float(limits[0])
+	var high := float(limits[1])
+	var arrays := base.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var norms: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var original := PackedInt32Array()
+	var selected := PackedInt32Array()
+	for i in range(0, idx.size(), 3):
+		var a := idx[i]
+		var b := idx[i + 1]
+		var c := idx[i + 2]
+		var mid := (verts[a] + verts[b] + verts[c]) / 3.0
+		var p := Vector2(mid.x, mid.z) - start
+		var u := p.dot(direction)
+		var v := p.dot(across)
+		var deck := norms[a].y > 0.65 and norms[b].y > 0.65 and norms[c].y > 0.65 and absf(colors[a].r - 0.85) < 0.005
+		if deck and u >= 0.0 and u <= length and v >= low and v <= high:
+			selected.append_array(PackedInt32Array([a, b, c]))
+		else:
+			original.append_array(PackedInt32Array([a, b, c]))
+	if selected.is_empty() or original.is_empty():
+		push_warning("No se encontro el pavimento de El Camello en la malla GTAP")
+		return 0
+	var uv := PackedVector2Array()
+	uv.resize(verts.size())
+	for i in range(verts.size()):
+		var p := Vector2(verts[i].x, verts[i].z) - start
+		uv[i] = Vector2(p.dot(direction) / tile_m.x, (p.dot(across) - low) / (high - low))
+	var mesh := ArrayMesh.new()
+	arrays[Mesh.ARRAY_INDEX] = original
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.surface_set_material(0, base.surface_get_material(0))
+	arrays[Mesh.ARRAY_INDEX] = selected
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mat := StandardMaterial3D.new()
+	mat.resource_name = "camello_cenefa"
+	mat.albedo_texture = texture
+	mat.roughness = 0.88
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	mesh.surface_set_material(1, mat)
+	_pedestrian_mi.mesh = mesh
+	return selected.size() / 3
