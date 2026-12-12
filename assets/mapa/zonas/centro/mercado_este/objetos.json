@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "mercado_este",
+      "asset_id": "mercado_este",
+      "pos_xz": [
+        -264.3,
+        -32.63
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mercado_este_colision",
+      "collision_layer": 4
+    }
+  ]
+}
