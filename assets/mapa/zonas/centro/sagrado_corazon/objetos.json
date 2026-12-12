@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "sagrado_corazon",
+      "asset_id": "sagrado_corazon",
+      "pos_xz": [
+        -339.5,
+        -140.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "sagrado_corazon_colision",
+      "collision_layer": 4
+    }
+  ]
+}

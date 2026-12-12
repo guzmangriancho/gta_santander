@@ -1,0 +1,33 @@
+{
+ "items": [
+  {
+   "id": "filmoteca_fachada",
+   "asset_id": "filmoteca_fachada",
+   "pos_xz": [
+    166.0,
+    -190.16
+   ],
+   "snap_to_ground": false
+  },
+  {
+   "id": "filmoteca_carteles",
+   "asset_id": "filmoteca_carteles_programacion",
+   "pos_xz": [
+    166.0,
+    -190.16
+   ],
+   "snap_to_ground": false
+  },
+  {
+   "id": "filmoteca_acera",
+   "asset_id": "filmoteca_acera",
+   "pos_xz": [
+    166.0,
+    -190.16
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "filmoteca_acera_colision",
+   "collision_layer": 2
+  }
+ ]
+}

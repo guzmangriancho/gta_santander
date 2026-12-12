@@ -54,11 +54,13 @@ def terrain():
     return at
 
 
-def frontage(parts, lanes, ground):
+def frontage(parts, lanes, ground, *, origin=ORIGIN, reach=(5.9,10.1,6.5),
+             commercial=False, protected=(), owned_ids=None):
     models = Mesh(); areas=[p[1] for p in parts]; tree=STRtree(areas)
     count=[0]*len(lanes)
     for part,poly,parcel in parts:
-        if part['height_m'] < 2.8: continue
+        if part['height_m'] < 2.8 or parcel in protected: continue
+        if owned_ids is not None and id(part) not in owned_ids: continue
         coords=list(poly.exterior.coords)
         for edge,(a,b) in enumerate(zip(coords,coords[1:])):
             a,b=np.asarray(a),np.asarray(b); d=b-a; width=float(np.linalg.norm(d))
@@ -68,7 +70,7 @@ def frontage(parts, lanes, ground):
             if poly.covers(Point(mid+.12*n)): n=-n
             distances=[lane.distance(Point(mid)) for lane in lanes]
             k=int(np.argmin(distances))
-            if not .8 < distances[k] < [5.9,10.1,6.5][k]: continue
+            if not .8 < distances[k] < reach[k]: continue
             lane=lanes[k]; near=np.array(lane.interpolate(lane.project(Point(mid))).coords[0]); vec=near-mid
             if np.dot(n,vec)/distances[k]<.79: continue
             if np.dot(n,near-mid)<.8: continue
@@ -83,8 +85,9 @@ def frontage(parts, lanes, ground):
             # Consistent wall color per parcel; details vary by frontage and floor.
             wall=f'am_wall_{zlib.crc32(parcel.encode())%len(COLORS)}'
             trim=f'am_trim_{seed%len(TRIMS)}'
+            portal_index=seed%max(1,min(8,round((width-.45)/2.1)))
             def pt(u,y,z):
-                x,zz=a+t*u+n*z-ORIGIN
+                x,zz=a+t*u+n*z-origin
                 return (x,y,zz)
             normal=(n[0],0,n[1]); yaw=math.atan2(-t[1],t[0])
             def face(m,u0,y0,u1,y1,z):
@@ -105,11 +108,17 @@ def frontage(parts, lanes, ground):
                 w=min(1.94,span*.86)
                 box(trim,u,y+h/2,.105,w+.095,h+.095,.15)
                 face('am_shop',u-w/2,y+.03,u+w/2,y+h,.185)
+                portal = commercial and j==portal_index and (bays>1 or seed%4==0)
                 for q in (-.24,.24):
-                    face('am_window' if (seed+j)%3 else 'am_lit',u+w*q-w*.20,y+.41,u+w*q+w*.20,y+h-.12,.19)
+                    face('am_window' if portal or (seed+j)%3 else 'am_lit',u+w*q-w*.20,y+(.19 if portal else .41),u+w*q+w*.20,y+h-.12,.19)
+                if portal:
+                    box('am_iron',u+w*.09,y+.96,.241,.065,.055,.037)
+                    box('am_white',u,sign_y,.116,w+.16,.47,.14)
                 box(trim,u,y+h*.52,.201,.045,h-.04,.05)
                 box('am_stone',u,y+.08,.14,w+.16,.15,.29)
-                if (seed+j)%3!=1:
+                if portal:
+                    box(trim,u,sign_y,.201,w*.86,.17,.025)
+                elif (seed+j)%3!=1:
                     box(trim,u,sign_y,.106,w+.10,.32,.17)
                     # Short painted strokes read as a generic shop mark, not present-day branding.
                     for v in (-.23,-.112,0,.112,.23):
@@ -123,6 +132,7 @@ def frontage(parts, lanes, ground):
                     wy=floor+4.15+level*2.93
                     ww=min(1.13,span*.60)
                     gallery=(seed//29+j)%7==0 and width>4
+                    if commercial: gallery=(seed//29+j)%5==0 and width>4 and level<3
                     frame='am_white' if gallery or (seed%3==0) else trim
                     box(frame,u,wy,.106,ww+.17,2.19,.13)
                     face('am_window',u-ww/2,wy-1.03,u+ww/2,wy+1.03,.175)
