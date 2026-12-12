@@ -52,7 +52,7 @@ class Mesh:
  def box(self,m,p,s,dy=0.):
   x,y,z=p; a,b,c=np.asarray(s)/2.; co,si=math.cos(dy),math.sin(dy)
   def pt(ix,iy,iz): return (x+co*ix*a+si*iz*c,y+iy*b,z-si*ix*a+co*iz*c)
-  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
+  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,-1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
   for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
    self.face(m,[q[i] for i in f])
  def beam(self,m,a,b,w,d=None):
@@ -210,26 +210,35 @@ def build():
    A.beam('white',(a[0],y0+h+.3,a[1]),(b[0],y0+h+.3,b[1]),.25)
  # Drum: octagonal drum from the real round ring (centroid + outer radius), whitewashed.
  cx,cy=pd.centroid.x,pd.centroid.y
- r_d=max(math.hypot(x-cx,z-cy) for x,z in pd.exterior.coords)*.97
+ # Historical survey gives 8.10 m for the circular base; the cadastral
+ # part includes a wider low apron. Keep auxiliary footprints unchanged.
+ r_d=8.10/2
  oct8=Polygon([(cx+r_d*math.cos(math.pi/8+math.pi/4*i),cy+r_d*math.sin(math.pi/8+math.pi/4*i)) for i in range(8)])
  walls(A,C,[('part2',yd,hd,oct8)])
  A.polygon('white',oct8,yd+hd)
- # Tower: white cylinder rising through the drum; gallery, lantern, dome.
- y_t0=yd+hd                       # drum top
- h_t=30.0-(y_t0-yd)               # total tower 30 m from drum base level
- A.cylinder('torre',(cx,yd-0.3,cy),r_d*.80,h_t+0.3,n=24)
- C.cylinder('physics',(cx,yd-0.3,cy),r_d*.80,h_t+0.3,n=12)
- y_top=yd+h_t
- A.cylinder('white',(cx,y_top-0.25,cy),r_d*.80+0.35,0.5,n=24)          # cornice ring
- A.cylinder('white',(cx,y_top,cy),r_d*.80+0.65,0.35,n=24)              # gallery platform
- C.cylinder('physics',(cx,y_top,cy),r_d*.80+0.65,0.35,n=12)
- A.cylinder('hierro',(cx,y_top+0.35,cy),r_d*.80+0.55,1.0,n=24)         # gallery railing
- A.cylinder('luz',(cx,y_top+0.35,cy),1.9,2.6,n=16)                     # lantern glass
- C.cylinder('physics',(cx,y_top+0.35,cy),1.9,2.6,n=12)
- A.lathe('slate',(cx,y_top+2.95,cy),2.3,1.6,[(0,1),(0.5,0.86),(0.85,0.42),(1.0,0.06)],n=16)  # dome cap
- A.cylinder('hierro',(cx,y_top+4.55,cy),0.09,1.1,n=6)                  # finial
- # Small door at the tower base (south face).
- A.box('door',(cx,yd+1.1,cy+r_d*.80),(1.1,2.2,0.12))
+ # The official 30 m is referenced to the solar. The photo shows a nearly
+ # parallel shaft, a projecting gallery and a lantern close to shaft width.
+ y_t0=yd+hd; y_top=yd+25.45
+ bottom_r,top_r=2.95,2.70
+ profile=[(0,1),(1,top_r/bottom_r)]
+ for mesh,mat,res in ((A,'torre',32),(C,'physics',24)):
+  mesh.lathe(mat,(cx,y_t0-.1,cy),bottom_r,y_top-y_t0+.1,profile,n=res)
+ A.cylinder('white',(cx,y_top-.25,cy),top_r+.28,.50,n=32)
+ A.cylinder('white',(cx,y_top,cy),top_r+.48,.32,n=32)
+ C.cylinder('physics',(cx,y_top,cy),top_r+.48,.32,n=24)
+ rail=top_r+.40
+ for i in range(24):
+  a,b=2*math.pi*i/24,2*math.pi*(i+1)/24
+  x0,z0=cx+rail*math.cos(a),cy+rail*math.sin(a)
+  x1,z1=cx+rail*math.cos(b),cy+rail*math.sin(b)
+  A.beam('hierro',(x0,y_top+.32,z0),(x0,y_top+1.30,z0),.055)
+  for y in (y_top+.86,y_top+1.30): A.beam('hierro',(x0,y,z0),(x1,y,z1),.065)
+ lantern_r=2.40
+ A.cylinder('luz',(cx,y_top+.32,cy),lantern_r,2.65,n=24)
+ C.cylinder('physics',(cx,y_top+.32,cy),lantern_r,2.65,n=20)
+ A.lathe('slate',(cx,y_top+2.96,cy),2.58,1.38,[(0,1),(.45,.84),(.85,.42),(1,.07)],n=24)
+ A.cylinder('hierro',(cx,y_top+4.32,cy),.09,.23,n=8)
+ A.box('door',(cx,yd+1.12,cy+r_d*math.cos(math.pi/8)+.05),(1.1,2.2,.12))
  shell=union_all([p for _,_,_,p in parts]).buffer(1.2)
  return A,C,shell
 
@@ -250,11 +259,7 @@ def zone_files(shell):
 
 def main():
  outdir=ROOT/'assets/biblioteca/local/sardinero/cabo_mayor/modelos'; outdir.mkdir(parents=True,exist_ok=True)
- for cid in CHUNKS_TRIM:
-  pr=Path(f'/tmp/piq0/data/processed/world/chunks/{cid}/buildings_mesh.bin')
-  if pr.exists(): (ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin').write_bytes(pr.read_bytes())
  A,C,shell=build()
- trim_merged_buildings(shell)
  imgs=pngs()
  glb(outdir/'faro_cabo_mayor.glb',A,imgs,'gta_santander: Faro de Cabo Mayor')
  glb(outdir/'faro_colision.glb',C,imgs,'gta_santander: Faro de Cabo Mayor (colision)')
