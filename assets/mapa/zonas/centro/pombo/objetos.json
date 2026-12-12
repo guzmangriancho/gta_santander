@@ -37,184 +37,352 @@
    "collision_layer": 4
   },
   {
-   "id": "pombo_arbol_01",
+   "id": "pombo_arbol_1_01",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -136,
-    -38.5
+    -143.0,
+    -69.0
    ],
    "rot_deg": 0,
-   "scale": 1.05,
+   "scale": 1.75,
    "snap_to_ground": false,
-   "y_offset": 5.091
+   "y_offset": 5.474
   },
   {
-   "id": "pombo_arbol_02",
+   "id": "pombo_arbol_1_02",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -118,
-    -38.2
+    -136.2,
+    -70.6
    ],
    "rot_deg": 53,
-   "scale": 1.05,
+   "scale": 1.75,
    "snap_to_ground": false,
-   "y_offset": 5.022
+   "y_offset": 5.926
   },
   {
-   "id": "pombo_arbol_03",
+   "id": "pombo_arbol_1_03",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -100,
-    -37.9
+    -129.4,
+    -72.6
    ],
    "rot_deg": 106,
-   "scale": 1.05,
+   "scale": 1.75,
    "snap_to_ground": false,
-   "y_offset": 4.971
+   "y_offset": 6.154
   },
   {
-   "id": "pombo_arbol_04",
+   "id": "pombo_arbol_1_04",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -82,
-    -37.6
+    -121.6,
+    -72.8
    ],
    "rot_deg": 159,
-   "scale": 1.05,
+   "scale": 1.75,
    "snap_to_ground": false,
-   "y_offset": 4.825
+   "y_offset": 6.142
   },
   {
-   "id": "pombo_arbol_05",
+   "id": "pombo_arbol_1_05",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -64,
-    -37.3
+    -116.0,
+    -72.2
    ],
    "rot_deg": 212,
-   "scale": 1.05,
+   "scale": 1.75,
    "snap_to_ground": false,
-   "y_offset": 4.817
+   "y_offset": 6.077
   },
   {
-   "id": "pombo_arbol_06",
+   "id": "pombo_arbol_1_06",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -46,
-    -37.0
+    -137.4,
+    -60.599999999999994
    ],
    "rot_deg": 265,
-   "scale": 1.05,
+   "scale": 1.75,
    "snap_to_ground": false,
-   "y_offset": 4.835
+   "y_offset": 5.648
   },
   {
-   "id": "pombo_arbol_07",
+   "id": "pombo_arbol_1_07",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -28,
-    -36.7
+    -118.6,
+    -63.2
    ],
    "rot_deg": 318,
-   "scale": 1.05,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 5.939
+  },
+  {
+   "id": "pombo_arbol_1_08",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -98.4,
+    -73.8
+   ],
+   "rot_deg": 11,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 6.124
+  },
+  {
+   "id": "pombo_arbol_1_09",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -63.2,
+    -74.0
+   ],
+   "rot_deg": 64,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 6.007
+  },
+  {
+   "id": "pombo_arbol_2_01",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -143.2,
+    -38.2
+   ],
+   "rot_deg": 23,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 5.099
+  },
+  {
+   "id": "pombo_arbol_2_02",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -130.2,
+    -37.2
+   ],
+   "rot_deg": 76,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 5.036
+  },
+  {
+   "id": "pombo_arbol_2_03",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -122.4,
+    -37.400000000000006
+   ],
+   "rot_deg": 129,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 5.005
+  },
+  {
+   "id": "pombo_arbol_2_04",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -113.2,
+    -34.0
+   ],
+   "rot_deg": 182,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 4.784
+  },
+  {
+   "id": "pombo_arbol_3_01",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -100.4,
+    -34.400000000000006
+   ],
+   "rot_deg": 46,
+   "scale": 1.48,
+   "snap_to_ground": false,
+   "y_offset": 4.805
+  },
+  {
+   "id": "pombo_arbol_3_02",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -92.4,
+    -35.599999999999994
+   ],
+   "rot_deg": 99,
+   "scale": 1.48,
+   "snap_to_ground": false,
+   "y_offset": 4.827
+  },
+  {
+   "id": "pombo_arbol_3_03",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -84.2,
+    -36.8
+   ],
+   "rot_deg": 152,
+   "scale": 1.48,
+   "snap_to_ground": false,
+   "y_offset": 4.828
+  },
+  {
+   "id": "pombo_arbol_3_04",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -76.2,
+    -38.400000000000006
+   ],
+   "rot_deg": 205,
+   "scale": 1.48,
    "snap_to_ground": false,
    "y_offset": 4.821
   },
   {
-   "id": "pombo_arbol_08",
+   "id": "pombo_arbol_3_05",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -131,
-    -58
+    -68.2,
+    -39.599999999999994
    ],
-   "rot_deg": 11,
-   "scale": 1.2,
+   "rot_deg": 258,
+   "scale": 1.48,
    "snap_to_ground": false,
-   "y_offset": 5.717
+   "y_offset": 4.872
   },
   {
-   "id": "pombo_arbol_09",
+   "id": "pombo_arbol_3_06",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -124,
-    -47
+    -60.2,
+    -41.0
    ],
-   "rot_deg": 64,
-   "scale": 1.2,
+   "rot_deg": 311,
+   "scale": 1.48,
    "snap_to_ground": false,
-   "y_offset": 5.469
+   "y_offset": 4.93
   },
   {
-   "id": "pombo_arbol_10",
+   "id": "pombo_arbol_3_07",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -136,
-    -70
+    -53.2,
+    -42.2
    ],
-   "rot_deg": 117,
-   "scale": 1.2,
+   "rot_deg": 4,
+   "scale": 1.48,
    "snap_to_ground": false,
-   "y_offset": 5.915
+   "y_offset": 4.962
   },
   {
-   "id": "pombo_arbol_11",
+   "id": "pombo_arbol_4_01",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -128,
-    -78
+    -43.400000000000006,
+    -42.0
    ],
-   "rot_deg": 170,
-   "scale": 1.2,
+   "rot_deg": 69,
+   "scale": 1.48,
    "snap_to_ground": false,
-   "y_offset": 6.254
+   "y_offset": 4.944
   },
   {
-   "id": "pombo_arbol_12",
+   "id": "pombo_arbol_4_02",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -30,
-    -46
+    -36.599999999999994,
+    -42.599999999999994
    ],
-   "rot_deg": 223,
-   "scale": 1.2,
+   "rot_deg": 122,
+   "scale": 1.48,
    "snap_to_ground": false,
-   "y_offset": 4.985
+   "y_offset": 4.927
   },
   {
-   "id": "pombo_arbol_13",
+   "id": "pombo_arbol_4_03",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -22,
-    -38
+    -30.19999999999999,
+    -44.0
    ],
-   "rot_deg": 276,
-   "scale": 1.2,
+   "rot_deg": 175,
+   "scale": 1.48,
    "snap_to_ground": false,
-   "y_offset": 4.811
+   "y_offset": 4.917
   },
   {
-   "id": "pombo_arbol_14",
+   "id": "pombo_arbol_4_04",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -38,
-    -56
+    -23.19999999999999,
+    -45.599999999999994
    ],
-   "rot_deg": 329,
-   "scale": 1.2,
+   "rot_deg": 228,
+   "scale": 1.48,
    "snap_to_ground": false,
-   "y_offset": 5.453
+   "y_offset": 4.908
   },
   {
-   "id": "pombo_arbol_15",
+   "id": "pombo_arbol_4_05",
    "asset_id": "arbol_pereda",
    "pos_xz": [
-    -18,
-    -50
+    -15.599999999999994,
+    -47.0
    ],
-   "rot_deg": 22,
-   "scale": 1.2,
+   "rot_deg": 281,
+   "scale": 1.48,
    "snap_to_ground": false,
-   "y_offset": 4.938
+   "y_offset": 4.817
+  },
+  {
+   "id": "pombo_arbol_5_01",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -23.80000000000001,
+    -66.0
+   ],
+   "rot_deg": 92,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 5.394
+  },
+  {
+   "id": "pombo_arbol_5_02",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -15.199999999999989,
+    -63.8
+   ],
+   "rot_deg": 145,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 5.223
+  },
+  {
+   "id": "pombo_arbol_5_03",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -10.599999999999994,
+    -56.8
+   ],
+   "rot_deg": 198,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 5.003
+  },
+  {
+   "id": "pombo_arbol_5_04",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -16.19999999999999,
+    -52.400000000000006
+   ],
+   "rot_deg": 251,
+   "scale": 1.75,
+   "snap_to_ground": false,
+   "y_offset": 4.955
   },
   {
    "id": "pombo_banco_s_1",
@@ -699,150 +867,6 @@
    "rot_deg": 270,
    "snap_to_ground": false,
    "y_offset": 4.742
-  },
-  {
-   "id": "pombo_fila_sur_00",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -129,
-    -38.5
-   ],
-   "rot_deg": 0,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 5.106
-  },
-  {
-   "id": "pombo_fila_sur_01",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -120,
-    -38.27
-   ],
-   "rot_deg": 31,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 5.042
-  },
-  {
-   "id": "pombo_fila_sur_02",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -111,
-    -38.05
-   ],
-   "rot_deg": 62,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 5.008
-  },
-  {
-   "id": "pombo_fila_sur_03",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -102,
-    -37.83
-   ],
-   "rot_deg": 93,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.97
-  },
-  {
-   "id": "pombo_fila_sur_04",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -93,
-    -37.6
-   ],
-   "rot_deg": 124,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.921
-  },
-  {
-   "id": "pombo_fila_sur_05",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -84,
-    -37.38
-   ],
-   "rot_deg": 155,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.847
-  },
-  {
-   "id": "pombo_fila_sur_06",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -75,
-    -37.15
-   ],
-   "rot_deg": 186,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.789
-  },
-  {
-   "id": "pombo_fila_sur_07",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -66,
-    -36.92
-   ],
-   "rot_deg": 217,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.803
-  },
-  {
-   "id": "pombo_fila_sur_08",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -57,
-    -36.7
-   ],
-   "rot_deg": 248,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.807
-  },
-  {
-   "id": "pombo_fila_sur_09",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -48,
-    -36.48
-   ],
-   "rot_deg": 279,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.825
-  },
-  {
-   "id": "pombo_fila_sur_10",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -39,
-    -36.25
-   ],
-   "rot_deg": 310,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.836
-  },
-  {
-   "id": "pombo_fila_sur_11",
-   "asset_id": "arbol_pereda",
-   "pos_xz": [
-    -30,
-    -36.02
-   ],
-   "rot_deg": 341,
-   "scale": 1.28,
-   "snap_to_ground": false,
-   "y_offset": 4.824
   },
   {
    "id": "pombo_pavimento",

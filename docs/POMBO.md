@@ -14,4 +14,6 @@ godot --headless --path game --disable-render-loop --fixed-fps 120 --script res:
 CAPTURE_DIR=/tmp/capturas godot --path game --rendering-method gl_compatibility --script res://scripts/tests/PomboCapture.gd -- pombo
 ```
 
-La prueba de humo verifica los 75 objetos de la intervención contando ambos chunks, la altura del quiosco, el ascenso sin salto con el controlador de peatón, el paso sur, el brazo oeste y 42 m por el acceso norte. También descarga y recarga el chunk sin duplicar el quiosco.
+La prueba de humo verifica los 77 objetos de la intervención contando ambos chunks, la altura del quiosco, el ascenso sin salto con el controlador de peatón, el paso sur, el brazo oeste y 42 m por el acceso norte. También descarga y recarga el chunk sin duplicar el quiosco.
+
+La revisión del arbolado elimina las dos alineaciones meridionales superpuestas. Las 29 posiciones aproximadas se toman de las copas de la ortofoto norte-arriba, separando los dos tramos del paseo sur y conservando el claro central. Allí donde la copa tapa el tronco no se afirma una posición topográfica ni un recuento exacto. El resto de las 48 piezas no cambia.

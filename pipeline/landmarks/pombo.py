@@ -233,11 +233,22 @@ def zone():
     for i, (x, zz) in enumerate([(-142.2, -59.9), (-45.9, -72.1)]):
         items.append({'id': f'pombo_caseta_{i+1}', 'asset_id': f'pombo_caseta_{i+1}', 'pos_xz': [x, zz],
                       'snap_to_ground': False, 'is_building': True, 'collision_asset_id': f'pombo_caseta_{i+1}_colision', 'collision_layer': 4})
-    trees = [(-136,-38.5),(-118,-38.2),(-100,-37.9),(-82,-37.6),(-64,-37.3),(-46,-37.0),(-28,-36.7),
-             (-131,-58),(-124,-47),(-136,-70),(-128,-78),(-30,-46),(-22,-38),(-38,-56),(-18,-50)]
-    for i, (x, zz) in enumerate(trees):
-        items.append({'id': f'pombo_arbol_{i+1:02d}', 'asset_id': 'arbol_pereda', 'pos_xz': [x, zz],
-                      'rot_deg': (i*53) % 360, 'scale': 1.05 if i < 7 else 1.2, 'snap_to_ground': True})
+    # PNOA 900x900 north-up controls, matched to PomboCapture's 180m square.
+    # Canopy centers are approximate where crowns conceal the trunks. The two
+    # south groups are separated by the visible passage at the eastern gap.
+    crown_groups = (
+        ((145,305),(179,297),(213,287),(252,286),(280,289),(173,347),(267,334),(368,281),(544,280)),
+        ((144,459),(209,464),(248,463),(294,480)),
+        ((358,478),(398,472),(439,466),(479,458),(519,452),(559,445),(594,439)),
+        ((643,440),(677,437),(709,430),(744,422),(782,415)),
+        ((741,320),(784,331),(807,366),(779,388)),
+    )
+    for n, group in enumerate(crown_groups):
+        for i, (px, py) in enumerate(group):
+            x, zz = -172. + px/5., -130. + py/5.
+            items.append({'id': f'pombo_arbol_{n+1}_{i+1:02d}', 'asset_id': 'arbol_pereda', 'pos_xz': [x, zz],
+                          'rot_deg': (i*53+n*23) % 360, 'scale': 1.48 if n in (2,3) else 1.75,
+                          'snap_to_ground': True})
     for i, x in enumerate((-128, -110, -92, -74, -56, -38)):
         items.append({'id': f'pombo_banco_s_{i+1}', 'asset_id': 'banco_azul_moderno', 'pos_xz': [x, -41.5],
                       'rot_deg': 183, 'snap_to_ground': True})
@@ -257,10 +268,6 @@ def zone():
         for k, (dx, dz) in enumerate(((1.1, 0.), (-1.1, 0.))):
             items.append({'id': f'pombo_terraza_silla_{i+1}_{k+1}', 'asset_id': 'silla_terraza_listones',
                           'pos_xz': [x+dx, zz+dz], 'rot_deg': 90+180*k, 'snap_to_ground': True})
-    # Shade the southern walk and leave the middle clear.
-    for i, x in enumerate(range(-129,-21,9)):
-        items.append({'id':f'pombo_fila_sur_{i:02d}','asset_id':'arbol_pereda',
-                      'pos_xz':[x, round(-38.5+.025*(x+129),2)], 'rot_deg':i*31%360, 'scale':1.28})
     for item in items[3:]:
         x,zz = item['pos_xz']
         item.update(snap_to_ground=False, y_offset=round(deck_y(x,zz),3))
