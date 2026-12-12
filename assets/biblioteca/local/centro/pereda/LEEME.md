@@ -4,6 +4,10 @@ Recreación exterior para GTA Santander. Centro Botín está modelado desde cero
 
 Los Jardines incluyen trazados de caminos y parterres, pavimento azulado, arbolado, estanque y puente, templete, monumento a Pereda, tiovivo, zona de juegos, fuentes y anfiteatro. El muelle se ajusta a la costa que se ve en la ortofoto. El cambio a las mallas de terreno y paseo se limita a `c_28_11` y `c_29_11`; no cambia la geometría de carreteras. Se retiran dos volúmenes provisionales que quedaban dentro del Centro y del templete.
 
+## Vegetación reutilizable
+
+Las colocaciones se definen en `assets/mapa/zonas/centro/pereda/objetos.json` y apuntan a IDs del catálogo maestro. Para las copas anchas se usa `maple` y para las altas, `linden` (ambos en `biblioteca/comun/modelos/paseo/`); las palmeras usan `palmera_piquio` (`biblioteca/comun/modelos/paisaje/`). Conservan sus posiciones, orientación y una altura aproximada a la anterior mediante la escala de cada colocación. Las demás especies ya usan el catálogo común. En esta carpeta quedan las piezas exclusivas del Jardín y del Centro Botín, no copias de árboles ni palmeras.
+
 ## Instalar
 
 Desde la raíz del repositorio (base de prueba `c421318`):

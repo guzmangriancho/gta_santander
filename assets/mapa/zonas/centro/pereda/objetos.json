@@ -44,7 +44,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_004",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -350,
         70
@@ -52,15 +52,15 @@
       "y_offset": 4.113,
       "rot_deg": 145.027,
       "scale": [
-        1.38,
-        1.4,
-        1.3
+        1.6348,
+        1.549,
+        1.6271
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_005",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -350,
         82
@@ -68,15 +68,15 @@
       "y_offset": 4.162,
       "rot_deg": -135.944,
       "scale": [
-        1.55,
-        1.64,
-        1.7
+        1.8362,
+        1.8145,
+        2.1278
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_006",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -346,
         92
@@ -84,15 +84,15 @@
       "y_offset": 4.144,
       "rot_deg": 169.575,
       "scale": [
-        1.43,
-        1.47,
-        1.56
+        1.694,
+        1.6264,
+        1.9526
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_007",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -344,
         98
@@ -100,15 +100,15 @@
       "y_offset": 4.201,
       "rot_deg": -6.872,
       "scale": [
-        1.32,
-        1.25,
-        1.17
+        1.5637,
+        1.383,
+        1.4644
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_008",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -339.525,
         111.475
@@ -116,15 +116,15 @@
       "y_offset": 4.447,
       "rot_deg": 20.37,
       "scale": [
-        1.39,
-        1.63,
-        1.53
+        1.6467,
+        1.8034,
+        1.915
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_009",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -343,
         120
@@ -132,15 +132,15 @@
       "y_offset": 4.265,
       "rot_deg": -51.173,
       "scale": [
-        1.66,
-        1.8,
-        1.69
+        1.9665,
+        1.9915,
+        2.1153
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_010",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -339,
         131
@@ -148,9 +148,9 @@
       "y_offset": 4.221,
       "rot_deg": -164.208,
       "scale": [
-        1.78,
-        1.49,
-        1.68
+        2.1087,
+        1.6485,
+        2.1028
       ],
       "snap_to_ground": false
     },
@@ -172,7 +172,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_012",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -339,
         145
@@ -180,15 +180,15 @@
       "y_offset": 4.131,
       "rot_deg": -150.677,
       "scale": [
-        1.41,
-        1.44,
-        1.53
+        1.6703,
+        1.5932,
+        1.915
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_013",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -312.6,
         70.0
@@ -196,15 +196,15 @@
       "y_offset": 4.108,
       "rot_deg": 127.945,
       "scale": [
-        1.11,
-        1.38,
-        1.22
+        1.315,
+        1.5268,
+        1.527
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_014",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -305.4,
         79.0
@@ -212,15 +212,15 @@
       "y_offset": 4.108,
       "rot_deg": 102.706,
       "scale": [
-        1.02,
-        1.21,
-        1.1
+        1.2083,
+        1.3387,
+        1.3768
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_015",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -317,
         67
@@ -228,15 +228,15 @@
       "y_offset": 4.108,
       "rot_deg": 1.023,
       "scale": [
-        1.33,
-        1.37,
-        1.27
+        1.5756,
+        1.5158,
+        1.5896
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_016",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -328,
         64
@@ -244,15 +244,15 @@
       "y_offset": 4.106,
       "rot_deg": 145.158,
       "scale": [
-        1.4,
-        1.43,
-        1.24
+        1.6585,
+        1.5822,
+        1.552
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_017",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -327.4,
         101.0
@@ -260,15 +260,15 @@
       "y_offset": 4.156,
       "rot_deg": 51.732,
       "scale": [
-        1.49,
-        1.75,
-        1.83
+        1.7651,
+        1.9362,
+        2.2905
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_018",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -320.131,
         102.869
@@ -276,15 +276,15 @@
       "y_offset": 4.222,
       "rot_deg": -162.299,
       "scale": [
-        1.45,
-        1.28,
-        1.28
+        1.7177,
+        1.4162,
+        1.6021
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_019",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -305,
         88
@@ -292,9 +292,9 @@
       "y_offset": 4.108,
       "rot_deg": 110.507,
       "scale": [
-        1.21,
-        1.17,
-        1.19
+        1.4334,
+        1.2945,
+        1.4895
       ],
       "snap_to_ground": false
     },
@@ -316,7 +316,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_021",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -292,
         74
@@ -324,15 +324,15 @@
       "y_offset": 4.118,
       "rot_deg": 39.785,
       "scale": [
-        1.19,
-        1.34,
-        1.36
+        1.4097,
+        1.4826,
+        1.7022
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_022",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -290,
         78
@@ -340,9 +340,9 @@
       "y_offset": 4.122,
       "rot_deg": -12.151,
       "scale": [
-        1.68,
-        1.61,
-        1.92
+        1.9902,
+        1.7813,
+        2.4032
       ],
       "snap_to_ground": false
     },
@@ -364,7 +364,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_024",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -272,
         72
@@ -372,15 +372,15 @@
       "y_offset": 4.145,
       "rot_deg": 49.771,
       "scale": [
-        1.53,
-        1.3,
-        1.48
+        1.8125,
+        1.4383,
+        1.8524
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_025",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -263,
         65
@@ -388,15 +388,15 @@
       "y_offset": 4.136,
       "rot_deg": -135.981,
       "scale": [
-        1.36,
-        1.56,
-        1.6
+        1.6111,
+        1.726,
+        2.0026
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_026",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -265,
         73
@@ -404,15 +404,15 @@
       "y_offset": 4.18,
       "rot_deg": 75.626,
       "scale": [
-        1.5,
-        1.33,
-        1.55
+        1.777,
+        1.4715,
+        1.9401
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_027",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -264,
         83
@@ -420,15 +420,15 @@
       "y_offset": 4.122,
       "rot_deg": -158.733,
       "scale": [
-        1.33,
-        1.49,
-        1.26
+        2.9872,
+        1.9551,
+        2.9387
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_028",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -253,
         87
@@ -436,15 +436,15 @@
       "y_offset": 4.119,
       "rot_deg": -91.924,
       "scale": [
-        1.27,
-        1.43,
-        1.36
+        1.5045,
+        1.5822,
+        1.7022
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_029",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -289,
         119
@@ -452,15 +452,15 @@
       "y_offset": 4.285,
       "rot_deg": 141.388,
       "scale": [
-        1.57,
-        1.34,
-        1.49
+        1.8599,
+        1.4826,
+        1.865
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_030",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -284.475,
         133.525
@@ -468,15 +468,15 @@
       "y_offset": 4.212,
       "rot_deg": 94.731,
       "scale": [
-        1.26,
-        1.55,
-        1.22
+        1.4926,
+        1.7149,
+        1.527
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_031",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -274.0,
         129.5
@@ -484,15 +484,15 @@
       "y_offset": 4.107,
       "rot_deg": -67.164,
       "scale": [
-        1.43,
-        1.37,
-        1.23
+        1.694,
+        1.5158,
+        1.5395
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_032",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -271,
         114
@@ -500,15 +500,15 @@
       "y_offset": 4.121,
       "rot_deg": -167.338,
       "scale": [
-        1.42,
-        1.55,
-        1.53
+        1.6822,
+        1.7149,
+        1.915
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_033",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -266,
         116
@@ -516,9 +516,9 @@
       "y_offset": 4.123,
       "rot_deg": -170.102,
       "scale": [
-        1.19,
-        1.25,
-        1.17
+        1.4097,
+        1.383,
+        1.4644
       ],
       "snap_to_ground": false
     },
@@ -556,7 +556,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_036",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -252,
         103
@@ -564,15 +564,15 @@
       "y_offset": 4.105,
       "rot_deg": -55.487,
       "scale": [
-        1.08,
-        1.28,
-        1.0
+        1.2794,
+        1.4162,
+        1.2517
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_037",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -249,
         112
@@ -580,9 +580,9 @@
       "y_offset": 4.105,
       "rot_deg": 102.755,
       "scale": [
-        1.39,
-        1.4,
-        1.2
+        1.6467,
+        1.549,
+        1.502
       ],
       "snap_to_ground": false
     },
@@ -604,7 +604,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_039",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -238.869,
         116.131
@@ -612,15 +612,15 @@
       "y_offset": 4.107,
       "rot_deg": -124.156,
       "scale": [
-        1.11,
-        1.04,
-        1.25
+        1.315,
+        1.1507,
+        1.5646
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_040",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -230,
         112
@@ -628,15 +628,15 @@
       "y_offset": 4.114,
       "rot_deg": 52.596,
       "scale": [
-        1.1,
-        1.22,
-        1.25
+        1.3031,
+        1.3498,
+        1.5646
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_041",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -224,
         101
@@ -644,15 +644,15 @@
       "y_offset": 4.105,
       "rot_deg": 124.517,
       "scale": [
-        1.27,
-        1.37,
-        1.19
+        1.5045,
+        1.5158,
+        1.4895
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_042",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -222,
         106
@@ -660,15 +660,15 @@
       "y_offset": 4.107,
       "rot_deg": -165.349,
       "scale": [
-        1.4,
-        1.4,
-        1.41
+        1.6585,
+        1.549,
+        1.7648
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_043",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -213,
         118
@@ -676,15 +676,15 @@
       "y_offset": 4.105,
       "rot_deg": -112.382,
       "scale": [
-        0.96,
-        1.2,
-        1.16
+        1.1373,
+        1.3277,
+        1.4519
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_044",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -209,
         126
@@ -692,15 +692,15 @@
       "y_offset": 4.105,
       "rot_deg": -102.779,
       "scale": [
-        0.91,
-        1.04,
-        0.98
+        1.078,
+        1.1507,
+        1.2266
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_045",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -233,
         71
@@ -708,15 +708,15 @@
       "y_offset": 4.112,
       "rot_deg": 9.755,
       "scale": [
-        0.97,
-        1.21,
-        1.11
+        1.1491,
+        1.3387,
+        1.3893
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_046",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -228,
         83
@@ -724,15 +724,15 @@
       "y_offset": 4.115,
       "rot_deg": -84.694,
       "scale": [
-        0.87,
-        0.96,
-        0.82
+        1.954,
+        1.2597,
+        1.9125
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_047",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -238,
         64
@@ -740,9 +740,9 @@
       "y_offset": 4.112,
       "rot_deg": -0.393,
       "scale": [
-        1.08,
-        1.2,
-        1.01
+        2.4257,
+        1.5746,
+        2.3556
       ],
       "snap_to_ground": false
     },
@@ -764,7 +764,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_049",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -196,
         94
@@ -772,9 +772,9 @@
       "y_offset": 4.105,
       "rot_deg": 177.532,
       "scale": [
-        1.07,
-        1.12,
-        1.06
+        1.2676,
+        1.2392,
+        1.3268
       ],
       "snap_to_ground": false
     },
@@ -796,7 +796,7 @@
     },
     {
       "id": "pereda_pereda_copa_alta_051",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -186,
         95
@@ -804,9 +804,9 @@
       "y_offset": 4.102,
       "rot_deg": 99.634,
       "scale": [
-        0.89,
-        0.99,
-        0.9
+        1.999,
+        1.299,
+        2.099
       ],
       "snap_to_ground": false
     },
@@ -828,7 +828,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_053",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -174,
         62
@@ -836,15 +836,15 @@
       "y_offset": 4.105,
       "rot_deg": 134.551,
       "scale": [
-        1.19,
-        1.1,
-        1.05
+        1.4097,
+        1.217,
+        1.3142
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_054",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -163,
         66
@@ -852,15 +852,15 @@
       "y_offset": 4.111,
       "rot_deg": -106.896,
       "scale": [
-        1.05,
-        1.3,
-        1.19
+        2.3583,
+        1.7058,
+        2.7754
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_055",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -185,
         58
@@ -868,9 +868,9 @@
       "y_offset": 4.105,
       "rot_deg": 34.978,
       "scale": [
-        1.1,
-        1.23,
-        1.15
+        1.3031,
+        1.3609,
+        1.4394
       ],
       "snap_to_ground": false
     },
@@ -892,7 +892,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_057",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -144,
         55
@@ -900,9 +900,9 @@
       "y_offset": 4.101,
       "rot_deg": -177.778,
       "scale": [
-        0.83,
-        0.88,
-        0.79
+        0.9833,
+        0.9736,
+        0.9888
       ],
       "snap_to_ground": false
     },
@@ -940,7 +940,7 @@
     },
     {
       "id": "pereda_pereda_copa_alta_060",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -145.0,
         34.6
@@ -948,15 +948,15 @@
       "y_offset": 4.095,
       "rot_deg": -64.902,
       "scale": [
-        1.09,
-        1.0,
-        1.03
+        2.4482,
+        1.3122,
+        2.4022
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_061",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -250,
         162
@@ -964,9 +964,9 @@
       "y_offset": 4.105,
       "rot_deg": 4.731,
       "scale": [
-        1.36,
-        1.56,
-        1.29
+        1.6111,
+        1.726,
+        1.6146
       ],
       "snap_to_ground": false
     },
@@ -988,7 +988,7 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_063",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -291,
         151
@@ -996,15 +996,15 @@
       "y_offset": 4.298,
       "rot_deg": 20.58,
       "scale": [
-        1.11,
-        1.35,
-        1.39
+        1.315,
+        1.4936,
+        1.7398
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_064",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -301,
         149
@@ -1012,15 +1012,15 @@
       "y_offset": 4.3,
       "rot_deg": 93.106,
       "scale": [
-        1.35,
-        1.68,
-        1.37
+        1.5993,
+        1.8588,
+        1.7148
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_065",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -314,
         138
@@ -1028,9 +1028,9 @@
       "y_offset": 4.231,
       "rot_deg": -51.213,
       "scale": [
-        1.37,
-        1.36,
-        1.55
+        1.623,
+        1.5047,
+        1.9401
       ],
       "snap_to_ground": false
     },
@@ -1084,7 +1084,7 @@
     },
     {
       "id": "pereda_pereda_copa_alta_069",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -346.303,
         178.697
@@ -1092,9 +1092,9 @@
       "y_offset": 4.106,
       "rot_deg": -143.342,
       "scale": [
-        0.79,
-        0.87,
-        0.81
+        1.7744,
+        1.1416,
+        1.8891
       ],
       "snap_to_ground": false
     },
@@ -1116,7 +1116,7 @@
     },
     {
       "id": "pereda_pereda_copa_alta_071",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -382,
         190
@@ -1124,15 +1124,15 @@
       "y_offset": 4.105,
       "rot_deg": -55.283,
       "scale": [
-        0.88,
-        0.99,
-        1.04
+        1.9765,
+        1.299,
+        2.4256
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_072",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -392,
         186
@@ -1140,9 +1140,9 @@
       "y_offset": 4.111,
       "rot_deg": -3.528,
       "scale": [
-        1.31,
-        1.21,
-        1.32
+        1.5519,
+        1.3387,
+        1.6522
       ],
       "snap_to_ground": false
     },
@@ -1164,7 +1164,7 @@
     },
     {
       "id": "pereda_pereda_copa_alta_074",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -408,
         161
@@ -1172,15 +1172,15 @@
       "y_offset": 4.091,
       "rot_deg": 8.198,
       "scale": [
-        1.15,
-        1.05,
-        0.92
+        2.5829,
+        1.3778,
+        2.1457
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_075",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -409,
         152
@@ -1188,9 +1188,9 @@
       "y_offset": 4.097,
       "rot_deg": 27.282,
       "scale": [
-        0.88,
-        1.03,
-        0.98
+        1.9765,
+        1.3515,
+        2.2856
       ],
       "snap_to_ground": false
     },
@@ -1212,7 +1212,7 @@
     },
     {
       "id": "pereda_pereda_copa_alta_077",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -409,
         131
@@ -1220,15 +1220,15 @@
       "y_offset": 4.142,
       "rot_deg": 6.767,
       "scale": [
-        0.94,
-        0.94,
-        1.04
+        2.1113,
+        1.2334,
+        2.4256
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_078",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -410,
         120
@@ -1236,15 +1236,15 @@
       "y_offset": 4.167,
       "rot_deg": -170.009,
       "scale": [
-        1.14,
-        1.14,
-        1.14
+        2.5605,
+        1.4959,
+        2.6588
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_079",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -410,
         108
@@ -1252,15 +1252,15 @@
       "y_offset": 4.111,
       "rot_deg": -109.981,
       "scale": [
-        0.95,
-        1.19,
-        1.01
+        2.1337,
+        1.5615,
+        2.3556
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_080",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -412,
         96
@@ -1268,15 +1268,15 @@
       "y_offset": 4.105,
       "rot_deg": 65.032,
       "scale": [
-        1.04,
-        1.05,
-        1.06
+        2.3359,
+        1.3778,
+        2.4722
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_081",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -411,
         86
@@ -1284,15 +1284,15 @@
       "y_offset": 4.105,
       "rot_deg": 90.309,
       "scale": [
-        1.05,
-        1.11,
-        0.94
+        2.3583,
+        1.4565,
+        2.1923
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_082",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -411,
         74
@@ -1300,15 +1300,15 @@
       "y_offset": 4.104,
       "rot_deg": 91.657,
       "scale": [
-        1.11,
-        1.01,
-        1.11
+        1.315,
+        1.1175,
+        1.3893
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_083",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -337,
         222
@@ -1316,9 +1316,9 @@
       "y_offset": 4.135,
       "rot_deg": 41.039,
       "scale": [
-        0.96,
-        0.97,
-        1.12
+        1.1373,
+        1.0732,
+        1.4019
       ],
       "snap_to_ground": false
     },
@@ -1356,7 +1356,7 @@
     },
     {
       "id": "pereda_pereda_copa_alta_086",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -328,
         244
@@ -1364,9 +1364,9 @@
       "y_offset": 4.17,
       "rot_deg": -59.822,
       "scale": [
-        0.99,
-        1.07,
-        1.0
+        2.2236,
+        1.404,
+        2.3323
       ],
       "snap_to_ground": false
     },
@@ -1484,7 +1484,7 @@
     },
     {
       "id": "pereda_pereda_palmera_094",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -339.6,
         78.0
@@ -1492,15 +1492,15 @@
       "y_offset": 4.108,
       "rot_deg": -157.887,
       "scale": [
-        1.71,
-        1.75,
-        1.71
+        2.0273,
+        2.4027,
+        2.0091
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_095",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -312,
         91
@@ -1508,15 +1508,15 @@
       "y_offset": 4.108,
       "rot_deg": 157.511,
       "scale": [
-        1.53,
-        1.56,
-        1.53
+        1.8139,
+        2.1419,
+        1.7976
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_096",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -302,
         71
@@ -1524,15 +1524,15 @@
       "y_offset": 4.109,
       "rot_deg": -23.613,
       "scale": [
-        1.31,
-        1.34,
-        1.31
+        1.5531,
+        1.8398,
+        1.5392
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_097",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -298.475,
         61.525
@@ -1540,15 +1540,15 @@
       "y_offset": 4.108,
       "rot_deg": 23.437,
       "scale": [
-        1.28,
-        1.31,
-        1.28
+        1.5175,
+        1.7986,
+        1.5039
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_098",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -291,
         55
@@ -1556,15 +1556,15 @@
       "y_offset": 4.1,
       "rot_deg": -136.916,
       "scale": [
-        1.04,
-        1.07,
-        1.04
+        1.233,
+        1.4691,
+        1.2219
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_099",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -328,
         114
@@ -1572,15 +1572,15 @@
       "y_offset": 4.672,
       "rot_deg": -116.68,
       "scale": [
-        1.47,
-        1.5,
-        1.47
+        1.7428,
+        2.0595,
+        1.7271
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_100",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -336,
         124
@@ -1588,15 +1588,15 @@
       "y_offset": 4.508,
       "rot_deg": 79.085,
       "scale": [
-        1.75,
-        1.78,
-        1.75
+        2.0747,
+        2.4439,
+        2.0561
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_101",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -333,
         129
@@ -1604,15 +1604,15 @@
       "y_offset": 4.55,
       "rot_deg": 116.538,
       "scale": [
-        1.48,
-        1.51,
-        1.48
+        1.7546,
+        2.0732,
+        1.7389
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_102",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -343,
         143
@@ -1620,15 +1620,15 @@
       "y_offset": 4.105,
       "rot_deg": 29.667,
       "scale": [
-        1.28,
-        1.31,
-        1.28
+        1.5175,
+        1.7986,
+        1.5039
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_103",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -297,
         106
@@ -1636,15 +1636,15 @@
       "y_offset": 4.476,
       "rot_deg": -163.986,
       "scale": [
-        1.44,
-        1.47,
-        1.44
+        1.7072,
+        2.0183,
+        1.6919
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_104",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -289,
         112
@@ -1652,15 +1652,15 @@
       "y_offset": 4.201,
       "rot_deg": 169.713,
       "scale": [
-        1.47,
-        1.5,
-        1.47
+        1.7428,
+        2.0595,
+        1.7271
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_105",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -277,
         113
@@ -1668,15 +1668,15 @@
       "y_offset": 4.122,
       "rot_deg": 172.998,
       "scale": [
-        1.47,
-        1.5,
-        1.47
+        1.7428,
+        2.0595,
+        1.7271
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_106",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -261,
         89
@@ -1684,15 +1684,15 @@
       "y_offset": 4.121,
       "rot_deg": 90.682,
       "scale": [
-        1.35,
-        1.38,
-        1.35
+        1.6005,
+        1.8947,
+        1.5862
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_107",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -250,
         103
@@ -1700,15 +1700,15 @@
       "y_offset": 4.105,
       "rot_deg": 176.653,
       "scale": [
-        1.73,
-        1.77,
-        1.73
+        2.051,
+        2.4302,
+        2.0326
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_108",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -243,
         53
@@ -1716,15 +1716,15 @@
       "y_offset": 4.107,
       "rot_deg": -148.543,
       "scale": [
-        1.53,
-        1.56,
-        1.53
+        1.8139,
+        2.1419,
+        1.7976
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_109",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -239,
         51
@@ -1732,15 +1732,15 @@
       "y_offset": 4.104,
       "rot_deg": -71.386,
       "scale": [
-        1.1,
-        1.12,
-        1.1
+        1.3041,
+        1.5378,
+        1.2924
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_110",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -227,
         60
@@ -1748,15 +1748,15 @@
       "y_offset": 4.109,
       "rot_deg": -51.7,
       "scale": [
-        1.21,
-        1.23,
-        1.21
+        1.4345,
+        1.6888,
+        1.4217
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_111",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -217.6,
         47.0
@@ -1764,15 +1764,15 @@
       "y_offset": 4.1,
       "rot_deg": 179.685,
       "scale": [
-        0.94,
-        0.96,
-        0.94
+        1.1144,
+        1.3181,
+        1.1044
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_112",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -216,
         52
@@ -1780,15 +1780,15 @@
       "y_offset": 4.105,
       "rot_deg": 105.435,
       "scale": [
-        1.55,
-        1.58,
-        1.55
+        1.8376,
+        2.1693,
+        1.8211
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_113",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -207,
         47
@@ -1796,15 +1796,15 @@
       "y_offset": 4.103,
       "rot_deg": -86.159,
       "scale": [
-        1.56,
-        1.59,
-        1.56
+        1.8495,
+        2.1831,
+        1.8329
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_114",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -203,
         45
@@ -1812,15 +1812,15 @@
       "y_offset": 4.101,
       "rot_deg": -152.321,
       "scale": [
-        1.29,
-        1.32,
-        1.29
+        1.5294,
+        1.8123,
+        1.5157
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_115",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -195,
         43
@@ -1828,15 +1828,15 @@
       "y_offset": 4.102,
       "rot_deg": -176.48,
       "scale": [
-        1.19,
-        1.21,
-        1.19
+        1.4108,
+        1.6613,
+        1.3982
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_116",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -184,
         47
@@ -1844,15 +1844,15 @@
       "y_offset": 4.118,
       "rot_deg": -19.176,
       "scale": [
-        1.19,
-        1.21,
-        1.19
+        1.4108,
+        1.6613,
+        1.3982
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_117",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -175,
         42
@@ -1860,15 +1860,15 @@
       "y_offset": 4.101,
       "rot_deg": 167.045,
       "scale": [
-        1.2,
-        1.22,
-        1.2
+        1.4227,
+        1.6751,
+        1.4099
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_118",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -165,
         52
@@ -1876,15 +1876,15 @@
       "y_offset": 4.105,
       "rot_deg": 169.635,
       "scale": [
-        1.08,
-        1.1,
-        1.08
+        1.2804,
+        1.5103,
+        1.2689
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_119",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -158,
         55
@@ -1892,15 +1892,15 @@
       "y_offset": 4.105,
       "rot_deg": -135.352,
       "scale": [
-        1.06,
-        1.09,
-        1.06
+        1.2567,
+        1.4966,
+        1.2454
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_120",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -153,
         50
@@ -1908,15 +1908,15 @@
       "y_offset": 4.105,
       "rot_deg": -62.494,
       "scale": [
-        0.94,
-        0.96,
-        0.94
+        1.1144,
+        1.3181,
+        1.1044
       ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_palmera_121",
-      "asset_id": "pereda_palmera",
+      "asset_id": "palmera_piquio",
       "pos_xz": [
         -146,
         49
@@ -1924,9 +1924,9 @@
       "y_offset": 4.105,
       "rot_deg": 40.594,
       "scale": [
-        0.85,
-        0.87,
-        0.85
+        1.0077,
+        1.1945,
+        0.9987
       ],
       "snap_to_ground": false
     },
@@ -1944,14 +1944,18 @@
     },
     {
       "id": "pereda_pereda_copa_alta_123",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -378.561,
         56.793
       ],
       "y_offset": 4.091,
       "rot_deg": -163.986,
-      "scale": 0.8071677367336645,
+      "scale": [
+        1.8129,
+        1.0591,
+        1.8825
+      ],
       "snap_to_ground": false
     },
     {
@@ -1992,14 +1996,18 @@
     },
     {
       "id": "pereda_pereda_copa_alta_127",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -354.919,
         52.748
       ],
       "y_offset": 4.09,
       "rot_deg": 70.951,
-      "scale": 0.583907544178444,
+      "scale": [
+        1.3115,
+        0.7662,
+        1.3618
+      ],
       "snap_to_ground": false
     },
     {
@@ -2028,14 +2036,18 @@
     },
     {
       "id": "pereda_pereda_copa_alta_130",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -336.609,
         51.892
       ],
       "y_offset": 4.091,
       "rot_deg": -34.94,
-      "scale": 0.7018000235421838,
+      "scale": [
+        1.5763,
+        0.9209,
+        1.6368
+      ],
       "snap_to_ground": false
     },
     {
@@ -2052,14 +2064,18 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_132",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -325.215,
         50.378
       ],
       "y_offset": 4.09,
       "rot_deg": -85.281,
-      "scale": 0.6656766020468808,
+      "scale": [
+        0.7886,
+        0.7365,
+        0.8332
+      ],
       "snap_to_ground": false
     },
     {
@@ -2076,26 +2092,34 @@
     },
     {
       "id": "pereda_pereda_copa_alta_134",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -311.242,
         48.15
       ],
       "y_offset": 4.09,
       "rot_deg": -130.705,
-      "scale": 0.7463967942416821,
+      "scale": [
+        1.6764,
+        0.9794,
+        1.7408
+      ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_135",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -304.359,
         46.23
       ],
       "y_offset": 4.09,
       "rot_deg": 32.481,
-      "scale": 0.8154346178898448,
+      "scale": [
+        0.966,
+        0.9022,
+        1.0206
+      ],
       "snap_to_ground": false
     },
     {
@@ -2136,26 +2160,34 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_139",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -281.487,
         42.973
       ],
       "y_offset": 4.09,
       "rot_deg": 129.175,
-      "scale": 0.5979958045322342,
+      "scale": [
+        0.7084,
+        0.6616,
+        0.7485
+      ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_alta_140",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -274.487,
         41.283
       ],
       "y_offset": 4.09,
       "rot_deg": 173.222,
-      "scale": 0.8048570814694813,
+      "scale": [
+        1.8077,
+        1.0561,
+        1.8771
+      ],
       "snap_to_ground": false
     },
     {
@@ -2184,26 +2216,34 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_143",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -260.831,
         40.385
       ],
       "y_offset": 4.09,
       "rot_deg": -164.952,
-      "scale": 0.7821195052030435,
+      "scale": [
+        0.9265,
+        0.8653,
+        0.9789
+      ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_144",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -255.689,
         40.748
       ],
       "y_offset": 4.09,
       "rot_deg": -48.685,
-      "scale": 0.7934583175982546,
+      "scale": [
+        0.94,
+        0.8779,
+        0.9931
+      ],
       "snap_to_ground": false
     },
     {
@@ -2256,14 +2296,18 @@
     },
     {
       "id": "pereda_pereda_copa_alta_149",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -224.893,
         36.404
       ],
       "y_offset": 4.09,
       "rot_deg": -67.934,
-      "scale": 0.7301550641362572,
+      "scale": [
+        1.6399,
+        0.9581,
+        1.7029
+      ],
       "snap_to_ground": false
     },
     {
@@ -2304,14 +2348,18 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_153",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -198.397,
         35.445
       ],
       "y_offset": 4.09,
       "rot_deg": -71.116,
-      "scale": 0.6660935384425711,
+      "scale": [
+        0.7891,
+        0.737,
+        0.8337
+      ],
       "snap_to_ground": false
     },
     {
@@ -2328,38 +2376,50 @@
     },
     {
       "id": "pereda_pereda_copa_alta_155",
-      "asset_id": "pereda_copa_alta",
+      "asset_id": "linden",
       "pos_xz": [
         -187.078,
         32.698
       ],
       "y_offset": 4.09,
       "rot_deg": -23.787,
-      "scale": 0.6246974601807128,
+      "scale": [
+        1.4031,
+        0.8197,
+        1.457
+      ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_156",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -180.977,
         33.701
       ],
       "y_offset": 4.09,
       "rot_deg": -113.362,
-      "scale": 0.7445640545534332,
+      "scale": [
+        0.882,
+        0.8238,
+        0.9319
+      ],
       "snap_to_ground": false
     },
     {
       "id": "pereda_pereda_copa_ancha_157",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -175.332,
         32.001
       ],
       "y_offset": 4.09,
       "rot_deg": -134.116,
-      "scale": 0.6158588066950151,
+      "scale": [
+        0.7296,
+        0.6814,
+        0.7708
+      ],
       "snap_to_ground": false
     },
     {
@@ -2388,14 +2448,18 @@
     },
     {
       "id": "pereda_pereda_copa_ancha_160",
-      "asset_id": "pereda_copa_ancha",
+      "asset_id": "maple",
       "pos_xz": [
         -151.624,
         29.433
       ],
       "y_offset": 4.09,
       "rot_deg": -100.041,
-      "scale": 0.5871921235519364,
+      "scale": [
+        0.6956,
+        0.6497,
+        0.735
+      ],
       "snap_to_ground": false
     },
     {
