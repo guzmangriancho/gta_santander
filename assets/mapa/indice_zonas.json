@@ -3,6 +3,8 @@
   "descripcion": "Indice maestro de zonas modularizadas para GTA Santander (vacio inicialmente; poblar zonas bajo assets/mapa/zonas/)",
   "zonas": [
     "sardinero/el_camello",
-    "centro/puerto_chico"
+    "centro/puerto_chico",
+    "sardinero/piquio",
+    "sardinero/casino"
   ]
 }

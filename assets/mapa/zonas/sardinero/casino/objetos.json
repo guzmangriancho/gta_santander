@@ -1,0 +1,196 @@
+{
+ "items": [
+  {
+   "id": "casino_sardinero",
+   "asset_id": "casino_sardinero",
+   "pos_xz": [
+    1494.0,
+    -1058.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "casino_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "casino_platano_00",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1468.0,
+    -1089.5
+   ],
+   "rot_deg": 138.5,
+   "scale": 1.04,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_platano_01",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1479.0,
+    -1089.5
+   ],
+   "rot_deg": 261.7,
+   "scale": 0.98,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_platano_02",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1490.0,
+    -1089.5
+   ],
+   "rot_deg": 60.6,
+   "scale": 0.9,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_platano_03",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1501.0,
+    -1089.5
+   ],
+   "rot_deg": 104.4,
+   "scale": 0.91,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_platano_04",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1512.0,
+    -1089.5
+   ],
+   "rot_deg": 48.9,
+   "scale": 1.01,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_platano_05",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1523.0,
+    -1089.5
+   ],
+   "rot_deg": 174.3,
+   "scale": 1.07,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_platano_06",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1534.0,
+    -1089.5
+   ],
+   "rot_deg": 44.7,
+   "scale": 0.92,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_platano_07",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1545.0,
+    -1089.5
+   ],
+   "rot_deg": 47.0,
+   "scale": 0.98,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_banco_00",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1472.0,
+    -1094.0
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_banco_01",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1488.0,
+    -1094.0
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_banco_02",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1504.0,
+    -1094.0
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_banco_03",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1520.0,
+    -1094.0
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_banco_04",
+   "asset_id": "banco_piedra",
+   "pos_xz": [
+    1536.0,
+    -1094.0
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_farola_00",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1466.0,
+    -1091.8
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_farola_01",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1489.0,
+    -1091.8
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_farola_02",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1512.0,
+    -1091.8
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "casino_farola_03",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1535.0,
+    -1091.8
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  }
+ ]
+}

@@ -19,6 +19,8 @@ const TELEPORT_SPOTS: Array[Dictionary] = [
 	{"name": "[5] Somo / El Puntal", "pos": Vector3(4415.6, 4.06, 906.1), "dir": Vector2(7.21, -1.51)},
 	{"name": "[6] Mortera / Liencres", "pos": Vector3(-11582.4, 91.38, 1139.9), "dir": Vector2(2.74, -6.57)},
 	{"name": "[7] Campos de Sport de El Sardinero", "pos": Vector3(570.0, 8.65, -1543.5), "dir": Vector2(0.36147, 0.93238)},
+	{"name": "[8] Jardines de Piquío", "pos": Vector3(1368.6, 15.4, -1265.5), "dir": Vector2(0.68, -0.73)},
+	{"name": "[9] Gran Casino / Plaza de Italia", "pos": Vector3(1514.9, 9.9, -1139.3), "dir": Vector2(-0.25, 0.97)},
 ]
 
 @onready var camera: FreeFlyCamera = $FreeFlyCamera
@@ -127,6 +129,20 @@ func _unhandled_input(event: InputEvent) -> void:
 					var d := Sardinero.PITCH_HEADING
 					_pedestrian.teleport_to(Sardinero.PITCH_ENTRY, atan2(-d.x, -d.y))
 					_set_notice("Campos de Sport: césped", 2.0)
+			KEY_8:
+				jump_to_spot(7)
+				if ek.shift_pressed:
+					_apply_mode(ControlMode.MODE_PEDESTRIAN)
+					var d8 := Vector2(0.3714, -0.9285)
+					_pedestrian.teleport_to(Vector3(1409.9, 16.0, -1269.6), atan2(-d8.x, -d8.y))
+					_set_notice("Jardines de Piquío", 2.0)
+			KEY_9:
+				jump_to_spot(8)
+				if ek.shift_pressed:
+					_apply_mode(ControlMode.MODE_PEDESTRIAN)
+					var d9 := Vector2(-0.19, 0.98)
+					_pedestrian.teleport_to(Vector3(1500.0, 10.0, -1100.0), atan2(-d9.x, -d9.y))
+					_set_notice("Plaza de Italia", 2.0)
 			KEY_F:
 				_toggle_enter_exit_car()
 			KEY_TAB:

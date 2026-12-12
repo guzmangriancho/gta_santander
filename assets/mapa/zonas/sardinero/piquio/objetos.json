@@ -1,0 +1,450 @@
+{
+ "items": [
+  {
+   "id": "piquio_jardines",
+   "asset_id": "piquio_jardines",
+   "pos_xz": [
+    1421.0,
+    -1297.5
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 68.2,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "piquio_colision",
+   "collision_layer": 2
+  },
+  {
+   "id": "piquio_palmera_00",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1401.87,
+    -1262.07
+   ],
+   "rot_deg": 153.1,
+   "scale": 0.9,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_01",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1410.42,
+    -1258.65
+   ],
+   "rot_deg": 38.7,
+   "scale": 0.9,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_02",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1404.84,
+    -1269.5
+   ],
+   "rot_deg": 25.4,
+   "scale": 1.04,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_03",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1413.39,
+    -1266.08
+   ],
+   "rot_deg": 66.9,
+   "scale": 0.97,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_04",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1411.53,
+    -1286.21
+   ],
+   "rot_deg": 176.3,
+   "scale": 0.94,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_05",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1420.07,
+    -1282.79
+   ],
+   "rot_deg": 290.3,
+   "scale": 1.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_06",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1414.5,
+    -1293.64
+   ],
+   "rot_deg": 204.1,
+   "scale": 0.94,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_07",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1423.04,
+    -1290.22
+   ],
+   "rot_deg": 151.8,
+   "scale": 0.95,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_08",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1421.56,
+    -1269.27
+   ],
+   "rot_deg": 237.2,
+   "scale": 1.12,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_09",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1401.13,
+    -1277.44
+   ],
+   "rot_deg": 182.0,
+   "scale": 1.03,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_10",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1433.16,
+    -1302.33
+   ],
+   "rot_deg": 10.7,
+   "scale": 1.14,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_palmera_11",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    1415.52,
+    -1309.38
+   ],
+   "rot_deg": 120.0,
+   "scale": 1.03,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_12",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1430.84,
+    -1276.33
+   ],
+   "rot_deg": 289.1,
+   "scale": 1.18,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_13",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1438.73,
+    -1294.71
+   ],
+   "rot_deg": 123.1,
+   "scale": 0.94,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_14",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1442.54,
+    -1308.27
+   ],
+   "rot_deg": 179.9,
+   "scale": 0.93,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_15",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1442.91,
+    -1325.35
+   ],
+   "rot_deg": 32.3,
+   "scale": 1.07,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_16",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1399.27,
+    -1288.96
+   ],
+   "rot_deg": 275.1,
+   "scale": 1.01,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_17",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1406.24,
+    -1307.71
+   ],
+   "rot_deg": 3.3,
+   "scale": 1.12,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_18",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1412.83,
+    -1320.15
+   ],
+   "rot_deg": 94.3,
+   "scale": 1.02,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_19",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1424.34,
+    -1332.78
+   ],
+   "rot_deg": 119.2,
+   "scale": 1.07,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_20",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1423.23,
+    -1259.99
+   ],
+   "rot_deg": 84.5,
+   "scale": 0.89,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_taray_21",
+   "asset_id": "tamarix",
+   "pos_xz": [
+    1393.52,
+    -1271.87
+   ],
+   "rot_deg": 119.3,
+   "scale": 1.13,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_banco_00",
+   "asset_id": "banco_azul_piquio",
+   "pos_xz": [
+    1402.8,
+    -1269.24
+   ],
+   "rot_deg": 158.2,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_banco_01",
+   "asset_id": "banco_azul_piquio",
+   "pos_xz": [
+    1414.69,
+    -1264.48
+   ],
+   "rot_deg": -21.8,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_banco_02",
+   "asset_id": "banco_azul_piquio",
+   "pos_xz": [
+    1407.26,
+    -1280.38
+   ],
+   "rot_deg": 158.2,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_banco_03",
+   "asset_id": "banco_azul_piquio",
+   "pos_xz": [
+    1419.14,
+    -1275.63
+   ],
+   "rot_deg": -21.8,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_banco_04",
+   "asset_id": "banco_azul_piquio",
+   "pos_xz": [
+    1411.72,
+    -1291.52
+   ],
+   "rot_deg": 158.2,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_banco_05",
+   "asset_id": "banco_azul_piquio",
+   "pos_xz": [
+    1423.6,
+    -1286.77
+   ],
+   "rot_deg": -21.8,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_banco_06",
+   "asset_id": "banco_azul_piquio",
+   "pos_xz": [
+    1433.44,
+    -1337.76
+   ],
+   "rot_deg": 248.2,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_banco_07",
+   "asset_id": "banco_azul_piquio",
+   "pos_xz": [
+    1439.76,
+    -1335.23
+   ],
+   "rot_deg": 248.2,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_00",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1401.69,
+    -1257.84
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_01",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1411.72,
+    -1265.67
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_02",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1409.86,
+    -1278.26
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_03",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1419.89,
+    -1286.1
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_04",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1418.03,
+    -1298.69
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_05",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1428.06,
+    -1306.52
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_06",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1426.2,
+    -1319.11
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_07",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1436.23,
+    -1326.95
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_08",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1434.37,
+    -1339.54
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_09",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1432.88,
+    -1334.21
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  },
+  {
+   "id": "piquio_farola_10",
+   "asset_id": "farola_globo",
+   "pos_xz": [
+    1437.71,
+    -1332.28
+   ],
+   "rot_deg": 0.0,
+   "snap_to_ground": true
+  }
+ ]
+}
