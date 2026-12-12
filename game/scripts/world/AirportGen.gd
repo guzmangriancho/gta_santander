@@ -53,6 +53,8 @@ func build(world_dir: String) -> void:
 		mi.name = "ParayasRunway"
 		mi.mesh = st.commit()
 		mi.material_override = mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		add_child(mi)
 		_attach_collider(mi, 1, "ParayasRunwayCollider")
 
@@ -86,6 +88,8 @@ func build(world_dir: String) -> void:
 			mmi.name = "RunwayMarkings"
 			mmi.mesh = mst.commit()
 			mmi.material_override = mmat
+			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mmi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			add_child(mmi)
 
 	# 3. Parayas Terminal greybox volume (extruded in Camargo outside Santander Catastro)
@@ -150,6 +154,7 @@ func build(world_dir: String) -> void:
 		tmi.name = "ParayasTerminal"
 		tmi.mesh = tst.commit()
 		tmi.material_override = tmat
+		tmi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		add_child(tmi)
 		_attach_collider(tmi, 4, "ParayasTerminalCollider")
 

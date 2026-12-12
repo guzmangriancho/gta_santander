@@ -1,11 +1,21 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "chunk_size_m_reference": 500.0,
-  "near_radius_m": 1500.0,
-  "mid_radius_m": 3200.0,
-  "unload_radius_m": 3600.0,
-  "asset_overlay_visibility_m": 1500.0,
+  "near_radius_m": 900.0,
+  "mid_radius_m": 1850.0,
+  "unload_radius_m": 2200.0,
+  "auto_facade_radius_m": 950.0,
+  "auto_facade_unload_radius_m": 1150.0,
+  "occluder_radius_m": 650.0,
+  "asset_overlay_visibility_m": 520.0,
+  "small_asset_visibility_m": 125.0,
+  "medium_asset_visibility_m": 240.0,
+  "large_asset_visibility_m": 520.0,
+  "landmark_asset_visibility_m": 2000.0,
+  "surface_overlay_visibility_m": 550.0,
   "asset_lod_near_only": true,
-  "max_loads_per_frame": 3,
-  "max_collider_builds_per_frame": 1
+  "max_loads_per_frame": 1,
+  "max_collider_builds_per_frame": 1,
+  "max_auto_facades_per_frame": 1,
+  "max_stream_budget_ms": 4.0
 }

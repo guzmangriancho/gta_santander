@@ -88,20 +88,118 @@ static func load_terrain_mesh(
 	return mesh
 
 
-static func load_buildings_mesh(bin_path: String, mats: Array[Material]) -> ArrayMesh:
+static func _read_terrain_raw(bin_path: String) -> Dictionary:
 	var f := FileAccess.open(bin_path, FileAccess.READ)
 	if f == null:
-		return null
+		return {}
+	var magic := f.get_buffer(4).get_string_from_ascii()
+	var _ver := f.get_32()
+	var gw := int(f.get_32())
+	var gh := int(f.get_32())
+	if magic != "GTAT" or gw < 2 or gh < 2:
+		f.close()
+		push_error("WorldDataLoader: invalid GTAT header in " + bin_path)
+		return {}
+	var vc := gw * gh
+	var byte_len := vc * 12
+	var verts := f.get_buffer(byte_len).to_vector3_array()
+	var norms := f.get_buffer(byte_len).to_vector3_array()
+	f.close()
+
+	var mid_verts := PackedVector3Array()
+	var mid_norms := PackedVector3Array()
+	if gw == 101 and gh == 101:
+		mid_verts.resize(51 * 51)
+		mid_norms.resize(51 * 51)
+		var dst := 0
+		for gr in range(51):
+			var row_off := (gr * 2) * 101
+			for gc in range(51):
+				var src_i := row_off + (gc * 2)
+				mid_verts[dst] = verts[src_i]
+				mid_norms[dst] = norms[src_i]
+				dst += 1
+
+	var heights := PackedFloat32Array()
+	heights.resize(verts.size())
+	for i in range(verts.size()):
+		heights[i] = verts[i].y
+
+	return {
+		"gw": gw,
+		"gh": gh,
+		"verts": verts,
+		"norms": norms,
+		"mid_verts": mid_verts,
+		"mid_norms": mid_norms,
+		"heights": heights,
+	}
+
+
+static func build_terrain_pair_from_raw(
+	raw: Dictionary,
+	shared_indices_near: PackedInt32Array,
+	shared_indices_mid: PackedInt32Array,
+	mat: Material = null,
+) -> Dictionary:
+	if raw.is_empty():
+		return {"near": null, "mid": null, "heights": PackedFloat32Array()}
+	var verts: PackedVector3Array = raw.get("verts", PackedVector3Array()) as PackedVector3Array
+	var norms: PackedVector3Array = raw.get("norms", PackedVector3Array()) as PackedVector3Array
+	var near_arrays := []
+	near_arrays.resize(Mesh.ARRAY_MAX)
+	near_arrays[Mesh.ARRAY_VERTEX] = verts
+	near_arrays[Mesh.ARRAY_NORMAL] = norms
+	near_arrays[Mesh.ARRAY_INDEX] = shared_indices_near
+	var near_mesh := ArrayMesh.new()
+	near_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, near_arrays)
+	if mat != null:
+		near_mesh.surface_set_material(0, mat)
+
+	var mid_mesh: ArrayMesh = null
+	var mid_verts: PackedVector3Array = raw.get("mid_verts", PackedVector3Array()) as PackedVector3Array
+	var mid_norms: PackedVector3Array = raw.get("mid_norms", PackedVector3Array()) as PackedVector3Array
+	if mid_verts.size() == 51 * 51 and shared_indices_mid.size() == 50 * 50 * 6:
+		var mid_arrays := []
+		mid_arrays.resize(Mesh.ARRAY_MAX)
+		mid_arrays[Mesh.ARRAY_VERTEX] = mid_verts
+		mid_arrays[Mesh.ARRAY_NORMAL] = mid_norms
+		mid_arrays[Mesh.ARRAY_INDEX] = shared_indices_mid
+		mid_mesh = ArrayMesh.new()
+		mid_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, mid_arrays)
+		if mat != null:
+			mid_mesh.surface_set_material(0, mat)
+
+	return {
+		"near": near_mesh,
+		"mid": mid_mesh,
+		"heights": raw.get("heights", PackedFloat32Array()) as PackedFloat32Array,
+	}
+
+
+static func load_terrain_mesh_lod_pair(
+	bin_path: String,
+	shared_indices_near: PackedInt32Array,
+	shared_indices_mid: PackedInt32Array,
+	mat: Material = null,
+) -> Dictionary:
+	var raw := _read_terrain_raw(bin_path)
+	return build_terrain_pair_from_raw(raw, shared_indices_near, shared_indices_mid, mat)
+
+
+static func _read_buildings_raw(bin_path: String) -> Dictionary:
+	var f := FileAccess.open(bin_path, FileAccess.READ)
+	if f == null:
+		return {}
 	var magic := f.get_buffer(4).get_string_from_ascii()
 	var ver := int(f.get_32())
 	var num_groups := int(f.get_32())
 	if magic != "GTAB" or (ver != 2 and ver != 1) or num_groups <= 0:
 		f.close()
 		push_error("WorldDataLoader: invalid GTAB header in " + bin_path)
-		return null
+		return {}
 
-	var mesh := ArrayMesh.new()
-	var surf_idx := 0
+	var groups: Array[Dictionary] = []
 	for g in range(num_groups):
 		var vc := int(f.get_32())
 		var ic := int(f.get_32()) if ver >= 2 else 0
@@ -110,26 +208,85 @@ static func load_buildings_mesh(bin_path: String, mats: Array[Material]) -> Arra
 		var byte_len := vc * 12
 		var verts := f.get_buffer(byte_len).to_vector3_array()
 		var norms := f.get_buffer(byte_len).to_vector3_array()
-		var arrays := []
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts
-		arrays[Mesh.ARRAY_NORMAL] = norms
+		var idx := PackedInt32Array()
 		if ver >= 2 and ic > 0:
-			arrays[Mesh.ARRAY_INDEX] = f.get_buffer(ic * 4).to_int32_array()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		if g < mats.size() and mats[g] != null:
-			mesh.surface_set_material(surf_idx, mats[g])
-		surf_idx += 1
+			idx = f.get_buffer(ic * 4).to_int32_array()
+		groups.append({
+			"g": g,
+			"verts": verts,
+			"norms": norms,
+			"indices": idx,
+		})
 	f.close()
+	return {"num_groups": num_groups, "groups": groups}
+
+
+static func build_buildings_mesh_from_raw(raw: Dictionary, mats: Array[Material]) -> ArrayMesh:
+	if raw.is_empty():
+		return null
+	var num_groups := int(raw.get("num_groups", 0))
+	var groups_v: Variant = raw.get("groups", [])
+	if not (groups_v is Array):
+		return null
+	var mesh := ArrayMesh.new()
+	var surf_idx := 0
+	for gv in (groups_v as Array):
+		var gd: Dictionary = gv as Dictionary
+		var g := int(gd["g"])
+		var verts: PackedVector3Array = gd["verts"] as PackedVector3Array
+		var norms: PackedVector3Array = gd["norms"] as PackedVector3Array
+		var idx: PackedInt32Array = gd["indices"] as PackedInt32Array
+		if verts.is_empty():
+			continue
+		var mat_idx := g
+		if num_groups <= 4 and g == num_groups - 1:
+			mat_idx = 9 # legacy foundation group; never classify it as roof
+		if num_groups <= 4 and mat_idx != 9 and mats.size() >= 12 and not idx.is_empty():
+			# Today's landmark cutouts live in these legacy binaries. Keep every
+			# triangle and split only the index stream by its existing normals.
+			var roof_indices := PackedInt32Array()
+			var wall_indices := PackedInt32Array()
+			for j in range(0, idx.size(), 3):
+				var a := idx[j]
+				var b := idx[j + 1]
+				var c := idx[j + 2]
+				if norms[a].y > 0.72 and norms[b].y > 0.72 and norms[c].y > 0.72:
+					roof_indices.append(a)
+					roof_indices.append(b)
+					roof_indices.append(c)
+				else:
+					wall_indices.append(a)
+					wall_indices.append(b)
+					wall_indices.append(c)
+			if not roof_indices.is_empty():
+				_append_building_surface(mesh, verts, norms, roof_indices, mats[10 if g == 0 else 11])
+				surf_idx += 1
+			if wall_indices.is_empty():
+				continue
+			idx = wall_indices
+		var mat: Material = mats[mat_idx] if mat_idx < mats.size() else null
+		_append_building_surface(mesh, verts, norms, idx, mat)
+		surf_idx += 1
 	return mesh if surf_idx > 0 else null
 
 
-static func load_roads_meshes(
-	bin_path: String,
-	asphalt_mat: Material,
-	sidewalk_mat: Material,
-	markings_mat: Material,
-) -> Dictionary:
+static func _append_building_surface(mesh: ArrayMesh, verts: PackedVector3Array, norms: PackedVector3Array, idx: PackedInt32Array, mat: Material) -> void:
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = norms
+	if not idx.is_empty():
+		arrays[Mesh.ARRAY_INDEX] = idx
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	if mat != null:
+		mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
+
+
+static func load_buildings_mesh(bin_path: String, mats: Array[Material]) -> ArrayMesh:
+	return build_buildings_mesh_from_raw(_read_buildings_raw(bin_path), mats)
+
+
+static func _read_roads_raw(bin_path: String) -> Dictionary:
 	var out := {"major": null, "minor": null, "sidewalks": null, "markings": null}
 	var f := FileAccess.open(bin_path, FileAccess.READ)
 	if f == null:
@@ -143,7 +300,6 @@ static func load_roads_meshes(
 		return out
 
 	var names := ["major", "minor", "sidewalks", "markings"]
-	var mats := [asphalt_mat, asphalt_mat, sidewalk_mat, markings_mat]
 	for g in range(num_groups):
 		var vc := int(f.get_32())
 		var ic := int(f.get_32()) if ver >= 3 else 0
@@ -154,19 +310,58 @@ static func load_roads_meshes(
 		var verts := f.get_buffer(p_bytes).to_vector3_array()
 		var norms := f.get_buffer(p_bytes).to_vector3_array()
 		var cols := f.get_buffer(c_bytes).to_color_array()
+		var idx := PackedInt32Array()
+		if ver >= 3 and ic > 0:
+			idx = f.get_buffer(ic * 4).to_int32_array()
+		out[names[g]] = {
+			"verts": verts,
+			"norms": norms,
+			"cols": cols,
+			"indices": idx,
+		}
+	f.close()
+	return out
+
+
+static func build_roads_meshes_from_raw(
+	raw: Dictionary,
+	asphalt_mat: Material,
+	sidewalk_mat: Material,
+	markings_mat: Material,
+) -> Dictionary:
+	var out := {"major": null, "minor": null, "sidewalks": null, "markings": null}
+	if raw.is_empty():
+		return out
+	var names := ["major", "minor", "sidewalks", "markings"]
+	var mats := [asphalt_mat, asphalt_mat, sidewalk_mat, markings_mat]
+	for g in range(4):
+		var k: String = names[g]
+		var gd_v: Variant = raw.get(k)
+		if not (gd_v is Dictionary):
+			continue
+		var gd: Dictionary = gd_v as Dictionary
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = verts
-		arrays[Mesh.ARRAY_NORMAL] = norms
-		arrays[Mesh.ARRAY_COLOR] = cols
-		if ver >= 3 and ic > 0:
-			arrays[Mesh.ARRAY_INDEX] = f.get_buffer(ic * 4).to_int32_array()
+		arrays[Mesh.ARRAY_VERTEX] = gd["verts"]
+		arrays[Mesh.ARRAY_NORMAL] = gd["norms"]
+		arrays[Mesh.ARRAY_COLOR] = gd["cols"]
+		var idx: PackedInt32Array = gd["indices"] as PackedInt32Array
+		if not idx.is_empty():
+			arrays[Mesh.ARRAY_INDEX] = idx
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		mesh.surface_set_material(0, mats[g])
-		out[names[g]] = mesh
-	f.close()
+		out[k] = mesh
 	return out
+
+
+static func load_roads_meshes(
+	bin_path: String,
+	asphalt_mat: Material,
+	sidewalk_mat: Material,
+	markings_mat: Material,
+) -> Dictionary:
+	return build_roads_meshes_from_raw(_read_roads_raw(bin_path), asphalt_mat, sidewalk_mat, markings_mat)
 
 
 static func load_debug_logic_mesh(bin_path: String, mat: Material) -> ArrayMesh:
@@ -201,10 +396,10 @@ static func load_debug_logic_mesh(bin_path: String, mat: Material) -> ArrayMesh:
 	return mesh
 
 
-static func load_pedestrian_mesh(bin_path: String, mat: Material) -> ArrayMesh:
+static func _read_pedestrian_raw(bin_path: String) -> Dictionary:
 	var f := FileAccess.open(bin_path, FileAccess.READ)
 	if f == null:
-		return null
+		return {}
 	var magic := f.get_buffer(4).get_string_from_ascii()
 	var ver := int(f.get_32())
 	var _ng := f.get_32()
@@ -212,42 +407,87 @@ static func load_pedestrian_mesh(bin_path: String, mat: Material) -> ArrayMesh:
 	var ic := int(f.get_32()) if ver >= 2 else 0
 	if magic != "GTAP" or vc <= 0 or (ver >= 2 and ic <= 0):
 		f.close()
-		return null
+		return {}
 	var p_bytes := vc * 12
 	var c_bytes := vc * 16
 	var verts := f.get_buffer(p_bytes).to_vector3_array()
 	var norms := f.get_buffer(p_bytes).to_vector3_array()
 	var cols := f.get_buffer(c_bytes).to_color_array()
+	var idx := PackedInt32Array()
+	if ver >= 2 and ic > 0:
+		idx = f.get_buffer(ic * 4).to_int32_array()
+	f.close()
+	return {
+		"verts": verts,
+		"norms": norms,
+		"cols": cols,
+		"indices": idx,
+	}
 
+
+static func build_pedestrian_mesh_from_raw(raw: Dictionary, mat: Material) -> ArrayMesh:
+	if raw.is_empty():
+		return null
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = verts
-	arrays[Mesh.ARRAY_NORMAL] = norms
-	arrays[Mesh.ARRAY_COLOR] = cols
-	if ver >= 2 and ic > 0:
-		arrays[Mesh.ARRAY_INDEX] = f.get_buffer(ic * 4).to_int32_array()
-	f.close()
-
+	arrays[Mesh.ARRAY_VERTEX] = raw["verts"]
+	arrays[Mesh.ARRAY_NORMAL] = raw["norms"]
+	arrays[Mesh.ARRAY_COLOR] = raw["cols"]
+	var idx: PackedInt32Array = raw["indices"] as PackedInt32Array
+	if not idx.is_empty():
+		arrays[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.surface_set_material(0, mat)
 	return mesh
 
 
+static func load_pedestrian_mesh(bin_path: String, mat: Material) -> ArrayMesh:
+	return build_pedestrian_mesh_from_raw(_read_pedestrian_raw(bin_path), mat)
+
+
+static func read_chunk_raw_async_payload(meta: Dictionary, world_dir: String) -> Dictionary:
+	var cdir := world_dir.path_join(str(meta["dir"]))
+	var out: Dictionary = {
+		"terrain": {},
+		"buildings": {},
+		"roads": {},
+		"pedestrian": {},
+	}
+	if bool(meta.get("has_terrain_mesh", false)):
+		out["terrain"] = _read_terrain_raw(cdir.path_join("terrain_mesh.bin"))
+	if bool(meta.get("has_buildings_mesh", false)):
+		out["buildings"] = _read_buildings_raw(cdir.path_join("buildings_mesh.bin"))
+	if bool(meta.get("has_roads_mesh", false)):
+		out["roads"] = _read_roads_raw(cdir.path_join("roads_mesh.bin"))
+	if bool(meta.get("has_pedestrian_mesh", false)):
+		out["pedestrian"] = _read_pedestrian_raw(cdir.path_join("pedestrian_mesh.bin"))
+	return out
+
+
 static func load_chunk_pois(json_path: String, chunk_center_xz: Vector2) -> Array[Dictionary]:
 	var data: Variant = load_json(json_path)
-	var out: Array[Dictionary] = []
 	if data == null or not (data is Dictionary):
-		return out
-	var d := data as Dictionary
-	for b in d.get("buildings", []):
+		return []
+	return extract_pois_from_dict(data as Dictionary, chunk_center_xz)
+
+
+static func extract_pois_from_dict(d: Dictionary, chunk_center_xz: Vector2) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for bv in d.get("buildings", []):
+		if not (bv is Dictionary):
+			continue
+		var b: Dictionary = bv as Dictionary
 		var b_top := float(b.get("base_elevation_m", 0.0)) + float(b.get("estimated_height_m", 0.0))
-		for p in b.get("ground_floor_pois", []):
-			var pl: Array = p["pos_local"]
+		for pv in b.get("ground_floor_pois", []):
+			if not (pv is Dictionary):
+				continue
+			var p: Dictionary = pv as Dictionary
+			var pl: Array = p["pos_local"] as Array
 			var my := maxf(float(pl[1]) + 3.0, b_top + 2.5)
 			var g_local := Vector3(float(pl[0]), float(pl[1]), float(pl[2]))
 			if p.has("door_pos_local") and p["door_pos_local"] is Array:
-				var dp: Array = p["door_pos_local"]
+				var dp: Array = p["door_pos_local"] as Array
 				if dp.size() >= 3:
 					g_local = Vector3(float(dp[0]), float(dp[1]), float(dp[2]))
 			out.append({
@@ -257,15 +497,18 @@ static func load_chunk_pois(json_path: String, chunk_center_xz: Vector2) -> Arra
 				"pos_world": Vector3(chunk_center_xz.x + float(pl[0]), my + 2.5, chunk_center_xz.y + float(pl[2])),
 				"ground_pos_world": Vector3(chunk_center_xz.x + g_local.x, g_local.y, chunk_center_xz.y + g_local.z),
 			})
-	for p in d.get("standalone_pois", []):
-		var pl: Array = p["pos_local"]
-		var my := float(pl[1]) + 3.5
+	for pv2 in d.get("standalone_pois", []):
+		if not (pv2 is Dictionary):
+			continue
+		var p2: Dictionary = pv2 as Dictionary
+		var pl2: Array = p2["pos_local"] as Array
+		var my2 := float(pl2[1]) + 3.5
 		out.append({
-			"name": str(p.get("name", "")),
-			"category": str(p.get("category", "other")),
-			"pos_local": Vector3(float(pl[0]), my, float(pl[2])),
-			"pos_world": Vector3(chunk_center_xz.x + float(pl[0]), my + 2.5, chunk_center_xz.y + float(pl[2])),
-			"ground_pos_world": Vector3(chunk_center_xz.x + float(pl[0]), float(pl[1]), chunk_center_xz.y + float(pl[2])),
+			"name": str(p2.get("name", "")),
+			"category": str(p2.get("category", "other")),
+			"pos_local": Vector3(float(pl2[0]), my2, float(pl2[2])),
+			"pos_world": Vector3(chunk_center_xz.x + float(pl2[0]), my2 + 2.5, chunk_center_xz.y + float(pl2[2])),
+			"ground_pos_world": Vector3(chunk_center_xz.x + float(pl2[0]), float(pl2[1]), chunk_center_xz.y + float(pl2[2])),
 		})
 	return out
 
@@ -307,6 +550,17 @@ static func load_chunk_road_segments(json_path: String, chunk_center_xz: Vector2
 
 
 static func load_terrain_heights(bin_path: String) -> PackedFloat32Array:
+	var hm_path := bin_path.get_base_dir().path_join("terrain_heightmap.bin")
+	if FileAccess.file_exists(hm_path):
+		var hf := FileAccess.open(hm_path, FileAccess.READ)
+		if hf != null:
+			var expected_bytes := 101 * 101 * 4
+			if hf.get_length() == expected_bytes:
+				var fast_h := hf.get_buffer(expected_bytes).to_float32_array()
+				hf.close()
+				return fast_h
+			hf.close()
+
 	var heights := PackedFloat32Array()
 	var f := FileAccess.open(bin_path, FileAccess.READ)
 	if f == null:

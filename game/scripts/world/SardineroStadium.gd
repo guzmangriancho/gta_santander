@@ -21,8 +21,17 @@ func _ready() -> void:
 	var origin: Array = config["origen_local_xz"]
 	position = Vector3(float(origin[0]), 0.0, float(origin[1]))
 	rotation_degrees.y = float(config["giro_y_grados"])
-	add_child(MODEL.instantiate())
+	var model_root: Node = MODEL.instantiate()
+	add_child(model_root)
+	_disable_gi_recursive(model_root)
 	_make_seats()
+
+
+func _disable_gi_recursive(root_node: Node) -> void:
+	if root_node is GeometryInstance3D:
+		(root_node as GeometryInstance3D).gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	for child in root_node.get_children():
+		_disable_gi_recursive(child)
 
 func set_near(is_near: bool) -> void:
 	_is_near = is_near
@@ -114,6 +123,8 @@ func _make_seats() -> void:
 	_seats = MultiMeshInstance3D.new()
 	_seats.name = "Butacas"
 	_seats.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_seats.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	_seats.visibility_range_end = 420.0
 	_seats.multimesh = mm
 	_seats.visible = _is_near
 	add_child(_seats)

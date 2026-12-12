@@ -4,13 +4,138 @@ extends Node3D
 ## Manages spatial 500x500m chunk streaming, 3-tier LOD/culling, OverviewTerrain handoff,
 ## Parayas airport rendering, and proximity POI labels around the camera.
 
+const BUILDING_WALL_SHADER_SRC := """
+shader_type spatial;
+render_mode cull_back, specular_schlick_ggx;
+
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 tile_size_m = vec2(2.0, 2.0);
+uniform vec4 tint_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float roughness_val : hint_range(0.05, 1.0) = 0.85;
+uniform float normal_strength : hint_range(0.0, 2.0) = 0.90;
+uniform float weathering_strength : hint_range(0.0, 0.25) = 0.04;
+
+varying vec3 v_world_pos;
+varying vec3 v_world_nrm;
+
+void vertex() {
+	vec2 nh = NORMAL.xz;
+	float nl = length(nh);
+	if (nl > 0.001) {
+		nh /= nl;
+		TANGENT = vec3(nh.y, 0.0, -nh.x);
+		BINORMAL = vec3(0.0, -1.0, 0.0);
+	}
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	vec2 nh = v_world_nrm.xz;
+	float nl = length(nh);
+	nh = (nl > 0.001) ? (nh / nl) : vec2(0.0, 1.0);
+	float u_m = dot(v_world_pos.xz, vec2(nh.y, -nh.x));
+	float v_m = -v_world_pos.y;
+	vec2 uv = vec2(u_m, v_m) / max(tile_size_m, vec2(0.01));
+
+	vec3 alb = texture(albedo_tex, uv).rgb * tint_color.rgb;
+	float w_noise = sin(v_world_pos.x * 0.17 + v_world_pos.z * 0.23) * cos(v_world_pos.y * 0.31 - v_world_pos.x * 0.09);
+	alb *= (1.0 + w_noise * weathering_strength);
+
+	// Normales OpenGL +Y nativas de Godot (nunca invertir el canal verde).
+	vec3 nrm = texture(normal_tex, uv).rgb;
+	ALBEDO = alb;
+	NORMAL_MAP = nrm;
+	NORMAL_MAP_DEPTH = normal_strength;
+	ROUGHNESS = roughness_val;
+	METALLIC = 0.0;
+}
+"""
+
+const BUILDING_ROOF_SHADER_SRC := """
+shader_type spatial;
+render_mode cull_back, specular_schlick_ggx;
+
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 tile_size_m = vec2(2.0, 2.0);
+uniform vec4 tint_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform float roughness_val : hint_range(0.05, 1.0) = 0.88;
+uniform float normal_strength : hint_range(0.0, 2.0) = 0.85;
+uniform int roof_mode = 0;
+
+varying vec3 v_world_pos;
+
+void vertex() {
+	TANGENT = vec3(1.0, 0.0, 0.0);
+	BINORMAL = vec3(0.0, 0.0, 1.0);
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+
+void fragment() {
+	vec2 uv_m = v_world_pos.xz;
+	vec2 tex_uv = uv_m / max(tile_size_m, vec2(0.01));
+	vec3 base_alb = texture(albedo_tex, tex_uv).rgb;
+	vec3 base_nrm = texture(normal_tex, tex_uv).rgb;
+
+	float macro = sin(uv_m.x * 0.13 + uv_m.y * 0.19) * cos(uv_m.y * 0.11 - uv_m.x * 0.17);
+	vec3 col = base_alb * tint_color.rgb;
+	vec3 final_nrm = base_nrm;
+
+	if (roof_mode == 0) {
+		// Cubierta cantabra de teja ceramica (acanalado + solapes por hiladas).
+		float rib_phase = uv_m.x / 0.28;
+		float course_phase = uv_m.y / 0.42;
+		float rib_id = floor(rib_phase);
+		float course_id = floor(course_phase);
+		float rib_wave = cos(rib_phase * 6.2831853);
+		float rib_slope = sin(rib_phase * 6.2831853);
+		float course_f = fract(course_phase);
+		float course_lip = smoothstep(0.0, 0.12, course_f);
+		float tile_var = fract(sin(dot(vec2(rib_id, course_id), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+		vec3 tile_tint = tint_color.rgb + vec3(0.055, 0.032, 0.020) * tile_var;
+		float tex_luma = dot(base_alb, vec3(0.299, 0.587, 0.114));
+		col = tile_tint * mix(0.84, 1.12, tex_luma);
+		col *= (0.86 + 0.14 * (0.5 + 0.5 * rib_wave)) * (0.82 + 0.18 * course_lip);
+		col *= (1.0 + macro * 0.06);
+		vec2 proc_nxy = vec2(rib_slope * 0.22, (1.0 - course_lip) * 0.25);
+		final_nrm = clamp(base_nrm + vec3(proc_nxy * 0.5, 0.0), vec3(0.0), vec3(1.0));
+	} else {
+		// Cubierta urbana de pizarra / grava impermeabilizada.
+		vec2 panel_id = floor(uv_m / 2.4);
+		vec2 panel_f = fract(uv_m / 2.4);
+		float seam = min(
+			min(smoothstep(0.0, 0.03, panel_f.x), smoothstep(1.0, 0.97, panel_f.x)),
+			min(smoothstep(0.0, 0.03, panel_f.y), smoothstep(1.0, 0.97, panel_f.y))
+		);
+		float patch_var = fract(sin(dot(panel_id, vec2(27.1, 61.7))) * 19381.2) - 0.5;
+		col *= (0.90 + 0.10 * seam) * (1.0 + patch_var * 0.05 + macro * 0.05);
+	}
+
+	ALBEDO = col;
+	NORMAL_MAP = final_nrm;
+	NORMAL_MAP_DEPTH = normal_strength;
+	ROUGHNESS = roughness_val;
+	METALLIC = 0.0;
+}
+"""
+
+const MAX_ASYNC_CHUNK_IO := 2
+const MAX_ASYNC_AF_OCC := 1
+
 var world_index: Dictionary = {}
 var _world_dir: String = ""
 var _overview: OverviewTerrain
 var _airport: AirportGen
 
 var _shared_terrain_indices: PackedInt32Array
+var _shared_terrain_indices_mid: PackedInt32Array
 var _terrain_mat: ShaderMaterial
+var _bldg_wall_shader: Shader
+var _bldg_roof_shader: Shader
+var _fallback_alb_tex: ImageTexture
+var _fallback_nrm_tex: ImageTexture
 var _bldg_mats: Array[Material] = []
 var _road_mat: StandardMaterial3D
 var _sidewalk_mat: StandardMaterial3D
@@ -22,30 +147,52 @@ var _debug_mat: StandardMaterial3D
 
 var asset_catalog: AssetCatalog
 var zone_interpreter: ZoneMapInterpreter
-var _asset_overlay_vis_m: float = 1500.0
+var auto_facade_system: AutoFacadeSystem
+var _asset_overlay_vis_m: float = 520.0
 var _asset_lod_near_only: bool = true
+var _asset_tier_cfg: Dictionary = {
+	"small": 125.0,
+	"medium": 240.0,
+	"large": 520.0,
+	"landmark": 2000.0,
+	"surface": 550.0,
+}
 var _last_zone_reload_ms: float = 0.0
+var _auto_facade_queue: Array[Vector2i] = []
+var _auto_facade_queued_set: Dictionary = {}
+var _max_auto_facades_per_frame: int = 1
 
 var _chunk_metas: Dictionary = {}        # Vector2i(cx, cy) -> Dictionary
+var _chunk_centers: Dictionary = {}      # Vector2i(cx, cy) -> Vector2
 var _loaded_chunks: Dictionary = {}      # Vector2i(cx, cy) -> WorldChunk
 var _grid_origin_world_xz: Vector2 = Vector2.ZERO
 var _grid_nx: int = 44
 var _grid_ny: int = 20
 var _chunk_size: float = 500.0
 
-var _near_radius: float = 1500.0
-var _mid_radius: float = 3200.0
-var _unload_radius: float = 3600.0
+var _near_radius: float = 900.0
+var _mid_radius: float = 1850.0
+var _unload_radius: float = 2200.0
+var _auto_facade_radius: float = 950.0
+var _auto_facade_unload_radius: float = 1150.0
+var _occluder_radius: float = 650.0
 var _poi_label_radius: float = 250.0
-var _max_loads_per_frame: int = 3
+var _max_loads_per_frame: int = 2
 var _max_unloads_per_frame: int = 6
 var _max_collider_builds_per_frame: int = 1
+var _max_stream_budget_ms: float = 6.0
+var _detail_scale: float = 1.0
+var _occlusion_enabled: bool = true
+var _quality_preset_name: String = "Equilibrado"
+var _last_scan_pos: Vector2 = Vector2(1e9, 1e9)
+var _last_scan_msec: int = 0
 
 var _layer_flags: Dictionary = {
 	"buildings": true,
 	"roads": true,
 	"pedestrian": true,
 	"pois": true,
+	"auto_facades": true,
 	"overview": true,
 	"debug_logic": false,
 }
@@ -53,6 +200,33 @@ var _layer_flags: Dictionary = {
 var _label_pool: Array[Label3D] = []
 var _pending_loads_count: int = 0
 var _last_cam_chunk: Vector2i = Vector2i(-1, -1)
+
+var _io_mutex: Mutex = Mutex.new()
+var _chunk_io_tasks: Dictionary = {}
+var _chunk_io_ready: Dictionary = {}
+var _af_occ_tasks: Dictionary = {}
+var _af_occ_ready: Dictionary = {}
+var _prewarm_queue: Array[String] = []
+var _manual_ids_snapshot: Dictionary = {}
+
+
+func _exit_tree() -> void:
+	_drain_all_worker_tasks()
+
+
+func _drain_all_worker_tasks() -> void:
+	for k_v in _chunk_io_tasks.keys():
+		var tid: int = int(_chunk_io_tasks[k_v])
+		WorkerThreadPool.wait_for_task_completion(tid)
+	_chunk_io_tasks.clear()
+	for k_v in _af_occ_tasks.keys():
+		var tid2: int = int(_af_occ_tasks[k_v])
+		WorkerThreadPool.wait_for_task_completion(tid2)
+	_af_occ_tasks.clear()
+	_io_mutex.lock()
+	_chunk_io_ready.clear()
+	_af_occ_ready.clear()
+	_io_mutex.unlock()
 
 
 func initialize(world_dir: String) -> Dictionary:
@@ -84,19 +258,38 @@ func initialize(world_dir: String) -> Dictionary:
 		_near_radius = float(cfg.get("near_radius_m", _near_radius))
 		_mid_radius = float(cfg.get("mid_radius_m", _mid_radius))
 		_unload_radius = float(cfg.get("unload_radius_m", _unload_radius))
+		_auto_facade_radius = float(cfg.get("auto_facade_radius_m", _auto_facade_radius))
+		_auto_facade_unload_radius = float(cfg.get("auto_facade_unload_radius_m", _auto_facade_unload_radius))
+		_occluder_radius = float(cfg.get("occluder_radius_m", _occluder_radius))
 		_max_loads_per_frame = int(cfg.get("max_loads_per_frame", _max_loads_per_frame))
 		_max_collider_builds_per_frame = int(cfg.get("max_collider_builds_per_frame", _max_collider_builds_per_frame))
-		_asset_overlay_vis_m = float(cfg.get("asset_overlay_visibility_m", 1500.0))
+		_max_auto_facades_per_frame = int(cfg.get("max_auto_facades_per_frame", _max_auto_facades_per_frame))
+		_max_stream_budget_ms = float(cfg.get("max_stream_budget_ms", _max_stream_budget_ms))
+		_asset_overlay_vis_m = float(cfg.get("asset_overlay_visibility_m", _asset_overlay_vis_m))
 		_asset_lod_near_only = bool(cfg.get("asset_lod_near_only", true))
+		_asset_tier_cfg = {
+			"small": float(cfg.get("small_asset_visibility_m", 125.0)),
+			"medium": float(cfg.get("medium_asset_visibility_m", 240.0)),
+			"large": float(cfg.get("large_asset_visibility_m", _asset_overlay_vis_m)),
+			"landmark": float(cfg.get("landmark_asset_visibility_m", 2000.0)),
+			"surface": float(cfg.get("surface_overlay_visibility_m", 550.0)),
+		}
 
-	for ch in world_index.get("chunks", []):
+	for ch_v in world_index.get("chunks", []):
+		var ch: Dictionary = ch_v as Dictionary
 		var key := Vector2i(int(ch["cx"]), int(ch["cy"]))
 		_chunk_metas[key] = ch
+		var ca: Array = ch["center_world_xz"] as Array
+		_chunk_centers[key] = Vector2(float(ca[0]), float(ca[1]))
 
 	asset_catalog = AssetCatalog.new()
 	asset_catalog.ensure_loaded()
 	zone_interpreter = ZoneMapInterpreter.new()
 	zone_interpreter.reload_all(world_index)
+	_manual_ids_snapshot = zone_interpreter.get_manual_facade_ids().duplicate()
+	auto_facade_system = AutoFacadeSystem.new()
+	auto_facade_system.reload(asset_catalog)
+	_prewarm_queue = asset_catalog.get_core_facade_prewarm_ids()
 
 	_init_shared_resources()
 
@@ -113,23 +306,109 @@ func initialize(world_dir: String) -> Dictionary:
 	return world_index
 
 
+func _ensure_fallback_textures() -> void:
+	if _fallback_alb_tex == null:
+		var img_a := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+		img_a.fill(Color.WHITE)
+		_fallback_alb_tex = ImageTexture.create_from_image(img_a)
+	if _fallback_nrm_tex == null:
+		var img_n := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+		img_n.fill(Color(0.5, 0.5, 1.0, 1.0))
+		_fallback_nrm_tex = ImageTexture.create_from_image(img_n)
+
+
+func _make_or_update_wall_mat(
+	idx: int,
+	mat_id: String,
+	tint: Color,
+	rough: float,
+	nrm_depth: float,
+	weather: float
+) -> ShaderMaterial:
+	var mat: ShaderMaterial = null
+	if idx < _bldg_mats.size() and _bldg_mats[idx] is ShaderMaterial:
+		mat = _bldg_mats[idx] as ShaderMaterial
+	if mat == null:
+		mat = ShaderMaterial.new()
+	mat.shader = _bldg_wall_shader
+	var pair: Dictionary = asset_catalog.get_texture_pair(mat_id) if asset_catalog != null else {}
+	var alb: Texture2D = pair.get("albedo") as Texture2D
+	var nrm: Texture2D = pair.get("normal") as Texture2D
+	var tile_m: Vector2 = asset_catalog.get_material_tile_m(mat_id) if asset_catalog != null else Vector2(2.0, 2.0)
+	mat.set_shader_parameter("albedo_tex", alb if alb != null else _fallback_alb_tex)
+	mat.set_shader_parameter("normal_tex", nrm if nrm != null else _fallback_nrm_tex)
+	mat.set_shader_parameter("tile_size_m", tile_m)
+	mat.set_shader_parameter("tint_color", tint)
+	mat.set_shader_parameter("roughness_val", rough)
+	mat.set_shader_parameter("normal_strength", nrm_depth)
+	mat.set_shader_parameter("weathering_strength", weather)
+	return mat
+
+
+func _make_or_update_roof_mat(
+	idx: int,
+	mat_id: String,
+	tint: Color,
+	rough: float,
+	nrm_depth: float,
+	roof_mode: int
+) -> ShaderMaterial:
+	var mat: ShaderMaterial = null
+	if idx < _bldg_mats.size() and _bldg_mats[idx] is ShaderMaterial:
+		mat = _bldg_mats[idx] as ShaderMaterial
+	if mat == null:
+		mat = ShaderMaterial.new()
+	mat.shader = _bldg_roof_shader
+	var pair: Dictionary = asset_catalog.get_texture_pair(mat_id) if asset_catalog != null else {}
+	var alb: Texture2D = pair.get("albedo") as Texture2D
+	var nrm: Texture2D = pair.get("normal") as Texture2D
+	var tile_m: Vector2 = asset_catalog.get_material_tile_m(mat_id) if asset_catalog != null else Vector2(2.0, 2.0)
+	mat.set_shader_parameter("albedo_tex", alb if alb != null else _fallback_alb_tex)
+	mat.set_shader_parameter("normal_tex", nrm if nrm != null else _fallback_nrm_tex)
+	mat.set_shader_parameter("tile_size_m", tile_m)
+	mat.set_shader_parameter("tint_color", tint)
+	mat.set_shader_parameter("roughness_val", rough)
+	mat.set_shader_parameter("normal_strength", nrm_depth)
+	mat.set_shader_parameter("roof_mode", roof_mode)
+	return mat
+
+
+func _init_building_materials() -> void:
+	_ensure_fallback_textures()
+	if _bldg_wall_shader == null:
+		_bldg_wall_shader = Shader.new()
+		_bldg_wall_shader.code = BUILDING_WALL_SHADER_SRC
+	if _bldg_roof_shader == null:
+		_bldg_roof_shader = Shader.new()
+		_bldg_roof_shader.code = BUILDING_ROOF_SHADER_SRC
+
+	var wall_specs: Array[Array] = [
+		["tex_revoco", Color(0.955, 0.925, 0.855), 0.86, 0.85, 0.035],
+		["tex_revoco", Color(0.905, 0.830, 0.715), 0.86, 0.85, 0.040],
+		["tex_revoco", Color(0.900, 0.895, 0.870), 0.82, 0.75, 0.030],
+		["tex_revoco", Color(0.885, 0.770, 0.680), 0.86, 0.85, 0.040],
+		["tex_piedra", Color(0.925, 0.895, 0.845), 0.88, 0.95, 0.045],
+		["tex_piedra", Color(0.845, 0.795, 0.720), 0.90, 1.00, 0.050],
+		["tex_ladrillo", Color(0.960, 0.918, 0.880), 0.85, 0.95, 0.040],
+		["tex_ladrillo", Color(0.875, 0.790, 0.725), 0.87, 0.95, 0.045],
+		["tex_revoco", Color(0.810, 0.835, 0.855), 0.88, 0.75, 0.040],
+		["tex_piedra", Color(0.785, 0.760, 0.720), 0.92, 1.00, 0.050],
+	]
+	var next_mats: Array[Material] = []
+	for i in range(wall_specs.size()):
+		var sp: Array = wall_specs[i] as Array
+		next_mats.append(
+			_make_or_update_wall_mat(i, str(sp[0]), sp[1] as Color, float(sp[2]), float(sp[3]), float(sp[4]))
+		)
+	next_mats.append(_make_or_update_roof_mat(10, "tex_ladrillo", Color(0.610, 0.305, 0.215), 0.84, 0.95, 0))
+	next_mats.append(_make_or_update_roof_mat(11, "tex_piedra", Color(0.340, 0.365, 0.395), 0.90, 0.80, 1))
+	_bldg_mats = next_mats
+
+
 func _init_shared_resources() -> void:
 	_shared_terrain_indices = WorldDataLoader.build_grid_indices(101, 101)
-
-	var mat_gen := StandardMaterial3D.new()
-	mat_gen.albedo_color = Color(0.82, 0.84, 0.87)
-	mat_gen.roughness = 0.85
-	var mat_com := StandardMaterial3D.new()
-	mat_com.albedo_color = Color(0.92, 0.72, 0.44)
-	mat_com.roughness = 0.80
-	var mat_skt := StandardMaterial3D.new()
-	mat_skt.albedo_color = Color(0.28, 0.30, 0.33)
-	mat_skt.roughness = 0.92
-
-	_bldg_mats.clear()
-	_bldg_mats.append(mat_gen)
-	_bldg_mats.append(mat_com)
-	_bldg_mats.append(mat_skt)
+	_shared_terrain_indices_mid = WorldDataLoader.build_grid_indices(51, 51)
+	_init_building_materials()
 
 	_road_mat = StandardMaterial3D.new()
 	_road_mat.vertex_color_use_as_albedo = true
@@ -179,9 +458,12 @@ func toggle_layer(key: String) -> bool:
 	if key == "overview" and _overview != null:
 		_overview.set_overview_visible(new_val)
 	else:
+		_last_scan_msec = 0
 		for key_c in _loaded_chunks:
 			var ch: WorldChunk = _loaded_chunks[key_c]
 			ch.apply_lod(ch.lod_tier, _layer_flags)
+			if key == "auto_facades" and new_val and ch.building_count > 0 and not ch.has_auto_facades() and ch.lod_tier == 0:
+				_enqueue_auto_facade(key_c as Vector2i)
 	return new_val
 
 
@@ -189,13 +471,176 @@ func get_layer_flags() -> Dictionary:
 	return _layer_flags
 
 
+func apply_quality_preset(preset: Dictionary) -> void:
+	if preset.is_empty():
+		return
+	_quality_preset_name = str(preset.get("name", _quality_preset_name))
+	_near_radius = float(preset.get("near", _near_radius))
+	_mid_radius = float(preset.get("mid", _mid_radius))
+	_unload_radius = float(preset.get("unload", _unload_radius))
+	_auto_facade_radius = float(preset.get("auto", _auto_facade_radius))
+	_auto_facade_unload_radius = float(preset.get("auto_unload", _auto_facade_unload_radius))
+	_occluder_radius = float(preset.get("occ", _occluder_radius))
+	_detail_scale = clampf(float(preset.get("detail_scale", _detail_scale)), 0.45, 2.0)
+	_last_scan_msec = 0
+	for key in _loaded_chunks:
+		var ch: WorldChunk = _loaded_chunks[key] as WorldChunk
+		ch.set_detail_scale(_detail_scale)
+		if not _occlusion_enabled:
+			ch.set_occluder_enabled(false)
+
+
+func set_occlusion_enabled(enabled: bool) -> bool:
+	_occlusion_enabled = enabled
+	_last_scan_msec = 0
+	if not enabled:
+		for key in _loaded_chunks:
+			var ch: WorldChunk = _loaded_chunks[key] as WorldChunk
+			ch.set_occluder_enabled(false)
+	return _occlusion_enabled
+
+
+func _mount_new_chunk(chunk: WorldChunk, key: Vector2i, d_min: float, defer_heavy_pois: bool = false) -> void:
+	var near_sq := _near_radius * _near_radius
+	var tier := 0 if d_min <= near_sq else 1
+	chunk.apply_lod(tier, _layer_flags, defer_heavy_pois)
+	add_child(chunk)
+	_loaded_chunks[key] = chunk
+	if _overview != null:
+		_overview.set_chunk_loaded(key.x, key.y, true)
+	if zone_interpreter != null and zone_interpreter.has_entries_for_chunk(chunk):
+		chunk.rebuild_zone_overlay(
+			zone_interpreter,
+			asset_catalog,
+			_get_space_state(),
+			Callable(self, "_sample_world_y"),
+			_asset_overlay_vis_m,
+			_asset_lod_near_only,
+			_asset_tier_cfg,
+			_detail_scale
+		)
+
+
+func _reap_finished_worker_tasks() -> void:
+	var done_io: Array[Vector2i] = []
+	for k_v in _chunk_io_tasks.keys():
+		var tid: int = int(_chunk_io_tasks[k_v])
+		if WorkerThreadPool.is_task_completed(tid):
+			done_io.append(k_v as Vector2i)
+	for k in done_io:
+		var tid: int = int(_chunk_io_tasks[k])
+		WorkerThreadPool.wait_for_task_completion(tid)
+		_chunk_io_tasks.erase(k)
+
+	var done_af: Array[Vector2i] = []
+	for k_v in _af_occ_tasks.keys():
+		var tid2: int = int(_af_occ_tasks[k_v])
+		if WorkerThreadPool.is_task_completed(tid2):
+			done_af.append(k_v as Vector2i)
+	for k in done_af:
+		var tid2: int = int(_af_occ_tasks[k])
+		WorkerThreadPool.wait_for_task_completion(tid2)
+		_af_occ_tasks.erase(k)
+
+
+func _bg_read_chunk_task(key: Vector2i, meta: Dictionary, world_dir_s: String) -> void:
+	var payload: Dictionary = WorldDataLoader.read_chunk_raw_async_payload(meta, world_dir_s)
+	_io_mutex.lock()
+	_chunk_io_ready[key] = {"meta": meta, "payload": payload}
+	_io_mutex.unlock()
+
+
+func _bg_af_occ_task(
+	key: Vector2i,
+	chunk_dir_s: String,
+	center_xz: Vector2,
+	b_cnt: int,
+	p_cnt: int,
+	terrain_heights: PackedFloat32Array,
+	manual_ids: Dictionary,
+	need_af: bool,
+	need_occ: bool,
+	need_pois: bool,
+	excluded_refs: Dictionary,
+) -> void:
+	var b_raw_v: Variant = WorldDataLoader.load_json(chunk_dir_s.path_join("buildings_and_pois.json"))
+	var b_raw: Dictionary = (b_raw_v as Dictionary) if (b_raw_v is Dictionary) else {}
+
+	var pois_out: Array[Dictionary] = []
+	var has_pois: bool = false
+	if need_pois and p_cnt > 0 and not b_raw.is_empty():
+		pois_out = WorldDataLoader.extract_pois_from_dict(b_raw, center_xz)
+		has_pois = true
+
+	var af_out: Dictionary = {}
+	var has_af: bool = false
+	if need_af and b_cnt > 0 and not b_raw.is_empty() and auto_facade_system != null:
+		af_out = auto_facade_system.compute_chunk_auto_facade_data(
+			b_raw, center_xz, terrain_heights, asset_catalog, manual_ids
+		)
+		has_af = true
+
+	var occ_out: Dictionary = {}
+	var has_occ: bool = false
+	if need_occ:
+		occ_out = WorldChunk.compute_occluder_arrays(b_raw, terrain_heights, excluded_refs)
+		has_occ = true
+
+	_io_mutex.lock()
+	_af_occ_ready[key] = {
+		"has_pois": has_pois,
+		"pois": pois_out,
+		"has_af": has_af,
+		"af": af_out,
+		"has_occ": has_occ,
+		"occ": occ_out,
+	}
+	_io_mutex.unlock()
+
+
+func _pop_ready_chunk_io(key: Vector2i) -> Dictionary:
+	_io_mutex.lock()
+	var item: Dictionary = {}
+	if _chunk_io_ready.has(key):
+		item = _chunk_io_ready[key] as Dictionary
+		_chunk_io_ready.erase(key)
+	_io_mutex.unlock()
+	return item
+
+
+func _score_pos_fwd(
+	target_xz: Vector2,
+	cam_xz: Vector2,
+	predict_xz: Vector2,
+	fwd_norm: Vector2,
+	has_fwd: bool,
+	crit_sq: float
+) -> float:
+	var d_cam := cam_xz.distance_squared_to(target_xz)
+	var d_pred := predict_xz.distance_squared_to(target_xz)
+	var score := minf(d_cam, d_pred)
+	if has_fwd and d_cam > crit_sq:
+		var to_c := target_xz - cam_xz
+		var d_len := to_c.length()
+		if d_len > 1.0:
+			var dot_fwd := (to_c / d_len).dot(fwd_norm)
+			if dot_fwd > 0.20:
+				score *= 0.55
+			elif dot_fwd < -0.10:
+				score *= 1.35
+	return score
+
+
 func update_streaming(
 	focus_pos: Vector3,
 	force_sync_near: bool = false,
 	focus_vel: Vector3 = Vector3.ZERO,
+	cam_fwd_xz: Vector2 = Vector2.ZERO,
 ) -> void:
 	if _chunk_metas.is_empty():
 		return
+
+	_reap_finished_worker_tasks()
 
 	var cam_xz := Vector2(focus_pos.x, focus_pos.z)
 	var vel_xz := Vector2(focus_vel.x, focus_vel.z)
@@ -204,15 +649,22 @@ func update_streaming(
 	var lookahead_m := clampf(speed_xz * 4.5, 0.0, 320.0)
 	var predict_xz := cam_xz + vel_dir * lookahead_m
 	var predict_safety_xz := cam_xz + vel_dir * minf(lookahead_m, 220.0)
+	var has_fwd := cam_fwd_xz.length_squared() > 0.25
+	var fwd_norm := cam_fwd_xz.normalized() if has_fwd else Vector2.ZERO
 
 	var cam_cx := int(floor((cam_xz.x - _grid_origin_world_xz.x) / _chunk_size))
 	var cam_cy := int(floor((_grid_origin_world_xz.y - cam_xz.y) / _chunk_size))
 	_last_cam_chunk = Vector2i(cam_cx, cam_cy)
 
-	var col_radius := 620.0 + clampf(speed_xz * 6.0, 0.0, 380.0)
+	var col_radius := 440.0 + clampf(speed_xz * 5.5, 0.0, 340.0)
 	var col_sq := col_radius * col_radius
-	var col_unload_sq := (col_radius + 260.0) * (col_radius + 260.0)
-	var crit_sq := 480.0 * 480.0
+	var col_unload_sq := (col_radius + 160.0) * (col_radius + 160.0)
+	var crit_sq := 265.0 * 265.0
+	var occ_sq := _occluder_radius * _occluder_radius
+	var occ_unload_sq := (_occluder_radius + 180.0) * (_occluder_radius + 180.0)
+	var af_rad_sq := _auto_facade_radius * _auto_facade_radius
+	var af_unload_sq := _auto_facade_unload_radius * _auto_facade_unload_radius
+	var af_enabled := auto_facade_system != null and auto_facade_system.enabled and bool(_layer_flags.get("auto_facades", true))
 
 	# 1. Disable distant colliders & unload distant chunks beyond hysteresis radius
 	var unload_sq := _unload_radius * _unload_radius
@@ -222,9 +674,9 @@ func update_streaming(
 		var d_cam := cam_xz.distance_squared_to(ch.center_xz)
 		var d_pred := predict_xz.distance_squared_to(ch.center_xz)
 		var min_d := minf(d_cam, d_pred)
-		if ch.collisions_enabled and min_d > col_unload_sq:
+		if ch.is_collisions_started() and min_d > col_unload_sq:
 			ch.set_collisions_enabled(false)
-		if min_d > unload_sq and not ch.collisions_enabled:
+		if min_d > unload_sq and not ch.is_collisions_started():
 			to_unload.append(key)
 
 	var unloads := 0
@@ -233,83 +685,123 @@ func update_streaming(
 			break
 		var ch: WorldChunk = _loaded_chunks[key]
 		_loaded_chunks.erase(key)
+		_auto_facade_queued_set.erase(key)
+		_io_mutex.lock()
+		_chunk_io_ready.erase(key)
+		_af_occ_ready.erase(key)
+		_io_mutex.unlock()
 		ch.queue_free()
 		if _overview != null:
 			_overview.set_chunk_loaded(key.x, key.y, false)
 		unloads += 1
 
-	# 2. Gather candidate chunks inside mid_radius not yet loaded, sorted nearest-first
+	# 2. Gather candidate unloaded chunks inside mid_radius weighted by camera forward
 	var mid_sq := _mid_radius * _mid_radius
 	var near_sq := _near_radius * _near_radius
+	var now_msec: int = Time.get_ticks_msec()
+	var need_full_scan: bool = (
+		force_sync_near
+		or _pending_loads_count > 0
+		or cam_xz.distance_squared_to(_last_scan_pos) >= 144.0
+		or (now_msec - _last_scan_msec) >= 120
+	)
 	var candidates: Array[Dictionary] = []
+	if need_full_scan:
+		_last_scan_pos = cam_xz
+		_last_scan_msec = now_msec
+		for key_v in _chunk_metas:
+			var key: Vector2i = key_v as Vector2i
+			if _loaded_chunks.has(key):
+				continue
+			var c_vec: Vector2 = _chunk_centers[key] as Vector2
+			var d_cam := cam_xz.distance_squared_to(c_vec)
+			var d_pred := predict_xz.distance_squared_to(c_vec)
+			var d_safety := predict_safety_xz.distance_squared_to(c_vec)
+			var d_min := minf(d_cam, d_pred)
+			if d_min <= mid_sq:
+				var sort_score := _score_pos_fwd(c_vec, cam_xz, predict_xz, fwd_norm, has_fwd, crit_sq)
+				candidates.append({
+					"key": key,
+					"meta": _chunk_metas[key],
+					"d2": d_min,
+					"sort_score": sort_score,
+					"d_cam": d_cam,
+					"d_safety": d_safety,
+				})
+		candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["sort_score"]) < float(b["sort_score"]))
+		_pending_loads_count = candidates.size()
 
-	for key in _chunk_metas:
-		if _loaded_chunks.has(key):
-			continue
-		var meta: Dictionary = _chunk_metas[key]
-		var ca: Array = meta["center_world_xz"]
-		var c_vec := Vector2(float(ca[0]), float(ca[1]))
-		var d_cam := cam_xz.distance_squared_to(c_vec)
-		var d_pred := predict_xz.distance_squared_to(c_vec)
-		var d_safety := predict_safety_xz.distance_squared_to(c_vec)
-		var d_min := minf(d_cam, d_pred)
-		if d_min <= mid_sq:
-			candidates.append({
-				"key": key,
-				"meta": meta,
-				"d2": d_min,
-				"d_cam": d_cam,
-				"d_safety": d_safety,
-			})
-
-	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["d2"]) < float(b["d2"]))
-	_pending_loads_count = candidates.size()
-
+	# 3. Handle emergency / teleport synchronous chunk loads
 	var sync_sq := 950.0 * 950.0
-	var loads_done := 0
 	for item in candidates:
 		var d_cam := float(item["d_cam"])
 		var d_safety := float(item["d_safety"])
+		var d_min := float(item["d2"])
 		var is_sync_hit := (
 			(force_sync_near and d_cam <= sync_sq)
 			or d_cam <= crit_sq
 			or d_safety <= crit_sq
 		)
-		if not is_sync_hit and loads_done >= _max_loads_per_frame:
-			break
-		var key: Vector2i = item["key"]
-		var meta: Dictionary = item["meta"]
+		if not is_sync_hit:
+			continue
+		var key: Vector2i = item["key"] as Vector2i
+		var meta: Dictionary = item["meta"] as Dictionary
+		if _chunk_io_tasks.has(key):
+			var tid: int = int(_chunk_io_tasks[key])
+			WorkerThreadPool.wait_for_task_completion(tid)
+			_chunk_io_tasks.erase(key)
+		var ready_io := _pop_ready_chunk_io(key)
 		var chunk := WorldChunk.new()
-		chunk.build_from_disk(
-			meta,
-			_world_dir,
-			_shared_terrain_indices,
-			_terrain_mat,
-			_bldg_mats,
-			_road_mat,
-			_sidewalk_mat,
-			_markings_mat,
-			_ped_mat,
-			_poi_mat,
-			_poi_box_mesh,
-			_debug_mat,
-		)
-		var tier := 0 if float(item["d2"]) <= near_sq else 1
-		chunk.apply_lod(tier, _layer_flags)
-		add_child(chunk)
-		_loaded_chunks[key] = chunk
-		if _overview != null:
-			_overview.set_chunk_loaded(key.x, key.y, true)
-		if is_sync_hit:
-			chunk.set_collisions_enabled(true)
-		chunk.rebuild_zone_overlay(zone_interpreter, asset_catalog, _get_space_state(), Callable(self, "_sample_world_y"), _asset_overlay_vis_m, _asset_lod_near_only)
-		loads_done += 1
+		if not ready_io.is_empty():
+			chunk.build_from_raw_payload(
+				meta,
+				_world_dir,
+				ready_io.get("payload", {}) as Dictionary,
+				_shared_terrain_indices,
+				_terrain_mat,
+				_bldg_mats,
+				_road_mat,
+				_sidewalk_mat,
+				_markings_mat,
+				_ped_mat,
+				_poi_mat,
+				_poi_box_mesh,
+				_debug_mat,
+				_shared_terrain_indices_mid,
+			)
+		else:
+			chunk.build_from_disk(
+				meta,
+				_world_dir,
+				_shared_terrain_indices,
+				_terrain_mat,
+				_bldg_mats,
+				_road_mat,
+				_sidewalk_mat,
+				_markings_mat,
+				_ped_mat,
+				_poi_mat,
+				_poi_box_mesh,
+				_debug_mat,
+				_shared_terrain_indices_mid,
+			)
+		_mount_new_chunk(chunk, key, d_min)
+		chunk.set_collisions_enabled(true)
+		# Cosmetic facades are built asynchronously after the teleport.
+		if _occlusion_enabled and d_min <= occ_sq:
+			chunk.set_occluder_enabled(true)
+		if (not af_enabled or chunk.has_auto_facades()) and (not _occlusion_enabled or d_min > occ_sq or chunk.is_occluder_built()):
+			chunk.release_raw_buildings_data()
 		_pending_loads_count = maxi(0, _pending_loads_count - 1)
 
-	# 3. Refresh LOD tier and stream physics colliders with velocity lookahead
-	var col_cands: Array[Dictionary] = []
-	for key in _loaded_chunks:
-		var ch: WorldChunk = _loaded_chunks[key]
+	# 4. Lightweight per-frame LOD / visibility / emergency collider catch-up
+	var col_stage_best_score: float = 1e18
+	var col_stage_best_chunk: WorldChunk = null
+	var zone_snap_chunk: WorldChunk = null
+
+	for key_v in _loaded_chunks:
+		var key: Vector2i = key_v as Vector2i
+		var ch: WorldChunk = _loaded_chunks[key] as WorldChunk
 		var d_cam := cam_xz.distance_squared_to(ch.center_xz)
 		var d_pred := predict_xz.distance_squared_to(ch.center_xz)
 		var d_safety := predict_safety_xz.distance_squared_to(ch.center_xz)
@@ -317,33 +809,277 @@ func update_streaming(
 
 		var wanted_tier := 0 if d_min <= near_sq else 1
 		if ch.lod_tier != wanted_tier:
-			ch.apply_lod(wanted_tier, _layer_flags)
+			ch.apply_lod(wanted_tier, _layer_flags, not force_sync_near)
 
-		if ch.collisions_enabled and ch.zone_overlay_pending_physics_snap:
-			ch.rebuild_zone_overlay(zone_interpreter, asset_catalog, _get_space_state(), Callable(self, "_sample_world_y"), _asset_overlay_vis_m, _asset_lod_near_only)
+		if af_enabled and ch.building_count > 0 and d_min > af_unload_sq:
+			if ch.has_auto_facades():
+				ch.clear_auto_facades()
+			_auto_facade_queued_set.erase(key)
 
-		if not ch.collisions_enabled and d_min <= col_sq:
-			var must_sync := (
-				(force_sync_near and d_cam <= sync_sq)
-				or d_cam <= crit_sq
-				or d_safety <= crit_sq
+		if not _occlusion_enabled or d_min > occ_unload_sq:
+			if ch.occluder_enabled:
+				ch.set_occluder_enabled(false)
+		elif d_min <= occ_sq:
+			if ch.is_occluder_built():
+				ch.set_occluder_enabled(true)
+			elif force_sync_near or d_cam <= crit_sq:
+				ch.set_occluder_enabled(true)
+
+		if force_sync_near and d_min <= col_sq:
+			if d_cam <= sync_sq:
+				if not ch.is_collisions_complete():
+					ch.set_collisions_enabled(true)
+		elif (d_cam <= crit_sq or d_safety <= crit_sq) and not ch.is_collisions_complete():
+			ch.set_collisions_enabled(true)
+		elif d_min <= col_sq and not ch.is_collisions_complete():
+			if d_pred < col_stage_best_score:
+				col_stage_best_score = d_pred
+				col_stage_best_chunk = ch
+
+		if ch.is_collisions_complete() and ch.zone_overlay_pending_physics_snap:
+			if force_sync_near:
+				ch.rebuild_zone_overlay(
+					zone_interpreter,
+					asset_catalog,
+					_get_space_state(),
+					Callable(self, "_sample_world_y"),
+					_asset_overlay_vis_m,
+					_asset_lod_near_only,
+					_asset_tier_cfg,
+					_detail_scale
+				)
+			elif zone_snap_chunk == null:
+				zone_snap_chunk = ch
+
+	# 5. Smooth driving frame budget: AT MOST ONE heavy main-thread op per frame
+	if not force_sync_near:
+		var heavy_op_done := false
+
+		# Op 1: Advance 1 collider build stage on closest predicted chunk
+		if col_stage_best_chunk != null:
+			col_stage_best_chunk.step_collider_build(false)
+			heavy_op_done = true
+
+		# Op 2: Finalize 1 background-loaded chunk from _chunk_io_ready
+		if not heavy_op_done:
+			var best_io_key := Vector2i(-999999, -999999)
+			var best_io_score := 1e18
+			var best_io_dmin := 0.0
+			var best_io_item: Dictionary = {}
+			var stale_io: Array[Vector2i] = []
+			_io_mutex.lock()
+			for k_v in _chunk_io_ready.keys():
+				var rk: Vector2i = k_v as Vector2i
+				if _loaded_chunks.has(rk):
+					stale_io.append(rk)
+					continue
+				if not _chunk_centers.has(rk):
+					stale_io.append(rk)
+					continue
+				var c_vec: Vector2 = _chunk_centers[rk] as Vector2
+				var d_cam := cam_xz.distance_squared_to(c_vec)
+				var d_pred := predict_xz.distance_squared_to(c_vec)
+				var d_min := minf(d_cam, d_pred)
+				if d_min > unload_sq:
+					stale_io.append(rk)
+					continue
+				var sc := _score_pos_fwd(c_vec, cam_xz, predict_xz, fwd_norm, has_fwd, crit_sq)
+				if sc < best_io_score:
+					best_io_score = sc
+					best_io_key = rk
+					best_io_dmin = d_min
+			for sk in stale_io:
+				_chunk_io_ready.erase(sk)
+			if best_io_key.x != -999999 and _chunk_io_ready.has(best_io_key):
+				best_io_item = _chunk_io_ready[best_io_key] as Dictionary
+				_chunk_io_ready.erase(best_io_key)
+			_io_mutex.unlock()
+
+			if not best_io_item.is_empty():
+				var meta: Dictionary = best_io_item["meta"] as Dictionary
+				var payload: Dictionary = best_io_item["payload"] as Dictionary
+				var chunk := WorldChunk.new()
+				chunk.build_from_raw_payload(
+					meta,
+					_world_dir,
+					payload,
+					_shared_terrain_indices,
+					_terrain_mat,
+					_bldg_mats,
+					_road_mat,
+					_sidewalk_mat,
+					_markings_mat,
+					_ped_mat,
+					_poi_mat,
+					_poi_box_mesh,
+					_debug_mat,
+					_shared_terrain_indices_mid,
+				)
+				_mount_new_chunk(chunk, best_io_key, best_io_dmin, true)
+				_pending_loads_count = maxi(0, _pending_loads_count - 1)
+				heavy_op_done = true
+
+		# Op 3: Apply 1 background auto-facade + occluder + POI payload
+		if not heavy_op_done:
+			var best_af_key := Vector2i(-999999, -999999)
+			var best_af_score := 1e18
+			var best_af_dmin := 0.0
+			var best_af_item: Dictionary = {}
+			var stale_af: Array[Vector2i] = []
+			_io_mutex.lock()
+			for k_v in _af_occ_ready.keys():
+				var rk: Vector2i = k_v as Vector2i
+				if not _loaded_chunks.has(rk):
+					stale_af.append(rk)
+					continue
+				var ch_af: WorldChunk = _loaded_chunks[rk] as WorldChunk
+				var d_min := minf(cam_xz.distance_squared_to(ch_af.center_xz), predict_xz.distance_squared_to(ch_af.center_xz))
+				if d_min > unload_sq:
+					stale_af.append(rk)
+					continue
+				var sc := _score_pos_fwd(ch_af.center_xz, cam_xz, predict_xz, fwd_norm, has_fwd, crit_sq)
+				if sc < best_af_score:
+					best_af_score = sc
+					best_af_key = rk
+					best_af_dmin = d_min
+			for sk in stale_af:
+				_af_occ_ready.erase(sk)
+			if best_af_key.x != -999999 and _af_occ_ready.has(best_af_key):
+				best_af_item = _af_occ_ready[best_af_key] as Dictionary
+				_af_occ_ready.erase(best_af_key)
+			_io_mutex.unlock()
+
+			if not best_af_item.is_empty() and _loaded_chunks.has(best_af_key):
+				var ch: WorldChunk = _loaded_chunks[best_af_key] as WorldChunk
+				if bool(best_af_item.get("has_pois", false)) and not ch.is_pois_loaded():
+					var pois_typed: Array[Dictionary] = []
+					var raw_pois_v: Variant = best_af_item.get("pois", [])
+					if raw_pois_v is Array:
+						for pv in (raw_pois_v as Array):
+							if pv is Dictionary:
+								pois_typed.append(pv as Dictionary)
+					ch.apply_precomputed_pois(pois_typed)
+				if bool(best_af_item.get("has_af", false)) and af_enabled and best_af_dmin <= af_unload_sq and not ch.has_auto_facades():
+					ch.apply_precomputed_auto_facades(
+						best_af_item.get("af", {}) as Dictionary,
+						auto_facade_system,
+						asset_catalog,
+						_layer_flags,
+						_detail_scale
+					)
+				if bool(best_af_item.get("has_occ", false)):
+					var occ_d: Dictionary = best_af_item.get("occ", {}) as Dictionary
+					ch.apply_precomputed_occluder(
+						occ_d.get("verts", PackedVector3Array()) as PackedVector3Array,
+						occ_d.get("indices", PackedInt32Array()) as PackedInt32Array,
+						_occlusion_enabled and best_af_dmin <= occ_sq
+					)
+				ch.apply_lod(ch.lod_tier, _layer_flags)
+				ch.release_raw_buildings_data()
+				heavy_op_done = true
+
+		# Op 4: Pre-warm 1 uncached core facade GLB model at startup
+		if not heavy_op_done and asset_catalog != null and not _prewarm_queue.is_empty():
+			while not _prewarm_queue.is_empty():
+				var mid: String = str(_prewarm_queue.pop_back())
+				if not asset_catalog.is_model_mesh_cached(mid):
+					asset_catalog.get_model_mesh(mid)
+					heavy_op_done = true
+					break
+
+		# Op 5: Snap 1 zone overlay once colliders are complete
+		if not heavy_op_done and zone_snap_chunk != null:
+			zone_snap_chunk.rebuild_zone_overlay(
+				zone_interpreter,
+				asset_catalog,
+				_get_space_state(),
+				Callable(self, "_sample_world_y"),
+				_asset_overlay_vis_m,
+				_asset_lod_near_only,
+				_asset_tier_cfg,
+				_detail_scale
 			)
-			if must_sync:
-				ch.set_collisions_enabled(true)
-			else:
-				col_cands.append({"ch": ch, "d_pred": d_pred})
+			heavy_op_done = true
 
-	if not col_cands.is_empty():
-		col_cands.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["d_pred"]) < float(b["d_pred"]))
-		var built := 0
-		for cc in col_cands:
-			if built >= _max_collider_builds_per_frame:
+	# 6. Dispatch non-blocking background worker tasks (~0.05 ms)
+	if _chunk_io_tasks.size() < MAX_ASYNC_CHUNK_IO and not candidates.is_empty():
+		_io_mutex.lock()
+		var io_ready_keys: Dictionary = {}
+		for rk in _chunk_io_ready.keys():
+			io_ready_keys[rk] = true
+		_io_mutex.unlock()
+		for item in candidates:
+			if _chunk_io_tasks.size() >= MAX_ASYNC_CHUNK_IO:
 				break
-			(cc["ch"] as WorldChunk).set_collisions_enabled(true)
-			built += 1
+			var k: Vector2i = item["key"] as Vector2i
+			if _loaded_chunks.has(k) or _chunk_io_tasks.has(k) or io_ready_keys.has(k):
+				continue
+			var meta: Dictionary = item["meta"] as Dictionary
+			var tid: int = WorkerThreadPool.add_task(
+				Callable(self, "_bg_read_chunk_task").bind(k, meta, _world_dir)
+			)
+			_chunk_io_tasks[k] = tid
+
+	if _af_occ_tasks.size() < MAX_ASYNC_AF_OCC:
+		_io_mutex.lock()
+		var af_ready_keys: Dictionary = {}
+		for rk in _af_occ_ready.keys():
+			af_ready_keys[rk] = true
+		_io_mutex.unlock()
+		var disp_key := Vector2i(-999999, -999999)
+		var disp_score := 1e18
+		var disp_af := false
+		var disp_occ := false
+		var disp_pois := false
+		var req_rad_sq := maxf(maxf(af_rad_sq, occ_sq), near_sq)
+		for k_v in _loaded_chunks:
+			var k: Vector2i = k_v as Vector2i
+			if _af_occ_tasks.has(k) or af_ready_keys.has(k):
+				continue
+			var ch: WorldChunk = _loaded_chunks[k] as WorldChunk
+			var d_min := minf(cam_xz.distance_squared_to(ch.center_xz), predict_xz.distance_squared_to(ch.center_xz))
+			if d_min > req_rad_sq:
+				continue
+			var need_af := af_enabled and ch.building_count > 0 and d_min <= af_rad_sq and not ch.has_auto_facades()
+			var need_occ := _occlusion_enabled and d_min <= occ_sq and not ch.is_occluder_built()
+			var need_pois := ch.poi_count > 0 and d_min <= near_sq and not ch.is_pois_loaded()
+			if not need_af and not need_occ and not need_pois:
+				continue
+			var sc := _score_pos_fwd(ch.center_xz, cam_xz, predict_xz, fwd_norm, has_fwd, crit_sq)
+			if sc < disp_score:
+				disp_score = sc
+				disp_key = k
+				disp_af = need_af
+				disp_occ = need_occ
+				disp_pois = need_pois
+		if disp_key.x != -999999 and _loaded_chunks.has(disp_key):
+			var dch: WorldChunk = _loaded_chunks[disp_key] as WorldChunk
+			var tid2: int = WorkerThreadPool.add_task(
+				Callable(self, "_bg_af_occ_task").bind(
+					disp_key,
+					dch.get_chunk_dir(),
+					dch.center_xz,
+					dch.building_count,
+					dch.poi_count,
+					dch.get_terrain_heights(),
+					_manual_ids_snapshot,
+					disp_af,
+					disp_occ,
+					disp_pois,
+					WorldChunk.LANDMARK_EXCLUDED_REFS,
+				)
+			)
+			_af_occ_tasks[disp_key] = tid2
 
 	if _overview != null:
 		_overview.flush_mask_texture()
+
+
+func _enqueue_auto_facade(key: Vector2i) -> void:
+	if _auto_facade_queued_set.has(key):
+		return
+	_auto_facade_queued_set[key] = true
+	_auto_facade_queue.append(key)
 
 
 func update_proximity_poi_labels(cam_pos: Vector3) -> void:
@@ -372,7 +1108,7 @@ func update_proximity_poi_labels(cam_pos: Vector3) -> void:
 	cands.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["d2"]) < float(b["d2"]))
 
 	for i in range(_label_pool.size()):
-		var lbl := _label_pool[i]
+		var lbl: Label3D = _label_pool[i]
 		if i < cands.size():
 			lbl.text = str(cands[i]["name"])
 			lbl.global_position = cands[i]["pos"]
@@ -499,6 +1235,9 @@ func get_stats() -> Dictionary:
 	var near_cnt := 0
 	var mid_cnt := 0
 	var col_cnt := 0
+	var occ_cnt := 0
+	var occ_tris := 0
+	var af_cnt := 0
 	var b_cnt := 0
 	var p_cnt := 0
 	var r_cnt := 0
@@ -516,6 +1255,11 @@ func get_stats() -> Dictionary:
 			mid_cnt += 1
 		if ch.collisions_enabled:
 			col_cnt += 1
+		if ch.occluder_enabled:
+			occ_cnt += 1
+			occ_tris += ch.occluder_tri_count
+		if ch.has_auto_facades():
+			af_cnt += 1
 		b_cnt += ch.building_count
 		p_cnt += ch.part_count
 		r_cnt += ch.road_edge_count
@@ -532,6 +1276,11 @@ func get_stats() -> Dictionary:
 		"near_chunks": near_cnt,
 		"mid_chunks": mid_cnt,
 		"collision_chunks": col_cnt,
+		"occluder_chunks": occ_cnt,
+		"occluder_tris": occ_tris,
+		"auto_facade_chunks": af_cnt,
+		"occlusion_enabled": _occlusion_enabled,
+		"quality_preset": _quality_preset_name,
 		"total_active_chunks": near_cnt + mid_cnt,
 		"pending_queue": _pending_loads_count,
 		"loaded_buildings": b_cnt,
@@ -550,22 +1299,68 @@ func get_stats() -> Dictionary:
 
 func reload_asset_zones(override_mapa_dir: String = "") -> Dictionary:
 	var t0_usec := Time.get_ticks_usec()
+	_drain_all_worker_tasks()
 	# Paso 1 obligatorio: limpiar por completo todas las instancias/overlays previas (cero duplicados)
 	for key in _loaded_chunks:
-		(_loaded_chunks[key] as WorldChunk).clear_zone_overlay()
+		var ch_prev: WorldChunk = _loaded_chunks[key]
+		ch_prev.clear_zone_overlay()
+		ch_prev.clear_auto_facades()
+	_auto_facade_queue.clear()
+	_auto_facade_queued_set.clear()
+
+	if asset_catalog == null:
+		asset_catalog = AssetCatalog.new()
+	asset_catalog.reload()
+	_init_building_materials()
+	_prewarm_queue = asset_catalog.get_core_facade_prewarm_ids()
 
 	if zone_interpreter == null:
 		zone_interpreter = ZoneMapInterpreter.new()
 	var res := zone_interpreter.reload_all(world_index, override_mapa_dir)
+	var manual_ids: Dictionary = zone_interpreter.get_manual_facade_ids()
+	_manual_ids_snapshot = manual_ids.duplicate()
+	if auto_facade_system == null:
+		auto_facade_system = AutoFacadeSystem.new()
+	auto_facade_system.reload(asset_catalog)
+
 	var rebuilt := 0
+	var auto_rebuilt := 0
 	var space_state := _get_space_state()
+	var af_enabled: bool = auto_facade_system.enabled and bool(_layer_flags.get("auto_facades", true))
+	var cam_center := Vector2(
+		_grid_origin_world_xz.x + (float(_last_cam_chunk.x) + 0.5) * _chunk_size,
+		_grid_origin_world_xz.y - (float(_last_cam_chunk.y) + 0.5) * _chunk_size
+	)
+	var sync_auto_sq: float = 420.0 * 420.0
+	var af_rad_sq: float = _auto_facade_radius * _auto_facade_radius
+
 	for key in _loaded_chunks:
 		var ch: WorldChunk = _loaded_chunks[key]
 		if zone_interpreter.has_entries_for_chunk(ch):
-			ch.rebuild_zone_overlay(zone_interpreter, asset_catalog, space_state, Callable(self, "_sample_world_y"), _asset_overlay_vis_m, _asset_lod_near_only)
+			ch.rebuild_zone_overlay(
+				zone_interpreter,
+				asset_catalog,
+				space_state,
+				Callable(self, "_sample_world_y"),
+				_asset_overlay_vis_m,
+				_asset_lod_near_only,
+				_asset_tier_cfg,
+				_detail_scale
+			)
 			rebuilt += 1
+		var d2_c: float = ch.center_xz.distance_squared_to(cam_center)
+		if af_enabled and ch.building_count > 0 and d2_c <= af_rad_sq:
+			if d2_c <= sync_auto_sq:
+				ch.rebuild_auto_facades(auto_facade_system, asset_catalog, manual_ids, _layer_flags, _detail_scale)
+				auto_rebuilt += 1
+			else:
+				_enqueue_auto_facade(key as Vector2i)
+		if not _auto_facade_queued_set.has(key) and (not _occlusion_enabled or ch.is_occluder_built()):
+			ch.release_raw_buildings_data()
 	_last_zone_reload_ms = float(Time.get_ticks_usec() - t0_usec) / 1000.0
 	res["chunks_rebuilt"] = rebuilt
+	res["auto_chunks_rebuilt"] = auto_rebuilt
+	res["auto_presets"] = auto_facade_system.preset_count
 	res["reload_ms"] = _last_zone_reload_ms
 	return res
 
