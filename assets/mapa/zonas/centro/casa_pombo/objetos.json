@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "casa_pombo",
+      "asset_id": "casa_pombo",
+      "pos_xz": [
+        -171.475,
+        -44.625
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "casa_pombo_colision",
+      "collision_layer": 4
+    }
+  ]
+}

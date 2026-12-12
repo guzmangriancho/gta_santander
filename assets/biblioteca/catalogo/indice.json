@@ -451,7 +451,9 @@
    "pombo_caseta_2": "assets/biblioteca/local/centro/pombo/modelos/pombo_caseta_2.glb",
    "pombo_caseta_2_colision": "assets/biblioteca/local/centro/pombo/modelos/pombo_caseta_2_colision.glb",
    "pombo_pavimento": "assets/biblioteca/local/centro/pombo/modelos/pombo_pavimento.glb",
-   "pombo_pavimento_colision": "assets/biblioteca/local/centro/pombo/modelos/pombo_pavimento_colision.glb"
+   "pombo_pavimento_colision": "assets/biblioteca/local/centro/pombo/modelos/pombo_pavimento_colision.glb",
+   "casa_pombo": "assets/biblioteca/local/centro/casa_pombo/modelos/casa_pombo.glb",
+   "casa_pombo_colision": "assets/biblioteca/local/centro/casa_pombo/modelos/casa_pombo_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
