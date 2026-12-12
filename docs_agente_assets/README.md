@@ -17,7 +17,7 @@ Este directorio (`docs_agente_assets/`) se regenera automaticamente con `python 
 - **Caras (`edif_<ref_catastro>_<cardinal>_<fnv1a8>`):** derivadas unicamente de referencia catastral, centroide de cara, alto, ancho y acimut (no cambian al reordenar vertices ni regenerar chunks).
 - **Plazas (`plaza_<osm>_<fnv1a6>`) y Aceras (`acera_<osm>_<fnv1a6>`):** basadas en `osm_id` + centroide/area/longitud geometrica.
 - **Estado limpio:** `assets/mapa/zonas/` se entrega vacio para poblar modularmente por subzonas.
-- **Sincronizacion hacia `game/`:** ejecutar `python pipeline/sync_game_assets.py` (o `--mode export` antes de empaquetar) para enlazar/copiar `assets/` a `game/assets_runtime/` sin alterar `assets/biblioteca/`.
+- **Sincronizacion hacia `game/`:** SOLO necesaria para exportar/empaquetar: `python pipeline/sync_game_assets.py --mode export`. En el editor NO hace falta: el juego lee `assets/` directamente del repo (pull-and-play); un `game/assets_runtime/` viejo y desactualizado ya no se usa en el editor.
 - **Validacion aislada:** abrir `game/scenes/tests/AssetPipelineTest.tscn` para probar barandilla en pendiente, cenefa en U, ventana en centro inferior del vano, `F5` y `F6`/`K` sin tocar `assets/mapa/zonas/`.
 - **Inspeccion en mapa completo:** Pulsa `F6` para apuntar a cualquier fachada/plaza/acera en `WorldRoot.tscn` y `K` para copiar el snippet JSON listo para pegar en `assets/mapa/zonas/`. Pulsa `F5` para recargar al instante sin duplicados.
 

@@ -17,7 +17,7 @@ const TELEPORT_SPOTS: Array[Dictionary] = [
 	{"name": "[3] El Sardinero / Plaza de Italia", "pos": Vector3(1533.7, 9.01, -1110.3), "dir": Vector2(-4.58, -4.57)},
 	{"name": "[4] Pista Aeropuerto de Parayas", "pos": Vector3(-2574.4, 3.75, 3489.7), "dir": Vector2(2169.92, 820.13)},
 	{"name": "[5] Somo / El Puntal", "pos": Vector3(4415.6, 4.06, 906.1), "dir": Vector2(7.21, -1.51)},
-	{"name": "[6] Mortera / Liencres", "pos": Vector3(-11582.4, 91.38, 1139.9), "dir": Vector2(2.74, -6.57)},
+	{"name": "[6] Mortera / Pielagos", "pos": Vector3(-10460.0, 70.0, 1796.0), "dir": Vector2(0.86, -0.5)},
 	{"name": "[7] Campos de Sport de El Sardinero", "pos": Vector3(570.0, 8.65, -1543.5), "dir": Vector2(0.36147, 0.93238)},
 	{"name": "[8] Jardines de Piquío", "pos": Vector3(1368.6, 15.4, -1265.5), "dir": Vector2(0.68, -0.73)},
 	{"name": "[9] Gran Casino / Plaza de Italia", "pos": Vector3(1514.9, 9.9, -1139.3), "dir": Vector2(-0.25, 0.97)},

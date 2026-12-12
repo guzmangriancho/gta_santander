@@ -65,7 +65,9 @@ var _surface_shader: Shader
 
 static func resolve_asset_path(rel_path: String) -> String:
 	var clean := rel_path.replace("\\", "/").lstrip("/")
-	if clean.begins_with("assets/"):
+	if clean.begins_with("assets/") and not OS.has_feature("editor"):
+		# Solo fuera del editor (exportado) se prefiere la copia escenificada; en el
+		# editor se lee siempre el `assets/` del repo, para que `git pull` baste.
 		var runtime_res := "res://assets_runtime/" + clean.substr(7)
 		if FileAccess.file_exists(runtime_res) or DirAccess.dir_exists_absolute(runtime_res):
 			return runtime_res
