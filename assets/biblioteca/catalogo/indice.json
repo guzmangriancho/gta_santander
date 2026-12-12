@@ -418,7 +418,9 @@
    "llamas_colision": "assets/biblioteca/local/llamas/parque/modelos/llamas_colision.glb",
    "mortera_iglesia": "assets/biblioteca/local/pielagos/mortera_iglesia/modelos/mortera_iglesia.glb",
    "mortera_iglesia_colision": "assets/biblioteca/local/pielagos/mortera_iglesia/modelos/mortera_iglesia_colision.glb",
-   "monolito_condes": "assets/biblioteca/local/pielagos/mortera_iglesia/modelos/monolito_condes.glb"
+   "monolito_condes": "assets/biblioteca/local/pielagos/mortera_iglesia/modelos/monolito_condes.glb",
+   "palacio_de_deportes": "assets/biblioteca/local/sardinero/palacio_de_deportes/modelos/palacio_de_deportes.glb",
+   "palacio_de_deportes_colision": "assets/biblioteca/local/sardinero/palacio_de_deportes/modelos/palacio_de_deportes_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

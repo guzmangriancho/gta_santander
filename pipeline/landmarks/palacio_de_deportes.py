@@ -1,0 +1,290 @@
+"""Palacio de Deportes de Santander, exterior. Run from any directory.
+
+Steel shell and glazed concourse from the published building photos and plans.
+OSM way 786247222 supplies the ground plan; Catastro 5037078VP3153G gives the
+replacement parcel and height envelope. Existing project plaza remains intact.
+"""
+from __future__ import annotations
+
+import json
+import math
+import struct
+from pathlib import Path
+
+import numpy as np
+from shapely import constrained_delaunay_triangles, intersects_xy, prepare, union_all
+from shapely.geometry import LineString, Polygon
+from PIL import Image, ImageDraw
+
+import el_sardinero as mesh
+
+ROOT = Path(__file__).resolve().parents[2]
+LANDMARK = ROOT / 'game/landmarks/palacio_de_deportes'
+CHUNK = ROOT / 'data/processed/world/chunks/c_30_14'
+FOLDER = Path('assets/biblioteca/local/sardinero/palacio_de_deportes/modelos')
+ZONE = 'sardinero/palacio_de_deportes'
+NAME = 'palacio_de_deportes'
+REF = '5037078VP3153G'
+# Crown is biased toward the broad end; the other end tapers into the park.
+C = np.array([449.0, -1495.8])
+Y = 9.65
+PLAZA_ID = "5753759"
+SEG = 128
+MATS = {
+    'metal0': ('a8aeb0', .37, .62, 'panel'),
+    'metal1': ('b1b5b5', .38, .63, 'panel'),
+    'metal2': ('a0a8ab', .39, .59, 'panel'),
+    'metal3': ('b5b9b8', .38, .61, 'panel'),
+    'metal4': ('a7acae', .38, .61, 'panel'),
+    'lining': ('57636b', .49, .34, None),
+    'seal': ('36434b', .73, .16, None),
+    'glass0': ('577681', .30, .41, 'glass'),
+    'glass1': ('45646f', .32, .37, 'glass'),
+    'aluminum': ('aab6b9', .37, .55, None),
+    'concrete': ('b1aaa0', .90, .06, None),
+    'door': ('51504c', .60, .25, 'door'),
+    'skylight': ('496b7a', .34, .42, None),
+    'physics': ('ffffff', 1., 0., None),
+}
+
+
+def texture_set():
+    panel = Image.new('RGB', (128, 64)); d = ImageDraw.Draw(panel)
+    for i in range(64):
+        n = int(218 + 13 * math.sin(i / 63 * math.pi))
+        d.line((0, i, 128, i), fill=(n, n, n))
+    d.line((0, 0, 127, 0), fill=(135, 140, 144), width=2)
+    d.line((0, 0, 0, 63), fill=(155, 160, 166), width=2)
+    d.line((0, 2, 127, 2), fill=(245, 245, 246))
+    glass = Image.new('RGB', (128, 96)); d = ImageDraw.Draw(glass)
+    for y in range(96):
+        g = round(228 - 73 * (y / 95) ** 1.5)
+        d.line((0, y, 127, y), fill=(g - 8, g, g + 7))
+    d.polygon([(8, 4), (34, 4), (82, 94), (63, 94)], fill=(193, 205, 213))
+    door = Image.new('RGB', (256, 128), '#cfc7bc'); d = ImageDraw.Draw(door)
+    for x in (1, 64, 128, 192, 254): d.line((x, 0, x, 127), fill='#676968', width=2)
+    for x in (25, 89, 153, 217):
+        d.rectangle((x, 15, x + 8, 91), fill='#455563')
+        d.rectangle((x + 15, 68, x + 20, 72), fill='#666665')
+    return dict(panel=panel, glass=glass, door=door)
+
+
+def radial_outline():
+    poly = Polygon(json.loads((LANDMARK / 'planta_osm.json').read_text())['outline_xz'])
+    assert poly.is_valid and 6500 < poly.area < 10000
+    rays = []
+    for i in range(SEG):
+        theta = 2 * math.pi * i / SEG
+        v = np.array([math.cos(theta), math.sin(theta)])
+        p = poly.boundary.intersection(LineString([C, C + 220 * v]))
+        assert p.geom_type == 'Point', p
+        rays.append(np.array([p.x, p.y]) - C)
+    return np.asarray(rays)
+
+
+def make_mesh(rays):
+    visual, physical = mesh.Mesh(), mesh.Mesh()
+    uv = [(0, 1), (1, 1), (1, 0), (0, 0)]
+    walk = [(1., -2.0), (1., 0.0), (.95, 1.55), (.89, 3.3), (.844, 5.10)]
+    # The shell rolls under to meet the inward-raked glazing. The inward curve
+    # uses multiple bands so the reflection and silhouette change continuously.
+    shell = [(.844, 5.10), (.895, 5.45), (.956, 6.25), (.992, 7.5), (1.0, 9.0),
+             (.983, 10.75), (.947, 12.5), (.891, 14.2), (.819, 15.8), (.719, 17.15),
+             (.608, 18.2), (.478, 19.03), (.332, 19.65), (.17, 20.02), (.0, 20.15)]
+
+    def pt(i, profile, lift=0.):
+        ray = rays[i % SEG]; u, v = ray / np.linalg.norm(ray)
+        r, h = profile
+        tail = max(0., -u) ** 2 * min(1., np.linalg.norm(ray)/82.)
+        # Western end rises out of the glass at a much lower height.
+        h *= 1. - .51 * tail * r ** 1.15
+        x, z = r * ray
+        return (float(x), Y + h + lift, float(z))
+
+    def quad(a, b, lo, hi):
+        return [pt(a, lo), pt(b, lo), pt(b, hi), pt(a, hi)]
+
+    def outward(i, q):
+        # Winding around the plan is clockwise when viewed from above.
+        n = np.cross(np.subtract(q[1],q[0]), np.subtract(q[-1],q[0]))
+        p = np.mean(np.asarray(q),axis=0)
+        # Preserve down-facing rolled-under skin; its outward component is radial.
+        return n if np.dot(n[[0,2]],p[[0,2]]) >= 0 else -n
+
+    for layer, (lo, hi) in enumerate(zip(shell, shell[1:])):
+        for i in range(SEG):
+            q = quad(i,i+1,lo,hi)
+            if hi[0] == 0.: q.pop()
+            # A consistent color per full panel, independently of mesh subdivision.
+            material = 'metal' + str((i//3 + layer*7 + ((i//9+layer//3)*3)) % 5)
+            if layer < 2 and ((i//5 + layer)%3 == 0): material = 'lining'
+            tex = [((i % 3)/3,1),((i % 3+1)/3,1),((i % 3+1)/3,0),((i % 3)/3,0)]
+            visual.face(material, q, tex[:len(q)], normal=outward(i,q))
+            physical.face('physics', q, normal=outward(i,q))
+
+    # Seven entrances distributed around the low public concourse, recessed behind its mullions.
+    door_centers = [5, 23, 40, 58, 76, 94, 112]
+    for i in range(SEG):
+        entrance = any(min((i-k)%SEG,(k-i)%SEG)<2 for k in door_centers)
+        for row,(lo,hi) in enumerate(zip(walk,walk[1:])):
+            q=quad(i,i+1,lo,hi)
+            mat='concrete' if row==0 else 'door' if entrance and row<3 else ('glass1' if i%5==0 else 'glass0')
+            visual.face(mat,q,uv,normal=outward(i,q))
+        physical.face('physics',quad(i,i+1,walk[0],walk[-1]),normal=outward(i,quad(i,i+1,walk[0],walk[-1])))
+        visual.beam('aluminum',pt(i,walk[1]),pt(i,walk[-1]),.075)
+        visual.beam('seal',pt(i,shell[0]),pt(i+1,shell[0]),.17)
+        for ring in walk[1:4]:
+            visual.beam('aluminum',pt(i,ring),pt(i+1,ring),.055)
+
+    # Narrow longitudinal skylight strips follow the curved top, not a floating sheet.
+    envelope = []
+    for radius,height in reversed(shell):
+        if radius>.89: break
+        envelope.append((radius,height))
+    # At +X/-X, radii are measured separately, so the continuous crown follows the asymmetric shell.
+    for angle in (0,SEG//2):
+        for k in range(len(envelope)-1):
+            lo,hi = envelope[k:k+2]
+            a,b = np.array(pt(angle,lo,.12)),np.array(pt(angle,hi,.12))
+            if np.linalg.norm(a-b)<.01: continue
+            q = [(a[0],a[1],a[2]-1.7),(b[0],b[1],b[2]-1.7),(b[0],b[1],b[2]+1.7),(a[0],a[1],a[2]+1.7)]
+            visual.face('skylight',q,normal=(0,1,0))
+            for w in (-1.7,1.7): visual.beam('aluminum',a+[0,0,w],b+[0,0,w],.10)
+            for t in (0,.5,1):
+                m=a*(1-t)+b*t
+                visual.beam('aluminum',m+[0,.045,-1.7],m+[0,.045,1.7],.085)
+    # Distinct, raised access under the tail on the park side. The bronze inner
+    # soffit connects the front rim to the curved shell, and the glazed doors
+    # are recessed in that volume rather than placed on a billboard.
+    axis = np.array([-1., 0., .16]); axis /= np.linalg.norm(axis)
+    cross = np.array([axis[2], 0., -axis[0]])
+    foot = np.array(pt(SEG//2, (1., .0)))
+    face = foot + axis * .85
+    base = 10.72
+    width, rise = 10.5, 6.25
+    arch = []
+    for i in range(25):
+        t = math.pi * (1.0 - i/24)
+        arch.append((math.cos(t), math.sin(t)))
+    depth = 4.1
+    def rim(u, level):
+        x=face + cross*u
+        return np.array([x[0], level, x[2]])
+    for (ca,sa),(cb,sb) in zip(arch,arch[1:]):
+        a=rim(ca*width,base+rise*sa); b=rim(cb*width,base+rise*sb)
+        ao=rim(ca*(width+1.4),base+(rise+1.)*sa); bo=rim(cb*(width+1.4),base+(rise+1.)*sb)
+        visual.face('lining',[a,b,bo,ao],normal=axis)
+        visual.face('metal2',[ao,bo,bo-axis*depth,ao-axis*depth],uv)
+        visual.face('seal',[b,a,a-axis*depth,b-axis*depth],uv)
+        # Window fan behind the arch; quads stretch down to the door lintel.
+        c=a-axis*depth; d=b-axis*depth
+        e=c.copy(); f=d.copy(); e[1]=f[1]=base
+        visual.face('glass1',[e,f,d,c],uv,normal=axis)
+        physical.face('physics',[e,f,d,c],normal=axis)
+        visual.beam('aluminum',e,c,.075)
+    for i in (-1,0,1):
+        p=face + cross*(i*2.6) - axis*(depth+.034)
+        lo=p+np.array([0.,base+0.02-p[1],0.]); hi=lo+(0.,2.9,0.)
+        # The brighter door surround projects just in front of the rear glazing.
+        lo+=axis*.12; hi+=axis*.12
+        visual.face('door',[lo-cross*1.25,lo+cross*1.25,hi+cross*1.25,hi-cross*1.25],uv,normal=axis)
+    return visual,physical
+
+
+def trim_catastro():
+    data=json.loads((CHUNK/'buildings_and_pois.json').read_text())
+    b=next(x for x in data['buildings'] if x['ref_catastro']==REF)
+    assert len(b['parts'])==38
+    shape=union_all([Polygon(p['outer_ring_local']).buffer(0) for p in b['parts']]).buffer(.16)
+    prepare(shape)
+    path=CHUNK/'buildings_mesh.bin'; src=path.read_bytes()
+    magic, ver, count=struct.unpack_from('<4sII',src); off=12
+    assert (magic,ver)==(b'GTAB',2) and count in (3,4)
+    out=bytearray(src[:off]); removed=0
+    for _ in range(count):
+        nv,ni=struct.unpack_from('<II',src,off); off+=8
+        xyz=src[off:off+nv*24]; vs=np.frombuffer(xyz,dtype='<f4',count=nv*3).reshape(-1,3); off+=nv*24
+        inds=np.frombuffer(src,dtype='<i4',count=ni,offset=off).reshape(-1,3); off+=ni*4
+        hit=intersects_xy(shape,vs[:,0],vs[:,2])[inds].all(axis=1)
+        kept=inds[~hit]; removed+=int(hit.sum())
+        out+=struct.pack('<II',nv,kept.size)+xyz+kept.astype('<i4').tobytes()
+    assert off==len(src) and (removed==0 or 1000<removed<20000), removed
+    if removed: path.write_bytes(out)
+    print(f'Catastro: {removed} caras sustituidas')
+    return shape
+
+
+def fill_plaza_paving(removed_building):
+    """Continue the existing plaza plane over former extrusion cutouts only."""
+    data=json.loads((CHUNK/'pedestrian_zones.json').read_text())
+    a=next(o for o in data['areas'] if o['osm_id']==PLAZA_ID)
+    xz=np.asarray(a['outer_ring_local']); ys=np.asarray(a['outer_ring_y'])
+    fit=np.linalg.lstsq(np.column_stack([np.ones(len(xz)),xz]),ys,rcond=None)[0]
+    assert np.max(np.abs(fit[0]+xz@fit[1:]-ys))<.004
+    plaza=Polygon(a['outer_ring_local'],a['holes_local'])
+    path=CHUNK/'pedestrian_mesh.bin'; raw=path.read_bytes()
+    magic,ver,groups,nv,ni=struct.unpack_from('<4s4I',raw)
+    assert (magic,ver)==(b'GTAP',2) and len(raw)==20+nv*40+ni*4
+    src=np.frombuffer(raw,dtype='<f4',offset=20,count=nv*3).reshape(-1,3)
+    inds=np.frombuffer(raw,dtype='<i4',offset=20+nv*40,count=ni).reshape(-1,3)
+    x0,z0,x1,z1=removed_building.bounds
+    qx=src[inds,0]; qz=src[inds,2]
+    relevant=(qx.max(1)>x0-.5)&(qx.min(1)<x1+.5)&(qz.max(1)>z0-.5)&(qz.min(1)<z1+.5)
+    surfaces=[]
+    for t in inds[relevant]:
+        shape=Polygon(src[t][:,[0,2]])
+        if shape.area>.002:surfaces.append(shape)
+    gaps=plaza.intersection(removed_building.buffer(.16)).difference(union_all(surfaces)).buffer(0)
+    polys=[p for p in getattr(gaps,'geoms',[gaps]) if p.geom_type=='Polygon' and p.area>.2]
+    if not polys: return
+    assert sum(p.area for p in polys)<550
+    out=[]
+    # GTAP uses clockwise-facing triangles. Match nearby plaza vertex colors.
+    plane=fit[0]+src[:,0]*fit[1]+src[:,2]*fit[2]
+    keep=(np.abs(src[:,1]-plane)<.015)&(np.abs(src[:,0]+130)<85)&(np.abs(src[:,2]+182)<90)
+    colors=np.frombuffer(raw,dtype='<f4',offset=20+nv*24,count=nv*4).reshape(-1,4)
+    assert np.any(keep)
+    samples=np.unique(colors[keep],axis=0)
+    color=samples[np.argmax(samples[:,:3].sum(axis=1))].astype('<f4')
+    for p in polys:
+        for t in constrained_delaunay_triangles(p).geoms:
+            coords=list(t.exterior.coords)[:3]
+            if not t.exterior.is_ccw: coords.reverse()
+            for x,z in coords: out.append((x,fit[0]+x*fit[1]+z*fit[2],z))
+    verts=np.asarray(out,dtype='<f4'); n=len(verts)
+    norm=np.array([-fit[1],1.,-fit[2]]); norm/=np.linalg.norm(norm)
+    normals=np.repeat(norm[None,:],n,axis=0).astype('<f4')
+    newcols=np.repeat(color[None,:],n,axis=0)
+    blob=(struct.pack('<4s4I',magic,ver,groups,nv+n,ni+n)+
+          raw[20:20+nv*12]+verts.tobytes()+
+          raw[20+nv*12:20+nv*24]+normals.tobytes()+
+          raw[20+nv*24:20+nv*40]+newcols.tobytes()+
+          raw[20+nv*40:]+np.arange(nv,nv+n,dtype='<i4').tobytes())
+    path.write_bytes(blob)
+    print(f'Plaza {PLAZA_ID}: {n//3} caras de pavimento recuperadas')
+
+
+def write_json(path,obj,indent=2):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(obj,ensure_ascii=False,indent=indent)+'\n')
+
+
+def main():
+    visual,physical=make_mesh(radial_outline())
+    mesh.MATS=MATS
+    out=ROOT/FOLDER; out.mkdir(parents=True,exist_ok=True)
+    mesh.glb(out/f'{NAME}.glb',visual,texture_set())
+    mesh.glb(out/f'{NAME}_colision.glb',physical,{})
+    fill_plaza_paving(trim_catastro())
+    z=ROOT/'assets/mapa/zonas'/ZONE
+    write_json(z/'zona.json',dict(id=ZONE,nombre='Palacio de Deportes de Santander',activa=True,version=1))
+    write_json(z/'objetos.json',{'items':[dict(id=NAME,asset_id=NAME,pos_xz=C.tolist(),snap_to_ground=False,y_offset=0.,rot_deg=0.,scale=1.,collision_asset_id=f'{NAME}_colision',collision_layer=4)]})
+    path=ROOT/'assets/mapa/indice_zonas.json'; doc=json.loads(path.read_text())
+    if ZONE not in doc['zonas']: doc['zonas'].append(ZONE);write_json(path,doc)
+    path=ROOT/'assets/biblioteca/catalogo/indice.json'; doc=json.loads(path.read_text())
+    for key in (NAME,f'{NAME}_colision'): doc['recursos']['modelos'][key]=str(FOLDER/f'{key}.glb')
+    write_json(path,doc,1)
+    write_json(LANDMARK/'origen.json',dict(origen_local_xz=C.tolist(),giro_y_grados=0,ref=f'Catastro {REF}, OSM way 786247222',fuentes=['https://www.openstreetmap.org/way/786247222','https://arquitecturaviva.com/obras/palacio-de-los-deportes-santander','https://commons.wikimedia.org/wiki/Category:Palacio_de_Deportes_de_Santander']))
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "palacio_de_deportes",
+      "asset_id": "palacio_de_deportes",
+      "pos_xz": [
+        449.0,
+        -1495.8
+      ],
+      "snap_to_ground": false,
+      "y_offset": 0.0,
+      "rot_deg": 0.0,
+      "scale": 1.0,
+      "collision_asset_id": "palacio_de_deportes_colision",
+      "collision_layer": 4
+    }
+  ]
+}
