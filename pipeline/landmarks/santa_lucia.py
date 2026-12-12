@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from shapely import intersects_xy, union_all
 from shapely.geometry import Polygon
 
-from mortera_iglesia import Mesh, MATS, glb
+from mortera_iglesia import Mesh as SharedMesh, MATS, glb
 
 ROOT = Path(__file__).resolve().parents[2]
 CHUNK = ROOT / 'data/processed/world/chunks/c_29_12'
@@ -34,6 +34,26 @@ MATS.update({
     's_lamp': ('d6cbb1', .68, 0., None),
     's_zinc': ('737778', .83, .15, None),
 })
+
+
+class Mesh(SharedMesh):
+    """Visual church masses with outward-facing walls (glTF CCW).
+
+    Collision meshes keep the original winding: the gameplay tests were
+    surveyed against it and Godot treats concave faces as one-sided.
+"""
+
+    def box(self, material, center, size, dy=0.):
+        x, y, z = center
+        a, b, c = np.asarray(size)/2.
+        co, si = math.cos(dy), math.sin(dy)
+        q = [(x+co*u*a+si*w*c, y+v*b, z-si*u*a+co*w*c)
+             for u,v,w in ((-1,-1,-1),(1,-1,-1),(1,-1,1),(-1,-1,1),
+                           (-1,1,-1),(1,1,-1),(1,1,1),(-1,1,1))]
+        for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
+            quad = [q[j] for j in f]
+            # Direction from box center to face center supplies the outside normal.
+            self.face(material, quad, normal=np.mean(quad, axis=0)-center)
 
 
 def prism(mesh, mat, x0, x1, y0, y1, z0, z1):
@@ -117,7 +137,7 @@ def shade_maps():
 
 
 def build():
-    a,c=Mesh(),Mesh(); fy=FLOOR
+    a,c=Mesh(),SharedMesh(); fy=FLOOR
     # Main volume, high nave and west annex, all distinct from the open south portico.
     bounds=[(-10.72,10.72,4.7,17.55,-41.2,-4.81),(-8.45,8.45,17.51,21.05,-37.8,-5.04),(-18.72,-10.71,5.2,14.3,-36.7,-25.68)]
     for b in bounds:

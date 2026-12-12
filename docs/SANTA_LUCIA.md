@@ -30,3 +30,13 @@ CAPTURE_DIR=/tmp/capturas godot --path game --rendering-method gl_compatibility 
 ```
 
 La prueba de humo carga el chunk real del mundo, confirma una única iglesia y los 69 objetos de Cañadío, comprueba cotas del suelo del pórtico y de la pendiente de la escalinata, y camina con el controlador de peatón subiendo, bajando y entrando por un segundo vano sin saltar. Después descarga y recarga el chunk.
+
+## Corrección: muros invisibles desde el oeste
+
+Las cajas cerradas del modelo usaban el winding horario interno de
+`Mesh.box`, así que con culling trasero los muros oeste y norte se veían
+transparentes desde fuera (la "geometría mala por su izquierda"). La malla
+visual usa ahora normales exteriores explícitas por cara; la malla de
+colisión conserva el winding original porque las pruebas de juego se
+verificaron con ella y Godot trata las caras cóncavas como de un solo lado.
+El smoke test exige subir y bajar la escalinata sin saltar.

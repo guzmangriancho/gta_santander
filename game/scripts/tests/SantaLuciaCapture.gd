@@ -65,6 +65,8 @@ func _run() -> void:
 		["portico", Vector3(-84.0, 7.8, -106.8), Vector3(-87.0, 14.55, -121)],
 		["canadio", Vector3(-60.5, 9.2, -113.5), Vector3(-88, 15.3, -127)],
 		["cabecera", Vector3(-103, 12.3, -164.3), Vector3(-91, 16, -143)],
+		["suroeste", Vector3(-111, 8.5, -103), Vector3(-90, 13, -126)],
+		["oeste", Vector3(-118, 12, -145), Vector3(-89, 16, -139)],
 	]
 	wm.update_streaming(focus, true)
 	await process_frame
