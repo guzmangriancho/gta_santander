@@ -63,8 +63,8 @@ func _test() -> void:
 	_check(colliders_cas.get_child_count() >= 1, "Casino zone collider present (%d)" % colliders_cas.get_child_count())
 
 	var state := w.get_world_3d().direct_space_state
-	# Piquio terraces (garden frame: ORIGIN (1421,-1297.5), U (0.3714,-0.9285)); design levels minus .10.
-	var gardens := [[1409.9, -1269.6, 15.8, "upper terrace"], [1421.4, -1314.6, 14.2, "mid terrace"], [1435.9, -1334.6, 12.6, "bow terrace"]]
+	# Piquio terraces (garden frame: ORIGIN (1410.545,-1296.704), U (0.3714,-0.9285)); design levels minus .10.
+	var gardens := [[1389.65, -1269.88, 15.8, "upper terrace"], [1420.69, -1309.72, 14.2, "mid terrace"], [1438.82, -1332.99, 12.6, "bow terrace"]]
 	for g: Array in gardens:
 		var y := _ray_down(state, g[0], g[1], 1 | 2 | 4)
 		_check(absf(y - float(g[2])) < 0.3, "%s at %.3f (expect %.1f)" % [g[3], y, g[2]])

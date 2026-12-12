@@ -18,14 +18,35 @@ from shapely.geometry.polygon import orient
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'game/landmarks/jardines_piquio'
 CHUNKS = [ROOT/'data/processed/world/chunks/c_31_14', ROOT/'data/processed/world/chunks/c_32_14']
-# Local frame: +u along the garden axis, from the SW entrance toward the NE bow mirador.
-_A0 = np.array([1404.0, -1255.0])        # SW entrance anchor (world XZ)
-_B0 = np.array([1438.0, -1340.0])        # NE bow tip anchor (world XZ)
-ORIGIN = (_A0 + _B0) / 2                 # world XZ of the frame origin
-ANGLE = math.atan2(*(_B0 - _A0)[::-1])   # local +x axis heading in world XZ
-AXES = np.array([[math.cos(ANGLE), math.sin(ANGLE)], [-math.sin(ANGLE), math.cos(ANGLE)]])
-U_W = np.array([math.cos(ANGLE), math.sin(ANGLE)])   # world dir of local +u
-V_W = np.array([-math.sin(ANGLE), math.cos(ANGLE)])  # world dir of local +v
+# +u is perpendicular to Av. de Fernández de Castañeda, through the bow mirador.
+# The OSM snapshot is already projected into Godot XZ in the processed chunk.
+def surveyed_layout():
+ chunk=CHUNKS[1]
+ ped=json.loads((chunk/'pedestrian_zones.json').read_text())
+ road=json.loads((chunk/'road_graph.json').read_text())
+ def points(record,key,offset): return np.array(record[key])[:,[0,2]]+offset
+ avenue=next(e for e in road['edges'] if e['osm_id']=='1192475893')
+ av=points(avenue,'spline_points_local',road['chunk_center_world_xz'])
+ along=av[0]-av[-1]; along/=np.linalg.norm(along)
+ axis=np.array([along[1],-along[0]])
+ walks={w['osm_id']:w for w in ped['walkways']}
+ def walk(oid): return points(walks[oid],'points_local',ped['chunk_center_world_xz'])
+ bow=walk('180098880'); tip=bow[np.argmax(bow@axis)]
+ rotunda=np.asarray(Polygon(walk('121447000')).centroid.coords[0])
+ origin=tip+((rotunda-tip)@axis+2.)*axis
+ axes=np.array([axis,along])
+ centerline=LineString([origin-90*axis,origin+75*axis])
+ crossing=centerline.intersection(LineString(walk('924753413')))
+ entry=float((np.asarray(crossing.coords[0])-origin)@axis)
+ # The mapped sidewalk's level at the intersection, plus slight clearance.
+ sidewalk=np.asarray(walks['924753413']['points_local'])
+ pts=(walk('924753413')-origin)@axes.T
+ j=np.where(pts[:-1,1]*pts[1:,1]<=0)[0][0]
+ t=-pts[j,1]/(pts[j+1,1]-pts[j,1]); y=float(sidewalk[j,1]+t*(sidewalk[j+1,1]-sidewalk[j,1]))+.07
+ return origin,axes,entry,y
+
+ORIGIN,AXES,ENTRY_U,ENTRY_Y=surveyed_layout()
+ANGLE=math.atan2(AXES[0,1],AXES[0,0])
 
 LEVELS = [(-60.0, 8.0, 15.8), (8.0, 28.0, 14.2), (28.0, 60.0, 12.6)]
 STAIR_RUN = 3.24
@@ -211,15 +232,19 @@ def glb(path,mesh,images):
 def park_polygon_local():
  """OSM leisure=park 'Jardines de Piquío' ring, in local frame coords."""
  ring=[[1444.2,-1302.5],[1444.7,-1306.6],[1445.3,-1307.9],[1443.1,-1309.6],[1443.6,-1310.8],[1443.1,-1311.4],[1444.5,-1312.9],[1446.9,-1315.9],[1448.7,-1318.6],[1449.5,-1318.5],[1450.5,-1319.9],[1450.7,-1321.6],[1452.1,-1322.6],[1452.7,-1323.7],[1452.5,-1325.4],[1451.6,-1326.9],[1450.4,-1327.7],[1447.2,-1327.7],[1446.9,-1331.4],[1445.3,-1331.7],[1446.9,-1333.5],[1447.6,-1334.8],[1447.9,-1336.4],[1447.7,-1338.3],[1447.2,-1339.8],[1446.0,-1341.3],[1444.9,-1342.3],[1443.6,-1342.9],[1441.8,-1343.3],[1440.4,-1343.1],[1438.7,-1342.4],[1436.4,-1340.8],[1435.7,-1341.8],[1403.4,-1334.6],[1402.9,-1337.4],[1398.7,-1337.6],[1394.9,-1337.6],[1391.6,-1337.5],[1387.9,-1336.3],[1382.5,-1334.0],[1378.3,-1331.9],[1378.4,-1335.2],[1369.4,-1335.2],[1367.1,-1338.2],[1365.9,-1338.5],[1364.7,-1338.3],[1361.8,-1342.5],[1358.4,-1340.2],[1330.0,-1324.7],[1333.8,-1317.1],[1340.0,-1306.9],[1344.4,-1302.1],[1358.2,-1290.0],[1369.7,-1280.5],[1371.7,-1279.0],[1373.3,-1277.7],[1407.4,-1249.5],[1422.5,-1268.2],[1425.2,-1271.7],[1442.0,-1296.7],[1444.2,-1302.5]]
- pts=(np.array(ring)-ORIGIN)@AXES.T
- return orient(Polygon(pts).buffer(0),sign=1.)
+ # Preserve the built promontory footprint, not the adjoining sloped OSM park.
+ old_origin=np.array([1421.,-1297.5]); old_u=np.array([34.,-85.]); old_u/=np.linalg.norm(old_u)
+ old_axes=np.array([old_u,[-old_u[1],old_u[0]]])
+ old=Polygon((np.array(ring)-old_origin)@old_axes.T).buffer(0).intersection(rect(-60,-40,60,40))
+ world=np.asarray(old.exterior.coords)@old_axes+old_origin
+ return orient(Polygon((world-ORIGIN)@AXES.T),sign=1.)
 
 def build_layout():
  """All geometry in the local frame; returns (visual Mesh, physics Mesh, park poly)."""
  A=Mesh(); C=Mesh()
  park=park_polygon_local()
  parterres=[]  # (poly, level_y) grass beds for zone planting exclusion/reference
- def lvl_poly(u0,u1): return park.intersection(rect(u0,-40,u1,40))
+ def lvl_poly(u0,u1): return park.intersection(rect(u0,-100,u1,100))
  slots=[rect(edge-STAIR_RUN,-4.6,edge,4.6) for _,edge,_ in LEVELS[:2]]
  def ellipse(cu,cv,ru,rv,n=40):
   t=np.linspace(0,2*math.pi,n,endpoint=False)
@@ -227,7 +252,7 @@ def build_layout():
 
  # --- Pavement and parterres per level
  beds={
-  'upper':[ellipse(-26,11,12,7),ellipse(-26,-11,12,7)],
+  'upper':[ellipse(-23,11,10,6.5),ellipse(-23,-11,10,6.5)],
   'mid':[ellipse(9,9.5,9,5.5),ellipse(9,-9.5,9,5.5)],
   'bow':[ellipse(29,8,4,2.5),ellipse(29,-8,4,2.5)],
  }
@@ -254,10 +279,46 @@ def build_layout():
     parterres.append((g,y))
 
  # --- Brick accent bands on the upper plaza
- for u in (-38,-20):
+ for u in (-35,-16):
   band=rect(u-.55,-16,u+.55,16).intersection(lvl_poly(-60,-8))
   for g in getattr(band,'geoms',[band]):
    if g.area>1: A.polygon('band',g,LEVELS[0][2]+.02)
+
+ # --- Landward entrance: link the central walk to the actual OSM sidewalk.
+ # The rail break is centred on this connection; the sidewalk stays in the base map.
+ def landward(v):
+  return park.intersection(LineString([(-90,v),(0,v)])).bounds[0]
+ left,right=landward(-2.5),landward(2.5)
+ # Extend onto the width of the baked sidewalk, not just its OSM centreline.
+ # Its outer edge can be shifted after the road/sidewalk boolean pass.
+ entry_u=ENTRY_U-1.65
+ def sidewalk_height(v):
+  chunk=CHUNKS[1]
+  raw=(chunk/'roads_mesh.bin').read_bytes(); off=12
+  for _ in range(2):
+   nv,ni=struct.unpack_from('<II',raw,off); off+=8+nv*40+ni*4
+  nv,ni=struct.unpack_from('<II',raw,off); off+=8
+  xyz=np.frombuffer(raw,'<f4',count=nv*3,offset=off).reshape(-1,3)
+  nrm=np.frombuffer(raw,'<f4',count=nv*3,offset=off+12*nv).reshape(-1,3)
+  idx=np.frombuffer(raw,'<i4',count=ni,offset=off+40*nv).reshape(-1,3)
+  center=json.loads((chunk/'road_graph.json').read_text())['chunk_center_world_xz']
+  local=(xyz[:,[0,2]]+center-ORIGIN)@AXES.T; ends=local[idx]
+  overlap=(nrm[idx,1].min(1)>.5)&(ends[:,:,0].min(1)<=entry_u)&(ends[:,:,0].max(1)>=entry_u)&(ends[:,:,1].min(1)<=v)&(ends[:,:,1].max(1)>=v)
+  heights=[]
+  for tri in idx[overlap]:
+   if Polygon(local[tri]).buffer(1e-6).covers(Point(entry_u,v)):
+    w=np.linalg.solve(np.vstack((local[tri].T,np.ones(3))),[entry_u,v,1])
+    heights.append(float(w@xyz[tri,1]))
+  return max(heights)+.018 if heights else ENTRY_Y-.12
+ ramp=[(entry_u,sidewalk_height(-2.5),-2.5),(entry_u,sidewalk_height(2.5),2.5),
+       (right,15.8,2.5),(left,15.8,-2.5)]
+ for tri in ([ramp[0],ramp[1],ramp[2]],[ramp[0],ramp[2],ramp[3]]):
+  n=norm(np.cross(np.subtract(tri[1],tri[0]),np.subtract(tri[2],tri[0])))
+  if n[1]<0: n=-n
+  A.face('blue',tri,normal=n); C.face('physics',tri,normal=n)
+ for a,b,side in ((ramp[0],ramp[3],-1),(ramp[1],ramp[2],1)):
+  wall=[a,b,(b[0],b[1]-2,b[2]),(a[0],a[1]-2,a[2])]
+  A.face('stone',wall,normal=(0,0,side)); C.face('physics',wall,normal=(0,0,side))
 
  # --- Round plaza with the Bola del Mundo (u=-2, v=0, upper level)
  cy=15.8
@@ -331,10 +392,15 @@ def build_layout():
  # bow tip arc and side edges: walk the park boundary in the u ranges
  bp=list(park.exterior.coords)
  def boundary_rail(u_lo,u_hi,y,vmin=0.):
-  seg=[]
-  for a,b in zip(bp,bp[1:]):
-   ma,mb=np.array(a),np.array(b)
-   if u_lo<=(ma[0]+mb[0])/2<u_hi and abs(ma[1]+mb[1])/2>=vmin: seg.append((a,b))
+  edge=LineString(bp).intersection(rect(u_lo,-100,u_hi,100))
+  if vmin: edge=edge.difference(rect(-100,-vmin,-34,vmin))
+  seg=[(a,b) for line in getattr(edge,'geoms',[edge]) if line.geom_type=='LineString'
+       for a,b in zip(line.coords,list(line.coords)[1:])]
+  # The deck is a retaining structure, not a slab suspended over the slope.
+  for a,b in seg:
+   d=norm(np.subtract(b,a)); n=(d[1],0,-d[0])
+   wall=[(a[0],y-5,a[1]),(b[0],y-5,b[1]),(b[0],y,b[1]),(a[0],y,a[1])]
+   A.face('stone',wall,normal=n); C.face('physics',wall,normal=n)
   # join consecutive segments into polylines
   cur=[]
   for a,b in seg:
@@ -345,7 +411,7 @@ def build_layout():
   if len(cur)>1: railing(cur,y)
  boundary_rail(28,62,12.6)         # bow terrace edges (sea sides + tip)
  boundary_rail(8,28,14.2,7.0)     # mid level side edges
- boundary_rail(-62,8,15.8,7.0)    # upper level side edges; entrance stays open
+ boundary_rail(-62,8,15.8,2.5)    # upper level side edges; entrance stays open
  return A,C,park,parterres
 
 def terrace_terrain(park):
@@ -368,7 +434,6 @@ def terrace_terrain(park):
    p=Point(wx,wz)
    if not shelf.contains(p): continue
    u,v=(np.array([wx,wz])-ORIGIN)@AXES.T
-   if abs(v)>37.0: continue  # terrace model occupies the headland, not surrounding slopes
    tgt=min(level_y(float(u+du),float(v+dv)) for du in (-3.55,0.,3.55) for dv in (-3.55,0.,3.55))-.26
    # Blended exterior skirt is still terrain, not a horizontal overhang.
    if not parkw.contains(p): tgt=.7*tgt+.3*float(grid[:,:,1].flat[idx])
@@ -388,7 +453,7 @@ def terrace_terrain(park):
 
 def clip_legacy_paving(park):
  """Keep the original sidewalks up to the new garden, with no overlapping faces."""
- patch=park.intersection(rect(-60,-40,60,40))
+ patch=park
  for chunk in CHUNKS:
   path=chunk/'pedestrian_mesh.bin'
   if not path.exists(): continue
@@ -456,9 +521,9 @@ def clip_legacy_paving(park):
       remapped.astype('<i4').tobytes())
   print(chunk.name,'legacy paving triangles clipped:',int((~keep).sum()))
 
-def zone_files(park):
+def zone_files(park, build_beds):
  """Emit assets/mapa/zonas/sardinero/piquio/{zona,objetos}.json and register catalog+index."""
- def W(u,v,y=None):
+ def W(u,v):
   w=ORIGIN+np.array([u,v])@AXES
   return [round(float(w[0]),2),round(float(w[1]),2)]
  zdir=ROOT/'assets/mapa/zonas/sardinero/piquio'; zdir.mkdir(parents=True,exist_ok=True)
@@ -469,10 +534,10 @@ def zone_files(park):
  rng=random.Random(5150)
  # Canary palms flanking the upper plaza axis and in the parterres
  pid=0
- for u in (-40,-32,-14,-6):
+ for u in (-36,-29,-14,-6):
   for v in (-4.6,4.6):
    items.append({"id":f"piquio_palmera_{pid:02d}","asset_id":"palmera_piquio","pos_xz":W(u,v),"rot_deg":round(rng.uniform(0,360),1),"scale":round(rng.uniform(.9,1.15),2),"snap_to_ground":True}); pid+=1
- for (u,v) in [(-26,11),(-26,-11),(9,9.5),(9,-9.5)]:
+ for (u,v) in [(-23,11),(-23,-11),(9,9.5),(9,-9.5)]:
   items.append({"id":f"piquio_palmera_{pid:02d}","asset_id":"palmera_piquio","pos_xz":W(u,v),"rot_deg":round(rng.uniform(0,360),1),"scale":round(rng.uniform(.95,1.2),2),"snap_to_ground":True}); pid+=1
  # Tamarisks leaning on the outer slopes, just outside the garden railings
  for (u,v) in [(-16,17),(4,17.5),(18,16),(34,10),(-16,-17),(4,-17.5),(18,-16),(34,-10),(-34,16),(-34,-16)]:
@@ -486,11 +551,18 @@ def zone_files(park):
    items.append({"id":f"piquio_banco_{bid:02d}","asset_id":"banco_azul_jardin","pos_xz":W(42,v),"rot_deg":round(-math.degrees(ANGLE)+180,1),"snap_to_ground":True}); bid+=1
  # Historic globe lamps along the axis, alternating sides, plus two at the bow
  lid=0
- for i,u in enumerate(range(-44,45,11)):
+ for i,u in enumerate(range(-36,46,10)):
   v=3.2 if i%2 else -3.2
   items.append({"id":f"piquio_farola_{lid:02d}","asset_id":"farola_globo","pos_xz":W(u,v),"rot_deg":0.0,"snap_to_ground":True}); lid+=1
  for v in (-2.6,2.6):
   items.append({"id":f"piquio_farola_{lid:02d}","asset_id":"farola_globo","pos_xz":W(38.5,v),"rot_deg":0.0,"snap_to_ground":True}); lid+=1
+ # Use the actual deck height for fixtures in the park, instead of the soil under it.
+ for item in items:
+  if not item.get('snap_to_ground'): continue
+  u,v=(np.asarray(item['pos_xz'])-ORIGIN)@AXES.T
+  if park.contains(Point(u,v)):
+   raised_bed=any(g.covers(Point(u,v)) for g,_ in build_beds)
+   item.update(snap_to_ground=False,y_offset=round(level_y(u,v)+(.14 if raised_bed else 0),3))
  (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
  # Register models in the catalog index
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
@@ -537,10 +609,10 @@ def main():
  images=pngs()
  glb(mdir/'piquio_jardines.glb',A,images)
  glb(mdir/'piquio_colision.glb',C,{})
- conf={'origen_local_xz':[round(float(ORIGIN[0]),3),round(float(ORIGIN[1]),3)],'giro_y_grados':round(-math.degrees(ANGLE),2),'ref':'OSM leisure=park Jardines de Piquío'}
+ conf={'origen_local_xz':[round(float(ORIGIN[0]),3),round(float(ORIGIN[1]),3)],'giro_y_grados':round(-math.degrees(ANGLE),2),'ref':'OSM 619485268; avenida 1192475893; punta 180098880; rotonda 121447000; acera 924753413'}
  OUT.mkdir(parents=True,exist_ok=True); (OUT/'origen.json').write_text(json.dumps(conf,ensure_ascii=False,indent=2)+"\n")
  terrace_terrain(park)
  clip_legacy_paving(park)
- zone_files(park)
+ zone_files(park, parterres)
 
 if __name__=='__main__':main()

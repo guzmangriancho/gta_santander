@@ -200,8 +200,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				jump_to_spot(7)
 				if ek.shift_pressed:
 					_apply_mode(ControlMode.MODE_PEDESTRIAN)
-					var d8 := Vector2(0.3714, -0.9285)
-					_pedestrian.teleport_to(Vector3(1409.9, 16.0, -1269.6), atan2(-d8.x, -d8.y))
+					var d8 := Vector2(0.61458, -0.78885)
+					_pedestrian.teleport_to(Vector3(1389.65, 16.0, -1269.88), atan2(-d8.x, -d8.y))
 					_set_notice("Jardines de Piquío", 2.0)
 			KEY_9:
 				jump_to_spot(8)
