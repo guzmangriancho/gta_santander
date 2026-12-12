@@ -1,0 +1,135 @@
+{
+ "items": [
+  {
+   "id": "mortera_plaza_condes",
+   "asset_id": "mortera_plaza_condes",
+   "pos_xz": [
+    -10519.9653,
+    1822.68212
+   ],
+   "y_offset": 0,
+   "rot_deg": 0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "mortera_plaza_condes_colision",
+   "collision_layer": 2
+  },
+  {
+   "id": "condes_arbol_1",
+   "asset_id": "roble_prado_abierto",
+   "pos_xz": [
+    -10517.239,
+    1821.1075
+   ],
+   "y_offset": 69.5623,
+   "snap_to_ground": false,
+   "scale": 0.79,
+   "rot_deg": 0.0,
+   "collision_layer": 0
+  },
+  {
+   "id": "condes_arbol_2",
+   "asset_id": "roble_prado_abierto",
+   "pos_xz": [
+    -10511.0236,
+    1819.7664
+   ],
+   "y_offset": 69.6144,
+   "snap_to_ground": false,
+   "scale": 1.045,
+   "rot_deg": 59.0,
+   "collision_layer": 0
+  },
+  {
+   "id": "condes_arbol_3",
+   "asset_id": "roble_prado_abierto",
+   "pos_xz": [
+    -10504.8056,
+    1816.9669
+   ],
+   "y_offset": 69.6231,
+   "snap_to_ground": false,
+   "scale": 0.875,
+   "rot_deg": 118.0,
+   "collision_layer": 0
+  },
+  {
+   "id": "condes_arbol_4",
+   "asset_id": "roble_prado_abierto",
+   "pos_xz": [
+    -10498.467,
+    1815.3791
+   ],
+   "y_offset": 69.6264,
+   "snap_to_ground": false,
+   "scale": 1.1300000000000001,
+   "rot_deg": 177.0,
+   "collision_layer": 0
+  },
+  {
+   "id": "condes_arbol_5",
+   "asset_id": "roble_prado_abierto",
+   "pos_xz": [
+    -10487.7746,
+    1810.8385
+   ],
+   "y_offset": 69.6395,
+   "snap_to_ground": false,
+   "scale": 0.9600000000000001,
+   "rot_deg": 236.0,
+   "collision_layer": 0
+  },
+  {
+   "id": "condes_arbol_6",
+   "asset_id": "roble_prado_abierto",
+   "pos_xz": [
+    -10481.665,
+    1809.2061
+   ],
+   "y_offset": 69.6624,
+   "snap_to_ground": false,
+   "scale": 0.79,
+   "rot_deg": 295.0,
+   "collision_layer": 0
+  },
+  {
+   "id": "condes_arbol_7",
+   "asset_id": "roble_prado_abierto",
+   "pos_xz": [
+    -10476.185,
+    1806.1319
+   ],
+   "y_offset": 69.5776,
+   "snap_to_ground": false,
+   "scale": 1.045,
+   "rot_deg": 354.0,
+   "collision_layer": 0
+  },
+  {
+   "id": "condes_arbol_8",
+   "asset_id": "roble_prado_abierto",
+   "pos_xz": [
+    -10469.7134,
+    1804.9106
+   ],
+   "y_offset": 69.4364,
+   "snap_to_ground": false,
+   "scale": 0.875,
+   "rot_deg": 53.0,
+   "collision_layer": 0
+  },
+  {
+   "id": "monolito_condes",
+   "asset_id": "monolito_condes",
+   "pos_xz": [
+    -10464.3186,
+    1802.4834
+   ],
+   "y_offset": 69.4679,
+   "snap_to_ground": false,
+   "scale": 0.59,
+   "rot_deg": 90,
+   "collision_layer": 0
+  }
+ ]
+}

@@ -458,7 +458,9 @@
    "mercado_este_colision": "assets/biblioteca/local/centro/mercado_este/modelos/mercado_este_colision.glb",
    "arrabal_fachadas": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_fachadas.glb",
    "arrabal_pavimento": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_pavimento.glb",
-   "arrabal_pavimento_colision": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_pavimento_colision.glb"
+   "arrabal_pavimento_colision": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_pavimento_colision.glb",
+   "mortera_plaza_condes": "assets/biblioteca/local/pielagos/mortera_plaza_condes/modelos/mortera_plaza_condes.glb",
+   "mortera_plaza_condes_colision": "assets/biblioteca/local/pielagos/mortera_plaza_condes/modelos/mortera_plaza_condes_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
