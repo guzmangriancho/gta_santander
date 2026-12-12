@@ -43,7 +43,7 @@ class Mesh:
  def box(self,m,p,s,dy=0.):
   x,y,z=p; a,b,c=np.asarray(s)/2.; co,si=math.cos(dy),math.sin(dy)
   def pt(ix,iy,iz): return (x+co*ix*a+si*iz*c,y+iy*b,z-si*ix*a+co*iz*c)
-  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
+  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,-1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
   for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
    self.face(m,[q[i] for i in f])
  def beam(self,m,a,b,w,d=None):
@@ -71,18 +71,18 @@ def hull(A,C):
  rings=[sec(s) for s in SECTIONS]
  for r0,r1 in zip(rings,rings[1:]):
   for i in range(6):
-   A.face('casco',[r0[i],r0[i+1],r1[i+1],r1[i]])
-   C.face('physics',[r0[i],r0[i+1],r1[i+1],r1[i]])
- # waterline strake in a lighter wood
- for r0,r1 in zip(rings,rings[1:]):
-  for i in (1,4):
-   p0=list(r0[i]); p1=list(r0[i+1]); q0=list(r1[i]); q1=list(r1[i+1])
-   for p in (p0,p1,q0,q1): p[1]+= .0
-   A.face('casco2',[tuple(p0),tuple(p1),tuple(q1),tuple(q0)])
- # transom (stern flat) and deck
- r0=rings[0]
- A.face('casco2',list(reversed(r0)),normal=(-1,0,0))
- C.face('physics',list(reversed(r0)),normal=(-1,0,0))
+   face=[r0[i],r0[i+1],r1[i+1],r1[i]]
+   # Section runs port -> keel -> starboard; its exterior is on the other side.
+   face.reverse()
+   A.face('casco2' if i in (1,4) else 'casco',face)
+   C.face('physics',face)
+ # Close both ends using the section outline, not the first four vertices.
+ for ring, outward in ((rings[0],(-1,0,0)), (rings[-1],(1,0,0))):
+  cap=Polygon([(y,z) for x,y,z in ring])
+  for tri in constrained_delaunay_triangles(cap).geoms:
+   pts=[(ring[0][0],y,z) for y,z in list(tri.exterior.coords)[:3]]
+   A.face('casco2',pts,normal=outward)
+   C.face('physics',pts,normal=outward)
  deck=Polygon([(x,z) for x,hb,dy,ky in SECTIONS for z in (-hb*.98,)]+[(x,hb*.98) for x,hb,dy,ky in reversed(SECTIONS)])
  dy=min(s[2] for s in SECTIONS)
  for x,hb,dyy,ky in SECTIONS[:1]: pass
