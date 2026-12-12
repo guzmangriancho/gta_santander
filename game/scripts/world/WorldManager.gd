@@ -206,7 +206,6 @@ var _chunk_io_tasks: Dictionary = {}
 var _chunk_io_ready: Dictionary = {}
 var _af_occ_tasks: Dictionary = {}
 var _af_occ_ready: Dictionary = {}
-var _prewarm_queue: Array[String] = []
 var _manual_ids_snapshot: Dictionary = {}
 
 
@@ -289,7 +288,6 @@ func initialize(world_dir: String) -> Dictionary:
 	_manual_ids_snapshot = zone_interpreter.get_manual_facade_ids().duplicate()
 	auto_facade_system = AutoFacadeSystem.new()
 	auto_facade_system.reload(asset_catalog)
-	_prewarm_queue = asset_catalog.get_core_facade_prewarm_ids()
 
 	_init_shared_resources()
 
@@ -664,7 +662,7 @@ func update_streaming(
 	var occ_unload_sq := (_occluder_radius + 180.0) * (_occluder_radius + 180.0)
 	var af_rad_sq := _auto_facade_radius * _auto_facade_radius
 	var af_unload_sq := _auto_facade_unload_radius * _auto_facade_unload_radius
-	var af_enabled := auto_facade_system != null and auto_facade_system.enabled and bool(_layer_flags.get("auto_facades", true))
+	var af_enabled := auto_facade_system != null and auto_facade_system.enabled and bool(_layer_flags.get("buildings", true)) and bool(_layer_flags.get("auto_facades", true))
 
 	# 1. Disable distant colliders & unload distant chunks beyond hysteresis radius
 	var unload_sq := _unload_radius * _unload_radius
@@ -978,16 +976,7 @@ func update_streaming(
 				ch.release_raw_buildings_data()
 				heavy_op_done = true
 
-		# Op 4: Pre-warm 1 uncached core facade GLB model at startup
-		if not heavy_op_done and asset_catalog != null and not _prewarm_queue.is_empty():
-			while not _prewarm_queue.is_empty():
-				var mid: String = str(_prewarm_queue.pop_back())
-				if not asset_catalog.is_model_mesh_cached(mid):
-					asset_catalog.get_model_mesh(mid)
-					heavy_op_done = true
-					break
-
-		# Op 5: Snap 1 zone overlay once colliders are complete
+		# Op 4: Snap 1 zone overlay once colliders are complete
 		if not heavy_op_done and zone_snap_chunk != null:
 			zone_snap_chunk.rebuild_zone_overlay(
 				zone_interpreter,
@@ -1312,7 +1301,6 @@ func reload_asset_zones(override_mapa_dir: String = "") -> Dictionary:
 		asset_catalog = AssetCatalog.new()
 	asset_catalog.reload()
 	_init_building_materials()
-	_prewarm_queue = asset_catalog.get_core_facade_prewarm_ids()
 
 	if zone_interpreter == null:
 		zone_interpreter = ZoneMapInterpreter.new()
@@ -1326,7 +1314,7 @@ func reload_asset_zones(override_mapa_dir: String = "") -> Dictionary:
 	var rebuilt := 0
 	var auto_rebuilt := 0
 	var space_state := _get_space_state()
-	var af_enabled: bool = auto_facade_system.enabled and bool(_layer_flags.get("auto_facades", true))
+	var af_enabled: bool = auto_facade_system.enabled and bool(_layer_flags.get("buildings", true)) and bool(_layer_flags.get("auto_facades", true))
 	var cam_center := Vector2(
 		_grid_origin_world_xz.x + (float(_last_cam_chunk.x) + 0.5) * _chunk_size,
 		_grid_origin_world_xz.y - (float(_last_cam_chunk.y) + 0.5) * _chunk_size

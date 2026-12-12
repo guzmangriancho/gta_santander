@@ -61,6 +61,7 @@ var _piece_meta: Dictionary = {}
 var _railing_dims: Vector2 = Vector2(6.72, 4.48)
 
 var _mesh_cache: Dictionary = {}
+var _facade_mesh_cache: Dictionary = {}
 var _mesh_aabb_cache: Dictionary = {}
 var _tex_cache: Dictionary = {}
 var _texture_meta: Dictionary = {}
@@ -88,6 +89,7 @@ func reload() -> bool:
 	_material_specs.clear()
 	_piece_meta.clear()
 	_mesh_cache.clear()
+	_facade_mesh_cache.clear()
 	_mesh_aabb_cache.clear()
 	_tex_cache.clear()
 	_texture_meta.clear()
@@ -183,34 +185,18 @@ func get_piece_size_fast(piece_id: String) -> Vector3:
 	return Vector3(1.0, 1.0, 1.0)
 
 
-func is_model_mesh_cached(model_id: String) -> bool:
-	return _mesh_cache.has(model_id)
-
-
-func get_core_facade_prewarm_ids() -> Array[String]:
-	ensure_loaded()
-	var base_ids: Array[String] = [
-		"marco_vano_s", "marco_vano_m", "marco_vano_l", "marco_vano_arco",
-		"vidrio_vano_s", "vidrio_vano_m", "vidrio_vano_l", "vidrio_vano_arco",
-		"contraventanas_vano_s", "contraventanas_vano_m", "contraventanas_vano_l",
-		"alfeizar_generico", "barandilla_balcon_sola", "solana_baranda_madera",
-		"puerta_doble_sin_muro", "puerta_madera_sin_muro", "porton_estriado_sin_muro",
-		"numero_portal_neutro", "aplique_farol", "aplique_moderno", "aplique_globo",
-		"canalon_bajante", "placa_calle_sin_texto", "rejilla_muro_sin_muro",
-		"reja_vano_m", "macetero_ventana_lineal",
-	]
-	var out: Array[String] = []
-	var seen: Dictionary = {}
-	for mid in base_ids:
-		if _model_paths.has(mid) and not seen.has(mid):
-			seen[mid] = true
-			out.append(mid)
-	for pref in ["toldo_", "rotulo_"]:
-		for mid in get_model_ids_by_prefix(pref):
-			if _model_paths.has(mid) and not seen.has(mid):
-				seen[mid] = true
-				out.append(mid)
-	return out
+# Facade cells own their mesh while visible. A weak cache shares it between
+# active cells without pinning every window variant after the cells unload.
+func get_facade_model_mesh(model_id: String) -> ArrayMesh:
+	var cached: WeakRef = _facade_mesh_cache.get(model_id)
+	if cached != null:
+		var live := cached.get_ref() as ArrayMesh
+		if live != null:
+			return live
+	var mesh := get_model_mesh(model_id, false)
+	if mesh != null:
+		_facade_mesh_cache[model_id] = weakref(mesh)
+	return mesh
 
 
 func get_material_spec(mat_id: String) -> Dictionary:
@@ -333,7 +319,7 @@ func get_model_aabb(model_id: String) -> AABB:
 	return AABB(Vector3.ZERO, Vector3.ONE)
 
 
-func get_model_mesh(model_id: String) -> ArrayMesh:
+func get_model_mesh(model_id: String, keep_cached: bool = true) -> ArrayMesh:
 	ensure_loaded()
 	if _mesh_cache.has(model_id):
 		return _mesh_cache[model_id] as ArrayMesh
@@ -416,8 +402,9 @@ func get_model_mesh(model_id: String) -> ArrayMesh:
 		push_warning("AssetCatalog: sin superficies en '%s'" % resolved)
 		return null
 
-	_mesh_cache[model_id] = baked
-	_mesh_aabb_cache[model_id] = baked.get_aabb()
+	if keep_cached:
+		_mesh_cache[model_id] = baked
+		_mesh_aabb_cache[model_id] = baked.get_aabb()
 	return baked
 
 

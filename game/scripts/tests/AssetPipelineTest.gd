@@ -253,6 +253,7 @@ func _reload_temp_zone() -> Dictionary:
 		layers, _facades_by_id, _catalog, Callable(self, "_sample_ramp_y")
 	)
 	_overlay.apply_build_result(_catalog, built, Vector2.ZERO)
+	_overlay.update_facade_cells(Vector3(8.0, 2.0, 3.0), [], 100)
 	_last_reload_ms = float(Time.get_ticks_usec() - t0) / 1000.0
 	return res
 

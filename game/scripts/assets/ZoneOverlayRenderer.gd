@@ -38,6 +38,14 @@ var _collision_shapes: Dictionary = {}
 var _auto_visible: bool = true
 var _last_lod_tier: int = 0
 var _detail_scale: float = 1.0
+var _facade_catalog: AssetCatalog
+var _manual_cells: Array[Dictionary] = []
+var _auto_cells: Array[Dictionary] = []
+var _stream_elapsed := 0.0
+const FACADE_CELL_M := 40.0
+const LOAD_MARGIN_M := 12.0
+const RELEASE_MARGIN_M := 24.0
+const MOUNTS_PER_PASS := 6
 
 
 func _init() -> void:
@@ -88,6 +96,7 @@ func configure_tiers(tier_cfg: Dictionary, detail_scale: float = 1.0) -> void:
 
 
 func clear_overlay() -> void:
+	_manual_cells.clear()
 	for root_node: Node3D in [_mm_root, _landmark_mm_root, _surf_root, _building_root, _manual_facade_root]:
 		for c in root_node.get_children():
 			root_node.remove_child(c)
@@ -101,6 +110,7 @@ func clear_overlay() -> void:
 
 
 func clear_auto_facades() -> void:
+	_auto_cells.clear()
 	for c in _auto_mm_root.get_children():
 		_auto_mm_root.remove_child(c)
 		c.queue_free()
@@ -112,7 +122,7 @@ func clear_auto_facades() -> void:
 
 
 func has_auto_facades() -> bool:
-	return _auto_mm_root.get_child_count() > 0 or _auto_surf_root.get_child_count() > 0
+	return not _auto_cells.is_empty() or _auto_surf_root.get_child_count() > 0
 
 
 func apply_build_result(
@@ -171,15 +181,14 @@ func apply_build_result(
 		)
 		instance_count += xf_list.size()
 
+	_facade_catalog = catalog
 	var facade_instances: Dictionary = build_res.get("facade_instances", {})
 	for mid: String in facade_instances:
-		var xfs: Array = facade_instances[mid]
-		var facade_mesh := catalog.get_model_mesh(mid)
-		if facade_mesh == null or xfs.is_empty():
-			continue
-		var cls := _classify_zone_model(mid, facade_mesh.get_aabb(), false)
-		_spawn_partitioned_multimeshes(xfs, chunk_origin, facade_mesh, mid, "MM_", float(cls["cell_m"]), float(cls["vis_m"]), false, false, _manual_facade_root)
-		instance_count += xfs.size()
+		var tier := _facade_model_tier(mid)
+		var distance := 115.0 if tier == 0 else (195.0 if tier == 1 else 260.0)
+		var parts: Array = facade_instances[mid]
+		_stage_detail_cells(_manual_cells, mid, parts, chunk_origin, distance)
+		instance_count += parts.size()
 	_add_overlay_meshes(build_res.get("overlay_meshes", []), chunk_origin, _surf_root)
 	_add_overlay_meshes(build_res.get("facade_meshes", []), chunk_origin, _manual_facade_root)
 
@@ -244,36 +253,12 @@ func apply_auto_facade_result(
 	auto_wall_range_m = maxf(auto_detail_range_m, wall_range_m)
 	var chunk_origin := Vector3(chunk_center_world_xz.x, 0.0, chunk_center_world_xz.y)
 
-	var instances_v: Variant = build_res.get("instances", {})
-	var instances_by_model: Dictionary = (instances_v as Dictionary) if (instances_v is Dictionary) else {}
-	var model_keys: Array = instances_by_model.keys()
-	model_keys.sort()
-
-	for mid_v in model_keys:
-		var mid: String = str(mid_v)
-		var xf_list_v: Variant = instances_by_model[mid]
-		if not (xf_list_v is Array):
-			continue
-		var xf_list: Array = xf_list_v as Array
-		if xf_list.is_empty():
-			continue
-		var mesh: ArrayMesh = catalog.get_model_mesh(mid)
-		if mesh == null:
-			continue
-		var cls := _classify_auto_facade_model(mid)
-		_spawn_partitioned_multimeshes(
-			xf_list,
-			chunk_origin,
-			mesh,
-			mid,
-			"AutoMM_",
-			float(cls["cell_m"]),
-			float(cls["vis_m"]),
-			false,
-			false,
-			_auto_mm_root
-		)
-		auto_instance_count += xf_list.size()
+	_facade_catalog = catalog
+	var by_model: Dictionary = build_res.get("instances", {})
+	for mid: String in by_model:
+		var xfs: Array = by_model[mid]
+		_stage_detail_cells(_auto_cells, mid, xfs, chunk_origin, float(_classify_auto_facade_model(mid)["vis_m"]))
+		auto_instance_count += xfs.size()
 
 	var overlay_v: Variant = build_res.get("overlay_meshes", [])
 	var overlay_meshes: Array = (overlay_v as Array) if (overlay_v is Array) else []
@@ -295,6 +280,90 @@ func apply_auto_facade_result(
 		auto_wall_count += 1
 
 	_apply_lod_visibility()
+
+
+func _stage_detail_cells(cells: Array[Dictionary], mid: String, xfs: Array, origin: Vector3, reach: float) -> void:
+	var bins: Dictionary = {}
+	for xf: Transform3D in xfs:
+		var q := xf.origin - origin
+		var key := Vector2i(floori(q.x / FACADE_CELL_M), floori(q.z / FACADE_CELL_M))
+		if not bins.has(key):
+			bins[key] = []
+		bins[key].append(Transform3D(xf.basis, q))
+	for key: Vector2i in bins:
+		var transforms: Array = bins[key]
+		var bounds := AABB(transforms[0].origin, Vector3.ZERO)
+		for xf: Transform3D in transforms:
+			bounds = bounds.expand(xf.origin)
+		cells.append({"id": mid, "xfs": transforms, "bounds": bounds.grow(2.0), "reach": reach, "node": null})
+
+
+func _process(delta: float) -> void:
+	if (_manual_cells.is_empty() and _auto_cells.is_empty()) or _facade_catalog == null:
+		return
+	_stream_elapsed += delta
+	if _stream_elapsed < 0.08:
+		return
+	_stream_elapsed = 0.0
+	var camera := get_viewport().get_camera_3d()
+	if camera != null:
+		update_facade_cells(camera.global_position, camera.get_frustum())
+
+
+func update_facade_cells(camera_position: Vector3, frustum: Array[Plane] = [], budget: int = MOUNTS_PER_PASS) -> void:
+	if _facade_catalog == null:
+		return
+	var pos := to_local(camera_position)
+	var candidates: Array[Dictionary] = []
+	_collect_detail_cells(_manual_cells, _manual_facade_root, pos, frustum, candidates)
+	_collect_detail_cells(_auto_cells, _auto_mm_root, pos, frustum, candidates)
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["d2"] < b["d2"])
+	for i in range(mini(budget, candidates.size())):
+		var entry := candidates[i]
+		var cell: Dictionary = entry["cell"]
+		var mesh := _facade_catalog.get_facade_model_mesh(cell["id"])
+		if mesh == null:
+			cell["missing"] = true
+			continue
+		var target: Node3D = entry["root"]
+		var xfs: Array = cell["xfs"]
+		_spawn_partitioned_multimeshes(xfs, Vector3.ZERO, mesh, cell["id"], ("AutoMM_" if target == _auto_mm_root else "MM_"), 0.0, cell["reach"], false, false, target)
+		cell["node"] = target.get_child(target.get_child_count() - 1)
+
+
+func _collect_detail_cells(cells: Array[Dictionary], target: Node3D, pos: Vector3, frustum: Array[Plane], candidates: Array[Dictionary]) -> void:
+	for cell in cells:
+		var node: MultiMeshInstance3D = cell["node"]
+		if not target.visible or _last_lod_tier > 0:
+			_release_detail_cell(cell, node)
+			continue
+		var bounds: AABB = cell["bounds"]
+		var center := bounds.get_center()
+		var radius := bounds.size.length() * 0.5
+		var reach := float(cell["reach"]) * _detail_scale + radius
+		var slack := RELEASE_MARGIN_M if node != null else LOAD_MARGIN_M
+		var d2 := pos.distance_squared_to(center)
+		var wanted := d2 <= (reach + slack) * (reach + slack)
+		if wanted and not frustum.is_empty():
+			var world_center := to_global(center)
+			for plane in frustum:
+				if plane.distance_to(world_center) > radius + slack:
+					wanted = false
+					break
+		if not wanted:
+			_release_detail_cell(cell, node)
+		elif node == null and not bool(cell.get("missing", false)):
+			candidates.append({"cell": cell, "root": target, "d2": d2})
+
+
+func _release_detail_cell(cell: Dictionary, node: MultiMeshInstance3D) -> void:
+	if node == null:
+		return
+	if node.get_parent() == _manual_facade_root:
+		multimesh_group_count -= 1
+	node.get_parent().remove_child(node)
+	node.queue_free()
+	cell["node"] = null
 
 
 func set_collisions_enabled(enabled: bool) -> void:
@@ -327,12 +396,24 @@ func _refresh_colliders() -> void:
 
 
 func set_buildings_visible(enabled: bool) -> void:
+	if _buildings_visible == enabled:
+		return
 	_buildings_visible = enabled
+	if not enabled:
+		for cell in _manual_cells:
+			_release_detail_cell(cell, cell["node"])
+		for cell in _auto_cells:
+			_release_detail_cell(cell, cell["node"])
 	_apply_lod_visibility()
 
 
 func set_auto_facades_visible(enabled: bool) -> void:
+	if _auto_visible == enabled:
+		return
 	_auto_visible = enabled
+	if not enabled:
+		for cell in _auto_cells:
+			_release_detail_cell(cell, cell["node"])
 	_apply_lod_visibility()
 
 

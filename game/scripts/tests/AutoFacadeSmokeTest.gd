@@ -32,8 +32,24 @@ func _test() -> void:
 		wm.update_streaming(p)
 		await create_timer(0.035).timeout
 	var overlay: ZoneOverlayRenderer = ch.get_node_or_null("ZoneOverlay") if ch != null else null
-	_check(ch != null and ch.has_auto_facades() and overlay != null and overlay.auto_instance_count > 200, "normal streaming installs window and trim meshes, without manual rebuild")
+	_check(ch != null and ch.has_auto_facades() and overlay != null and overlay.auto_instance_count > 200, "normal streaming stages window and trim data, without manual rebuild")
 	_check(overlay != null and overlay.auto_wall_count == 0, "automatic dressing does not add floating wall quads")
+	if overlay != null:
+		overlay.update_facade_cells(p + Vector3(0, 0, 600), [], 1000)
+		var windows := overlay.get_node("AutoFacadeModels") as Node3D
+		_check(windows.get_child_count() == 0, "camera outside range does not mount dressing")
+		overlay.update_facade_cells(p, [], 1000)
+		var nearby := windows.get_child_count()
+		_check(nearby > 0 and nearby < overlay._auto_cells.size(), "only nearby facade cells mount (%d / %d)" % [nearby, overlay._auto_cells.size()])
+		wm.toggle_layer("buildings")
+		_check(windows.get_child_count() == 0 and not windows.visible, "F1 releases facade meshes immediately")
+		wm.toggle_layer("buildings")
+		overlay.update_facade_cells(p, [], 1000)
+		_check(windows.get_child_count() == nearby, "F1 restores nearby dressing without duplicates")
+		wm.toggle_layer("auto_facades")
+		_check(windows.get_child_count() == 0, "F7 still disables automatic dressing independently")
+		wm.toggle_layer("auto_facades")
+
 	var building: MeshInstance3D = ch.get_node_or_null("Buildings") if ch != null else null
 	var roofs := 0
 	if building != null:
