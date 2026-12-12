@@ -70,6 +70,21 @@ void fragment() {
 		col = mix(col, col_cliff, rock_t);
 	}
 
+	// Primera del Sardinero beside Maremondo: this surveyed upper beach sits
+	// above the generic 2.2 m altitude cutoff for sand. Color the native terrain
+	// in a feathered strip, so both LODs follow the actual terrain without overlaps.
+	if (v_world_pos.x > 1460.0 && v_world_pos.x < 1680.0 && v_world_pos.z > -1300.0 && v_world_pos.z < -1060.0) {
+		vec2 p = v_world_pos.xz - vec2(1584.0, -1112.0);
+		float u = dot(p, vec2(0.7141, 0.7001));
+		float v = dot(p, vec2(0.7001, -0.7141));
+		float inland = 9.6 + 0.095 * max(u - 38.0, 0.0) * max(u - 38.0, 0.0);
+		float limits = smoothstep(-190.0, -106.0, u) * (1.0 - smoothstep(62.0, 72.0, u));
+		float sand = limits * smoothstep(inland - 0.8, inland + 1.8, v);
+		sand *= (1.0 - smoothstep(5.1, 6.8, y)) * (1.0 - smoothstep(0.38, 0.55, slope));
+		float grain = fract(sin(dot(floor(v_world_pos.xz * 43.0), vec2(12.9898, 78.233))) * 43758.5453);
+		col = mix(col, vec3(0.73, 0.65, 0.48) * mix(0.96, 1.03, grain), sand);
+	}
+
 	ALBEDO = col;
 	ROUGHNESS = 0.92;
 	METALLIC = 0.0;

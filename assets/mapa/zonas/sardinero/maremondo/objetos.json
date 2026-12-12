@@ -1,0 +1,82 @@
+{
+ "items": [
+  {
+   "id": "maremondo",
+   "asset_id": "maremondo",
+   "pos_xz": [
+    1584.0,
+    -1112.0
+   ],
+   "snap_to_ground": false,
+   "is_building": true,
+   "collision_asset_id": "maremondo_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "maremondo_paseo_arbol_01",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1555.03,
+    -1117.02
+   ],
+   "snap_to_ground": true,
+   "rot_deg": 0,
+   "scale": 1.0
+  },
+  {
+   "id": "maremondo_paseo_arbol_02",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1561.6,
+    -1110.58
+   ],
+   "snap_to_ground": true,
+   "rot_deg": 35,
+   "scale": 0.87
+  },
+  {
+   "id": "maremondo_paseo_arbol_03",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1568.17,
+    -1104.14
+   ],
+   "snap_to_ground": true,
+   "rot_deg": 70,
+   "scale": 1.0
+  },
+  {
+   "id": "maremondo_paseo_arbol_04",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1575.34,
+    -1097.1
+   ],
+   "snap_to_ground": true,
+   "rot_deg": 105,
+   "scale": 0.87
+  },
+  {
+   "id": "maremondo_paseo_arbol_05",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1582.09,
+    -1090.48
+   ],
+   "snap_to_ground": true,
+   "rot_deg": 140,
+   "scale": 1.0
+  },
+  {
+   "id": "maremondo_paseo_arbol_06",
+   "asset_id": "pollard",
+   "pos_xz": [
+    1596.87,
+    -1075.99
+   ],
+   "snap_to_ground": true,
+   "rot_deg": 175,
+   "scale": 0.87
+  }
+ ]
+}
