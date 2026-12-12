@@ -75,7 +75,7 @@ func _test() -> void:
 	wm._occlusion_enabled = false
 	await _load(FOCUS)
 	var items := _items()
-	_check(items.size() == 2 and items.any(func(i): return i.get("id", "") == "botin_sede_fachada"), "historic corner model and pavement mount once")
+	_check(items.size() == 1 and items[0].get("id", "") == "botin_sede_aceras", "only the pedestrian pad is placed, no standalone facade")
 	var floor := _ray(-200.61, -138.0, 2)
 	_check(not floor.is_empty() and floor.position.y > 6.9, "new street-level pavement has its own collider")
 	await _walk(Vector2(-200.38,-132.8), Vector2(-203.08,-153.2), "Sautuola facade-side pavement")
@@ -86,7 +86,7 @@ func _test() -> void:
 	await _load(Vector3(2500,8,2400))
 	_check(not wm._loaded_chunks.has(CHUNK), "historic headquarters chunk unloads")
 	await _load(FOCUS)
-	_check(_items().size() == 2, "both pieces reload without duplication")
+	_check(_items().size() == 1, "pedestrian pad reloads without duplication")
 	print("FUNDACION_RESULT failures=", failures)
 	quit(0 if failures == 0 else 1)
 

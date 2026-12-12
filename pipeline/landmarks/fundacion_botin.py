@@ -9,7 +9,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from arrabal_medio import ROOT, read, write
 from filmoteca import font
-from hernan_cortes import ASPHALT, SIDEWALK, ground, lines, tile
+from hernan_cortes import SIDEWALK, ground, lines, tile
 from mortera_iglesia import Mesh, MATS, glb
 
 REL='centro/fundacion_botin'
@@ -182,8 +182,7 @@ def street_mesh():
                 axes.append(l.buffer(e['width_m']/2+.065,cap_style='square',join_style='round'))
     road=unary_union(axes)
     pavement=pad.difference(road)
-    corner=road.intersection(box(-207.11,-128.10,-200.65,-121.94))
-    for mat,g,h,sz in [('pave',pavement,SIDEWALK+.028,2.18),('setts',corner,ASPHALT+.067,1.3)]:
+    for mat,g,h,sz in [('pave',pavement,SIDEWALK+.028,2.18)]:
         xmin,zmin,xmax,zmax=g.bounds
         for x in range(math.floor(xmin/2)*2,math.ceil(xmax/2)*2,2):
             for z in range(math.floor(zmin/2)*2,math.ceil(zmax/2)*2,2):
@@ -214,17 +213,16 @@ def main():
     out=ROOT/ASSETS;out.mkdir(parents=True,exist_ok=True)
     zones=ROOT/'assets/mapa/zonas';z=zones/REL;z.mkdir(parents=True,exist_ok=True)
     p,c=street_mesh(); assets={
-        'botin_sede_fachada':(facade(),art()),
-        'botin_sede_aceras':(p,{'pave':tile(543,32,32,(169,161,148),(123,119,112)),
-                              'setts':tile(219,16,16,(144,138,129),(83,81,74))}),
+                'botin_sede_aceras':(p,{'pave':tile(543,32,32,(169,161,148),(123,119,112))}),
         'botin_sede_aceras_colision':(c,{})}
     cat=ROOT/'assets/biblioteca/catalogo/indice.json';ci=read(cat)
     for name,(mesh,textures) in assets.items():
         glb(out/f'{name}.glb',mesh,textures,name);ci['recursos']['modelos'][name]=f'{ASSETS}/{name}.glb'
+    # Retain the authored front in the library, but never mount it on the stock building.
     write(cat,ci)
     def item(id,**extra):return dict(id=id,asset_id=id,pos_xz=CORNER.tolist(),snap_to_ground=False,**extra)
     write(z/'zona.json',dict(id=REL,nombre='Fundación Botín, sede histórica de Pedrueca',activa=True,version=1))
-    write(z/'objetos.json',{'items':[item('botin_sede_fachada'),item('botin_sede_aceras',collision_asset_id='botin_sede_aceras_colision',collision_layer=2)]})
+    write(z/'objetos.json',{'items':[item('botin_sede_aceras',collision_asset_id='botin_sede_aceras_colision',collision_layer=2)]})
     zi=zones.parent/'indice_zonas.json';cfg=read(zi)
     if REL not in cfg['zonas']:
         cfg['zonas'].append(REL);zi.write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n')

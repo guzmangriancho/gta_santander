@@ -12,7 +12,6 @@ const LIVE_CFG_REL := "assets/mapa/auto_fachadas.json"
 const HASH_CELL_M := 16.0
 const DEFAULT_EXCLUDED_REFS: PackedStringArray = [
 	"4922300VP3142D",
-	"5128212VP3152G",
 	"5025109VP3152E",
 	"5542090VP3154D",
 	"6837001VP3163F",

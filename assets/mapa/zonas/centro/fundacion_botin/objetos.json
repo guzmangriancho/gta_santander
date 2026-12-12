@@ -1,15 +1,6 @@
 {
  "items": [
   {
-   "id": "botin_sede_fachada",
-   "asset_id": "botin_sede_fachada",
-   "pos_xz": [
-    -198.442,
-    -131.593
-   ],
-   "snap_to_ground": false
-  },
-  {
    "id": "botin_sede_aceras",
    "asset_id": "botin_sede_aceras",
    "pos_xz": [
