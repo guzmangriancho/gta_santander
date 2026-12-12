@@ -50,7 +50,6 @@
    "kiosk": "assets/biblioteca/comun/modelos/calle3/kiosk.glb",
    "hydrant": "assets/biblioteca/comun/modelos/calle3/hydrant.glb",
    "balisage": "assets/biblioteca/comun/modelos/calle3/balisage.glb",
-   "banco_azul_piquio": "assets/biblioteca/local/sardinero/piquio/modelos/mobiliario/banco_azul_piquio.glb",
    "banco_piedra": "assets/biblioteca/comun/modelos/calle/banco_piedra.glb",
    "banco_brazos": "assets/biblioteca/comun/modelos/calle/banco_brazos.glb",
    "farola_globo": "assets/biblioteca/comun/modelos/calle/farola_globo.glb",
@@ -389,7 +388,12 @@
    "galeon_colision": "assets/biblioteca/comun/modelos/naval/galeon_colision.glb",
    "sombrilla_playa": "assets/biblioteca/comun/modelos/playa/sombrilla_playa.glb",
    "toalla_playa": "assets/biblioteca/comun/modelos/playa/toalla_playa.glb",
-   "pasarela_madera": "assets/biblioteca/comun/modelos/playa/pasarela_madera.glb"
+   "pasarela_madera": "assets/biblioteca/comun/modelos/playa/pasarela_madera.glb",
+   "pergola_blanca": "assets/biblioteca/comun/modelos/jardin/pergola_blanca.glb",
+   "pergola_blanca_colision": "assets/biblioteca/comun/modelos/jardin/pergola_blanca_colision.glb",
+   "bola_mundo": "assets/biblioteca/comun/modelos/jardin/bola_mundo.glb",
+   "bola_mundo_colision": "assets/biblioteca/comun/modelos/jardin/bola_mundo_colision.glb",
+   "banco_azul_jardin": "assets/biblioteca/comun/modelos/banco/banco_azul_jardin.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

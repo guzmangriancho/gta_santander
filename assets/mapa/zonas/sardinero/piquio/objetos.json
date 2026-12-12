@@ -15,6 +15,34 @@
    "collision_layer": 2
   },
   {
+   "id": "piquio_pergola",
+   "asset_id": "pergola_blanca",
+   "pos_xz": [
+    1436.92,
+    -1305.67
+   ],
+   "y_offset": 14.2,
+   "rot_deg": 68.2,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "pergola_blanca_colision",
+   "collision_layer": 2
+  },
+  {
+   "id": "piquio_bola",
+   "asset_id": "bola_mundo",
+   "pos_xz": [
+    1420.26,
+    -1295.64
+   ],
+   "y_offset": 15.8,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "bola_mundo_colision",
+   "collision_layer": 2
+  },
+  {
    "id": "piquio_palmera_00",
    "asset_id": "palmera_piquio",
    "pos_xz": [
@@ -258,7 +286,7 @@
   },
   {
    "id": "piquio_banco_00",
-   "asset_id": "banco_azul_piquio",
+   "asset_id": "banco_azul_jardin",
    "pos_xz": [
     1402.8,
     -1269.24
@@ -268,7 +296,7 @@
   },
   {
    "id": "piquio_banco_01",
-   "asset_id": "banco_azul_piquio",
+   "asset_id": "banco_azul_jardin",
    "pos_xz": [
     1414.69,
     -1264.48
@@ -278,7 +306,7 @@
   },
   {
    "id": "piquio_banco_02",
-   "asset_id": "banco_azul_piquio",
+   "asset_id": "banco_azul_jardin",
    "pos_xz": [
     1407.26,
     -1280.38
@@ -288,7 +316,7 @@
   },
   {
    "id": "piquio_banco_03",
-   "asset_id": "banco_azul_piquio",
+   "asset_id": "banco_azul_jardin",
    "pos_xz": [
     1419.14,
     -1275.63
@@ -298,7 +326,7 @@
   },
   {
    "id": "piquio_banco_04",
-   "asset_id": "banco_azul_piquio",
+   "asset_id": "banco_azul_jardin",
    "pos_xz": [
     1411.72,
     -1291.52
@@ -308,7 +336,7 @@
   },
   {
    "id": "piquio_banco_05",
-   "asset_id": "banco_azul_piquio",
+   "asset_id": "banco_azul_jardin",
    "pos_xz": [
     1423.6,
     -1286.77
@@ -318,7 +346,7 @@
   },
   {
    "id": "piquio_banco_06",
-   "asset_id": "banco_azul_piquio",
+   "asset_id": "banco_azul_jardin",
    "pos_xz": [
     1433.44,
     -1337.76
@@ -328,7 +356,7 @@
   },
   {
    "id": "piquio_banco_07",
-   "asset_id": "banco_azul_piquio",
+   "asset_id": "banco_azul_jardin",
    "pos_xz": [
     1439.76,
     -1335.23

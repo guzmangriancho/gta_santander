@@ -258,10 +258,7 @@ def build_layout():
  rr=list(grass.exterior.coords)
  for a,bb in zip(rr,rr[1:]): A.face('soil',[(a[0],cy,a[1]),(bb[0],cy,bb[1]),(bb[0],cy+.14,bb[1]),(a[0],cy+.14,a[1])])
  scallop_border(A,C,rr,cy+.14)
- A.cylinder('stone',(-2,cy,0),.62,1.05,16); C.cylinder('physics',(-2,cy,0),.66,1.05,12)
- A.cylinder('stone',(-2,cy+1.05,0),.34,.42,12)
- A.sphere('bola',(-2,cy+2.14,0),.86,14)
- C.cylinder('physics',(-2,cy,0),.8,2.9,12)
+ # Bola del Mundo placed as the reusable asset bola_mundo (see build_assets).
 
  # --- Grand stairs between levels (axis, 8 m wide, brick treads, white cheeks)
  def stairs(u_start,y_high,y_low,width=8.0):
@@ -290,15 +287,7 @@ def build_layout():
  scallop_border(A,C,list(Point(36,0).buffer(3.56,resolution=44).exterior.coords),by+.02)
  C.ring('physics',(36,0),3.5,3.62,by+.12)
 
- # --- Pergola on the mid level, sea side (pairs of white columns + beams)
- py=14.2
- for i in range(6):
-  u=6+i*3.0
-  for v in (10.5,13.0):
-   A.cylinder('white',(u,py,v),.17,2.6,10); C.cylinder('physics',(u,py,v),.2,2.6,8)
- for v in (10.5,13.0): A.beam('white',(5.6,py+2.66,v),(21.4,py+2.66,v),.22,.3)
- for i in range(6):
-  u=6+i*3.0; A.beam('white',(u,py+2.86,10.1),(u,py+2.86,13.4),.14,.18)
+ # --- Pergola placed as the reusable asset pergola_blanca (see build_assets).
 
  # --- White railings along terrace outer edges (simple metal railing)
  def railing(polyline,y):
@@ -390,7 +379,9 @@ def zone_files(park):
   return [round(float(w[0]),2),round(float(w[1]),2)]
  zdir=ROOT/'assets/mapa/zonas/sardinero/piquio'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"sardinero/piquio","nombre":"Jardines de Piquío","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
- items=[{"id":"piquio_jardines","asset_id":"piquio_jardines","pos_xz":W(0,0),"y_offset":0.0,"rot_deg":round(-math.degrees(ANGLE),2),"scale":1,"snap_to_ground":False,"collision_asset_id":"piquio_colision","collision_layer":2}]
+ items=[{"id":"piquio_jardines","asset_id":"piquio_jardines","pos_xz":W(0,0),"y_offset":0.0,"rot_deg":round(-math.degrees(ANGLE),2),"scale":1,"snap_to_ground":False,"collision_asset_id":"piquio_colision","collision_layer":2},
+ {"id":"piquio_pergola","asset_id":"pergola_blanca","pos_xz":W(13.5,11.75),"y_offset":14.2,"rot_deg":round(-math.degrees(ANGLE),2),"scale":1,"snap_to_ground":False,"collision_asset_id":"pergola_blanca_colision","collision_layer":2},
+ {"id":"piquio_bola","asset_id":"bola_mundo","pos_xz":W(-2,0),"y_offset":15.8,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"bola_mundo_colision","collision_layer":2}]
  rng=random.Random(5150)
  # Canary palms flanking the upper plaza axis and in the parterres
  pid=0
@@ -406,9 +397,9 @@ def zone_files(park):
  bid=0
  for u in (-33,-21,-9):
   for v in (-6.4,6.4):
-   items.append({"id":f"piquio_banco_{bid:02d}","asset_id":"banco_azul_piquio","pos_xz":W(u,v),"rot_deg":round(-math.degrees(ANGLE)+(90 if v<0 else -90),1),"snap_to_ground":True}); bid+=1
+   items.append({"id":f"piquio_banco_{bid:02d}","asset_id":"banco_azul_jardin","pos_xz":W(u,v),"rot_deg":round(-math.degrees(ANGLE)+(90 if v<0 else -90),1),"snap_to_ground":True}); bid+=1
  for v in (-3.4,3.4):
-   items.append({"id":f"piquio_banco_{bid:02d}","asset_id":"banco_azul_piquio","pos_xz":W(42,v),"rot_deg":round(-math.degrees(ANGLE)+180,1),"snap_to_ground":True}); bid+=1
+   items.append({"id":f"piquio_banco_{bid:02d}","asset_id":"banco_azul_jardin","pos_xz":W(42,v),"rot_deg":round(-math.degrees(ANGLE)+180,1),"snap_to_ground":True}); bid+=1
  # Historic globe lamps along the axis, alternating sides, plus two at the bow
  lid=0
  for i,u in enumerate(range(-44,45,11)):
@@ -422,6 +413,12 @@ def zone_files(park):
  m=idx['recursos']['modelos']
  m['piquio_jardines']='assets/biblioteca/local/sardinero/piquio/modelos/piquio_jardines.glb'
  m['piquio_colision']='assets/biblioteca/local/sardinero/piquio/modelos/piquio_colision.glb'
+ m['pergola_blanca']='assets/biblioteca/comun/modelos/jardin/pergola_blanca.glb'
+ m['pergola_blanca_colision']='assets/biblioteca/comun/modelos/jardin/pergola_blanca_colision.glb'
+ m['bola_mundo']='assets/biblioteca/comun/modelos/jardin/bola_mundo.glb'
+ m['bola_mundo_colision']='assets/biblioteca/comun/modelos/jardin/bola_mundo_colision.glb'
+ m['banco_azul_jardin']='assets/biblioteca/comun/modelos/banco/banco_azul_jardin.glb'
+ m.pop('banco_azul_piquio',None)
  ipath.write_text(json.dumps(idx,ensure_ascii=False,indent=1)+"\n")
  # Register the zone in the master index
  zpath=ROOT/'assets/mapa/indice_zonas.json'; zi=json.loads(zpath.read_text())
@@ -429,9 +426,29 @@ def zone_files(park):
  zpath.write_text(json.dumps(zi,ensure_ascii=False,indent=2)+"\n")
  print('zone items:',len(items))
 
+def build_assets():
+ """Reusable garden pieces in the shared library: pergola_blanca and bola_mundo (+ colliders)."""
+ jdir=ROOT/'assets/biblioteca/comun/modelos/jardin'; jdir.mkdir(parents=True,exist_ok=True)
+ P=Mesh(); Pc=Mesh()
+ for i in range(6):
+  u=6+i*3.0-13.5
+  for v in (10.5-11.75,13.0-11.75):
+   P.cylinder('white',(u,0,v),.17,2.6,10); Pc.cylinder('physics',(u,0,v),.2,2.6,8)
+ for v in (10.5-11.75,13.0-11.75): P.beam('white',(5.6-13.5,2.66,v),(21.4-13.5,2.66,v),.22,.3)
+ for i in range(6):
+  u=6+i*3.0-13.5; P.beam('white',(u,2.86,10.1-11.75),(u,2.86,13.4-11.75),.14,.18)
+ glb(jdir/'pergola_blanca.glb',P,{}); glb(jdir/'pergola_blanca_colision.glb',Pc,{})
+ B=Mesh(); Bc=Mesh(); images=pngs()
+ B.cylinder('stone',(0,0,0),.62,1.05,16); Bc.cylinder('physics',(0,0,0),.66,1.05,12)
+ B.cylinder('stone',(0,1.05,0),.34,.42,12)
+ B.sphere('bola',(0,2.14,0),.86,14)
+ Bc.cylinder('physics',(0,0,0),.8,2.9,12)
+ glb(jdir/'bola_mundo.glb',B,images); glb(jdir/'bola_mundo_colision.glb',Bc,{})
+
 def main():
  OUT.mkdir(parents=True,exist_ok=True)
  mdir=ROOT/'assets/biblioteca/local/sardinero/piquio/modelos'; mdir.mkdir(parents=True,exist_ok=True)
+ build_assets()
  A,C,park,parterres=build_layout()
  images=pngs()
  glb(mdir/'piquio_jardines.glb',A,images)
