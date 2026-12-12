@@ -1,20 +1,24 @@
-"""Facade and independent programme panels for the Filmoteca at Bonifaz 6."""
+"""Complete exterior replacement for the Filmoteca at Bonifaz 6."""
 from __future__ import annotations
 import argparse
 import json
 import math
+import struct
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from shapely import constrained_delaunay_triangles
+from shapely import intersects_xy, union_all
 from shapely.geometry import Polygon
+from shapely.geometry.polygon import orient
 
 from arrabal_medio import ROOT, read, write
-from hernan_cortes import ground, ASPHALT, SIDEWALK, tile, lines
+from hernan_cortes import WORLD, ground, SIDEWALK
 from mortera_iglesia import Mesh, MATS, glb
 
 REL='centro/filmoteca'
 ASSETS=f'assets/biblioteca/local/{REL}/modelos'
+CHUNK=WORLD/'c_29_12'
+REFS={'5528103VP3152H','5528104VP3152H'}
 ANCHOR=np.array([166.,-190.16])
 C,S=math.cos(math.atan(.12)),math.sin(math.atan(.12))
 MATS.update({
@@ -27,7 +31,7 @@ MATS.update({
     'fc_canopy': ('aab7bb',.65,.06,None), 'fc_canopy_edge': ('d2dad9',.67,.10,None),
     'fc_sign': ('ffffff',.92,0,'fc_title'), 'fc_flag': ('ffffff',.86,0,'fc_flag_art'),
     'fc_art': ('ffffff',.82,0,'fc_poster'),
-    'fc_slab': ('ffffff',.95,0,'fc_slab_tex'), 'fc_setts': ('ffffff',.95,0,'fc_setts_tex'),
+    'fc_roof': ('75564b',.93,0,None), 'fc_rear': ('bcb4a5',.91,0,None),
 })
 
 
@@ -143,7 +147,7 @@ def program_mesh():
 
 def facade():
     a=Mesh()
-    for x0,x1,y in [(-15.01,1.61,21.025),(1.61,15.19,23.021)]:
+    for x0,x1,y in [(-14.99,1.61,21.015),(1.61,15.21,23.012)]:
         face_strip(a,'fc_bluewash',x0,x1,lambda x:base(x)-.18,lambda x:y,.077)
         block(a,'fc_metal',(x0+x1)/2,y-.034,.084,x1-x0,.115,.16)
     # Pale classical bay to the left of the cinema's modern insert.
@@ -205,55 +209,89 @@ def facade():
     return a
 
 
-def sidewalk():
-    a,c=Mesh(),Mesh()
-    def cut(u0,u1,d0,d1):
-        return Polygon([(x+ANCHOR[0],z+ANCHOR[1]) for x,_,z in [point(u0,0,d0),point(u1,0,d0),point(u1,0,d1),point(u0,0,d1)]])
-    axis=next(l for e,l in lines('c_29_12','road_graph.json','edges','spline_points_local')
-              if e['osm_id']=='4349273' and l.bounds[0]<154<l.bounds[2])
-    road=axis.buffer(2.045,cap_style='flat').intersection(cut(-15.08,15.22,2.0,7.5))
-    # The additional pavement reaches the native sidewalk, not the carriageway.
-    for mat,g,off,scale in (
-        ('fc_slab',cut(-15.08,15.22,-.025,4.2).difference(road),SIDEWALK+.018,2.24),
-        ('fc_setts',road,ASPHALT+.023,1.63),
-    ):
-        xmin,zmin,xmax,zmax=g.bounds
-        for x in range(math.floor(xmin/5)*5,math.ceil(xmax/5)*5,5):
-            for z in range(math.floor(zmin/5)*5,math.ceil(zmax/5)*5,5):
-                for cell in (Polygon([(x,z),(x+5,z),(x+5,z+5)]),Polygon([(x,z),(x+5,z+5),(x,z+5)])):
-                    for t in constrained_delaunay_triangles(g.intersection(cell)).geoms:
-                        xy=list(t.exterior.coords)[:3]
-                        p=[(r-ANCHOR[0],ground(r,s)+off,s-ANCHOR[1]) for r,s in xy]
-                        uv=[((C*r-S*s)/scale,(S*r+C*s)/scale) for r,s in xy]
-                        a.face(mat,p,uv,normal=(0,1,0))
-                        if mat=='fc_slab': c.face('physics',p,normal=(0,1,0))
-    for u in (-13.1,-9.78,-3.62,2.76,7.45,12.02,14.40):
-        x,_,z=point(u,0,2.47); y=ground(x+ANCHOR[0],z+ANCHOR[1])+SIDEWALK
-        a.cylinder('fc_metal',(x,y,z),.066,.70,10);a.cylinder('fc_canopy_edge',(x,y+.58,z),.069,.027,10)
-    return a,c
+def parcel_parts():
+    data=read(CHUNK/'buildings_and_pois.json')
+    return np.array(data['chunk_center_world_xz']), [p for b in data['buildings'] if b['ref_catastro'] in REFS for p in b['parts']]
+
+
+def complete_building():
+    visual, collision=facade(), Mesh()
+    center, parts=parcel_parts()
+    assert len(parts)==4
+    transform=np.array([[C,-S],[-S,-C]])
+    for prt in parts:
+        points=(np.array(prt['outer_ring_local'])+center-ANCHOR)@transform
+        poly=orient(Polygon(points),sign=1.)
+        y0=min(prt['base_elevation_m'],min(base(u) for u,_ in points)-.40)
+        y1=prt['base_elevation_m']+prt['height_m']
+        outline=list(poly.exterior.coords)
+        for (u,d),(v,e) in zip(outline,outline[1:]):
+            front=abs(d)<.025 and abs(e)<.025
+            normal=point(e-d,0,u-v)
+            d = .077 if abs(d)<.025 else d
+            e = .077 if abs(e)<.025 else e
+            vertices=[point(u,y0,d),point(v,y0,e),point(v,y1,e),point(u,y1,d)]
+            if front:
+                # Fills the foundation beneath the authored street wall.
+                visual.face('fc_plinth',[point(u,y0,d),point(v,y0,e),point(v,base(v)-.17,e),point(u,base(u)-.17,d)],normal=(-S,0,-C))
+                collision.face('physics',vertices,normal=(-S,0,-C))
+                continue
+            visual.face('fc_rear',vertices,normal=normal)
+            collision.face('physics',vertices,normal=normal)
+        roof=Polygon([point(u,0,.077 if abs(d)<.025 else d)[::2] for u,d in outline])
+        visual.polygon('fc_roof',roof,y1); collision.polygon('physics',roof,y1)
+    return visual,collision
+
+
+def trim_native():
+    _,parts=parcel_parts()
+    outline=union_all([Polygon(p['outer_ring_local']) for p in parts]).buffer(.022)
+    path=CHUNK/'buildings_mesh.bin'; raw=path.read_bytes()
+    magic,version,count=struct.unpack_from('<4sII',raw)
+    assert (magic,version)==(b'GTAB',2)
+    at=12; out=bytearray(raw[:12]); removed=0
+    for _ in range(count):
+        nv,ni=struct.unpack_from('<II',raw,at); at+=8
+        vertices=np.frombuffer(raw,'<f4',nv*3,at).reshape(-1,3)
+        attrs=raw[at:at+24*nv]; at+=24*nv
+        triangles=np.frombuffer(raw,'<i4',ni,at).reshape(-1,3); at+=ni*4
+        mask=intersects_xy(outline,vertices[:,0],vertices[:,2])[triangles].all(axis=1)
+        removed+=int(mask.sum()); keep=triangles[~mask]
+        out+=struct.pack('<II',nv,keep.size)+attrs+keep.tobytes()
+    if at!=len(raw) or not 25<=removed<=500: raise ValueError(f'Unexpected native Filmoteca triangle count: {removed}')
+    path.write_bytes(out); print(f'Filmoteca native triangles removed: {removed}')
 
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--carteles',choices=('programacion','archivo'),default='programacion');ap.add_argument('--solo-carteles',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--carteles',choices=('programacion','archivo'),default='programacion');ap.add_argument('--solo-carteles',action='store_true');ap.add_argument('--trim-native',action='store_true');args=ap.parse_args()
     out=ROOT/ASSETS;out.mkdir(parents=True,exist_ok=True)
     zones=ROOT/'assets/mapa/zonas';z=zones/REL;z.mkdir(parents=True,exist_ok=True)
     if args.solo_carteles:
         items=read(z/'objetos.json');next(i for i in items['items'] if i['id']=='filmoteca_carteles')['asset_id']='filmoteca_carteles_'+args.carteles
         write(z/'objetos.json',items);return
+    a,c=complete_building()
     assets={
-        'filmoteca_fachada':(facade(),{'fc_title':sign_art(),'fc_flag_art':flag_art()}),
+        'filmoteca_edificio':(a,{'fc_title':sign_art(),'fc_flag_art':flag_art()}),
+        'filmoteca_edificio_colision':(c,{}),
         'filmoteca_carteles_programacion':(program_mesh(),{'fc_poster':programme(False)}),
         'filmoteca_carteles_archivo':(program_mesh(),{'fc_poster':programme(True)}),
     }
-    a,c=sidewalk();assets.update({'filmoteca_acera':(a,{'fc_slab_tex':tile(260,32,32,(164,161,149),(124,121,114)),
-        'fc_setts_tex':tile(101,16,8,(118,112,102),(87,83,77))}),'filmoteca_acera_colision':(c,{})})
     cat=ROOT/'assets/biblioteca/catalogo/indice.json';ci=read(cat)
+    for legacy in ('filmoteca_fachada','filmoteca_acera','filmoteca_acera_colision'):
+        ci['recursos']['modelos'].pop(legacy,None); (out/f'{legacy}.glb').unlink(missing_ok=True)
+    if args.trim_native: trim_native()
+    for file,suffix in [('world/WorldChunk.gd',': true'),('assets/AutoFacadeSystem.gd','')]:
+        target=ROOT/'game/scripts'/file; body=target.read_text(); anchor='	"5227302VP3152E"'+suffix+','
+        new_refs=''.join(f'\n\t"{r}"{suffix},' for r in sorted(REFS) if r not in body)
+        if new_refs:
+            assert body.count(anchor)==1
+            target.write_text(body.replace(anchor,anchor+new_refs))
     for name,(m,textures) in assets.items():
         glb(out/f'{name}.glb',m,textures,name);ci['recursos']['modelos'][name]=f'{ASSETS}/{name}.glb'
     write(cat,ci)
     def item(id,asset_id=None,**extra): return dict(id=id,asset_id=asset_id or id,pos_xz=ANCHOR.tolist(),snap_to_ground=False,**extra)
     write(z/'zona.json',dict(id=REL,nombre='Filmoteca de Cantabria Mario Camus',activa=True,version=1))
-    write(z/'objetos.json',{'items':[item('filmoteca_fachada'),item('filmoteca_carteles','filmoteca_carteles_'+args.carteles),item('filmoteca_acera',collision_asset_id='filmoteca_acera_colision',collision_layer=2)]})
+    write(z/'objetos.json',{'items':[item('filmoteca_edificio',is_building=True,collision_asset_id='filmoteca_edificio_colision',collision_layer=4),item('filmoteca_carteles','filmoteca_carteles_'+args.carteles,is_building=True)]})
     zi=zones.parent/'indice_zonas.json';cfg=read(zi)
     if REL not in cfg['zonas']:
         cfg['zonas'].append(REL); zi.write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n')

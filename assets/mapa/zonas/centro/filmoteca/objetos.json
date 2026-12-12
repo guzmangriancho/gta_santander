@@ -1,13 +1,16 @@
 {
  "items": [
   {
-   "id": "filmoteca_fachada",
-   "asset_id": "filmoteca_fachada",
+   "id": "filmoteca_edificio",
+   "asset_id": "filmoteca_edificio",
    "pos_xz": [
     166.0,
     -190.16
    ],
-   "snap_to_ground": false
+   "snap_to_ground": false,
+   "is_building": true,
+   "collision_asset_id": "filmoteca_edificio_colision",
+   "collision_layer": 4
   },
   {
    "id": "filmoteca_carteles",
@@ -16,18 +19,8 @@
     166.0,
     -190.16
    ],
-   "snap_to_ground": false
-  },
-  {
-   "id": "filmoteca_acera",
-   "asset_id": "filmoteca_acera",
-   "pos_xz": [
-    166.0,
-    -190.16
-   ],
    "snap_to_ground": false,
-   "collision_asset_id": "filmoteca_acera_colision",
-   "collision_layer": 2
+   "is_building": true
   }
  ]
 }

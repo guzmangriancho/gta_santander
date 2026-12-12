@@ -64,6 +64,8 @@ func _run() -> void:
 	await process_frame
 	for i in range(2):
 		await physics_frame
+	if arg.has("f1"):
+		wm.toggle_layer("buildings")
 	for view: Array in views:
 		var name := str(view[0])
 		camera.position = view[1]

@@ -75,7 +75,12 @@ func _test() -> void:
 	wm._occlusion_enabled = false
 	await _load(FOCUS)
 	var items := _items()
-	_check(items.size() == 3, "facade, separate poster panels and sidewalk mount once")
+	_check(items.size() == 2 and items.all(func(item): return item.get("is_building", false)), "complete building and poster panels mount under the building layer")
+	var overlay: Node = wm._loaded_chunks[CHUNK].get_node("ZoneOverlay")
+	wm.toggle_layer("buildings")
+	_check(not overlay._building_root.visible, "F1 hides the building and programme together")
+	wm.toggle_layer("buildings")
+	_check(overlay._building_root.visible, "F1 restores the whole building")
 	var posters := items.filter(func(i: Dictionary) -> bool: return i.get("id", "") == "filmoteca_carteles")
 	var variants := ["filmoteca_carteles_programacion", "filmoteca_carteles_archivo"]
 	var configured := OS.get_environment("FILMOTECA_CARTEL")
@@ -91,11 +96,11 @@ func _test() -> void:
 	await _walk(Vector2(150.8,-189.68), Vector2(180.67,-193.28), "Bonifaz cinema-side pavement stays clear")
 	await _walk(Vector2(145.8,-192.73), Vector2(186.72,-197.70), "Bonifaz carriageway stays playable")
 	var hit := root.world_3d.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(165.1,16.25,-191.8),Vector3(165.1,16.25,-187.8),4))
-	_check(not hit.is_empty(), "closed doors keep the existing building collision")
+	_check(not hit.is_empty(), "closed doors have the replacement building collision")
 	await _load(Vector3(2500,8,2400))
 	_check(not wm._loaded_chunks.has(CHUNK), "filmoteca chunk unloads")
 	await _load(FOCUS)
-	_check(_items().size() == 3, "all three Filmoteca pieces reload once")
+	_check(_items().size() == 2, "building and programme reload once")
 	print("FILMOTECA_RESULT failures=", failures)
 	quit(0 if failures == 0 else 1)
 
