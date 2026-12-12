@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "museo_maritimo",
+   "asset_id": "museo_maritimo",
+   "pos_xz": [
+    1427.0,
+    -130.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "museo_colision",
+   "collision_layer": 4
+  }
+ ]
+}

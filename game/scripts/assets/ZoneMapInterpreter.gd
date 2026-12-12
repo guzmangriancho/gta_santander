@@ -889,7 +889,7 @@ func _chunk_id_for_xz(wx: float, wz: float) -> String:
 	var cy: int = int(floor((_grid_origin_xz.y - wz) / _chunk_size_m))
 	if cx < 0 or cx >= _grid_nx or cy < 0 or cy >= _grid_ny:
 		return ""
-	return "c_%d_%d" % [cx, cy]
+	return "c_%02d_%02d" % [cx, cy]
 
 
 func _scan_subzones_on_disk(zonas_base: String) -> Array[String]:

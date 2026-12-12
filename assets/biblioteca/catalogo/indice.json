@@ -407,7 +407,15 @@
    "mercado_esperanza": "assets/biblioteca/local/centro/mercado/modelos/mercado_esperanza.glb",
    "mercado_colision": "assets/biblioteca/local/centro/mercado/modelos/mercado_colision.glb",
    "palacio_festivales": "assets/biblioteca/local/centro/palacio/modelos/palacio_festivales.glb",
-   "festivales_colision": "assets/biblioteca/local/centro/palacio/modelos/palacio_colision.glb"
+   "festivales_colision": "assets/biblioteca/local/centro/palacio/modelos/palacio_colision.glb",
+   "museo_maritimo": "assets/biblioteca/local/puerto/museo/modelos/museo_maritimo.glb",
+   "museo_colision": "assets/biblioteca/local/puerto/museo/modelos/museo_colision.glb",
+   "pesquero_frente": "assets/biblioteca/local/puerto/pesquero/modelos/pesquero_frente.glb",
+   "pesquero_colision": "assets/biblioteca/local/puerto/pesquero/modelos/pesquero_colision.glb",
+   "barco_pesquero": "assets/biblioteca/local/puerto/pesquero/modelos/barco_pesquero.glb",
+   "barco_colision": "assets/biblioteca/local/puerto/pesquero/modelos/barco_colision.glb",
+   "llamas_parque": "assets/biblioteca/local/llamas/parque/modelos/llamas_parque.glb",
+   "llamas_colision": "assets/biblioteca/local/llamas/parque/modelos/llamas_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

@@ -1,0 +1,74 @@
+{
+ "items": [
+  {
+   "id": "pesquero_frente",
+   "asset_id": "pesquero_frente",
+   "pos_xz": [
+    -1530.0,
+    1140.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "pesquero_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "barco_00",
+   "asset_id": "barco_pesquero",
+   "pos_xz": [
+    -1610.0,
+    1099.5
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 14.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "barco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "barco_01",
+   "asset_id": "barco_pesquero",
+   "pos_xz": [
+    -1570.0,
+    1089.5
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 14.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "barco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "barco_02",
+   "asset_id": "barco_pesquero",
+   "pos_xz": [
+    -1530.0,
+    1079.5
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 14.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "barco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "barco_03",
+   "asset_id": "barco_pesquero",
+   "pos_xz": [
+    -1490.0,
+    1069.5
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 14.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "barco_colision",
+   "collision_layer": 4
+  }
+ ]
+}

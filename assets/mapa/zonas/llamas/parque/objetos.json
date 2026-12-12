@@ -1,0 +1,11326 @@
+{
+ "items": [
+  {
+   "id": "llamas_parque",
+   "asset_id": "llamas_parque",
+   "pos_xz": [
+    -282.0,
+    -1216.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "llamas_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "llamas_arbol_000",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    345.04,
+    -1332.41
+   ],
+   "rot_deg": 44.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_001",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    349.93,
+    -1346.37
+   ],
+   "rot_deg": 151.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_002",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    329.95,
+    -1349.25
+   ],
+   "rot_deg": 150.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_003",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    329.67,
+    -1360.49
+   ],
+   "rot_deg": 304.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_004",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    303.6,
+    -1350.67
+   ],
+   "rot_deg": 304.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_005",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    316.45,
+    -1364.66
+   ],
+   "rot_deg": 86.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_006",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    292.26,
+    -1350.84
+   ],
+   "rot_deg": 86.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_007",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    278.01,
+    -1358.82
+   ],
+   "rot_deg": 71.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_008",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    263.94,
+    -1342.75
+   ],
+   "rot_deg": 238.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_009",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    242.41,
+    -1360.42
+   ],
+   "rot_deg": 238.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_010",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    243.05,
+    -1355.03
+   ],
+   "rot_deg": 204.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_011",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    216.79,
+    -1345.72
+   ],
+   "rot_deg": 204.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_012",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    203.54,
+    -1321.22
+   ],
+   "rot_deg": 204.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_013",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    233.18,
+    -1340.35
+   ],
+   "rot_deg": 122.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_014",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    211.69,
+    -1322.63
+   ],
+   "rot_deg": 122.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_015",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    162.36,
+    -1306.16
+   ],
+   "rot_deg": 122.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_016",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    142.42,
+    -1336.21
+   ],
+   "rot_deg": 103.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_017",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    160.96,
+    -1315.42
+   ],
+   "rot_deg": 103.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_018",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    162.2,
+    -1300.84
+   ],
+   "rot_deg": 193.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_019",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    156.03,
+    -1282.95
+   ],
+   "rot_deg": 183.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_020",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    131.76,
+    -1278.13
+   ],
+   "rot_deg": 183.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_021",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    124.9,
+    -1269.93
+   ],
+   "rot_deg": 230.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_022",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    117.93,
+    -1284.66
+   ],
+   "rot_deg": 148.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_023",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    106.19,
+    -1266.21
+   ],
+   "rot_deg": 93.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_024",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    78.78,
+    -1271.17
+   ],
+   "rot_deg": 93.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_025",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    85.85,
+    -1257.74
+   ],
+   "rot_deg": 299.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_026",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    60.19,
+    -1268.57
+   ],
+   "rot_deg": 299.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_027",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    52.13,
+    -1259.54
+   ],
+   "rot_deg": 68.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_028",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    44.15,
+    -1242.23
+   ],
+   "rot_deg": 143.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_029",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    26.39,
+    -1222.9
+   ],
+   "rot_deg": 59.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_030",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    0.12,
+    -1232.18
+   ],
+   "rot_deg": 59.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_031",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -25.59,
+    -1221.47
+   ],
+   "rot_deg": 59.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_032",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -40.59,
+    -1221.06
+   ],
+   "rot_deg": 70.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_033",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -55.67,
+    -1212.52
+   ],
+   "rot_deg": 256.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_034",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -91.27,
+    -1220.92
+   ],
+   "rot_deg": 55.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_035",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -113.5,
+    -1219.93
+   ],
+   "rot_deg": 212.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_036",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -126.93,
+    -1196.91
+   ],
+   "rot_deg": 75.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_037",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -159.52,
+    -1192.66
+   ],
+   "rot_deg": 168.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_038",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -171.54,
+    -1186.92
+   ],
+   "rot_deg": 184.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_039",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -194.37,
+    -1163.63
+   ],
+   "rot_deg": 110.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_040",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -244.5,
+    -1149.83
+   ],
+   "rot_deg": 110.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_041",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -249.58,
+    -1147.97
+   ],
+   "rot_deg": 92.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_042",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -294.1,
+    -1141.88
+   ],
+   "rot_deg": 73.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_043",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -284.55,
+    -1143.47
+   ],
+   "rot_deg": 237.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_044",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -312.38,
+    -1142.24
+   ],
+   "rot_deg": 237.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_045",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -344.83,
+    -1157.02
+   ],
+   "rot_deg": 210.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_046",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -350.43,
+    -1156.19
+   ],
+   "rot_deg": 131.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_047",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -360.38,
+    -1161.94
+   ],
+   "rot_deg": 168.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_048",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -377.59,
+    -1140.03
+   ],
+   "rot_deg": 168.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_049",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -364.7,
+    -1156.13
+   ],
+   "rot_deg": 141.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_050",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -384.5,
+    -1136.55
+   ],
+   "rot_deg": 141.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_051",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -396.57,
+    -1142.14
+   ],
+   "rot_deg": 135.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_052",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -406.85,
+    -1126.4
+   ],
+   "rot_deg": 87.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_053",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -424.97,
+    -1133.64
+   ],
+   "rot_deg": 83.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_054",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -436.79,
+    -1123.81
+   ],
+   "rot_deg": 297.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_055",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -439.16,
+    -1134.07
+   ],
+   "rot_deg": 301.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_056",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -465.35,
+    -1124.58
+   ],
+   "rot_deg": 301.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_057",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -460.76,
+    -1134.72
+   ],
+   "rot_deg": 54.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_000",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    297.61,
+    -1351.51
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_001",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    286.21,
+    -1350.73
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_002",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    218.22,
+    -1334.83
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_003",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    205.74,
+    -1321.49
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_004",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    162.33,
+    -1309.53
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_005",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    74.61,
+    -1261.01
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_006",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    53.89,
+    -1259.57
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_007",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    14.6,
+    -1229.92
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_008",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -5.62,
+    -1222.82
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_009",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -46.63,
+    -1221.4
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_010",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -86.6,
+    -1220.78
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_011",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -198.12,
+    -1169.08
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_012",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -225.43,
+    -1155.91
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_013",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -255.62,
+    -1147.66
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_014",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -300.15,
+    -1142.14
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_015",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -317.82,
+    -1144.9
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_016",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -390.32,
+    -1134.87
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_000",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    205.03,
+    -1334.86
+   ],
+   "rot_deg": -139.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_001",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    193.53,
+    -1326.48
+   ],
+   "rot_deg": -161.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_002",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    157.82,
+    -1297.13
+   ],
+   "rot_deg": -69.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_003",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    1.96,
+    -1233.7
+   ],
+   "rot_deg": -155.9,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_058",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -149.36,
+    -1321.02
+   ],
+   "rot_deg": 43.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_059",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -123.92,
+    -1326.37
+   ],
+   "rot_deg": 44.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_060",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -93.73,
+    -1343.69
+   ],
+   "rot_deg": 119.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_061",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -112.73,
+    -1346.72
+   ],
+   "rot_deg": 347.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_062",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -86.17,
+    -1355.14
+   ],
+   "rot_deg": 347.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_063",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -54.07,
+    -1356.24
+   ],
+   "rot_deg": 99.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_064",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -7.72,
+    -1379.81
+   ],
+   "rot_deg": 99.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_065",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -49.52,
+    -1378.02
+   ],
+   "rot_deg": 344.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_066",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -22.87,
+    -1386.13
+   ],
+   "rot_deg": 344.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_067",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    13.61,
+    -1382.11
+   ],
+   "rot_deg": 80.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_068",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    28.15,
+    -1380.73
+   ],
+   "rot_deg": 311.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_069",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    47.3,
+    -1386.49
+   ],
+   "rot_deg": 310.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_070",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    51.92,
+    -1374.97
+   ],
+   "rot_deg": 89.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_071",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    61.76,
+    -1392.51
+   ],
+   "rot_deg": 47.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_072",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    89.33,
+    -1388.5
+   ],
+   "rot_deg": 47.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_073",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    90.5,
+    -1403.55
+   ],
+   "rot_deg": 222.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_074",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    105.69,
+    -1379.31
+   ],
+   "rot_deg": 78.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_075",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    117.07,
+    -1395.16
+   ],
+   "rot_deg": 61.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_076",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    144.84,
+    -1393.03
+   ],
+   "rot_deg": 61.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_077",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    137.91,
+    -1395.74
+   ],
+   "rot_deg": 146.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_078",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    164.31,
+    -1404.62
+   ],
+   "rot_deg": 146.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_079",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    157.73,
+    -1412.81
+   ],
+   "rot_deg": 134.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_080",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    184.58,
+    -1420.2
+   ],
+   "rot_deg": 134.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_081",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    184.48,
+    -1456.83
+   ],
+   "rot_deg": 193.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_082",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    195.81,
+    -1431.38
+   ],
+   "rot_deg": 193.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_083",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    221.28,
+    -1420.09
+   ],
+   "rot_deg": 193.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_084",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    203.39,
+    -1423.17
+   ],
+   "rot_deg": 197.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_085",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    229.07,
+    -1412.38
+   ],
+   "rot_deg": 197.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_086",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    225.74,
+    -1399.74
+   ],
+   "rot_deg": 61.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_087",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    237.08,
+    -1392.55
+   ],
+   "rot_deg": 62.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_088",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    228.35,
+    -1385.72
+   ],
+   "rot_deg": 56.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_089",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    241.84,
+    -1361.35
+   ],
+   "rot_deg": 56.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_017",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -88.23,
+    -1346.22
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_018",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -80.23,
+    -1353.98
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_019",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -25.18,
+    -1370.03
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_020",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -16.95,
+    -1384.9
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_021",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    147.95,
+    -1403.56
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_022",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    163.07,
+    -1415.54
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_023",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    183.95,
+    -1431.17
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_024",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    206.56,
+    -1433.65
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_025",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    232.85,
+    -1407.65
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_004",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -7.59,
+    -1375.61
+   ],
+   "rot_deg": -4.1,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_005",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    197.1,
+    -1430.18
+   ],
+   "rot_deg": 36.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_006",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    207.56,
+    -1420.5
+   ],
+   "rot_deg": -45.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_090",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -187.22,
+    -1312.99
+   ],
+   "rot_deg": 92.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_091",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -203.7,
+    -1309.99
+   ],
+   "rot_deg": 92.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_092",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -245.59,
+    -1304.31
+   ],
+   "rot_deg": 74.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_093",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -234.71,
+    -1304.14
+   ],
+   "rot_deg": 220.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_094",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -258.95,
+    -1294.26
+   ],
+   "rot_deg": 181.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_095",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -281.75,
+    -1288.5
+   ],
+   "rot_deg": 189.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_096",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -308.58,
+    -1274.68
+   ],
+   "rot_deg": 264.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_097",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -333.69,
+    -1232.62
+   ],
+   "rot_deg": 211.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_098",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -359.59,
+    -1222.38
+   ],
+   "rot_deg": 211.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_099",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -371.97,
+    -1197.42
+   ],
+   "rot_deg": 211.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_100",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -336.19,
+    -1225.35
+   ],
+   "rot_deg": 157.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_101",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -354.51,
+    -1204.36
+   ],
+   "rot_deg": 157.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_102",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -382.17,
+    -1201.06
+   ],
+   "rot_deg": 157.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_026",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -357.78,
+    -1211.54
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_027",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -360.18,
+    -1202.26
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_007",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -315.08,
+    -1262.95
+   ],
+   "rot_deg": -143.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_008",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -370.97,
+    -1211.11
+   ],
+   "rot_deg": -137.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_009",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -373.04,
+    -1205.2
+   ],
+   "rot_deg": -152.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_103",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -119.06,
+    -1333.97
+   ],
+   "rot_deg": 151.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_104",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -92.88,
+    -1343.47
+   ],
+   "rot_deg": 151.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_105",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -79.8,
+    -1368.07
+   ],
+   "rot_deg": 151.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_028",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -94.38,
+    -1354.35
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_010",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -81.19,
+    -1354.41
+   ],
+   "rot_deg": 41.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_106",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    44.84,
+    -1406.48
+   ],
+   "rot_deg": 20.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_107",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    52.9,
+    -1394.77
+   ],
+   "rot_deg": 67.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_108",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    74.47,
+    -1412.39
+   ],
+   "rot_deg": 67.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_109",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    78.64,
+    -1400.54
+   ],
+   "rot_deg": 125.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_110",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    95.38,
+    -1422.87
+   ],
+   "rot_deg": 345.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_111",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    105.29,
+    -1414.95
+   ],
+   "rot_deg": 178.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_112",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    117.51,
+    -1410.32
+   ],
+   "rot_deg": 28.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_113",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    137.63,
+    -1398.95
+   ],
+   "rot_deg": 136.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_114",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    152.47,
+    -1422.53
+   ],
+   "rot_deg": 136.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_115",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    155.49,
+    -1412.41
+   ],
+   "rot_deg": 135.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_116",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    178.64,
+    -1442.26
+   ],
+   "rot_deg": 138.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_117",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    205.36,
+    -1450.15
+   ],
+   "rot_deg": 138.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_118",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    177.89,
+    -1448.43
+   ],
+   "rot_deg": 106.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_119",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    205.49,
+    -1452.17
+   ],
+   "rot_deg": 106.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_120",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    223.48,
+    -1473.44
+   ],
+   "rot_deg": 106.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_121",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    224.45,
+    -1463.22
+   ],
+   "rot_deg": 77.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_122",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    245.18,
+    -1481.83
+   ],
+   "rot_deg": 77.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_123",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    242.29,
+    -1496.94
+   ],
+   "rot_deg": 155.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_124",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    265.33,
+    -1481.27
+   ],
+   "rot_deg": 155.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_125",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    263.41,
+    -1468.18
+   ],
+   "rot_deg": 187.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_126",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    267.96,
+    -1457.21
+   ],
+   "rot_deg": 161.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_127",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    283.72,
+    -1466.56
+   ],
+   "rot_deg": 179.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_128",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    301.44,
+    -1462.48
+   ],
+   "rot_deg": 135.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_129",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    305.46,
+    -1434.91
+   ],
+   "rot_deg": 135.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_130",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    308.91,
+    -1447.81
+   ],
+   "rot_deg": 143.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_131",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    313.92,
+    -1420.41
+   ],
+   "rot_deg": 143.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_132",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    321.51,
+    -1425.34
+   ],
+   "rot_deg": 25.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_133",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    334.8,
+    -1416.41
+   ],
+   "rot_deg": 77.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_134",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    344.39,
+    -1431.75
+   ],
+   "rot_deg": 123.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_135",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    354.14,
+    -1427.72
+   ],
+   "rot_deg": 17.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_029",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    80.42,
+    -1413.5
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_030",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    157.75,
+    -1425.48
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_031",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    204.52,
+    -1461.11
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_032",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    206.33,
+    -1463.12
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_033",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    251.07,
+    -1483.22
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_034",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    316.42,
+    -1434.19
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_011",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    170.91,
+    -1424.59
+   ],
+   "rot_deg": 36.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_012",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    219.23,
+    -1460.39
+   ],
+   "rot_deg": 28.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_136",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    305.36,
+    -1458.95
+   ],
+   "rot_deg": 293.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_137",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    298.56,
+    -1450.91
+   ],
+   "rot_deg": 226.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_138",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    325.47,
+    -1443.7
+   ],
+   "rot_deg": 226.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_139",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    305.4,
+    -1437.94
+   ],
+   "rot_deg": 313.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_140",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    332.94,
+    -1442.09
+   ],
+   "rot_deg": 313.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_141",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    335.1,
+    -1430.89
+   ],
+   "rot_deg": 327.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_035",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    338.63,
+    -1440.02
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_142",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    230.24,
+    -1482.61
+   ],
+   "rot_deg": 192.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_143",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    235.32,
+    -1483.92
+   ],
+   "rot_deg": 82.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_144",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    255.55,
+    -1503.07
+   ],
+   "rot_deg": 82.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_145",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    260.86,
+    -1491.71
+   ],
+   "rot_deg": 122.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_036",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    261.4,
+    -1504.62
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_146",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    336.62,
+    -1360.98
+   ],
+   "rot_deg": 299.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_147",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    349.16,
+    -1362.79
+   ],
+   "rot_deg": 67.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_148",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    332.14,
+    -1372.75
+   ],
+   "rot_deg": 140.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_149",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    332.42,
+    -1391.22
+   ],
+   "rot_deg": 260.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_150",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    308.28,
+    -1400.41
+   ],
+   "rot_deg": 40.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_151",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    298.99,
+    -1410.0
+   ],
+   "rot_deg": 49.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_152",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    323.09,
+    -1360.14
+   ],
+   "rot_deg": 61.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_153",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    296.74,
+    -1369.17
+   ],
+   "rot_deg": 61.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_154",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    311.32,
+    -1358.56
+   ],
+   "rot_deg": 299.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_155",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    285.64,
+    -1369.35
+   ],
+   "rot_deg": 299.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_156",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    261.9,
+    -1346.27
+   ],
+   "rot_deg": 15.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_157",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    270.77,
+    -1366.11
+   ],
+   "rot_deg": 28.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_158",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    274.31,
+    -1376.05
+   ],
+   "rot_deg": 38.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_159",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    301.68,
+    -1370.87
+   ],
+   "rot_deg": 38.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_160",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    299.92,
+    -1379.7
+   ],
+   "rot_deg": 112.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_037",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    279.36,
+    -1360.33
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_013",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    269.62,
+    -1369.23
+   ],
+   "rot_deg": 178.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_161",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    47.39,
+    -1277.14
+   ],
+   "rot_deg": 59.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_038",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    46.23,
+    -1371.72
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_162",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    71.87,
+    -1223.47
+   ],
+   "rot_deg": 279.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_163",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    80.22,
+    -1224.37
+   ],
+   "rot_deg": 120.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_164",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    87.62,
+    -1243.75
+   ],
+   "rot_deg": 35.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_165",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    109.67,
+    -1237.58
+   ],
+   "rot_deg": 62.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_166",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    116.2,
+    -1251.35
+   ],
+   "rot_deg": 114.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_167",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    122.15,
+    -1254.53
+   ],
+   "rot_deg": 108.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_168",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    141.16,
+    -1234.16
+   ],
+   "rot_deg": 108.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_169",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    131.85,
+    -1241.23
+   ],
+   "rot_deg": 38.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_170",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    61.27,
+    -1220.63
+   ],
+   "rot_deg": 63.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_171",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    66.53,
+    -1235.15
+   ],
+   "rot_deg": 224.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_172",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    46.8,
+    -1226.78
+   ],
+   "rot_deg": 129.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_173",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    18.94,
+    -1227.1
+   ],
+   "rot_deg": 129.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_174",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    43.09,
+    -1210.7
+   ],
+   "rot_deg": 63.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_175",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    16.68,
+    -1219.54
+   ],
+   "rot_deg": 63.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_176",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -8.86,
+    -1208.41
+   ],
+   "rot_deg": 63.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_177",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -35.27,
+    -1217.26
+   ],
+   "rot_deg": 63.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_178",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -15.31,
+    -1211.45
+   ],
+   "rot_deg": 89.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_179",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -42.61,
+    -1216.99
+   ],
+   "rot_deg": 89.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_180",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -53.13,
+    -1205.34
+   ],
+   "rot_deg": 153.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_181",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -67.19,
+    -1206.68
+   ],
+   "rot_deg": 87.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_182",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -82.23,
+    -1195.62
+   ],
+   "rot_deg": 259.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_183",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -97.06,
+    -1189.52
+   ],
+   "rot_deg": 288.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_184",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -90.17,
+    -1179.05
+   ],
+   "rot_deg": 208.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_185",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -109.18,
+    -1172.25
+   ],
+   "rot_deg": 337.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_186",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -112.14,
+    -1171.26
+   ],
+   "rot_deg": 48.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_039",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    16.52,
+    -1216.38
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_040",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    11.09,
+    -1210.09
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_041",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -47.0,
+    -1206.92
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_014",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    4.15,
+    -1220.96
+   ],
+   "rot_deg": -159.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_015",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    0.72,
+    -1218.24
+   ],
+   "rot_deg": -177.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_187",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -125.23,
+    -1213.41
+   ],
+   "rot_deg": 139.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_188",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    238.0,
+    -1415.96
+   ],
+   "rot_deg": 125.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_189",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    265.16,
+    -1422.18
+   ],
+   "rot_deg": 125.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_190",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    240.09,
+    -1412.21
+   ],
+   "rot_deg": 152.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_191",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    266.25,
+    -1421.78
+   ],
+   "rot_deg": 152.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_192",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    279.26,
+    -1446.41
+   ],
+   "rot_deg": 152.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_042",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    265.0,
+    -1433.16
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_043",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    264.72,
+    -1432.65
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_016",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    277.91,
+    -1432.75
+   ],
+   "rot_deg": 41.1,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_193",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    282.01,
+    -1435.31
+   ],
+   "rot_deg": 353.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_194",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    307.7,
+    -1424.54
+   ],
+   "rot_deg": 353.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_044",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    313.97,
+    -1433.56
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_195",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -69.24,
+    -1373.64
+   ],
+   "rot_deg": 136.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_196",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -73.91,
+    -1377.33
+   ],
+   "rot_deg": 247.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_197",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -96.02,
+    -1372.73
+   ],
+   "rot_deg": 210.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_198",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -106.22,
+    -1388.83
+   ],
+   "rot_deg": 219.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_199",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -128.36,
+    -1384.9
+   ],
+   "rot_deg": 93.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_200",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -135.12,
+    -1393.39
+   ],
+   "rot_deg": 126.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_201",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -143.51,
+    -1380.46
+   ],
+   "rot_deg": 60.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_202",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -158.04,
+    -1389.61
+   ],
+   "rot_deg": 166.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_203",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -175.45,
+    -1367.87
+   ],
+   "rot_deg": 166.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_204",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -165.96,
+    -1377.32
+   ],
+   "rot_deg": 122.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_205",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -187.43,
+    -1359.57
+   ],
+   "rot_deg": 122.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_206",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -215.26,
+    -1360.78
+   ],
+   "rot_deg": 122.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_207",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -210.84,
+    -1365.88
+   ],
+   "rot_deg": 250.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_208",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -234.45,
+    -1351.1
+   ],
+   "rot_deg": 250.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_209",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -232.79,
+    -1336.55
+   ],
+   "rot_deg": 188.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_210",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -250.51,
+    -1336.47
+   ],
+   "rot_deg": 201.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_211",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -267.56,
+    -1312.32
+   ],
+   "rot_deg": 172.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_045",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -181.04,
+    -1365.54
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_046",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -193.37,
+    -1358.42
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_047",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -230.7,
+    -1340.78
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_017",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -194.01,
+    -1367.93
+   ],
+   "rot_deg": -149.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_018",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -205.59,
+    -1363.39
+   ],
+   "rot_deg": -161.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_212",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -404.73,
+    -1298.28
+   ],
+   "rot_deg": 88.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_213",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -348.24,
+    -1326.49
+   ],
+   "rot_deg": 318.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_214",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -342.22,
+    -1314.73
+   ],
+   "rot_deg": 289.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_215",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -329.5,
+    -1320.91
+   ],
+   "rot_deg": 288.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_216",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -321.14,
+    -1308.62
+   ],
+   "rot_deg": 357.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_217",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -311.05,
+    -1318.52
+   ],
+   "rot_deg": 7.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_218",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -297.5,
+    -1309.01
+   ],
+   "rot_deg": 37.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_219",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -298.56,
+    -1324.09
+   ],
+   "rot_deg": 53.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_220",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -290.95,
+    -1331.03
+   ],
+   "rot_deg": 18.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_221",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -281.48,
+    -1340.94
+   ],
+   "rot_deg": 337.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_222",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -275.11,
+    -1330.07
+   ],
+   "rot_deg": 64.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_223",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -265.32,
+    -1340.62
+   ],
+   "rot_deg": 174.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_224",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -245.78,
+    -1346.83
+   ],
+   "rot_deg": 186.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_225",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -243.74,
+    -1365.8
+   ],
+   "rot_deg": 139.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_226",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -217.04,
+    -1373.75
+   ],
+   "rot_deg": 139.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_227",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -204.38,
+    -1381.41
+   ],
+   "rot_deg": 99.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_228",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -186.78,
+    -1389.83
+   ],
+   "rot_deg": 55.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_229",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -170.52,
+    -1393.76
+   ],
+   "rot_deg": 61.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_230",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -143.6,
+    -1398.41
+   ],
+   "rot_deg": 88.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_231",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -123.87,
+    -1418.07
+   ],
+   "rot_deg": 88.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_232",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -109.27,
+    -1411.66
+   ],
+   "rot_deg": 23.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_233",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -102.98,
+    -1423.74
+   ],
+   "rot_deg": 338.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_234",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -81.53,
+    -1410.58
+   ],
+   "rot_deg": 81.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_235",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -61.18,
+    -1429.6
+   ],
+   "rot_deg": 81.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_048",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -142.47,
+    -1411.7
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_049",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -55.31,
+    -1431.11
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_019",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -390.34,
+    -1305.29
+   ],
+   "rot_deg": 23.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_020",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -130.43,
+    -1406.3
+   ],
+   "rot_deg": 16.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_236",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    169.11,
+    -1501.31
+   ],
+   "rot_deg": 101.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_237",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    167.69,
+    -1509.79
+   ],
+   "rot_deg": 76.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_238",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    142.92,
+    -1497.06
+   ],
+   "rot_deg": 76.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_239",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    143.92,
+    -1505.71
+   ],
+   "rot_deg": 281.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_240",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -511.61,
+    -1099.13
+   ],
+   "rot_deg": 86.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_241",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -483.78,
+    -1100.3
+   ],
+   "rot_deg": 86.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_242",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -512.82,
+    -1110.43
+   ],
+   "rot_deg": 18.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_243",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -486.05,
+    -1102.73
+   ],
+   "rot_deg": 18.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_244",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -461.02,
+    -1114.95
+   ],
+   "rot_deg": 18.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_245",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -434.25,
+    -1107.25
+   ],
+   "rot_deg": 18.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_246",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -409.22,
+    -1119.47
+   ],
+   "rot_deg": 18.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_247",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -459.52,
+    -1089.74
+   ],
+   "rot_deg": 72.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_248",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -438.38,
+    -1107.88
+   ],
+   "rot_deg": 72.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_249",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -410.53,
+    -1107.18
+   ],
+   "rot_deg": 72.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_250",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -389.38,
+    -1125.32
+   ],
+   "rot_deg": 72.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_251",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -361.54,
+    -1124.61
+   ],
+   "rot_deg": 72.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_252",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -340.39,
+    -1142.75
+   ],
+   "rot_deg": 72.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_050",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -481.94,
+    -1111.13
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_051",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -480.87,
+    -1112.42
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_052",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -432.45,
+    -1109.14
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_053",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -347.66,
+    -1139.31
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_021",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -470.16,
+    -1104.72
+   ],
+   "rot_deg": 5.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_022",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -420.15,
+    -1104.39
+   ],
+   "rot_deg": 19.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_253",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -143.82,
+    -1168.08
+   ],
+   "rot_deg": 103.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_254",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -154.42,
+    -1176.13
+   ],
+   "rot_deg": 109.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_255",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -176.93,
+    -1159.72
+   ],
+   "rot_deg": 109.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_256",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -177.62,
+    -1174.62
+   ],
+   "rot_deg": 147.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_257",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -196.89,
+    -1154.51
+   ],
+   "rot_deg": 147.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_258",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -212.23,
+    -1157.12
+   ],
+   "rot_deg": 114.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_259",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -234.36,
+    -1140.2
+   ],
+   "rot_deg": 114.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_260",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -229.57,
+    -1147.4
+   ],
+   "rot_deg": 77.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_261",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -254.3,
+    -1134.58
+   ],
+   "rot_deg": 77.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_262",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -281.24,
+    -1141.64
+   ],
+   "rot_deg": 77.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_263",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -266.34,
+    -1135.4
+   ],
+   "rot_deg": 90.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_264",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -293.68,
+    -1140.75
+   ],
+   "rot_deg": 90.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_265",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -315.53,
+    -1127.69
+   ],
+   "rot_deg": 216.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_266",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -323.2,
+    -1142.03
+   ],
+   "rot_deg": 215.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_054",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -182.93,
+    -1158.93
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_055",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -202.66,
+    -1152.68
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_056",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -240.34,
+    -1139.28
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_057",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -260.35,
+    -1134.71
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_058",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -297.99,
+    -1130.65
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_023",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -194.82,
+    -1164.64
+   ],
+   "rot_deg": -164.9,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_024",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -215.37,
+    -1156.21
+   ],
+   "rot_deg": -154.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_025",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -252.36,
+    -1144.71
+   ],
+   "rot_deg": -163.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_026",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -271.24,
+    -1142.15
+   ],
+   "rot_deg": -173.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_027",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -309.33,
+    -1137.39
+   ],
+   "rot_deg": -170.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_267",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    275.07,
+    -1521.25
+   ],
+   "rot_deg": 170.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_268",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    272.12,
+    -1509.65
+   ],
+   "rot_deg": 149.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_269",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    294.68,
+    -1493.3
+   ],
+   "rot_deg": 149.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_270",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    281.9,
+    -1496.43
+   ],
+   "rot_deg": 127.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_271",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    298.86,
+    -1482.93
+   ],
+   "rot_deg": 246.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_272",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    305.58,
+    -1467.29
+   ],
+   "rot_deg": 257.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_273",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    333.24,
+    -1463.99
+   ],
+   "rot_deg": 257.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_274",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    351.56,
+    -1443.0
+   ],
+   "rot_deg": 257.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_275",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    379.22,
+    -1439.7
+   ],
+   "rot_deg": 257.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_276",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    315.72,
+    -1456.02
+   ],
+   "rot_deg": 273.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_277",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    343.55,
+    -1454.94
+   ],
+   "rot_deg": 273.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_278",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    363.49,
+    -1435.48
+   ],
+   "rot_deg": 273.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_279",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    391.33,
+    -1434.4
+   ],
+   "rot_deg": 273.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_280",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    411.26,
+    -1414.95
+   ],
+   "rot_deg": 273.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_281",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    439.1,
+    -1413.87
+   ],
+   "rot_deg": 273.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_282",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    459.04,
+    -1394.41
+   ],
+   "rot_deg": 273.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_059",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    338.17,
+    -1460.48
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_060",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    348.75,
+    -1451.83
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_061",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    431.43,
+    -1416.29
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_028",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    343.0,
+    -1448.2
+   ],
+   "rot_deg": -27.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_029",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    354.54,
+    -1439.98
+   ],
+   "rot_deg": -23.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_030",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    455.6,
+    -1396.54
+   ],
+   "rot_deg": -23.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_283",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -550.88,
+    -1143.57
+   ],
+   "rot_deg": 266.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_284",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -539.17,
+    -1148.33
+   ],
+   "rot_deg": 56.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_285",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -554.44,
+    -1158.13
+   ],
+   "rot_deg": 32.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_286",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -549.16,
+    -1176.44
+   ],
+   "rot_deg": 27.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_287",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -397.75,
+    -1181.68
+   ],
+   "rot_deg": 154.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_288",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -400.51,
+    -1189.61
+   ],
+   "rot_deg": 95.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_289",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -424.08,
+    -1174.77
+   ],
+   "rot_deg": 95.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_290",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -417.06,
+    -1181.62
+   ],
+   "rot_deg": 301.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_291",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -443.27,
+    -1172.19
+   ],
+   "rot_deg": 301.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_292",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -451.15,
+    -1182.34
+   ],
+   "rot_deg": 302.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_293",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -457.06,
+    -1174.89
+   ],
+   "rot_deg": 86.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_294",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -484.27,
+    -1180.85
+   ],
+   "rot_deg": 86.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_295",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -484.73,
+    -1168.49
+   ],
+   "rot_deg": 296.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_296",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -510.27,
+    -1179.61
+   ],
+   "rot_deg": 296.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_297",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -536.68,
+    -1170.74
+   ],
+   "rot_deg": 296.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_298",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -508.98,
+    -1180.55
+   ],
+   "rot_deg": 303.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_299",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -535.1,
+    -1170.84
+   ],
+   "rot_deg": 303.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_062",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -430.12,
+    -1174.4
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_063",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -488.82,
+    -1170.85
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_064",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -516.66,
+    -1170.68
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_065",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -541.09,
+    -1171.71
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_031",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -526.28,
+    -1179.7
+   ],
+   "rot_deg": 177.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_032",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -550.99,
+    -1180.42
+   ],
+   "rot_deg": 179.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_300",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    489.9,
+    -1407.86
+   ],
+   "rot_deg": 133.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_301",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    515.0,
+    -1409.18
+   ],
+   "rot_deg": 145.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_302",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    487.2,
+    -1407.44
+   ],
+   "rot_deg": 145.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_303",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    434.68,
+    -1376.63
+   ],
+   "rot_deg": 275.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_304",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    426.28,
+    -1387.86
+   ],
+   "rot_deg": 282.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_305",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    399.33,
+    -1380.82
+   ],
+   "rot_deg": 282.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_306",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    399.98,
+    -1416.26
+   ],
+   "rot_deg": 240.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_307",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    391.09,
+    -1389.86
+   ],
+   "rot_deg": 240.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_308",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    366.8,
+    -1376.23
+   ],
+   "rot_deg": 240.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_309",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    357.9,
+    -1349.83
+   ],
+   "rot_deg": 240.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_310",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    364.35,
+    -1384.1
+   ],
+   "rot_deg": 279.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_311",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    360.4,
+    -1356.52
+   ],
+   "rot_deg": 279.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_312",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    339.03,
+    -1339.71
+   ],
+   "rot_deg": 263.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_313",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    342.39,
+    -1326.56
+   ],
+   "rot_deg": 151.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_314",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    321.08,
+    -1331.31
+   ],
+   "rot_deg": 230.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_315",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    310.93,
+    -1305.36
+   ],
+   "rot_deg": 230.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_316",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    309.92,
+    -1309.98
+   ],
+   "rot_deg": 121.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_317",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    288.32,
+    -1292.4
+   ],
+   "rot_deg": 121.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_318",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    284.02,
+    -1305.26
+   ],
+   "rot_deg": 180.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_319",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    268.17,
+    -1282.35
+   ],
+   "rot_deg": 180.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_320",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    265.84,
+    -1286.56
+   ],
+   "rot_deg": 100.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_321",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    242.6,
+    -1271.2
+   ],
+   "rot_deg": 100.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_322",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    236.55,
+    -1284.63
+   ],
+   "rot_deg": 187.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_323",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    221.39,
+    -1261.26
+   ],
+   "rot_deg": 187.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_324",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    221.1,
+    -1264.55
+   ],
+   "rot_deg": 72.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_325",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    196.07,
+    -1252.32
+   ],
+   "rot_deg": 72.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_326",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    195.46,
+    -1262.65
+   ],
+   "rot_deg": 79.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_327",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    185.87,
+    -1247.64
+   ],
+   "rot_deg": 12.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_328",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    182.68,
+    -1244.95
+   ],
+   "rot_deg": 106.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_329",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    151.65,
+    -1235.39
+   ],
+   "rot_deg": 122.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_330",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    122.32,
+    -1226.06
+   ],
+   "rot_deg": 115.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_331",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    100.27,
+    -1209.04
+   ],
+   "rot_deg": 115.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_332",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    124.85,
+    -1223.63
+   ],
+   "rot_deg": 103.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_333",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    74.24,
+    -1211.68
+   ],
+   "rot_deg": 103.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_334",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    51.24,
+    -1195.97
+   ],
+   "rot_deg": 103.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_335",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    23.64,
+    -1199.73
+   ],
+   "rot_deg": 103.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_336",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    0.63,
+    -1184.03
+   ],
+   "rot_deg": 103.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_337",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    61.49,
+    -1208.67
+   ],
+   "rot_deg": 103.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_338",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    38.48,
+    -1192.97
+   ],
+   "rot_deg": 103.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_339",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    10.88,
+    -1196.72
+   ],
+   "rot_deg": 103.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_340",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -12.13,
+    -1181.01
+   ],
+   "rot_deg": 103.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_341",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -39.73,
+    -1184.77
+   ],
+   "rot_deg": 103.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_342",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -26.26,
+    -1177.59
+   ],
+   "rot_deg": 102.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_343",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -53.85,
+    -1181.47
+   ],
+   "rot_deg": 102.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_066",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    428.86,
+    -1378.28
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_067",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    393.45,
+    -1382.28
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_068",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    386.64,
+    -1385.76
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_069",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    356.77,
+    -1351.67
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_070",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    306.3,
+    -1301.47
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_071",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    282.37,
+    -1291.29
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_072",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    262.76,
+    -1279.63
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_073",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    236.57,
+    -1270.69
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_074",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    216.07,
+    -1258.38
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_075",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    190.02,
+    -1252.6
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_076",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    119.2,
+    -1215.53
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_077",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    8.23,
+    -1186.64
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_078",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    32.46,
+    -1192.37
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_079",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -57.62,
+    -1171.15
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_033",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    472.91,
+    -1400.23
+   ],
+   "rot_deg": -155.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_034",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    384.47,
+    -1391.94
+   ],
+   "rot_deg": 173.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_035",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    373.64,
+    -1383.55
+   ],
+   "rot_deg": -129.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_036",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    344.39,
+    -1347.14
+   ],
+   "rot_deg": -119.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_037",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    107.16,
+    -1220.9
+   ],
+   "rot_deg": -163.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_038",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    84.11,
+    -1213.39
+   ],
+   "rot_deg": -166.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_039",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    20.75,
+    -1198.44
+   ],
+   "rot_deg": -166.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_040",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -69.3,
+    -1177.27
+   ],
+   "rot_deg": -167.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_344",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -340.16,
+    -1258.0
+   ],
+   "rot_deg": 312.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_345",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -349.25,
+    -1261.46
+   ],
+   "rot_deg": 307.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_346",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -349.52,
+    -1233.6
+   ],
+   "rot_deg": 307.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_347",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -356.07,
+    -1240.77
+   ],
+   "rot_deg": 232.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_348",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -365.96,
+    -1214.73
+   ],
+   "rot_deg": 232.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_349",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -375.98,
+    -1233.16
+   ],
+   "rot_deg": 299.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_350",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -377.22,
+    -1205.33
+   ],
+   "rot_deg": 299.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_080",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -370.56,
+    -1210.79
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_081",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -380.36,
+    -1200.16
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_041",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -383.64,
+    -1209.08
+   ],
+   "rot_deg": -131.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_042",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -392.24,
+    -1194.43
+   ],
+   "rot_deg": -113.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_351",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    419.07,
+    -1381.19
+   ],
+   "rot_deg": 278.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_352",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    394.56,
+    -1394.43
+   ],
+   "rot_deg": 278.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_353",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    409.87,
+    -1417.62
+   ],
+   "rot_deg": 240.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_354",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    385.61,
+    -1403.94
+   ],
+   "rot_deg": 240.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_355",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    376.76,
+    -1377.53
+   ],
+   "rot_deg": 240.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_356",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    352.5,
+    -1363.85
+   ],
+   "rot_deg": 240.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_357",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    371.53,
+    -1382.7
+   ],
+   "rot_deg": 274.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_358",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    349.71,
+    -1365.39
+   ],
+   "rot_deg": 274.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_359",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    345.11,
+    -1337.91
+   ],
+   "rot_deg": 274.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_360",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    335.69,
+    -1337.54
+   ],
+   "rot_deg": 155.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_361",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    317.16,
+    -1316.73
+   ],
+   "rot_deg": 155.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_362",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    317.79,
+    -1332.94
+   ],
+   "rot_deg": 231.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_363",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    307.77,
+    -1306.94
+   ],
+   "rot_deg": 231.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_364",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    305.78,
+    -1310.88
+   ],
+   "rot_deg": 111.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_365",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    287.43,
+    -1296.02
+   ],
+   "rot_deg": 150.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_366",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    268.94,
+    -1297.39
+   ],
+   "rot_deg": 172.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_367",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    268.8,
+    -1280.3
+   ],
+   "rot_deg": 102.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_368",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    241.21,
+    -1284.16
+   ],
+   "rot_deg": 102.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_369",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    242.17,
+    -1274.5
+   ],
+   "rot_deg": 115.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_370",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    220.57,
+    -1275.98
+   ],
+   "rot_deg": 188.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_371",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    220.61,
+    -1254.8
+   ],
+   "rot_deg": 300.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_372",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    194.87,
+    -1265.46
+   ],
+   "rot_deg": 300.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_373",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    193.67,
+    -1254.91
+   ],
+   "rot_deg": 276.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_374",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    174.37,
+    -1258.97
+   ],
+   "rot_deg": 355.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_375",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    185.62,
+    -1239.09
+   ],
+   "rot_deg": 120.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_376",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    162.7,
+    -1241.71
+   ],
+   "rot_deg": 134.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_377",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    159.92,
+    -1229.94
+   ],
+   "rot_deg": 124.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_378",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    146.48,
+    -1235.31
+   ],
+   "rot_deg": 113.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_379",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    124.29,
+    -1218.47
+   ],
+   "rot_deg": 113.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_380",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    96.54,
+    -1220.84
+   ],
+   "rot_deg": 113.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_381",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    99.25,
+    -1220.41
+   ],
+   "rot_deg": 104.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_382",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    76.33,
+    -1204.58
+   ],
+   "rot_deg": 104.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_383",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    48.71,
+    -1208.19
+   ],
+   "rot_deg": 104.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_384",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    25.79,
+    -1192.36
+   ],
+   "rot_deg": 104.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_385",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -1.83,
+    -1195.97
+   ],
+   "rot_deg": 104.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_386",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    63.97,
+    -1200.1
+   ],
+   "rot_deg": 100.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_387",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    36.42,
+    -1204.21
+   ],
+   "rot_deg": 100.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_388",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    13.21,
+    -1188.8
+   ],
+   "rot_deg": 100.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_389",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -14.34,
+    -1192.91
+   ],
+   "rot_deg": 100.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_390",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -37.55,
+    -1177.5
+   ],
+   "rot_deg": 100.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_391",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -65.1,
+    -1181.61
+   ],
+   "rot_deg": 100.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_392",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -26.67,
+    -1178.42
+   ],
+   "rot_deg": 93.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_393",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -54.06,
+    -1183.5
+   ],
+   "rot_deg": 93.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_394",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -77.8,
+    -1168.92
+   ],
+   "rot_deg": 93.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_395",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -83.24,
+    -1179.53
+   ],
+   "rot_deg": 120.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_396",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -104.96,
+    -1162.1
+   ],
+   "rot_deg": 298.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_397",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -116.39,
+    -1173.97
+   ],
+   "rot_deg": 238.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_398",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -122.87,
+    -1175.08
+   ],
+   "rot_deg": 201.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_399",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -145.01,
+    -1172.26
+   ],
+   "rot_deg": 130.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_400",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -147.1,
+    -1160.78
+   ],
+   "rot_deg": 130.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_401",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -174.96,
+    -1160.99
+   ],
+   "rot_deg": 130.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_402",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -195.78,
+    -1142.48
+   ],
+   "rot_deg": 130.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_403",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -171.94,
+    -1164.99
+   ],
+   "rot_deg": 147.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_404",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -191.16,
+    -1144.82
+   ],
+   "rot_deg": 147.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_405",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -218.94,
+    -1142.73
+   ],
+   "rot_deg": 147.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_082",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    387.43,
+    -1386.08
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_083",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    388.88,
+    -1393.46
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_084",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    354.58,
+    -1355.55
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_085",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    303.15,
+    -1303.03
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_086",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    237.44,
+    -1273.84
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_087",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    118.31,
+    -1217.57
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_088",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    95.58,
+    -1210.06
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_089",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    8.1,
+    -1188.91
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_090",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    32.56,
+    -1193.93
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_091",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -55.29,
+    -1174.37
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_092",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -58.28,
+    -1173.36
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_093",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -177.34,
+    -1150.27
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_094",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -196.92,
+    -1142.97
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_043",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    375.88,
+    -1391.22
+   ],
+   "rot_deg": -129.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_044",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    342.09,
+    -1351.3
+   ],
+   "rot_deg": -120.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_045",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    106.31,
+    -1223.05
+   ],
+   "rot_deg": -163.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_046",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    83.84,
+    -1216.07
+   ],
+   "rot_deg": -166.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_047",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    20.93,
+    -1200.15
+   ],
+   "rot_deg": -167.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_048",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -69.68,
+    -1179.98
+   ],
+   "rot_deg": -169.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_049",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -189.72,
+    -1154.8
+   ],
+   "rot_deg": -159.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_050",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -209.64,
+    -1146.46
+   ],
+   "rot_deg": -154.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_406",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -80.41,
+    -1162.38
+   ],
+   "rot_deg": 146.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_407",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -82.26,
+    -1167.89
+   ],
+   "rot_deg": 98.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_408",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -133.1,
+    -1156.97
+   ],
+   "rot_deg": 98.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_409",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -112.68,
+    -1160.74
+   ],
+   "rot_deg": 96.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_410",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -163.64,
+    -1150.39
+   ],
+   "rot_deg": 96.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_051",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -123.2,
+    -1158.49
+   ],
+   "rot_deg": -167.9,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_052",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -153.72,
+    -1151.79
+   ],
+   "rot_deg": -168.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_411",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -343.33,
+    -1287.76
+   ],
+   "rot_deg": 263.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_412",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -336.52,
+    -1283.74
+   ],
+   "rot_deg": 176.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_413",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -329.16,
+    -1306.6
+   ],
+   "rot_deg": 4.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_414",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -302.95,
+    -1297.16
+   ],
+   "rot_deg": 4.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_415",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -312.57,
+    -1293.12
+   ],
+   "rot_deg": 129.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_416",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -285.54,
+    -1299.87
+   ],
+   "rot_deg": 129.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_095",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -297.15,
+    -1306.49
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_096",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -285.92,
+    -1310.85
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_053",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -272.79,
+    -1309.56
+   ],
+   "rot_deg": 35.1,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_417",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -208.53,
+    -1131.33
+   ],
+   "rot_deg": 92.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_418",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -210.29,
+    -1141.09
+   ],
+   "rot_deg": 91.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_419",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -238.9,
+    -1125.91
+   ],
+   "rot_deg": 90.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_420",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -266.23,
+    -1131.31
+   ],
+   "rot_deg": 90.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_421",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -317.46,
+    -1122.42
+   ],
+   "rot_deg": 90.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_422",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -240.14,
+    -1126.63
+   ],
+   "rot_deg": 92.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_423",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -267.53,
+    -1131.75
+   ],
+   "rot_deg": 92.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_424",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -291.28,
+    -1117.2
+   ],
+   "rot_deg": 92.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_425",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -318.67,
+    -1122.33
+   ],
+   "rot_deg": 92.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_426",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -369.8,
+    -1112.9
+   ],
+   "rot_deg": 92.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_097",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -270.57,
+    -1121.22
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_098",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -271.76,
+    -1121.62
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_099",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -360.27,
+    -1105.31
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_054",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -281.89,
+    -1127.98
+   ],
+   "rot_deg": -170.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_055",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -283.15,
+    -1128.26
+   ],
+   "rot_deg": -169.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_427",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -540.89,
+    -1172.04
+   ],
+   "rot_deg": 220.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_428",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -545.4,
+    -1162.8
+   ],
+   "rot_deg": 307.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_429",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -517.74,
+    -1166.11
+   ],
+   "rot_deg": 307.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_430",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -530.56,
+    -1154.63
+   ],
+   "rot_deg": 11.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_431",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -505.15,
+    -1166.06
+   ],
+   "rot_deg": 11.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_432",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -501.81,
+    -1154.59
+   ],
+   "rot_deg": 34.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_433",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -477.77,
+    -1168.67
+   ],
+   "rot_deg": 34.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_434",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -475.08,
+    -1160.1
+   ],
+   "rot_deg": 329.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_435",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -457.89,
+    -1167.7
+   ],
+   "rot_deg": 327.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_436",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -441.68,
+    -1153.83
+   ],
+   "rot_deg": 47.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_437",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -427.57,
+    -1167.5
+   ],
+   "rot_deg": 62.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_438",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -415.16,
+    -1161.3
+   ],
+   "rot_deg": 43.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_439",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -400.48,
+    -1171.91
+   ],
+   "rot_deg": 114.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_440",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -373.04,
+    -1176.71
+   ],
+   "rot_deg": 114.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_441",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -383.26,
+    -1181.5
+   ],
+   "rot_deg": 130.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_442",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -351.64,
+    -1213.49
+   ],
+   "rot_deg": 194.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_100",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -499.12,
+    -1165.6
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_101",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -347.36,
+    -1217.77
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_056",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -488.65,
+    -1157.57
+   ],
+   "rot_deg": 3.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_443",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    475.41,
+    -1408.08
+   ],
+   "rot_deg": 87.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_444",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    503.24,
+    -1409.29
+   ],
+   "rot_deg": 87.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_445",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    483.54,
+    -1411.55
+   ],
+   "rot_deg": 87.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_446",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    511.37,
+    -1412.8
+   ],
+   "rot_deg": 87.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_102",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    505.07,
+    -1420.12
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_103",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    513.18,
+    -1423.64
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_057",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    517.67,
+    -1416.22
+   ],
+   "rot_deg": 23.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_058",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    525.79,
+    -1419.76
+   ],
+   "rot_deg": 23.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_447",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -519.88,
+    -1072.4
+   ],
+   "rot_deg": 71.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_448",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -516.49,
+    -1062.97
+   ],
+   "rot_deg": 74.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_449",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -495.53,
+    -1081.31
+   ],
+   "rot_deg": 74.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_450",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -467.67,
+    -1080.88
+   ],
+   "rot_deg": 74.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_104",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -489.62,
+    -1082.63
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_059",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -477.27,
+    -1078.0
+   ],
+   "rot_deg": 20.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_451",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -256.88,
+    -1308.77
+   ],
+   "rot_deg": 67.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_452",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -275.1,
+    -1321.13
+   ],
+   "rot_deg": 298.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_453",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -203.99,
+    -1144.85
+   ],
+   "rot_deg": 40.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_454",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -181.9,
+    -1330.64
+   ],
+   "rot_deg": 169.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_455",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -150.02,
+    -1344.11
+   ],
+   "rot_deg": 130.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_456",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -153.39,
+    -1353.28
+   ],
+   "rot_deg": 126.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_457",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -168.62,
+    -1341.22
+   ],
+   "rot_deg": 126.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_458",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -429.85,
+    -1291.58
+   ],
+   "rot_deg": 51.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_459",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -427.42,
+    -1281.82
+   ],
+   "rot_deg": 52.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_460",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -404.64,
+    -1297.86
+   ],
+   "rot_deg": 52.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_461",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -376.99,
+    -1294.51
+   ],
+   "rot_deg": 52.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_462",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -348.85,
+    -1302.97
+   ],
+   "rot_deg": 63.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_463",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -357.0,
+    -1292.34
+   ],
+   "rot_deg": 37.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_464",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -352.59,
+    -1281.18
+   ],
+   "rot_deg": 274.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_105",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -398.63,
+    -1298.55
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_106",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -353.09,
+    -1322.53
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_060",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -386.83,
+    -1292.65
+   ],
+   "rot_deg": 14.1,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_061",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -359.84,
+    -1311.2
+   ],
+   "rot_deg": -80.1,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_465",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -253.89,
+    -1311.03
+   ],
+   "rot_deg": 129.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_466",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -261.49,
+    -1312.23
+   ],
+   "rot_deg": 218.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_467",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -267.23,
+    -1295.95
+   ],
+   "rot_deg": 98.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_468",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -281.07,
+    -1305.79
+   ],
+   "rot_deg": 147.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_469",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -300.29,
+    -1285.62
+   ],
+   "rot_deg": 147.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_470",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -303.33,
+    -1295.3
+   ],
+   "rot_deg": 149.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_471",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -322.42,
+    -1275.02
+   ],
+   "rot_deg": 149.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_107",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -306.05,
+    -1283.78
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_108",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -328.18,
+    -1273.15
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_062",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -340.92,
+    -1276.56
+   ],
+   "rot_deg": -154.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_472",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -194.32,
+    -1320.64
+   ],
+   "rot_deg": 322.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_473",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -184.33,
+    -1320.11
+   ],
+   "rot_deg": 321.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_474",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -191.97,
+    -1328.87
+   ],
+   "rot_deg": 201.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_475",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -201.78,
+    -1349.47
+   ],
+   "rot_deg": 139.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_476",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -221.79,
+    -1330.09
+   ],
+   "rot_deg": 139.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_477",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -215.59,
+    -1321.95
+   ],
+   "rot_deg": 242.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_478",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -243.38,
+    -1320.06
+   ],
+   "rot_deg": 242.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_109",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -227.63,
+    -1328.48
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_110",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -248.88,
+    -1322.6
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_063",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -240.2,
+    -1332.49
+   ],
+   "rot_deg": -157.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_479",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -106.74,
+    -1371.33
+   ],
+   "rot_deg": 355.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_480",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -113.67,
+    -1373.32
+   ],
+   "rot_deg": 299.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_481",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -120.5,
+    -1348.59
+   ],
+   "rot_deg": 73.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_482",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -131.67,
+    -1355.49
+   ],
+   "rot_deg": 168.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_483",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -147.88,
+    -1354.57
+   ],
+   "rot_deg": 59.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_484",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -421.83,
+    -1237.12
+   ],
+   "rot_deg": 191.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_485",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -438.97,
+    -1259.08
+   ],
+   "rot_deg": 191.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_486",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -440.47,
+    -1231.0
+   ],
+   "rot_deg": 64.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_487",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -442.31,
+    -1258.79
+   ],
+   "rot_deg": 64.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_111",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -448.85,
+    -1254.28
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_112",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -453.18,
+    -1260.37
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_488",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    326.37,
+    -1342.74
+   ],
+   "rot_deg": 299.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_489",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    300.68,
+    -1353.51
+   ],
+   "rot_deg": 299.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_490",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    326.56,
+    -1353.58
+   ],
+   "rot_deg": 112.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_491",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    298.82,
+    -1356.14
+   ],
+   "rot_deg": 112.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_492",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    276.51,
+    -1339.46
+   ],
+   "rot_deg": 112.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_493",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    248.78,
+    -1342.03
+   ],
+   "rot_deg": 112.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_494",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    280.24,
+    -1338.9
+   ],
+   "rot_deg": 104.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_495",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    252.61,
+    -1342.47
+   ],
+   "rot_deg": 104.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_496",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    228.28,
+    -1324.73
+   ],
+   "rot_deg": 183.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_497",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    205.52,
+    -1325.13
+   ],
+   "rot_deg": 104.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_498",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    224.17,
+    -1304.44
+   ],
+   "rot_deg": 104.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_499",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    208.43,
+    -1300.67
+   ],
+   "rot_deg": 196.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_500",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    230.24,
+    -1280.87
+   ],
+   "rot_deg": 271.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_113",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    294.4,
+    -1344.49
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_114",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    295.55,
+    -1345.66
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_115",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    248.95,
+    -1332.11
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_116",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    225.58,
+    -1298.55
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_064",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    283.59,
+    -1351.22
+   ],
+   "rot_deg": -164.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_065",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    237.2,
+    -1338.1
+   ],
+   "rot_deg": -166.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_501",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    222.42,
+    -1278.87
+   ],
+   "rot_deg": 253.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_502",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    219.28,
+    -1291.93
+   ],
+   "rot_deg": 98.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_503",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    206.71,
+    -1290.73
+   ],
+   "rot_deg": 182.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_504",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    198.8,
+    -1297.0
+   ],
+   "rot_deg": 258.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_505",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    193.82,
+    -1288.25
+   ],
+   "rot_deg": 103.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_506",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    190.3,
+    -1303.03
+   ],
+   "rot_deg": 94.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_507",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    194.6,
+    -1292.36
+   ],
+   "rot_deg": 107.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_508",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    187.56,
+    -1289.83
+   ],
+   "rot_deg": 184.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_509",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    182.21,
+    -1268.71
+   ],
+   "rot_deg": 294.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_510",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    158.64,
+    -1273.66
+   ],
+   "rot_deg": 285.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_511",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    159.85,
+    -1264.83
+   ],
+   "rot_deg": 83.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_512",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    156.52,
+    -1244.44
+   ],
+   "rot_deg": 114.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_513",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    166.26,
+    -1248.19
+   ],
+   "rot_deg": 234.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_514",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    167.48,
+    -1234.67
+   ],
+   "rot_deg": 147.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_515",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    168.85,
+    -1253.38
+   ],
+   "rot_deg": 115.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_516",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    208.58,
+    -1313.86
+   ],
+   "rot_deg": 120.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_517",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    198.44,
+    -1306.39
+   ],
+   "rot_deg": 203.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_518",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    148.6,
+    -1267.35
+   ],
+   "rot_deg": 131.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_519",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    74.24,
+    -1253.17
+   ],
+   "rot_deg": 106.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_520",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    66.0,
+    -1252.65
+   ],
+   "rot_deg": 334.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_521",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    73.12,
+    -1237.29
+   ],
+   "rot_deg": 49.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_522",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -7.19,
+    -1200.46
+   ],
+   "rot_deg": 241.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_523",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -23.29,
+    -1204.67
+   ],
+   "rot_deg": 64.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_524",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -170.86,
+    -1323.13
+   ],
+   "rot_deg": 68.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_525",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -19.73,
+    -1404.6
+   ],
+   "rot_deg": 290.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_526",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -13.0,
+    -1411.31
+   ],
+   "rot_deg": 118.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_527",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -27.0,
+    -1414.27
+   ],
+   "rot_deg": 30.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_528",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -22.17,
+    -1429.54
+   ],
+   "rot_deg": 121.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_529",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    166.28,
+    -1453.71
+   ],
+   "rot_deg": 117.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_530",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    218.1,
+    -1493.19
+   ],
+   "rot_deg": 85.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_531",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    213.46,
+    -1493.06
+   ],
+   "rot_deg": 340.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_532",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    217.58,
+    -1465.51
+   ],
+   "rot_deg": 340.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_533",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    169.19,
+    -1467.43
+   ],
+   "rot_deg": 75.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_534",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    185.41,
+    -1448.77
+   ],
+   "rot_deg": 228.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_535",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    188.98,
+    -1476.4
+   ],
+   "rot_deg": 228.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_536",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    210.13,
+    -1494.52
+   ],
+   "rot_deg": 228.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_537",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    184.28,
+    -1498.58
+   ],
+   "rot_deg": 88.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_538",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    212.1,
+    -1499.92
+   ],
+   "rot_deg": 88.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_539",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    231.86,
+    -1519.56
+   ],
+   "rot_deg": 88.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_540",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    223.69,
+    -1505.0
+   ],
+   "rot_deg": 88.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_541",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    243.41,
+    -1524.67
+   ],
+   "rot_deg": 88.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_117",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    192.53,
+    -1481.3
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_118",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    213.88,
+    -1510.76
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_119",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    249.22,
+    -1526.37
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_066",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    204.85,
+    -1486.01
+   ],
+   "rot_deg": 61.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_067",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    226.5,
+    -1506.92
+   ],
+   "rot_deg": 23.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_068",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    261.85,
+    -1522.55
+   ],
+   "rot_deg": 23.9,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_542",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    312.4,
+    -1467.5
+   ],
+   "rot_deg": 125.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_543",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -396.68,
+    -1208.04
+   ],
+   "rot_deg": 130.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_544",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -444.12,
+    -1191.14
+   ],
+   "rot_deg": 246.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_545",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -424.66,
+    -1211.08
+   ],
+   "rot_deg": 246.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_546",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -421.36,
+    -1188.93
+   ],
+   "rot_deg": 30.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_547",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -418.69,
+    -1216.65
+   ],
+   "rot_deg": 30.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_120",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -430.75,
+    -1220.22
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_121",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -429.16,
+    -1219.97
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_548",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    142.22,
+    -1243.06
+   ],
+   "rot_deg": 181.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_549",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    142.17,
+    -1243.8
+   ],
+   "rot_deg": 211.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_550",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -458.07,
+    -1090.64
+   ],
+   "rot_deg": 229.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_551",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -463.11,
+    -1099.8
+   ],
+   "rot_deg": 100.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_552",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -486.31,
+    -1084.37
+   ],
+   "rot_deg": 100.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_553",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -513.86,
+    -1088.47
+   ],
+   "rot_deg": 100.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_554",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -498.17,
+    -1069.23
+   ],
+   "rot_deg": 151.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_555",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -524.24,
+    -1079.04
+   ],
+   "rot_deg": 151.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_556",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -535.42,
+    -1087.12
+   ],
+   "rot_deg": 109.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_557",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -517.77,
+    -1108.67
+   ],
+   "rot_deg": 109.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_558",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -490.22,
+    -1112.83
+   ],
+   "rot_deg": 109.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_559",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -458.38,
+    -1082.59
+   ],
+   "rot_deg": 104.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_560",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -465.39,
+    -1109.55
+   ],
+   "rot_deg": 104.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_561",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -490.65,
+    -1117.98
+   ],
+   "rot_deg": 133.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_562",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -518.51,
+    -1117.7
+   ],
+   "rot_deg": 133.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_563",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -529.56,
+    -1084.48
+   ],
+   "rot_deg": 24.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_564",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -545.56,
+    -1107.28
+   ],
+   "rot_deg": 24.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_122",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -492.34,
+    -1083.85
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_123",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -508.77,
+    -1066.35
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_124",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -512.16,
+    -1110.94
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_125",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -476.36,
+    -1109.07
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_126",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -520.7,
+    -1106.94
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_127",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -539.94,
+    -1088.07
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_069",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -503.97,
+    -1090.06
+   ],
+   "rot_deg": -167.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_070",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -510.52,
+    -1079.42
+   ],
+   "rot_deg": 138.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_071",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -499.21,
+    -1108.41
+   ],
+   "rot_deg": 29.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_072",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -475.2,
+    -1122.21
+   ],
+   "rot_deg": 125.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_073",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -533.16,
+    -1111.25
+   ],
+   "rot_deg": -158.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_074",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -534.02,
+    -1099.86
+   ],
+   "rot_deg": 104.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_565",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -490.5,
+    -1120.24
+   ],
+   "rot_deg": 134.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_566",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -494.06,
+    -1129.43
+   ],
+   "rot_deg": 130.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_567",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -514.85,
+    -1110.88
+   ],
+   "rot_deg": 130.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_568",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -511.63,
+    -1103.26
+   ],
+   "rot_deg": 223.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_569",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -539.48,
+    -1103.89
+   ],
+   "rot_deg": 223.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_128",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -520.74,
+    -1109.51
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_075",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -533.14,
+    -1114.02
+   ],
+   "rot_deg": -159.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_570",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -553.31,
+    -1143.23
+   ],
+   "rot_deg": 279.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_571",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -541.36,
+    -1148.86
+   ],
+   "rot_deg": 61.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_572",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -556.73,
+    -1158.74
+   ],
+   "rot_deg": 50.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_573",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -564.66,
+    -1174.27
+   ],
+   "rot_deg": 352.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_574",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -538.32,
+    -1183.34
+   ],
+   "rot_deg": 352.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_575",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -512.69,
+    -1172.42
+   ],
+   "rot_deg": 352.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_576",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -546.31,
+    -1172.9
+   ],
+   "rot_deg": 35.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_577",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -519.02,
+    -1167.33
+   ],
+   "rot_deg": 35.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_578",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -495.02,
+    -1181.48
+   ],
+   "rot_deg": 35.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_579",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -480.46,
+    -1175.35
+   ],
+   "rot_deg": 356.8,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_580",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -454.32,
+    -1184.96
+   ],
+   "rot_deg": 356.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_581",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -458.82,
+    -1173.82
+   ],
+   "rot_deg": 13.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_582",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -431.68,
+    -1185.98
+   ],
+   "rot_deg": 44.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_583",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -419.2,
+    -1177.6
+   ],
+   "rot_deg": 71.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_584",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -405.03,
+    -1190.66
+   ],
+   "rot_deg": 172.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_585",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -385.91,
+    -1196.13
+   ],
+   "rot_deg": 178.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_586",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -376.03,
+    -1222.18
+   ],
+   "rot_deg": 178.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_587",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -362.83,
+    -1205.76
+   ],
+   "rot_deg": 257.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_588",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -363.11,
+    -1233.62
+   ],
+   "rot_deg": 257.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_589",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -344.65,
+    -1254.48
+   ],
+   "rot_deg": 257.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_590",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -356.94,
+    -1250.09
+   ],
+   "rot_deg": 257.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_591",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -338.5,
+    -1270.96
+   ],
+   "rot_deg": 257.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_129",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -532.35,
+    -1182.33
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_130",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -514.62,
+    -1177.39
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_131",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -448.33,
+    -1184.07
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_132",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -371.44,
+    -1226.12
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_133",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -360.26,
+    -1238.96
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_076",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -522.66,
+    -1173.38
+   ],
+   "rot_deg": -2.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_077",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -503.33,
+    -1170.56
+   ],
+   "rot_deg": 9.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_078",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -358.36,
+    -1227.84
+   ],
+   "rot_deg": 48.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_079",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -348.71,
+    -1245.32
+   ],
+   "rot_deg": 69.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_592",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -266.37,
+    -1327.64
+   ],
+   "rot_deg": 158.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_593",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -249.99,
+    -1327.9
+   ],
+   "rot_deg": 137.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_594",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -253.04,
+    -1336.15
+   ],
+   "rot_deg": 171.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_595",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -227.86,
+    -1348.06
+   ],
+   "rot_deg": 171.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_596",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -236.98,
+    -1355.99
+   ],
+   "rot_deg": 72.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_597",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -209.13,
+    -1355.27
+   ],
+   "rot_deg": 72.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_598",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -218.54,
+    -1358.5
+   ],
+   "rot_deg": 110.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_599",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -191.01,
+    -1362.77
+   ],
+   "rot_deg": 110.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_600",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -173.43,
+    -1384.38
+   ],
+   "rot_deg": 110.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_601",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -192.09,
+    -1389.68
+   ],
+   "rot_deg": 335.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_602",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -165.1,
+    -1396.56
+   ],
+   "rot_deg": 335.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_603",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -138.1,
+    -1388.68
+   ],
+   "rot_deg": 170.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_604",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -133.79,
+    -1398.96
+   ],
+   "rot_deg": 8.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_605",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -126.42,
+    -1401.1
+   ],
+   "rot_deg": 144.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_606",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -106.43,
+    -1393.19
+   ],
+   "rot_deg": 342.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_607",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -103.14,
+    -1380.54
+   ],
+   "rot_deg": 251.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_608",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -94.59,
+    -1386.7
+   ],
+   "rot_deg": 332.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_609",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -79.87,
+    -1372.82
+   ],
+   "rot_deg": 83.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_610",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -63.22,
+    -1391.76
+   ],
+   "rot_deg": 277.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_611",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -49.51,
+    -1373.03
+   ],
+   "rot_deg": 25.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_612",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -34.22,
+    -1384.4
+   ],
+   "rot_deg": 120.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_613",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -17.95,
+    -1383.13
+   ],
+   "rot_deg": 116.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_614",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -4.13,
+    -1402.74
+   ],
+   "rot_deg": 28.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_615",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    22.97,
+    -1396.31
+   ],
+   "rot_deg": 28.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_616",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    14.91,
+    -1389.24
+   ],
+   "rot_deg": 286.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_617",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    29.8,
+    -1407.42
+   ],
+   "rot_deg": 83.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_618",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    49.96,
+    -1426.64
+   ],
+   "rot_deg": 83.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_619",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    77.81,
+    -1427.38
+   ],
+   "rot_deg": 83.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_620",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    44.12,
+    -1402.3
+   ],
+   "rot_deg": 149.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_621",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    70.42,
+    -1411.48
+   ],
+   "rot_deg": 149.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_622",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    83.8,
+    -1435.91
+   ],
+   "rot_deg": 149.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_623",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    110.1,
+    -1445.09
+   ],
+   "rot_deg": 149.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_624",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    107.17,
+    -1448.87
+   ],
+   "rot_deg": 198.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_625",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    130.62,
+    -1463.91
+   ],
+   "rot_deg": 198.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_626",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    126.9,
+    -1483.76
+   ],
+   "rot_deg": 62.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_134",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -206.56,
+    -1365.95
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_135",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -190.38,
+    -1373.73
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_136",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -159.23,
+    -1395.06
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_137",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    55.81,
+    -1428.2
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_138",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    69.05,
+    -1422.37
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_139",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    126.76,
+    -1474.19
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_080",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -177.43,
+    -1371.25
+   ],
+   "rot_deg": 29.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_081",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -150.31,
+    -1385.35
+   ],
+   "rot_deg": -6.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_082",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    68.35,
+    -1424.1
+   ],
+   "rot_deg": 22.6,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_083",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    82.24,
+    -1422.28
+   ],
+   "rot_deg": 40.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_084",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    139.61,
+    -1477.16
+   ],
+   "rot_deg": 53.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_627",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -45.32,
+    -1379.78
+   ],
+   "rot_deg": 289.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_628",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -44.01,
+    -1363.93
+   ],
+   "rot_deg": 105.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_629",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -25.95,
+    -1385.14
+   ],
+   "rot_deg": 105.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_630",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -24.26,
+    -1373.24
+   ],
+   "rot_deg": 121.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_631",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -7.88,
+    -1395.77
+   ],
+   "rot_deg": 121.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_632",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -1.39,
+    -1388.44
+   ],
+   "rot_deg": 27.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_633",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    23.08,
+    -1401.75
+   ],
+   "rot_deg": 27.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_634",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    27.98,
+    -1381.42
+   ],
+   "rot_deg": 300.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_635",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    24.16,
+    -1411.62
+   ],
+   "rot_deg": 236.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_636",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    37.54,
+    -1407.85
+   ],
+   "rot_deg": 66.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_637",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    39.47,
+    -1419.4
+   ],
+   "rot_deg": 82.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_638",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    67.32,
+    -1419.99
+   ],
+   "rot_deg": 82.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_639",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    87.6,
+    -1439.09
+   ],
+   "rot_deg": 82.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_640",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    58.15,
+    -1401.37
+   ],
+   "rot_deg": 134.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_641",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    73.2,
+    -1424.81
+   ],
+   "rot_deg": 134.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_642",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    100.08,
+    -1432.13
+   ],
+   "rot_deg": 134.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_643",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    115.13,
+    -1455.57
+   ],
+   "rot_deg": 134.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_644",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    120.57,
+    -1440.04
+   ],
+   "rot_deg": 208.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_645",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    126.69,
+    -1467.22
+   ],
+   "rot_deg": 208.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_646",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    131.96,
+    -1468.09
+   ],
+   "rot_deg": 101.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_140",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -20.29,
+    -1387.31
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_141",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    69.39,
+    -1430.78
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_142",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    78.51,
+    -1427.72
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_143",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    130.69,
+    -1471.76
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_085",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    81.9,
+    -1426.6
+   ],
+   "rot_deg": 22.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_086",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    91.66,
+    -1426.7
+   ],
+   "rot_deg": 36.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_647",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    157.54,
+    -1494.9
+   ],
+   "rot_deg": 77.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_648",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    173.13,
+    -1484.47
+   ],
+   "rot_deg": 172.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_649",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    183.66,
+    -1510.25
+   ],
+   "rot_deg": 172.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_650",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    187.4,
+    -1504.65
+   ],
+   "rot_deg": 56.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_651",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    209.85,
+    -1521.14
+   ],
+   "rot_deg": 56.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_652",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    237.57,
+    -1518.35
+   ],
+   "rot_deg": 56.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_653",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    202.4,
+    -1518.5
+   ],
+   "rot_deg": 58.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_654",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    230.15,
+    -1515.98
+   ],
+   "rot_deg": 58.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_655",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    252.43,
+    -1532.7
+   ],
+   "rot_deg": 58.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_656",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    266.18,
+    -1523.38
+   ],
+   "rot_deg": 147.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_657",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    288.6,
+    -1506.85
+   ],
+   "rot_deg": 147.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_658",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    294.16,
+    -1479.55
+   ],
+   "rot_deg": 147.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_659",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    259.91,
+    -1507.4
+   ],
+   "rot_deg": 256.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_660",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    278.2,
+    -1486.38
+   ],
+   "rot_deg": 256.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_661",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    305.86,
+    -1483.04
+   ],
+   "rot_deg": 256.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_662",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    308.31,
+    -1470.51
+   ],
+   "rot_deg": 251.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_663",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    335.88,
+    -1466.49
+   ],
+   "rot_deg": 251.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_664",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    322.46,
+    -1462.18
+   ],
+   "rot_deg": 255.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_665",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    350.09,
+    -1458.62
+   ],
+   "rot_deg": 255.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_666",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    351.21,
+    -1445.58
+   ],
+   "rot_deg": 271.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_667",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    379.03,
+    -1444.18
+   ],
+   "rot_deg": 271.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_668",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    374.33,
+    -1435.42
+   ],
+   "rot_deg": 268.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_669",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    402.12,
+    -1433.57
+   ],
+   "rot_deg": 268.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_670",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    421.52,
+    -1413.58
+   ],
+   "rot_deg": 268.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_671",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    394.62,
+    -1436.73
+   ],
+   "rot_deg": 269.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_672",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    414.15,
+    -1416.87
+   ],
+   "rot_deg": 269.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_673",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    441.95,
+    -1415.21
+   ],
+   "rot_deg": 269.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_674",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    441.8,
+    -1404.41
+   ],
+   "rot_deg": 268.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_675",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    472.68,
+    -1401.15
+   ],
+   "rot_deg": 268.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_144",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    215.85,
+    -1521.95
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_145",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    233.41,
+    -1526.47
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_146",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    291.16,
+    -1501.36
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_147",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    287.81,
+    -1491.7
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_148",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    340.72,
+    -1462.85
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_149",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    354.99,
+    -1455.06
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_150",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    407.23,
+    -1430.33
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_151",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    423.42,
+    -1422.76
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_087",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    227.76,
+    -1516.29
+   ],
+   "rot_deg": 15.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_088",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    245.37,
+    -1520.92
+   ],
+   "rot_deg": 15.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_089",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    289.29,
+    -1488.31
+   ],
+   "rot_deg": -57.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_090",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    292.62,
+    -1479.42
+   ],
+   "rot_deg": -27.9,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_091",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    359.7,
+    -1442.75
+   ],
+   "rot_deg": -28.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_092",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    412.7,
+    -1418.32
+   ],
+   "rot_deg": -24.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_093",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    428.96,
+    -1410.79
+   ],
+   "rot_deg": -24.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_676",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    442.33,
+    -1394.45
+   ],
+   "rot_deg": 91.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_677",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -457.41,
+    -1093.18
+   ],
+   "rot_deg": 98.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_678",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -484.92,
+    -1097.58
+   ],
+   "rot_deg": 98.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_679",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -508.29,
+    -1082.42
+   ],
+   "rot_deg": 98.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_680",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -513.17,
+    -1088.06
+   ],
+   "rot_deg": 139.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_681",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -523.98,
+    -1101.56
+   ],
+   "rot_deg": 110.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_682",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -496.44,
+    -1105.81
+   ],
+   "rot_deg": 110.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_683",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -467.88,
+    -1079.7
+   ],
+   "rot_deg": 45.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_684",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -467.13,
+    -1107.55
+   ],
+   "rot_deg": 45.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_152",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -488.89,
+    -1087.34
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_153",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -505.53,
+    -1067.41
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_154",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -495.81,
+    -1116.77
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_155",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -477.8,
+    -1110.14
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_094",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -500.45,
+    -1093.69
+   ],
+   "rot_deg": -168.1,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_095",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -506.52,
+    -1080.56
+   ],
+   "rot_deg": 135.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_096",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -482.86,
+    -1114.28
+   ],
+   "rot_deg": 29.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_097",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -473.03,
+    -1122.43
+   ],
+   "rot_deg": 109.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_685",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -417.68,
+    -1101.89
+   ],
+   "rot_deg": 104.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_156",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -421.35,
+    -1091.53
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_098",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -433.09,
+    -1097.54
+   ],
+   "rot_deg": -166.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_686",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -438.22,
+    -1100.71
+   ],
+   "rot_deg": 50.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_687",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -436.89,
+    -1093.54
+   ],
+   "rot_deg": 27.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_688",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -412.41,
+    -1106.82
+   ],
+   "rot_deg": 27.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_689",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -385.33,
+    -1100.28
+   ],
+   "rot_deg": 27.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_157",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -406.35,
+    -1106.81
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_099",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -395.32,
+    -1099.58
+   ],
+   "rot_deg": 7.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_690",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    259.37,
+    -1455.0
+   ],
+   "rot_deg": 141.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_691",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    242.35,
+    -1459.64
+   ],
+   "rot_deg": 95.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_692",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    265.01,
+    -1467.91
+   ],
+   "rot_deg": 193.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_693",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    255.8,
+    -1449.97
+   ],
+   "rot_deg": 139.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_694",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    233.94,
+    -1455.52
+   ],
+   "rot_deg": 96.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_695",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    259.29,
+    -1465.01
+   ],
+   "rot_deg": 194.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_696",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    246.81,
+    -1442.03
+   ],
+   "rot_deg": 139.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_697",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    219.31,
+    -1448.55
+   ],
+   "rot_deg": 95.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_698",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    247.81,
+    -1459.27
+   ],
+   "rot_deg": 196.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_699",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    241.87,
+    -1438.41
+   ],
+   "rot_deg": 139.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_700",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    216.02,
+    -1442.36
+   ],
+   "rot_deg": 134.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_701",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    242.17,
+    -1456.58
+   ],
+   "rot_deg": 193.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_702",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    237.11,
+    -1434.77
+   ],
+   "rot_deg": 142.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_703",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    210.76,
+    -1438.49
+   ],
+   "rot_deg": 134.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_704",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    237.12,
+    -1453.04
+   ],
+   "rot_deg": 194.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_705",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    232.4,
+    -1430.99
+   ],
+   "rot_deg": 141.7,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_706",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    205.86,
+    -1434.81
+   ],
+   "rot_deg": 135.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_707",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    232.28,
+    -1449.29
+   ],
+   "rot_deg": 195.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_708",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    227.52,
+    -1427.37
+   ],
+   "rot_deg": 140.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_709",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    200.95,
+    -1431.25
+   ],
+   "rot_deg": 134.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_710",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    227.47,
+    -1445.74
+   ],
+   "rot_deg": 193.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_711",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    222.67,
+    -1423.52
+   ],
+   "rot_deg": 141.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_712",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    195.7,
+    -1427.41
+   ],
+   "rot_deg": 134.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_713",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    222.4,
+    -1441.96
+   ],
+   "rot_deg": 195.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_714",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    251.59,
+    -1445.72
+   ],
+   "rot_deg": 140.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_715",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    226.17,
+    -1451.82
+   ],
+   "rot_deg": 95.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_716",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    253.5,
+    -1462.23
+   ],
+   "rot_deg": 195.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_717",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    295.91,
+    -1400.49
+   ],
+   "rot_deg": 37.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_718",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    282.97,
+    -1412.41
+   ],
+   "rot_deg": 354.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_719",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    306.72,
+    -1408.89
+   ],
+   "rot_deg": 92.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_720",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    290.22,
+    -1398.02
+   ],
+   "rot_deg": 35.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_721",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    274.0,
+    -1412.76
+   ],
+   "rot_deg": 353.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_722",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    300.41,
+    -1409.11
+   ],
+   "rot_deg": 90.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_723",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    284.64,
+    -1395.85
+   ],
+   "rot_deg": 36.1,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_724",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    265.05,
+    -1412.93
+   ],
+   "rot_deg": 354.1,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_725",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    294.09,
+    -1409.43
+   ],
+   "rot_deg": 89.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_726",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    279.05,
+    -1393.69
+   ],
+   "rot_deg": 35.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_727",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    256.31,
+    -1413.13
+   ],
+   "rot_deg": 354.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_728",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    287.77,
+    -1409.48
+   ],
+   "rot_deg": 88.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_729",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    273.08,
+    -1392.8
+   ],
+   "rot_deg": 35.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_730",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    249.0,
+    -1413.29
+   ],
+   "rot_deg": 354.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_731",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    281.41,
+    -1409.52
+   ],
+   "rot_deg": 89.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_732",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    266.97,
+    -1391.91
+   ],
+   "rot_deg": 35.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_733",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    249.98,
+    -1401.62
+   ],
+   "rot_deg": 99.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_734",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    275.53,
+    -1408.11
+   ],
+   "rot_deg": 89.7,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_735",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    260.95,
+    -1391.02
+   ],
+   "rot_deg": 35.3,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_736",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    246.38,
+    -1399.74
+   ],
+   "rot_deg": 99.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_737",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    270.11,
+    -1405.36
+   ],
+   "rot_deg": 89.8,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_738",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    254.83,
+    -1390.11
+   ],
+   "rot_deg": 33.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_739",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    242.84,
+    -1397.86
+   ],
+   "rot_deg": 100.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_740",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    264.64,
+    -1402.45
+   ],
+   "rot_deg": 89.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_741",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    248.76,
+    -1389.21
+   ],
+   "rot_deg": 34.0,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_742",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    239.1,
+    -1396.0
+   ],
+   "rot_deg": 100.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_743",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    259.18,
+    -1399.82
+   ],
+   "rot_deg": 89.4,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_744",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    190.68,
+    -1327.44
+   ],
+   "rot_deg": 77.5,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_745",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    177.17,
+    -1333.81
+   ],
+   "rot_deg": 42.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_746",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    169.08,
+    -1325.11
+   ],
+   "rot_deg": 65.9,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_747",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    159.11,
+    -1340.07
+   ],
+   "rot_deg": 281.9,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_748",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    173.69,
+    -1345.25
+   ],
+   "rot_deg": 136.5,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_749",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    194.15,
+    -1353.68
+   ],
+   "rot_deg": 17.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_750",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    231.41,
+    -1364.74
+   ],
+   "rot_deg": 111.4,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_751",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    196.61,
+    -1336.34
+   ],
+   "rot_deg": 108.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_752",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    200.75,
+    -1328.96
+   ],
+   "rot_deg": 160.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_753",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -117.68,
+    -1194.01
+   ],
+   "rot_deg": 330.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_754",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -113.83,
+    -1201.66
+   ],
+   "rot_deg": 90.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_755",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -94.32,
+    -1221.54
+   ],
+   "rot_deg": 90.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_158",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -88.53,
+    -1223.3
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_756",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -589.77,
+    -1166.2
+   ],
+   "rot_deg": 289.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_757",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -560.68,
+    -1164.91
+   ],
+   "rot_deg": 55.3,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_758",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -348.37,
+    -1135.04
+   ],
+   "rot_deg": 99.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_759",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -375.91,
+    -1139.27
+   ],
+   "rot_deg": 99.6,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_760",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -399.18,
+    -1123.95
+   ],
+   "rot_deg": 99.6,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_761",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -350.91,
+    -1109.6
+   ],
+   "rot_deg": 218.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_762",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -378.74,
+    -1110.9
+   ],
+   "rot_deg": 218.2,
+   "scale": 0.62,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_763",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -398.52,
+    -1130.52
+   ],
+   "rot_deg": 218.2,
+   "scale": 0.75,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_159",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -379.81,
+    -1129.0
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_farola_160",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -383.91,
+    -1114.05
+   ],
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_100",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -391.41,
+    -1135.27
+   ],
+   "rot_deg": -167.7,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_banco_101",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -389.61,
+    -1125.94
+   ],
+   "rot_deg": 156.3,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "llamas_arbol_764",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -449.82,
+    -1282.24
+   ],
+   "rot_deg": 164.0,
+   "scale": 0.75,
+   "snap_to_ground": true
+  }
+ ]
+}

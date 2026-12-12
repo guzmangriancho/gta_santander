@@ -17,6 +17,9 @@
     "centro/plaza_porticada",
     "centro/ayuntamiento",
     "centro/mercado",
-    "centro/palacio"
+    "centro/palacio",
+    "puerto/museo",
+    "puerto/pesquero",
+    "llamas/parque"
   ]
 }

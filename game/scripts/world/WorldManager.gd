@@ -574,7 +574,7 @@ func identify_world_hit(hit_pos: Vector3, hit_normal: Vector3, collider_name: St
 	var base_cx := int(floor((hit_pos.x - _grid_origin_world_xz.x) / _chunk_size))
 	var base_cy := int(floor((_grid_origin_world_xz.y - hit_pos.z) / _chunk_size))
 	var chunk_key := Vector2i(base_cx, base_cy)
-	var chunk_id := "c_%d_%d" % [base_cx, base_cy]
+	var chunk_id := "c_%02d_%02d" % [base_cx, base_cy]
 	var ch_center := Vector2(
 		_grid_origin_world_xz.x + (float(base_cx) + 0.5) * _chunk_size,
 		_grid_origin_world_xz.y - (float(base_cy) + 0.5) * _chunk_size
