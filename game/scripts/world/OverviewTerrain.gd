@@ -122,6 +122,8 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_sea_mi.mesh = plane
 	_sea_mi.material_override = sea_mat
 	_sea_mi.position = Vector3(-3000.0, float(world_idx.get("sea_level_m", 0.0)), 1000.0)
+	_sea_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_sea_mi)
 
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
@@ -139,6 +141,8 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 			_overview_mi = MeshInstance3D.new()
 			_overview_mi.name = "OverviewTerrainMesh"
 			_overview_mi.mesh = ov_mesh
+			_overview_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_overview_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			add_child(_overview_mi)
 
 	# 3. Return shared detail terrain material (without discard) for high-res chunks

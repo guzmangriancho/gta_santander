@@ -7,7 +7,7 @@ extends CharacterBody3D
 const WALK_SPEED_MS := 1.39    # ~5.0 km/h
 const JOG_SPEED_MS := 3.06     # ~11.0 km/h
 const SPRINT_SPEED_MS := 5.56  # ~20.0 km/h
-const MAX_STEP_HEIGHT := 0.24  # Handles 15cm curbs cleanly with headroom
+const MAX_STEP_HEIGHT := 0.30  # Handles 15cm curbs and plaza ramps cleanly with headroom
 
 @export var accel_rate: float = 9.0
 @export var decel_rate: float = 11.0
@@ -133,7 +133,7 @@ func _build_camera() -> void:
 	_camera = Camera3D.new()
 	_camera.name = "PedestrianCamera"
 	_camera.near = 0.15
-	_camera.far = 16000.0
+	_camera.far = 9500.0
 	_camera.fov = 72.0
 	_cam_pivot.add_child(_camera)
 

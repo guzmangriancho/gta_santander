@@ -54,17 +54,19 @@ static func _dist_pt_to_seg_sq_2d(px: float, pz: float, ax: float, az: float, bx
 static func extract_chunk_facades(
 	b_data: Dictionary,
 	chunk_center_xz: Vector2,
-	narrow_wall_bkeys: Dictionary = {}
+	narrow_wall_bkeys: Dictionary = {},
+	min_width_override: float = -1.0
 ) -> Dictionary:
-	# Los paños estrechos solo se buscan si hay reglas de textura explícitas.
-	var narrow_only := not narrow_wall_bkeys.is_empty()
+	# Los paños estrechos solo se buscan si hay reglas de textura explícitas o si lo pide AutoFacadeSystem.
+	var narrow_only := (min_width_override < 0.0) and not narrow_wall_bkeys.is_empty()
 	var faces_by_id: Dictionary = {}
 	var faces_list: Array[Dictionary] = []
 	var building_footprints: Array[PackedVector2Array] = []
+	var part_volumes: Array[Dictionary] = []
 
 	var buildings_raw: Variant = b_data.get("buildings", [])
 	if not (buildings_raw is Array):
-		return {"faces_by_id": faces_by_id, "faces_list": faces_list, "building_footprints": building_footprints}
+		return {"faces_by_id": faces_by_id, "faces_list": faces_list, "building_footprints": building_footprints, "part_volumes": part_volumes}
 
 	for bv in (buildings_raw as Array):
 		if not (bv is Dictionary):
@@ -112,11 +114,20 @@ static func extract_chunk_facades(
 			var poly_world := PackedVector2Array()
 			poly_world.resize(n)
 			var area2: float = 0.0
+			var pmin_x: float = 1e12
+			var pmin_z: float = 1e12
+			var pmax_x: float = -1e12
+			var pmax_z: float = -1e12
 			for i in range(n):
 				var p0: Vector2 = ring[i]
 				var p1: Vector2 = ring[(i + 1) % n]
 				area2 += p0.x * p1.y - p1.x * p0.y
-				poly_world[i] = p0 + chunk_center_xz
+				var pw := p0 + chunk_center_xz
+				poly_world[i] = pw
+				pmin_x = minf(pmin_x, pw.x)
+				pmin_z = minf(pmin_z, pw.y)
+				pmax_x = maxf(pmax_x, pw.x)
+				pmax_z = maxf(pmax_z, pw.y)
 			if absf(area2) < 1e-4:
 				continue
 			building_footprints.append(poly_world)
@@ -127,13 +138,29 @@ static func extract_chunk_facades(
 			var t_min_y: float = float(part.get("terrain_z_min_m", base_y))
 			var t_max_y: float = float(part.get("terrain_z_max_m", base_y))
 			var found_y: float = float(part.get("foundation_bottom_y_m", base_y - 5.0))
+			var usage_cat: String = str(b.get("usage_catastro", ""))
+			var yr_built: int = str(b.get("year_built", "0")).to_int()
+			part_volumes.append({
+				"building_key": b_key,
+				"part_index": part_idx,
+				"min_x": pmin_x,
+				"min_z": pmin_z,
+				"max_x": pmax_x,
+				"max_z": pmax_z,
+				"base_y": base_y,
+				"top_y": base_y + height_m,
+				"poly": poly_world,
+			})
 
 			for i in range(n):
 				var a: Vector2 = ring[i]
 				var b_pt: Vector2 = ring[(i + 1) % n]
 				var d: Vector2 = b_pt - a
 				var width: float = d.length()
-				if narrow_only:
+				if min_width_override >= 0.0:
+					if width < min_width_override:
+						continue
+				elif narrow_only:
 					if width < MIN_NARROW_WALL_WIDTH_M or width >= MIN_FACE_WIDTH_M:
 						continue
 				elif width < MIN_FACE_WIDTH_M:
@@ -172,6 +199,8 @@ static func extract_chunk_facades(
 					"terrain_max_y": t_max_y,
 					"foundation_bottom_y": found_y,
 					"is_commercial": is_commercial,
+					"usage": usage_cat,
+					"year_built": yr_built,
 					"pois": [],
 				})
 
@@ -247,6 +276,7 @@ static func extract_chunk_facades(
 		"faces_by_id": faces_by_id,
 		"faces_list": faces_list,
 		"building_footprints": building_footprints,
+		"part_volumes": part_volumes,
 	}
 
 
@@ -256,7 +286,8 @@ static func build_facade_dressing(
 	catalog: AssetCatalog,
 	height_sampler: Callable,
 	out_overlay_meshes: Array,
-	out_instances: Dictionary
+	out_instances: Dictionary,
+	out_wall_quads: Variant = null
 ) -> void:
 	var a_w: Vector2 = face["a_world"] as Vector2
 	var b_w: Vector2 = face["b_world"] as Vector2
@@ -292,42 +323,56 @@ static func build_facade_dressing(
 	var y_left: float = y_a if xa <= xb else y_b
 	var y_right: float = y_b if xa <= xb else y_a
 
-	var has_wall_mat: bool = false
 	var wall_mat_id: String = str(rule.get("pisos_material", rule.get("material", "")))
 	var zocalo_mat_id: String = str(rule.get("zocalo_material", ""))
-	var wall_plane_push: float = 0.012
+	var skip_wall_quads: bool = bool(rule.get("skip_wall_quads", false))
+	var wall_plane_push: float = 0.014 if skip_wall_quads else 0.012
 
 	var zocalo_top_y: float = clampf(maxf(y_ground_max + 0.35, base_y + 0.35), base_y + 0.25, top_y - 0.5)
 	var mid_overlay_origin: Vector3 = Vector3(mid_w.x, 0.0, mid_w.y) + axis_z * 0.020
+	var use_batch_vc: bool = out_wall_quads is Dictionary
+	var corner_pad: float = 0.025
 
-	if not zocalo_mat_id.is_empty() and catalog.has_material_or_texture(zocalo_mat_id):
-		var z_mesh: ArrayMesh = _make_quad_mesh(
-			mid_overlay_origin, axis_x, axis_z,
-			u_left, y_left - 0.85,
-			u_right, y_right - 0.85,
-			zocalo_top_y, zocalo_top_y,
-			catalog.get_surface_material(zocalo_mat_id, Color(0.84, 0.83, 0.80), Vector2.ZERO, Vector2.ONE, 0.92, 0.95)
-		)
-		if z_mesh != null:
-			out_overlay_meshes.append(z_mesh)
+	if not skip_wall_quads:
+		if not zocalo_mat_id.is_empty() and catalog.has_material_or_texture(zocalo_mat_id):
+			var z_tint := Color(0.84, 0.83, 0.80)
+			var z_mat := catalog.get_surface_material(
+				zocalo_mat_id,
+				Color.WHITE if use_batch_vc else z_tint,
+				Vector2.ZERO, Vector2.ONE, 0.92, 0.95,
+				null, null, false, use_batch_vc
+			)
+			_emit_or_batch_quad(
+				mid_overlay_origin, axis_x, axis_z,
+				u_left - corner_pad, y_left - 0.85,
+				u_right + corner_pad, y_right - 0.85,
+				zocalo_top_y, zocalo_top_y,
+				z_mat, "z_%s" % zocalo_mat_id,
+				out_wall_quads, out_overlay_meshes, z_tint
+			)
 			wall_plane_push = 0.026
 
-	if not wall_mat_id.is_empty() and catalog.has_material_or_texture(wall_mat_id) and top_y > zocalo_top_y + 0.15:
-		has_wall_mat = true
-		var wall_tint: Color = Color(str(rule.get("color", "#FFFFFF"))) if rule.has("color") else Color.WHITE
-		var w_start_y: float = zocalo_top_y if not zocalo_mat_id.is_empty() else y_ground_min - 0.4
-		var w_mesh: ArrayMesh = _make_quad_mesh(
-			mid_overlay_origin, axis_x, axis_z,
-			u_left, w_start_y,
-			u_right, w_start_y,
-			top_y, top_y,
-			catalog.get_surface_material(wall_mat_id, wall_tint, Vector2.ZERO, Vector2.ONE, 0.85, 0.90)
-		)
-		if w_mesh != null:
-			out_overlay_meshes.append(w_mesh)
+		if not wall_mat_id.is_empty() and catalog.has_material_or_texture(wall_mat_id) and top_y > zocalo_top_y + 0.15:
+			var wall_tint: Color = Color(str(rule.get("color", "#FFFFFF"))) if rule.has("color") else Color.WHITE
+			var w_start_y: float = zocalo_top_y if not zocalo_mat_id.is_empty() else y_ground_min - 0.4
+			var w_mat := catalog.get_surface_material(
+				wall_mat_id,
+				Color.WHITE if use_batch_vc else wall_tint,
+				Vector2.ZERO, Vector2.ONE, 0.85, 0.90,
+				null, null, false, use_batch_vc
+			)
+			_emit_or_batch_quad(
+				mid_overlay_origin, axis_x, axis_z,
+				u_left - corner_pad, w_start_y,
+				u_right + corner_pad, w_start_y,
+				top_y, top_y,
+				w_mat, "w_%s" % wall_mat_id,
+				out_wall_quads, out_overlay_meshes, wall_tint
+			)
 			wall_plane_push = 0.026
 
 	var z_plane: float = float(rule.get("offset_muro_m", wall_plane_push))
+	var min_opening_y: float = float(rule.get("min_opening_y", -1e6))
 
 	# 1. Planta baja (portal, tienda, bar, escaparate, porton)
 	var pb_v: Variant = rule.get("planta_baja", {})
@@ -335,7 +380,7 @@ static func build_facade_dressing(
 	var pb_tipo: String = str(pb_cfg.get("tipo", ""))
 	if not pb_tipo.is_empty() and width_m >= 2.2:
 		var pb_y: float = clampf(float(height_sampler.call(mid_w.x, mid_w.y)) + 0.02, y_ground_min, y_ground_max + 0.12)
-		if pb_y + 2.3 <= top_y:
+		if pb_y >= min_opening_y - 0.15 and pb_y + 2.3 <= top_y:
 			var door_id: String = str(pb_cfg.get("puerta_id", ""))
 			if door_id.is_empty():
 				match pb_tipo:
@@ -346,17 +391,25 @@ static func build_facade_dressing(
 					_:
 						door_id = "puerta_madera_sin_muro"
 			var door_u: float = float(pb_cfg.get("puerta_offset_m", 0.0))
-			if catalog.has_model(door_id):
+			if catalog.has_model_fast(door_id):
 				var door_pos: Vector3 = Vector3(mid_w.x, pb_y, mid_w.y) + axis_x * door_u + axis_z * z_plane
 				_add_instance(out_instances, door_id, Transform3D(wall_basis, door_pos))
-			if pb_tipo == "portal" and catalog.has_model("numero_portal_neutro"):
+			if pb_tipo == "portal" and catalog.has_model_fast("numero_portal_neutro"):
 				var num_pos: Vector3 = Vector3(mid_w.x, pb_y + 2.35, mid_w.y) + axis_x * door_u + axis_z * (z_plane + 0.01)
 				_add_instance(out_instances, "numero_portal_neutro", Transform3D(wall_basis, num_pos))
-			var light_id: String = "aplique_farol" if pb_tipo in ["portal", "bar"] else "aplique_moderno"
-			if catalog.has_model(light_id):
+			var light_id: String = str(rule.get("aplique", pb_cfg.get("aplique", "aplique_farol" if pb_tipo in ["portal", "bar"] else "aplique_moderno")))
+			if not light_id.is_empty() and catalog.has_model_fast(light_id):
 				var lx: float = clampf(door_u + 1.05, -0.5 * width_m + 0.5, 0.5 * width_m - 0.5)
 				var l_pos: Vector3 = Vector3(mid_w.x, pb_y + 2.35, mid_w.y) + axis_x * lx + axis_z * z_plane
 				_add_instance(out_instances, light_id, Transform3D(wall_basis, l_pos))
+			var toldo_id: String = str(pb_cfg.get("toldo_id", rule.get("toldo_id", "")))
+			if not toldo_id.is_empty() and catalog.has_model_fast(toldo_id):
+				var t_pos: Vector3 = Vector3(mid_w.x, pb_y + 2.55, mid_w.y) + axis_x * door_u + axis_z * z_plane
+				_add_instance(out_instances, toldo_id, Transform3D(wall_basis, t_pos))
+			var rotulo_id: String = str(pb_cfg.get("rotulo_id", rule.get("rotulo_id", "")))
+			if not rotulo_id.is_empty() and catalog.has_model_fast(rotulo_id):
+				var r_pos: Vector3 = Vector3(mid_w.x, pb_y + 2.85, mid_w.y) + axis_x * door_u + axis_z * z_plane
+				_add_instance(out_instances, rotulo_id, Transform3D(wall_basis, r_pos))
 
 			if pb_tipo in ["tienda", "bar", "escaparate"] and width_m >= 5.2:
 				var bay_u: float = -0.5 * width_m + 1.5
@@ -369,9 +422,33 @@ static func build_facade_dressing(
 							_place_window_unit(
 								catalog, out_instances,
 								Vector3(bay_world.x, sill_y, bay_world.y) + axis_z * z_plane,
-								wall_basis, "l", false, false, false, Vector2.ONE
+								wall_basis, "l", false, true, false, Vector2.ONE,
+								false, pb_tipo == "bar" and bool(rule.get("macetero", false)), "barandilla_balcon_sola"
 							)
 					bay_u += 2.6
+
+	# Extras de fachada: bajante lateral, placa de calle, rejilla en zocalo
+	if bool(rule.get("canalon", false)) and width_m >= 4.2 and height_m >= 5.5 and catalog.has_model_fast("canalon_bajante"):
+		var drain_u: float = clampf(u_right - 0.25, -0.5 * width_m + 0.2, 0.5 * width_m - 0.2)
+		var drain_seg_h: float = maxf(catalog.get_piece_size_fast("canalon_bajante").y, 1.0)
+		var d_y: float = y_right - 0.05
+		while d_y + drain_seg_h <= top_y + 0.25:
+			var d_pos: Vector3 = Vector3(mid_w.x, d_y, mid_w.y) + axis_x * drain_u + axis_z * (z_plane + 0.01)
+			_add_instance(out_instances, "canalon_bajante", Transform3D(wall_basis, d_pos))
+			d_y += drain_seg_h
+
+	if bool(rule.get("placa_calle", false)) and width_m >= 5.0 and height_m >= 4.0 and catalog.has_model_fast("placa_calle_sin_texto"):
+		var pl_u: float = clampf(u_left + 0.65, -0.5 * width_m + 0.45, 0.5 * width_m - 0.45)
+		var pl_y: float = clampf(y_left + 2.95, y_left + 2.35, top_y - 0.75)
+		if pl_y >= min_opening_y and pl_y < top_y - 0.5:
+			var pl_pos: Vector3 = Vector3(mid_w.x, pl_y, mid_w.y) + axis_x * pl_u + axis_z * (z_plane + 0.005)
+			_add_instance(out_instances, "placa_calle_sin_texto", Transform3D(wall_basis, pl_pos))
+
+	if bool(rule.get("rejilla_muro", false)) and pb_tipo.is_empty() and width_m >= 4.5 and catalog.has_model_fast("rejilla_muro_sin_muro"):
+		var rg_y: float = clampf(float(height_sampler.call(mid_w.x, mid_w.y)) + 0.45, base_y + 0.2, top_y - 1.0)
+		if rg_y >= min_opening_y and rg_y < top_y - 0.8:
+			var rg_pos: Vector3 = Vector3(mid_w.x, rg_y, mid_w.y) + axis_z * z_plane
+			_add_instance(out_instances, "rejilla_muro_sin_muro", Transform3D(wall_basis, rg_pos))
 
 	# 2. Vanos individuales declarados explicitamente con origen en el centro inferior del vano.
 	var explicit_vanos_v: Variant = rule.get("vanos", [])
@@ -381,7 +458,7 @@ static func build_facade_dressing(
 				continue
 			var vdict: Dictionary = vv as Dictionary
 			var u_val: float = float(vdict.get("u_m", 0.0))
-			var v_suf: String = _parse_window_suffix(str(vdict.get("tipo", vdict.get("sufijo", "m"))))
+			var v_suf: String = _resolve_window_suffix(str(vdict.get("tipo", vdict.get("sufijo", "m"))), catalog)
 			var v_scale := _parse_vec2_scale(vdict.get("escala", vdict.get("escala_vano", [1.0, 1.0])))
 			var sill_world_y: float
 			if vdict.has("y_mundo"):
@@ -391,30 +468,38 @@ static func build_facade_dressing(
 				sill_world_y = float(height_sampler.call(pt_u.x, pt_u.y)) + float(vdict["altura_sobre_suelo_m"])
 			else:
 				sill_world_y = base_y + float(vdict.get("altura_sobre_base_m", vdict.get("altura_vano_m", 1.2)))
+			if sill_world_y < min_opening_y:
+				continue
 			var v_pos: Vector3 = Vector3(mid_w.x, sill_world_y, mid_w.y) + axis_x * u_val + axis_z * z_plane
 			_place_window_unit(
 				catalog, out_instances, v_pos, wall_basis, v_suf,
 				bool(vdict.get("contraventanas", false)),
 				bool(vdict.get("alfeizar", true)),
 				bool(vdict.get("balcon", false)),
-				v_scale
+				v_scale,
+				bool(vdict.get("reja", false)),
+				bool(vdict.get("macetero", false)),
+				str(vdict.get("balcon_modelo", rule.get("balcon_modelo", "barandilla_balcon_sola")))
 			)
 
 	# 3. Patron regular de ventanas por plantas sobre el plano del muro.
 	var win_spec: String = str(rule.get("ventanas", ""))
 	if win_spec.is_empty():
 		return
-	var win_suffix: String = _parse_window_suffix(win_spec)
-	var use_shutters: bool = bool(rule.get("contraventanas", false)) and win_suffix != "arco"
+	var win_suffix: String = _resolve_window_suffix(win_spec, catalog)
+	var use_shutters: bool = bool(rule.get("contraventanas", false)) and win_suffix != "arco" and catalog.has_model_fast("contraventanas_vano_%s" % win_suffix)
 	var use_balcony: bool = bool(rule.get("balcon", false))
 	var use_sill: bool = bool(rule.get("alfeizar", true))
+	var use_reja_pb: bool = bool(rule.get("reja_pb", false))
+	var use_macetero: bool = bool(rule.get("macetero", false))
+	var balcon_model: String = str(rule.get("balcon_modelo", "barandilla_balcon_sola"))
 	var balcony_step: int = maxi(1, int(rule.get("balcon_cada_pisos", 1)))
 	var bay_spacing: float = float(rule.get("separacion_vanos_m", 2.8 if win_suffix != "l" else 3.3))
 	if use_shutters:
 		bay_spacing = maxf(bay_spacing, 3.0)
 	var w_scale: Vector2 = _parse_vec2_scale(rule.get("escala_vano", [1.0, 1.0]))
 
-	var frame_half_w: float = 0.5 * catalog.get_piece_size("marco_vano_%s" % win_suffix).x * w_scale.x
+	var frame_half_w: float = 0.5 * catalog.get_piece_size_fast("marco_vano_%s" % win_suffix).x * w_scale.x
 	var side_margin: float = float(rule.get("margen_lateral_m", maxf(0.65 + frame_half_w, 1.35 if use_shutters else 0.9)))
 	var usable_w: float = width_m - 2.0 * side_margin
 	if usable_w < 0.0:
@@ -435,9 +520,11 @@ static func build_facade_dressing(
 	for fl in range(start_floor, floors):
 		var floor_y: float = base_y + float(fl) * floor_h
 		var sill_y: float = floor_y + sill_h_above_floor
+		if sill_y < min_opening_y:
+			continue
 		if sill_y + 1.55 * w_scale.y > top_y:
 			break
-		var put_balcony: bool = use_balcony and ((fl - start_floor) % balcony_step == 0)
+		var put_balcony: bool = use_balcony and fl >= 1 and ((fl - maxi(start_floor, 1)) % balcony_step == 0)
 
 		for b_i in range(num_bays):
 			var u: float = -0.5 * total_span + float(b_i) * bay_spacing
@@ -446,7 +533,13 @@ static func build_facade_dressing(
 			if sill_y < g_here + 0.35:
 				continue
 			var pos: Vector3 = Vector3(w2.x, sill_y, w2.y) + axis_z * z_plane
-			_place_window_unit(catalog, out_instances, pos, wall_basis, win_suffix, use_shutters, use_sill and not put_balcony, put_balcony, w_scale)
+			var put_reja: bool = use_reja_pb and (fl == 0 or sill_y < g_here + 2.4) and not put_balcony
+			var put_planter: bool = use_macetero and ((b_i + fl) % 2 == 0)
+			_place_window_unit(
+				catalog, out_instances, pos, wall_basis, win_suffix,
+				use_shutters, use_sill and not put_balcony, put_balcony, w_scale,
+				put_reja, put_planter, balcon_model
+			)
 
 
 static func _place_window_unit(
@@ -458,7 +551,10 @@ static func _place_window_unit(
 	use_shutters: bool,
 	use_sill: bool,
 	use_balcony: bool,
-	scale_xy: Vector2
+	scale_xy: Vector2,
+	use_reja: bool = false,
+	use_macetero: bool = false,
+	balcon_model: String = "barandilla_balcon_sola"
 ) -> void:
 	var frame_id: String = "marco_vano_%s" % suffix
 	var glass_id: String = "vidrio_vano_%s" % suffix
@@ -466,19 +562,126 @@ static func _place_window_unit(
 	var scaled_basis := wall_basis.scaled(Vector3(scale_xy.x, scale_xy.y, 1.0))
 	var xf := Transform3D(scaled_basis, opening_bottom_center_world)
 
-	if catalog.has_model(frame_id):
+	if catalog.has_model_fast(frame_id):
 		_add_instance(out_instances, frame_id, xf)
-	if catalog.has_model(glass_id):
+	if catalog.has_model_fast(glass_id):
 		_add_instance(out_instances, glass_id, xf)
-	if use_shutters and suffix != "arco" and catalog.has_model(shutter_id):
+	if use_shutters and suffix != "arco" and catalog.has_model_fast(shutter_id):
 		_add_instance(out_instances, shutter_id, xf)
-	if use_sill and catalog.has_model("alfeizar_generico"):
-		var sill_h: float = catalog.get_piece_size("alfeizar_generico").y
+	if use_sill and catalog.has_model_fast("alfeizar_generico"):
+		var sill_h: float = catalog.get_piece_size_fast("alfeizar_generico").y
 		var sill_xf := Transform3D(wall_basis.scaled(Vector3(scale_xy.x, 1.0, 1.0)), opening_bottom_center_world + Vector3(0.0, -sill_h, 0.0))
 		_add_instance(out_instances, "alfeizar_generico", sill_xf)
-	if use_balcony and catalog.has_model("barandilla_balcon_sola"):
-		var balc_xf := Transform3D(wall_basis.scaled(Vector3(scale_xy.x, 1.0, 1.0)), opening_bottom_center_world + Vector3(0.0, -0.095, 0.0))
-		_add_instance(out_instances, "barandilla_balcon_sola", balc_xf)
+	if use_reja and suffix != "arco" and catalog.has_model_fast("reja_vano_m"):
+		var reja_min_y: float = 0.077
+		var rmeta: Dictionary = catalog.get_piece_meta_fast("reja_vano_m")
+		if rmeta.has("min"):
+			reja_min_y = float((rmeta["min"] as Vector3).y)
+		var reja_xf := Transform3D(wall_basis.scaled(Vector3(scale_xy.x, scale_xy.y, 1.0)), opening_bottom_center_world + Vector3(0.0, -reja_min_y, 0.0))
+		_add_instance(out_instances, "reja_vano_m", reja_xf)
+	if use_balcony:
+		var b_id: String = balcon_model if (not balcon_model.is_empty() and catalog.has_model_fast(balcon_model)) else "barandilla_balcon_sola"
+		if catalog.has_model_fast(b_id):
+			var bmeta: Dictionary = catalog.get_piece_meta_fast(b_id)
+			var b_min_y: float = float((bmeta["min"] as Vector3).y) if bmeta.has("min") else 0.095
+			var balc_xf := Transform3D(wall_basis.scaled(Vector3(scale_xy.x, 1.0, 1.0)), opening_bottom_center_world + Vector3(0.0, -b_min_y, 0.0))
+			_add_instance(out_instances, b_id, balc_xf)
+	if use_macetero and catalog.has_model_fast("macetero_ventana_lineal"):
+		var m_xf := Transform3D(wall_basis, opening_bottom_center_world + Vector3(0.0, 0.02, 0.0) + wall_basis.z * 0.05)
+		_add_instance(out_instances, "macetero_ventana_lineal", m_xf)
+
+
+static func flush_wall_quad_batches(wall_quads: Dictionary, out_overlay_meshes: Array) -> void:
+	var keys: Array = wall_quads.keys()
+	keys.sort()
+	for k_v in keys:
+		var batch: Dictionary = wall_quads[k_v] as Dictionary
+		var pts: Array = batch["pts"] as Array
+		var nrms: Array = batch["nrms"] as Array
+		var uvs: Array = batch["uvs"] as Array
+		var cols: Array = batch["cols"] as Array
+		if pts.is_empty():
+			continue
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(pts.size()):
+			st.set_color(cols[i] as Color)
+			st.set_normal(nrms[i] as Vector3)
+			st.set_uv(uvs[i] as Vector2)
+			st.add_vertex(pts[i] as Vector3)
+		var q_count: int = int(pts.size() / 4)
+		for qi in range(q_count):
+			var base: int = qi * 4
+			st.add_index(base)
+			st.add_index(base + 3)
+			st.add_index(base + 2)
+			st.add_index(base)
+			st.add_index(base + 2)
+			st.add_index(base + 1)
+		st.generate_tangents()
+		var mesh := st.commit()
+		var mat: Material = batch.get("mat") as Material
+		if mat != null and mesh.get_surface_count() > 0:
+			mesh.surface_set_material(0, mat)
+		out_overlay_meshes.append(mesh)
+
+
+static func _emit_or_batch_quad(
+	origin: Vector3,
+	axis_x: Vector3,
+	axis_z: Vector3,
+	u0: float,
+	y_bot0: float,
+	u1: float,
+	y_bot1: float,
+	y_top0: float,
+	y_top1: float,
+	mat: Material,
+	batch_key: String,
+	out_wall_quads: Variant,
+	out_overlay_meshes: Array,
+	quad_color: Color = Color.WHITE
+) -> void:
+	if out_wall_quads is Dictionary:
+		var p0: Vector3 = origin + axis_x * u0 + Vector3(0.0, y_bot0, 0.0)
+		var p1: Vector3 = origin + axis_x * u1 + Vector3(0.0, y_bot1, 0.0)
+		var p2: Vector3 = origin + axis_x * u1 + Vector3(0.0, y_top1, 0.0)
+		var p3: Vector3 = origin + axis_x * u0 + Vector3(0.0, y_top0, 0.0)
+		var gx: int = int(floor(origin.x / 125.0))
+		var gz: int = int(floor(origin.z / 125.0))
+		var cell_batch_key: String = "%s|%d_%d" % [batch_key, gx, gz]
+		var dict := out_wall_quads as Dictionary
+		if not dict.has(cell_batch_key):
+			dict[cell_batch_key] = {"mat": mat, "pts": [], "nrms": [], "uvs": [], "cols": []}
+		var b: Dictionary = dict[cell_batch_key] as Dictionary
+		var b_pts: Array = b["pts"] as Array
+		var b_nrms: Array = b["nrms"] as Array
+		var b_uvs: Array = b["uvs"] as Array
+		var b_cols: Array = b["cols"] as Array
+		b_pts.append_array([p0, p1, p2, p3])
+		b_nrms.append_array([axis_z, axis_z, axis_z, axis_z])
+		b_uvs.append_array([
+			Vector2(0.0, -y_bot0),
+			Vector2(u1 - u0, -y_bot1),
+			Vector2(u1 - u0, -y_top1),
+			Vector2(0.0, -y_top0),
+		])
+		b_cols.append_array([quad_color, quad_color, quad_color, quad_color])
+	else:
+		var mesh := _make_quad_mesh(origin, axis_x, axis_z, u0, y_bot0, u1, y_bot1, y_top0, y_top1, mat)
+		if mesh != null:
+			out_overlay_meshes.append(mesh)
+
+
+static func _resolve_window_suffix(win_spec: String, catalog: AssetCatalog) -> String:
+	var clean: String = win_spec.strip_edges().to_lower()
+	for pref in PackedStringArray(["marco_vano_", "ventanas_", "ventana_", "vano_"]):
+		if clean.begins_with(pref):
+			clean = clean.substr(pref.length())
+			break
+	if not clean.is_empty() and catalog != null and catalog.has_model_fast("marco_vano_" + clean):
+		return clean
+	return _parse_window_suffix(win_spec)
 
 
 static func _parse_window_suffix(win_spec: String) -> String:

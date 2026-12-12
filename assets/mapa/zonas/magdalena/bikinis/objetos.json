@@ -1,0 +1,235 @@
+{
+ "items": [
+  {
+   "id": "sombrilla_00",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2448.05,
+    -633.55
+   ],
+   "rot_deg": 141.4,
+   "scale": 1.05,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_00",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2446.17,
+    -635.26
+   ],
+   "rot_deg": 83.4,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_01",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2471.03,
+    -634.41
+   ],
+   "rot_deg": 266.6,
+   "scale": 1.05,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_01",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2469.14,
+    -634.25
+   ],
+   "rot_deg": 161.2,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_02",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2489.65,
+    -630.01
+   ],
+   "rot_deg": 33.5,
+   "scale": 0.9,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_02",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2491.94,
+    -630.44
+   ],
+   "rot_deg": 71.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_03",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2509.32,
+    -630.54
+   ],
+   "rot_deg": 343.8,
+   "scale": 0.95,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_03",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2507.85,
+    -630.17
+   ],
+   "rot_deg": 197.1,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_04",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2531.81,
+    -625.65
+   ],
+   "rot_deg": 128.0,
+   "scale": 0.94,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_04",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2533.56,
+    -623.49
+   ],
+   "rot_deg": 10.9,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_05",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2555.94,
+    -612.53
+   ],
+   "rot_deg": 234.4,
+   "scale": 0.95,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_05",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2557.48,
+    -611.52
+   ],
+   "rot_deg": 69.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_06",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2580.56,
+    -598.12
+   ],
+   "rot_deg": 14.9,
+   "scale": 0.97,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_06",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2579.7,
+    -598.58
+   ],
+   "rot_deg": 232.8,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_07",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2606.34,
+    -582.15
+   ],
+   "rot_deg": 351.5,
+   "scale": 1.12,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_07",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2607.85,
+    -583.01
+   ],
+   "rot_deg": 63.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_08",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2630.5,
+    -566.82
+   ],
+   "rot_deg": 242.8,
+   "scale": 0.92,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_08",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2628.9,
+    -564.96
+   ],
+   "rot_deg": 216.5,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "sombrilla_09",
+   "asset_id": "sombrilla_playa",
+   "pos_xz": [
+    2655.78,
+    -558.62
+   ],
+   "rot_deg": 143.7,
+   "scale": 1.1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "toalla_09",
+   "asset_id": "toalla_playa",
+   "pos_xz": [
+    2656.56,
+    -556.45
+   ],
+   "rot_deg": 70.9,
+   "scale": 1,
+   "snap_to_ground": true
+  },
+  {
+   "id": "pasarela_bikinis",
+   "asset_id": "pasarela_madera",
+   "pos_xz": [
+    2520.0,
+    -640.0
+   ],
+   "rot_deg": 2.0,
+   "scale": 1,
+   "snap_to_ground": true
+  }
+ ]
+}

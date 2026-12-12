@@ -9,6 +9,8 @@ enum ControlMode {
 	MODE_FREEFLY,
 }
 
+const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
+
 const TELEPORT_SPOTS: Array[Dictionary] = [
 	{"name": "[1] Paseo de Pereda / Centro", "pos": Vector3(68.5, 4.01, 16.1), "dir": Vector2(7.23, -0.89)},
 	{"name": "[2] Plaza de Cañadío", "pos": Vector3(-27.7, 6.15, -158.1), "dir": Vector2(-5.54, -4.71)},
@@ -16,16 +18,71 @@ const TELEPORT_SPOTS: Array[Dictionary] = [
 	{"name": "[4] Pista Aeropuerto de Parayas", "pos": Vector3(-2574.4, 3.75, 3489.7), "dir": Vector2(2169.92, 820.13)},
 	{"name": "[5] Somo / El Puntal", "pos": Vector3(4415.6, 4.06, 906.1), "dir": Vector2(7.21, -1.51)},
 	{"name": "[6] Mortera / Liencres", "pos": Vector3(-11582.4, 91.38, 1139.9), "dir": Vector2(2.74, -6.57)},
+	{"name": "[7] Campos de Sport de El Sardinero", "pos": Vector3(570.0, 8.65, -1543.5), "dir": Vector2(0.36147, 0.93238)},
+	{"name": "[8] Jardines de Piquío", "pos": Vector3(1368.6, 15.4, -1265.5), "dir": Vector2(0.68, -0.73)},
+	{"name": "[9] Gran Casino / Plaza de Italia", "pos": Vector3(1514.9, 9.9, -1139.3), "dir": Vector2(-0.25, 0.97)},
+	{"name": "[0] Palacio de la Magdalena", "pos": Vector3(2827.0, 38.0, -738.0), "dir": Vector2(0.0, -1.0)},
+]
+
+const QUALITY_PRESETS: Array[Dictionary] = [
+	{
+		"name": "Equilibrado",
+		"near": 900.0,
+		"mid": 1850.0,
+		"unload": 2200.0,
+		"auto": 950.0,
+		"auto_unload": 1150.0,
+		"occ": 650.0,
+		"shadow_street": 320.0,
+		"shadow_air": 850.0,
+		"detail_scale": 1.0,
+		"lod_px": 2.0,
+		"msaa": Viewport.MSAA_2X,
+		"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
+	},
+	{
+		"name": "Ultra FPS",
+		"near": 650.0,
+		"mid": 1350.0,
+		"unload": 1650.0,
+		"auto": 680.0,
+		"auto_unload": 850.0,
+		"occ": 550.0,
+		"shadow_street": 200.0,
+		"shadow_air": 550.0,
+		"detail_scale": 0.72,
+		"lod_px": 3.5,
+		"msaa": Viewport.MSAA_DISABLED,
+		"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
+	},
+	{
+		"name": "Alto / Lejano",
+		"near": 1250.0,
+		"mid": 2500.0,
+		"unload": 2900.0,
+		"auto": 1250.0,
+		"auto_unload": 1500.0,
+		"occ": 850.0,
+		"shadow_street": 450.0,
+		"shadow_air": 1100.0,
+		"detail_scale": 1.25,
+		"lod_px": 1.2,
+		"msaa": Viewport.MSAA_2X,
+		"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
+	},
 ]
 
 @onready var camera: FreeFlyCamera = $FreeFlyCamera
 @onready var hud: DebugHUD = $DebugHUD
 
 var _world_mgr: WorldManager
+var _sun: DirectionalLight3D
 var _skidmarks: SkidmarkSystem
 var _car: CarController
 var _chase_camera: ChaseCamera
 var _pedestrian: PedestrianController
+var _quality_idx: int = 0
+var _occlusion_on: bool = true
 
 var _mode: ControlMode = ControlMode.MODE_CAR
 var _prev_ground_mode: ControlMode = ControlMode.MODE_CAR
@@ -70,6 +127,10 @@ func _ready() -> void:
 	add_child(_pedestrian)
 
 	_apply_mode(ControlMode.MODE_CAR)
+	_apply_quality_preset(0)
+	var vp := get_viewport()
+	if vp != null:
+		vp.use_occlusion_culling = _occlusion_on
 	jump_to_spot(0)
 
 
@@ -79,7 +140,18 @@ func _process(delta: float) -> void:
 
 	var focus_pos := _get_focus_position()
 	var focus_vel := _get_focus_velocity()
-	_world_mgr.update_streaming(focus_pos, false, focus_vel)
+	var cam_fwd_xz := Vector2.ZERO
+	var active_cam := _get_active_camera()
+	if active_cam != null:
+		var f3 := -active_cam.global_transform.basis.z
+		cam_fwd_xz = Vector2(f3.x, f3.z)
+	_world_mgr.update_streaming(focus_pos, false, focus_vel, cam_fwd_xz)
+
+	if _sun != null:
+		var q_cfg: Dictionary = QUALITY_PRESETS[_quality_idx]
+		var target_shadow: float = float(q_cfg["shadow_air"]) if (_mode == ControlMode.MODE_FREEFLY and focus_pos.y > 80.0) else float(q_cfg["shadow_street"])
+		if absf(_sun.directional_shadow_max_distance - target_shadow) > 1.0:
+			_sun.directional_shadow_max_distance = lerpf(_sun.directional_shadow_max_distance, target_shadow, clampf(delta * 4.0, 0.0, 1.0))
 
 	if _notice_timer > 0.0:
 		_notice_timer -= delta
@@ -117,6 +189,34 @@ func _unhandled_input(event: InputEvent) -> void:
 				jump_to_spot(4)
 			KEY_6:
 				jump_to_spot(5)
+			KEY_7:
+				jump_to_spot(6)
+				if ek.shift_pressed:
+					_apply_mode(ControlMode.MODE_PEDESTRIAN)
+					var d := Sardinero.PITCH_HEADING
+					_pedestrian.teleport_to(Sardinero.PITCH_ENTRY, atan2(-d.x, -d.y))
+					_set_notice("Campos de Sport: césped", 2.0)
+			KEY_8:
+				jump_to_spot(7)
+				if ek.shift_pressed:
+					_apply_mode(ControlMode.MODE_PEDESTRIAN)
+					var d8 := Vector2(0.3714, -0.9285)
+					_pedestrian.teleport_to(Vector3(1409.9, 16.0, -1269.6), atan2(-d8.x, -d8.y))
+					_set_notice("Jardines de Piquío", 2.0)
+			KEY_9:
+				jump_to_spot(8)
+				if ek.shift_pressed:
+					_apply_mode(ControlMode.MODE_PEDESTRIAN)
+					var d9 := Vector2(-0.19, 0.98)
+					_pedestrian.teleport_to(Vector3(1500.0, 10.0, -1100.0), atan2(-d9.x, -d9.y))
+					_set_notice("Plaza de Italia", 2.0)
+			KEY_0:
+				jump_to_spot(9)
+				if ek.shift_pressed:
+					_apply_mode(ControlMode.MODE_PEDESTRIAN)
+					var d0 := Vector2(0.0, -1.0)
+					_pedestrian.teleport_to(Vector3(2827.0, 37.9, -740.0), atan2(-d0.x, -d0.y))
+					_set_notice("Palacio de la Magdalena", 2.0)
 			KEY_F:
 				_toggle_enter_exit_car()
 			KEY_TAB:
@@ -152,6 +252,24 @@ func _unhandled_input(event: InputEvent) -> void:
 					DisplayServer.clipboard_set(snippet)
 					_set_notice("Snippet JSON copiado al portapapeles (%s)" % str(_inspected_data.get("kind", "")), 2.5)
 					_refresh_hud()
+			KEY_F7:
+				var af_on := _world_mgr.toggle_layer("auto_facades")
+				_set_notice("Fachadas auto [F7]: %s" % ("ON" if af_on else "OFF"), 1.5)
+				_refresh_hud()
+			KEY_F8:
+				_quality_idx = (_quality_idx + 1) % QUALITY_PRESETS.size()
+				_apply_quality_preset(_quality_idx)
+				var q_cfg: Dictionary = QUALITY_PRESETS[_quality_idx]
+				_set_notice("Calidad [F8]: %s" % str(q_cfg["name"]), 2.0)
+				_refresh_hud()
+			KEY_F9:
+				_occlusion_on = not _occlusion_on
+				var vp_occ := get_viewport()
+				if vp_occ != null:
+					vp_occ.use_occlusion_culling = _occlusion_on
+				_world_mgr.set_occlusion_enabled(_occlusion_on)
+				_set_notice("Oclusion [F9]: %s" % ("ON" if _occlusion_on else "OFF"), 1.8)
+				_refresh_hud()
 			KEY_O:
 				_world_mgr.toggle_layer("overview")
 				_refresh_hud()
@@ -300,13 +418,19 @@ func _set_notice(msg: String, duration_s: float) -> void:
 
 
 func _setup_environment() -> void:
-	var sun := DirectionalLight3D.new()
-	sun.name = "SunLight"
-	sun.rotation_degrees = Vector3(-48.0, -35.0, 0.0)
-	sun.light_energy = 1.35
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 3200.0
-	add_child(sun)
+	_sun = DirectionalLight3D.new()
+	_sun.name = "SunLight"
+	_sun.rotation_degrees = Vector3(-48.0, -35.0, 0.0)
+	_sun.light_energy = 1.35
+	_sun.shadow_enabled = true
+	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	_sun.directional_shadow_max_distance = 320.0
+	_sun.directional_shadow_split_1 = 0.08
+	_sun.directional_shadow_split_2 = 0.22
+	_sun.directional_shadow_split_3 = 0.50
+	_sun.directional_shadow_fade_start = 0.78
+	_sun.directional_shadow_blend_splits = false
+	add_child(_sun)
 
 	var sky_mat := ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color(0.28, 0.52, 0.82)
@@ -377,15 +501,32 @@ func _handle_hot_reload() -> void:
 		return
 	var stats := _world_mgr.reload_asset_zones()
 	_set_notice(
-		"Hot-Reload [F5]: %d zonas, %d reglas (%d chunks en %.1f ms)" % [
+		"Hot-Reload [F5]: %d zonas, %d reglas (%d chunks + %d auto presets en %.1f ms)" % [
 			int(stats.get("zones", 0)),
 			int(stats.get("rules", 0)),
 			int(stats.get("chunks_rebuilt", 0)),
+			int(stats.get("auto_presets", 0)),
 			float(stats.get("reload_ms", 0.0)),
 		],
 		3.2
 	)
 	_refresh_hud()
+
+
+func _apply_quality_preset(idx: int) -> void:
+	var q_cfg: Dictionary = QUALITY_PRESETS[clampi(idx, 0, QUALITY_PRESETS.size() - 1)]
+	if _world_mgr != null:
+		_world_mgr.apply_quality_preset(q_cfg)
+	var vp := get_viewport()
+	if vp != null:
+		vp.msaa_3d = int(q_cfg["msaa"]) as Viewport.MSAA
+		vp.screen_space_aa = int(q_cfg["fxaa"]) as Viewport.ScreenSpaceAA
+		if "mesh_lod_threshold" in vp:
+			vp.set("mesh_lod_threshold", float(q_cfg["lod_px"]))
+	if _sun != null:
+		var fpos := _get_focus_position()
+		var use_air := (_mode == ControlMode.MODE_FREEFLY and fpos.y > 80.0)
+		_sun.directional_shadow_max_distance = float(q_cfg["shadow_air"]) if use_air else float(q_cfg["shadow_street"])
 
 
 func _get_active_camera() -> Camera3D:

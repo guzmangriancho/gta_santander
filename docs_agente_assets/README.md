@@ -5,11 +5,11 @@ Este directorio (`docs_agente_assets/`) se regenera automaticamente con `python 
 ## Totales indexados en la isla
 
 - Chunks con geometria urbana: **349**
-- Edificios del Catastro: **13846**
-- Caras de fachada estables (`edif_*_<card>_<hash>`): **471649** (3553 con POI comercial asignado)
+- Edificios del Catastro: **13844**
+- Caras de fachada estables (`edif_*_<card>_<hash>`): **471635** (3552 con POI comercial asignado)
 - Plazas peatonales (`plaza_*`): **1297**
 - Tramos/paseos peatonales (`acera_*`): **9251**
-- Biblioteca enlazada: **361** modelos GLB, **9** carpetas de texturas, **8** materiales, **1** conjuntos de referencia
+- Biblioteca enlazada: **370** modelos GLB, **9** carpetas de texturas, **8** materiales, **1** conjuntos de referencia
 
 ## Coordenadas, sincronizacion e IDs estables
 

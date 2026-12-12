@@ -41,23 +41,30 @@ func update_hud(
 
 	var lines: Array[String] = []
 	var frame_ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+	var draw_calls := int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	var tris_k := Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0
 	lines.append(
-		"GTA SANTANDER 1:1 | FPS: %d (%.1f ms) | Modo: %s | Assets: %d inst (%d MM)" % [
+		"GTA SANTANDER 1:1 | FPS: %d (%.1f ms) | DC: %d | Tris: %.0fk | Modo: %s | [F8]%s [F9]Occ:%s" % [
 			fps,
 			frame_ms,
+			draw_calls,
+			tris_k,
 			mode_str,
-			int(stats.get("asset_instances", 0)),
-			int(stats.get("asset_mm_groups", 0)),
+			str(stats.get("quality_preset", "Equilibrado")),
+			"ON" if bool(stats.get("occlusion_enabled", true)) else "OFF",
 		]
 	)
 	lines.append(
-		"Zona: %s | Chunk: (%d, %d) [Col: %d | Chunks: %d/%d]" % [
+		"Zona: %s | Chunk: (%d, %d) [Col: %d | Occ: %d | Chunks: %d/%d] | Assets: %d inst (%d MM)" % [
 			preset_name,
 			cc.x,
 			cc.y,
 			int(stats.get("collision_chunks", 0)),
+			int(stats.get("occluder_chunks", 0)),
 			int(stats.get("total_active_chunks", 0)),
 			int(stats.get("totals", {}).get("active_chunks", 0)),
+			int(stats.get("asset_instances", 0)),
+			int(stats.get("asset_mm_groups", 0)),
 		]
 	)
 	lines.append(
@@ -68,16 +75,17 @@ func update_hud(
 		]
 	)
 	lines.append(
-		"Capas -> [F1]Edif:%s [F2]Vias:%s [F3]Peat:%s [F4]POIs:%s [O]Horiz:%s [L]Log:%s" % [
+		"Capas -> [F1]Edif:%s [F2]Vias:%s [F3]Peat:%s [F4]POIs:%s [F7]Auto:%s [O]Horiz:%s [L]Log:%s" % [
 			"ON" if bool(flags.get("buildings", true)) else "OFF",
 			"ON" if bool(flags.get("roads", true)) else "OFF",
 			"ON" if bool(flags.get("pedestrian", true)) else "OFF",
 			"ON" if bool(flags.get("pois", true)) else "OFF",
+			"ON" if bool(flags.get("auto_facades", true)) else "OFF",
 			"ON" if bool(flags.get("overview", true)) else "OFF",
 			"ON" if bool(flags.get("debug_logic", false)) else "OFF",
 		]
 	)
-	lines.append("[1-6] Zonas | [F5] Recargar Assets | [F6] Inspector [K] Copiar | [F] Coche/Peaton | [Tab] Cam. Libre | [R] Reiniciar")
+	lines.append("[1-0] Zonas | [Mayús+7-0] A pie | [F5] Recargar | [F6] Insp [K] | [F8] Calidad | [F9] Oclusion | [F] Coche/Peaton | [Tab] Libre | [R] Reset")
 	if not notice.is_empty():
 		lines.append("> %s" % notice)
 	info_label.text = "\n".join(lines)

@@ -232,20 +232,25 @@ def _apply_plaza_carving(
     z_land: np.ndarray,
     land_mask: np.ndarray,
     runway_mask: np.ndarray,
+    road_core_mask: np.ndarray,
     plaza_carve_polys: Sequence[dict[str, Any]],
     island_mask: IslandMask,
     t_cfg: dict[str, Any],
 ) -> tuple[np.ndarray, int]:
-    """Carve pedestrian plazas 10 cm below smoothed plaza surfaces with 8 m shoulder taper."""
+    """
+    Carve pedestrian plazas (-8 cm matching street clearance) using harmonic Laplace relaxation
+    strictly inside non-road cells while keeping adjacent streets and perimeter anchored so sloped
+    plazas (e.g. Plaza de Canadio) sit flush with surrounding sidewalks/roads.
+    """
     if not plaza_carve_polys:
         return z_land, 0
     h, w = z_land.shape
     x0, y_top, px = island_mask.dem_x0, island_mask.dem_y_top, island_mask.dem_px
-    clearance = float(t_cfg.get("plaza_carve_clearance_m", 0.10))
-    shoulder_m = float(t_cfg.get("plaza_carve_shoulder_m", 8.0))
+    clearance = float(t_cfg.get("plaza_carve_clearance_m", 0.08))
+    shoulder_m = float(t_cfg.get("plaza_carve_shoulder_m", 5.0))
     min_coast = float(t_cfg.get("min_land_coast_m", 0.25)) + 0.10
-    pad_px = int(math.ceil((shoulder_m + 5.0) / px)) + 1
-    ker_dil = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    pad_px = max(2, int(math.ceil((shoulder_m + 5.0) / px)) + 1)
+    ker3 = np.ones((3, 3), dtype=np.uint8)
 
     z_out = z_land.copy()
     carved = 0
@@ -259,32 +264,52 @@ def _apply_plaza_carving(
         c1 = min(w, int(math.ceil((emax - x0) / px)) + pad_px)
         r0 = max(0, int(math.floor((y_top - nmax) / px)) - pad_px)
         r1 = min(h, int(math.ceil((y_top - nmin) / px)) + pad_px)
-        if c1 <= c0 or r1 <= r0:
+        if c1 - c0 < 3 or r1 - r0 < 3:
             continue
 
         crop_x0 = x0 + c0 * px
         crop_y_top = y_top - r0 * px
         mask_u8 = np.zeros((r1 - r0, c1 - c0), dtype=np.uint8)
         _fill_poly_subpixel(mask_u8, ring, 1, crop_x0, crop_y_top, px)
+        for h_ring_raw in pz.get("holes_utm", ()):
+            if len(h_ring_raw) >= 3:
+                _fill_poly_subpixel(mask_u8, np.asarray(h_ring_raw, dtype=np.float64)[:, :2], 0, crop_x0, crop_y_top, px)
         if not mask_u8.any():
             continue
 
-        inner_u8 = cv2.dilate(mask_u8, ker_dil)
-        d_m = distance_transform_edt(inner_u8 == 0).astype(np.float32) * px
+        land_crop = land_mask[r0:r1, c0:c1] & (~runway_mask[r0:r1, c0:c1])
+        road_crop = road_core_mask[r0:r1, c0:c1]
+        pz_crop = (mask_u8 > 0) & land_crop
+        if not pz_crop.any():
+            continue
+
+        z_before = z_out[r0:r1, c0:c1]
+        z_work = z_before.copy()
+
+        # Gently taper -8 cm shoulder outside non-road perimeter without touching locked street corridors
+        d_m = distance_transform_edt(mask_u8 == 0).astype(np.float32) * px
         u = np.clip(d_m / max(shoulder_m, 1.0), 0.0, 1.0)
         w_blend = (1.0 - u * u * (3.0 - 2.0 * u)).astype(np.float32)
+        non_road_valid = land_crop & (~road_crop) & (w_blend > 1e-4)
+        z_target_clr = np.maximum(z_before - clearance * w_blend, min_coast)
+        z_work = np.where(non_road_valid, z_target_clr, z_work)
 
-        ce = crop_x0 + (np.arange(c1 - c0, dtype=np.float64) + 0.5) * px
-        cn = crop_y_top - (np.arange(r1 - r0, dtype=np.float64) + 0.5) * px
-        ee, nn = np.meshgrid(ce, cn)
-        a, b, c_val = pz["plane_abc"]
-        e_ref, n_ref = pz["ref_utm"]
-        z_tgt = (a * (ee - e_ref) + b * (nn - n_ref) + c_val - clearance).astype(np.float32)
-        z_tgt = np.maximum(z_tgt, min_coast)
+        # Harmonic Laplace relaxation strictly on eroded interior cells (streets & perimeter stay pinned!)
+        eroded = cv2.erode(mask_u8, ker3) > 0
+        interior = eroded & land_crop & (~road_crop)
+        if interior[1:-1, 1:-1].any():
+            z_lo = np.maximum(min_coast, z_before[1:-1, 1:-1] - 0.85)
+            z_hi = z_before[1:-1, 1:-1] + 0.12
+            m_in = interior[1:-1, 1:-1]
+            for _ in range(28):
+                avg = 0.25 * (
+                    z_work[:-2, 1:-1] + z_work[2:, 1:-1] + z_work[1:-1, :-2] + z_work[1:-1, 2:]
+                )
+                clipped = np.clip(avg, z_lo, z_hi)
+                z_mid = z_work[1:-1, 1:-1]
+                z_mid[m_in] = clipped[m_in]
 
-        valid_crop = land_mask[r0:r1, c0:c1] & (~runway_mask[r0:r1, c0:c1]) & (w_blend > 1e-4)
-        cur = z_out[r0:r1, c0:c1]
-        z_out[r0:r1, c0:c1] = np.where(valid_crop, (1.0 - w_blend) * cur + w_blend * z_tgt, cur)
+        z_out[r0:r1, c0:c1] = z_work
         carved += 1
 
     return z_out, carved
@@ -298,13 +323,15 @@ def _apply_road_carving_with_clearance(
     island_mask: IslandMask,
     t_cfg: dict[str, Any],
     r_cfg: dict[str, Any],
-) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, Any]]:
     """
     Carve road + sidewalk corridors `road_carve_clearance_m` (8 cm) BELOW precomputed smooth
     road elevations across full corridor width (+ cell padding), with smooth lateral shoulders.
+    Returns (z_land_out, road_roi, road_core_mask, stats).
     """
     if not road_carve_lines:
-        return z_land, np.zeros_like(land_mask, dtype=bool), {"lines_carved": 0, "cells_carved": 0}
+        empty_b = np.zeros_like(land_mask, dtype=bool)
+        return z_land, empty_b, empty_b, {"lines_carved": 0, "cells_carved": 0}
 
     h, w = z_land.shape
     x0, y_top, px = island_mask.dem_x0, island_mask.dem_y_top, island_mask.dem_px
@@ -336,7 +363,8 @@ def _apply_road_carving_with_clearance(
 
     road_roi = (road_roi_mask > 0) & land_mask & (~runway_mask)
     if not carve_en_list or not road_roi.any():
-        return z_land, road_roi, {"lines_carved": 0, "cells_carved": 0}
+        empty_b = np.zeros_like(land_mask, dtype=bool)
+        return z_land, road_roi, empty_b, {"lines_carved": 0, "cells_carved": 0}
 
     all_en = np.vstack(carve_en_list)
     all_z = np.concatenate(carve_z_list)
@@ -359,7 +387,11 @@ def _apply_road_carving_with_clearance(
     z_land_out = z_land.copy()
     z_land_out[roi_r, roi_c] = ((1.0 - w_blend) * z_orig + w_blend * z_near).astype(np.float32)
 
-    return z_land_out, road_roi, {
+    road_core_mask = np.zeros((h, w), dtype=bool)
+    in_core = dists <= hw_near
+    road_core_mask[roi_r[in_core], roi_c[in_core]] = True
+
+    return z_land_out, road_roi, road_core_mask, {
         "lines_carved": lines_carved,
         "cells_carved": int(len(roi_r)),
     }
@@ -409,14 +441,14 @@ def build_continuous_terrain(
     # 1. Base land + beaches + Parayas
     z_land, runway_mask, d_in_m, runway_elev = _build_base_land_and_airport(mdt_raw, island_mask, t_cfg)
 
-    # 2. Carve pedestrian plazas first (-0.10 m)
-    z_land, plazas_carved = _apply_plaza_carving(
-        z_land, land_mask, runway_mask, plaza_carve_polys, island_mask, t_cfg
+    # 2. Carve vehicular road + sidewalk corridors (-8 cm) FIRST so streets anchor plazas
+    z_land, road_roi, road_core_mask, road_carve_stats = _apply_road_carving_with_clearance(
+        z_land, land_mask, runway_mask, road_carve_lines, island_mask, t_cfg, r_cfg
     )
 
-    # 3. Carve vehicular road + sidewalk corridors (-0.08 m)
-    z_land, road_roi, road_carve_stats = _apply_road_carving_with_clearance(
-        z_land, land_mask, runway_mask, road_carve_lines, island_mask, t_cfg, r_cfg
+    # 3. Carve pedestrian plazas (-8 cm) with harmonic Laplace relaxation anchored to perimeter & streets
+    z_land, plazas_carved = _apply_plaza_carving(
+        z_land, land_mask, runway_mask, road_core_mask, plaza_carve_polys, island_mask, t_cfg
     )
 
     # Dry ground >= 0.40 m beneath buildings OUTSIDE road/sidewalk corridors
@@ -503,6 +535,19 @@ def build_continuous_terrain(
     lat_edge_z = edge_z[lat_rr, lat_rc]
     mesh_vertex_z = np.where(lat_land, np.maximum(mesh_vertex_z, min_coast), mesh_vertex_z)
     mesh_vertex_z = np.where((~lat_land) & (lat_edge_z <= 2.5), np.minimum(mesh_vertex_z, -1.50), mesh_vertex_z).astype(np.float32)
+
+    # Apply bespoke Centro Botin / Jardines de Pereda bay shoreline cutout if present
+    pereda_water_mask = np.zeros_like(lat_land, dtype=bool)
+    pereda_cut_path = repo_root / "config" / "pereda_cutout.json"
+    if pereda_cut_path.exists():
+        p_cut = json.loads(pereda_cut_path.read_text(encoding="utf-8"))
+        for wx_c, wz_c, tgt_y in p_cut.get("terrain_cutout_world_xzy", []):
+            ic = int(round((float(wx_c) - proj.world_xmin) / chunk_cell))
+            ir = int(round((float(wz_c) - proj.world_zmin) / chunk_cell))
+            if 0 <= ic < lat_w and 0 <= ir < lat_h:
+                mesh_vertex_z[ir, ic] = min(mesh_vertex_z[ir, ic], np.float32(tgt_y))
+                if float(tgt_y) < min_coast:
+                    pereda_water_mask[ir, ic] = True
 
     ldz_dr, ldz_dc = np.gradient(mesh_vertex_z, chunk_cell)
     lnx = -ldz_dc
@@ -606,7 +651,7 @@ def build_continuous_terrain(
         "dem_resolution_m": px,
         "land_min_m": round(float(z_final[land_mask].min()), 3),
         "land_max_m": round(float(z_final[land_mask].max()), 3),
-        "lat_land_min_m": round(float(mesh_vertex_z[lat_land].min()), 3),
+        "lat_land_min_m": round(float(mesh_vertex_z[lat_land & (~pereda_water_mask)].min()), 3),
         "offshore_low_max_m": round(offshore_low_max, 3),
         "overview_land_min_m": round(float(oz[ov_land].min()), 3),
         "overview_water_low_max_m": round(float(oz[(~ov_land) & (ov_edge_z <= 2.5)].max()), 3),

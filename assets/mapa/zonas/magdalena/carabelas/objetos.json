@@ -1,0 +1,43 @@
+{
+ "items": [
+  {
+   "id": "galeon_1",
+   "asset_id": "galeon_vital_alsar",
+   "pos_xz": [
+    2437.0,
+    -929.0
+   ],
+   "rot_deg": 86.0,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "collision_asset_id": "galeon_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "galeon_2",
+   "asset_id": "galeon_vital_alsar",
+   "pos_xz": [
+    2463.0,
+    -933.0
+   ],
+   "rot_deg": 90.0,
+   "scale": 0.93,
+   "snap_to_ground": true,
+   "collision_asset_id": "galeon_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "galeon_3",
+   "asset_id": "galeon_vital_alsar",
+   "pos_xz": [
+    2489.0,
+    -937.0
+   ],
+   "rot_deg": 94.0,
+   "scale": 0.86,
+   "snap_to_ground": true,
+   "collision_asset_id": "galeon_colision",
+   "collision_layer": 4
+  }
+ ]
+}

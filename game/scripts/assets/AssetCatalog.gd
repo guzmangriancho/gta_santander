@@ -22,6 +22,7 @@ uniform float normal_strength : hint_range(0.0, 2.0) = 0.95;
 uniform bool repeat_u = true;
 uniform bool repeat_v = true;
 uniform bool flip_v = false;
+uniform bool use_vertex_color = false;
 
 void fragment() {
 	// UV en metros; tile_size_m viene en metros desde materiales/.
@@ -37,6 +38,9 @@ void fragment() {
 	}
 	// Normales OpenGL +Y nativas de Godot (nunca invertir el canal verde).
 	vec3 alb = texture(albedo_tex, scaled).rgb * tint_color.rgb;
+	if (use_vertex_color) {
+		alb *= COLOR.rgb;
+	}
 	vec3 nrm = texture(normal_tex, scaled).rgb;
 	ALBEDO = alb;
 	NORMAL_MAP = nrm;
@@ -57,6 +61,7 @@ var _piece_meta: Dictionary = {}
 var _railing_dims: Vector2 = Vector2(6.72, 4.48)
 
 var _mesh_cache: Dictionary = {}
+var _mesh_aabb_cache: Dictionary = {}
 var _tex_cache: Dictionary = {}
 var _texture_meta: Dictionary = {}
 var _surface_mat_cache: Dictionary = {}
@@ -65,11 +70,32 @@ var _surface_shader: Shader
 
 static func resolve_asset_path(rel_path: String) -> String:
 	var clean := rel_path.replace("\\", "/").lstrip("/")
+	var repo_candidate := WorldDataLoader.resolve_repo_path(clean)
+	if FileAccess.file_exists(repo_candidate) or DirAccess.dir_exists_absolute(repo_candidate):
+		return repo_candidate
 	if clean.begins_with("assets/"):
 		var runtime_res := "res://assets_runtime/" + clean.substr(7)
 		if FileAccess.file_exists(runtime_res) or DirAccess.dir_exists_absolute(runtime_res):
 			return runtime_res
-	return WorldDataLoader.resolve_repo_path(clean)
+	return repo_candidate
+
+
+func reload() -> bool:
+	_initialized = false
+	_model_paths.clear()
+	_texture_dirs.clear()
+	_material_paths.clear()
+	_conjunto_glb_paths.clear()
+	_catalog_paths.clear()
+	_material_specs.clear()
+	_piece_meta.clear()
+	_mesh_cache.clear()
+	_mesh_aabb_cache.clear()
+	_tex_cache.clear()
+	_texture_meta.clear()
+	_surface_mat_cache.clear()
+	_railing_dims = Vector2(6.72, 4.48)
+	return ensure_loaded()
 
 
 func ensure_loaded() -> bool:
@@ -116,6 +142,10 @@ func has_model(model_id: String) -> bool:
 	return _model_paths.has(model_id)
 
 
+func has_model_fast(model_id: String) -> bool:
+	return _model_paths.has(model_id)
+
+
 func is_reference_only_conjunto(conjunto_id: String) -> bool:
 	ensure_loaded()
 	return _conjunto_glb_paths.has(conjunto_id)
@@ -126,8 +156,17 @@ func has_material_or_texture(mat_id: String) -> bool:
 	return _material_specs.has(mat_id) or _texture_dirs.has(mat_id)
 
 
+func has_material_or_texture_fast(mat_id: String) -> bool:
+	return _material_specs.has(mat_id) or _texture_dirs.has(mat_id)
+
+
 func get_piece_meta(piece_id: String) -> Dictionary:
 	ensure_loaded()
+	var meta_v: Variant = _piece_meta.get(piece_id, {})
+	return (meta_v as Dictionary) if (meta_v is Dictionary) else {}
+
+
+func get_piece_meta_fast(piece_id: String) -> Dictionary:
 	var meta_v: Variant = _piece_meta.get(piece_id, {})
 	return (meta_v as Dictionary) if (meta_v is Dictionary) else {}
 
@@ -137,6 +176,43 @@ func get_piece_size(piece_id: String) -> Vector3:
 	if meta.has("size"):
 		return meta["size"] as Vector3
 	return Vector3(1.0, 1.0, 1.0)
+
+
+func get_piece_size_fast(piece_id: String) -> Vector3:
+	var meta := get_piece_meta_fast(piece_id)
+	if meta.has("size"):
+		return meta["size"] as Vector3
+	return Vector3(1.0, 1.0, 1.0)
+
+
+func is_model_mesh_cached(model_id: String) -> bool:
+	return _mesh_cache.has(model_id)
+
+
+func get_core_facade_prewarm_ids() -> Array[String]:
+	ensure_loaded()
+	var base_ids: Array[String] = [
+		"marco_vano_s", "marco_vano_m", "marco_vano_l", "marco_vano_arco",
+		"vidrio_vano_s", "vidrio_vano_m", "vidrio_vano_l", "vidrio_vano_arco",
+		"contraventanas_vano_s", "contraventanas_vano_m", "contraventanas_vano_l",
+		"alfeizar_generico", "barandilla_balcon_sola", "solana_baranda_madera",
+		"puerta_doble_sin_muro", "puerta_madera_sin_muro", "porton_estriado_sin_muro",
+		"numero_portal_neutro", "aplique_farol", "aplique_moderno", "aplique_globo",
+		"canalon_bajante", "placa_calle_sin_texto", "rejilla_muro_sin_muro",
+		"reja_vano_m", "macetero_ventana_lineal",
+	]
+	var out: Array[String] = []
+	var seen: Dictionary = {}
+	for mid in base_ids:
+		if _model_paths.has(mid) and not seen.has(mid):
+			seen[mid] = true
+			out.append(mid)
+	for pref in ["toldo_", "rotulo_"]:
+		for mid in get_model_ids_by_prefix(pref):
+			if _model_paths.has(mid) and not seen.has(mid):
+				seen[mid] = true
+				out.append(mid)
+	return out
 
 
 func get_material_spec(mat_id: String) -> Dictionary:
@@ -165,6 +241,55 @@ func get_texture_dimensions(mat_or_tex_id: String) -> Vector2i:
 func get_all_model_ids() -> Array:
 	ensure_loaded()
 	return _model_paths.keys()
+
+
+func get_facade_material_ids() -> Array[String]:
+	ensure_loaded()
+	var out: Array[String] = []
+	var seen: Dictionary = {}
+	for k_v in _texture_dirs.keys():
+		var k: String = str(k_v)
+		var dir_s: String = str(_texture_dirs[k_v]).to_lower()
+		if dir_s.contains("/fachadas/") or dir_s.contains("fachada"):
+			if not seen.has(k):
+				seen[k] = true
+				out.append(k)
+	for k_v in _material_specs.keys():
+		var k: String = str(k_v)
+		if seen.has(k):
+			continue
+		var sp_v: Variant = _material_specs[k_v]
+		if sp_v is Dictionary:
+			var ap: String = str((sp_v as Dictionary).get("albedo_path", "")).to_lower()
+			if ap.contains("/fachadas/") or ap.contains("fachada"):
+				seen[k] = true
+				out.append(k)
+	out.sort()
+	return out
+
+
+func get_window_families() -> Array[String]:
+	ensure_loaded()
+	var out: Array[String] = []
+	for k_v in _model_paths.keys():
+		var k: String = str(k_v)
+		if k.begins_with("marco_vano_"):
+			var suf: String = k.substr(11)
+			if not suf.is_empty() and has_model("vidrio_vano_" + suf):
+				out.append(suf)
+	out.sort()
+	return out
+
+
+func get_model_ids_by_prefix(prefix: String) -> Array[String]:
+	ensure_loaded()
+	var out: Array[String] = []
+	for k_v in _model_paths.keys():
+		var k: String = str(k_v)
+		if k.begins_with(prefix):
+			out.append(k)
+	out.sort()
+	return out
 
 
 func resolve_conjunto_spec(conjunto_id: String) -> Dictionary:
@@ -199,6 +324,15 @@ func resolve_conjunto_spec(conjunto_id: String) -> Dictionary:
 			"step_m": clampf(maxf(sz2.x, 1.5), 1.2, 6.0),
 		}
 	return {}
+
+
+func get_model_aabb(model_id: String) -> AABB:
+	if _mesh_aabb_cache.has(model_id):
+		return _mesh_aabb_cache[model_id] as AABB
+	var m: ArrayMesh = get_model_mesh(model_id)
+	if m != null:
+		return m.get_aabb()
+	return AABB(Vector3.ZERO, Vector3.ONE)
 
 
 func get_model_mesh(model_id: String) -> ArrayMesh:
@@ -237,15 +371,55 @@ func get_model_mesh(model_id: String) -> ArrayMesh:
 		push_warning("AssetCatalog: generate_scene null en '%s'" % resolved)
 		return null
 
-	var baked := ArrayMesh.new()
-	_collect_meshes_recursive(generated, Transform3D.IDENTITY, baked)
+	var collected: Array[Dictionary] = []
+	_collect_surface_specs_recursive(generated, Transform3D.IDENTITY, collected)
 	generated.free()
+
+	if collected.is_empty():
+		push_warning("AssetCatalog: sin superficies en '%s'" % resolved)
+		return null
+
+	var finalized := _merge_surface_specs(collected)
+	if finalized.is_empty():
+		push_warning("AssetCatalog: sin superficies validas tras merge en '%s'" % resolved)
+		return null
+
+	var total_tris := 0
+	var imp := ImporterMesh.new()
+	var empty_bs: Array[Array] = []
+	var empty_lods: Dictionary = {}
+	for s_idx in range(finalized.size()):
+		var fspec: Dictionary = finalized[s_idx] as Dictionary
+		var prim: int = int(fspec["prim"])
+		var s_arr: Array = fspec["arrays"] as Array
+		var s_mat: Material = fspec["mat"] as Material
+		if prim == Mesh.PRIMITIVE_TRIANGLES:
+			if s_arr[Mesh.ARRAY_INDEX] is PackedInt32Array:
+				total_tris += int((s_arr[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3)
+			elif s_arr[Mesh.ARRAY_VERTEX] is PackedVector3Array:
+				total_tris += int((s_arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 3)
+		imp.add_surface(prim as Mesh.PrimitiveType, s_arr, empty_bs, empty_lods, s_mat, "%s_s%d" % [model_id, s_idx])
+
+	if total_tris >= 120 and imp.has_method("generate_lods"):
+		imp.generate_lods(deg_to_rad(60.0), deg_to_rad(25.0), [])
+
+	var baked: ArrayMesh = imp.get_mesh()
+	if baked == null or baked.get_surface_count() == 0:
+		baked = ArrayMesh.new()
+		for fspec_v in finalized:
+			var fspec2: Dictionary = fspec_v as Dictionary
+			var ds := baked.get_surface_count()
+			baked.add_surface_from_arrays(int(fspec2["prim"]) as Mesh.PrimitiveType, fspec2["arrays"] as Array)
+			var fm: Material = fspec2["mat"] as Material
+			if fm != null:
+				baked.surface_set_material(ds, fm)
 
 	if baked.get_surface_count() == 0:
 		push_warning("AssetCatalog: sin superficies en '%s'" % resolved)
 		return null
 
 	_mesh_cache[model_id] = baked
+	_mesh_aabb_cache[model_id] = baked.get_aabb()
 	return baked
 
 
@@ -293,7 +467,8 @@ func get_surface_material(
 	normal_strength: float = 0.95,
 	repeat_u_override: Variant = null,
 	repeat_v_override: Variant = null,
-	flip_v: bool = false
+	flip_v: bool = false,
+	use_vertex_color: bool = false
 ) -> ShaderMaterial:
 	ensure_loaded()
 	var spec := get_material_spec(mat_id)
@@ -302,12 +477,13 @@ func get_surface_material(
 	var rep_u := bool(repeat_u_override) if repeat_u_override != null else default_rep_u
 	var rep_v := bool(repeat_v_override) if repeat_v_override != null else default_rep_v
 
-	var cache_key := "%s|%s|%.3f,%.3f|%.3f,%.3f|%.2f|%.2f|%s%s%s" % [
+	var cache_key := "%s|%s|%.3f,%.3f|%.3f,%.3f|%.2f|%.2f|%s%s%s%s" % [
 		mat_id, tint.to_html(false), uv_offset.x, uv_offset.y,
 		uv_scale_mult.x, uv_scale_mult.y, roughness_val, normal_strength,
 		"1" if rep_u else "0",
 		"1" if rep_v else "0",
 		"1" if flip_v else "0",
+		"1" if use_vertex_color else "0",
 	]
 	if _surface_mat_cache.has(cache_key):
 		return _surface_mat_cache[cache_key] as ShaderMaterial
@@ -330,6 +506,7 @@ func get_surface_material(
 	mat.set_shader_parameter("repeat_u", rep_u)
 	mat.set_shader_parameter("repeat_v", rep_v)
 	mat.set_shader_parameter("flip_v", flip_v)
+	mat.set_shader_parameter("use_vertex_color", use_vertex_color)
 
 	_surface_mat_cache[cache_key] = mat
 	return mat
@@ -535,7 +712,7 @@ func _load_image_texture(rel_path: String) -> Dictionary:
 	}
 
 
-func _collect_meshes_recursive(node: Node, parent_xf: Transform3D, out_mesh: ArrayMesh) -> void:
+func _collect_surface_specs_recursive(node: Node, parent_xf: Transform3D, out_specs: Array[Dictionary]) -> void:
 	var xf := parent_xf
 	if node is Node3D:
 		xf = parent_xf * (node as Node3D).transform
@@ -544,39 +721,164 @@ func _collect_meshes_recursive(node: Node, parent_xf: Transform3D, out_mesh: Arr
 		var mi := node as MeshInstance3D
 		if mi.mesh != null:
 			var src := mi.mesh
-			var need_xf := not xf.is_equal_approx(Transform3D.IDENTITY)
-			var norm_basis := xf.basis.inverse().transposed()
 			for s in range(src.get_surface_count()):
 				var arrays := src.surface_get_arrays(s)
 				if arrays.is_empty() or not (arrays[Mesh.ARRAY_VERTEX] is PackedVector3Array):
 					continue
-				if need_xf:
-					var verts: PackedVector3Array = (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
-					for i in range(verts.size()):
-						verts[i] = xf * verts[i]
-					arrays[Mesh.ARRAY_VERTEX] = verts
-					if arrays[Mesh.ARRAY_NORMAL] is PackedVector3Array:
-						var norms: PackedVector3Array = (arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate()
-						for i in range(norms.size()):
-							norms[i] = (norm_basis * norms[i]).normalized()
-						arrays[Mesh.ARRAY_NORMAL] = norms
-					if arrays[Mesh.ARRAY_TANGENT] is PackedFloat32Array:
-						var tans: PackedFloat32Array = (arrays[Mesh.ARRAY_TANGENT] as PackedFloat32Array).duplicate()
-						var t_cnt: int = int(tans.size() / 4)
-						for i in range(t_cnt):
-							var base_i := i * 4
-							var tv := (xf.basis * Vector3(tans[base_i], tans[base_i + 1], tans[base_i + 2])).normalized()
-							tans[base_i] = tv.x
-							tans[base_i + 1] = tv.y
-							tans[base_i + 2] = tv.z
-						arrays[Mesh.ARRAY_TANGENT] = tans
-				var dst_surf := out_mesh.get_surface_count()
-				out_mesh.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays)
 				var mat := mi.get_surface_override_material(s)
 				if mat == null:
 					mat = src.surface_get_material(s)
-				if mat != null:
-					out_mesh.surface_set_material(dst_surf, mat)
+				out_specs.append({
+					"prim": int(src.surface_get_primitive_type(s)),
+					"arrays": arrays,
+					"mat": mat,
+					"xf": xf,
+				})
 
 	for child in node.get_children():
-		_collect_meshes_recursive(child, xf, out_mesh)
+		_collect_surface_specs_recursive(child, xf, out_specs)
+
+
+func _merge_surface_specs(specs: Array[Dictionary]) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var buckets: Dictionary = {}
+	var bucket_order: Array[String] = []
+
+	for sv in specs:
+		var sp: Dictionary = sv as Dictionary
+		var prim: int = int(sp["prim"])
+		var s_arr: Array = sp["arrays"] as Array
+		var mat: Material = sp["mat"] as Material
+		if prim != Mesh.PRIMITIVE_TRIANGLES:
+			out.append({
+				"prim": prim,
+				"arrays": _transform_surface_arrays(s_arr, sp["xf"] as Transform3D),
+				"mat": mat,
+			})
+			continue
+		var mat_id := str(mat.get_instance_id()) if mat != null else "null"
+		var has_uv: bool = s_arr[Mesh.ARRAY_TEX_UV] is PackedVector2Array
+		var has_uv2: bool = s_arr[Mesh.ARRAY_TEX_UV2] is PackedVector2Array
+		var has_col: bool = s_arr[Mesh.ARRAY_COLOR] is PackedColorArray
+		var key := "%s|%d|%d|%d" % [mat_id, 1 if has_uv else 0, 1 if has_uv2 else 0, 1 if has_col else 0]
+		if not buckets.has(key):
+			buckets[key] = []
+			bucket_order.append(key)
+		(buckets[key] as Array).append(sp)
+
+	for bk in bucket_order:
+		var list: Array = buckets[bk] as Array
+		var first_sp: Dictionary = list[0] as Dictionary
+		var first_mat: Material = first_sp["mat"] as Material
+		if list.size() == 1:
+			out.append({
+				"prim": Mesh.PRIMITIVE_TRIANGLES,
+				"arrays": _transform_surface_arrays(first_sp["arrays"] as Array, first_sp["xf"] as Transform3D),
+				"mat": first_mat,
+			})
+			continue
+
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var any_norm := false
+		var any_uv := false
+		for item_v in list:
+			var sp: Dictionary = item_v as Dictionary
+			var arr: Array = sp["arrays"] as Array
+			var xf: Transform3D = sp["xf"] as Transform3D
+			var src_v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX] as PackedVector3Array
+			var has_n: bool = arr[Mesh.ARRAY_NORMAL] is PackedVector3Array
+			var src_n: PackedVector3Array = (arr[Mesh.ARRAY_NORMAL] as PackedVector3Array) if has_n else PackedVector3Array()
+			var has_u: bool = arr[Mesh.ARRAY_TEX_UV] is PackedVector2Array
+			var src_u: PackedVector2Array = (arr[Mesh.ARRAY_TEX_UV] as PackedVector2Array) if has_u else PackedVector2Array()
+			var has_u2: bool = arr[Mesh.ARRAY_TEX_UV2] is PackedVector2Array
+			var src_u2: PackedVector2Array = (arr[Mesh.ARRAY_TEX_UV2] as PackedVector2Array) if has_u2 else PackedVector2Array()
+			var has_c: bool = arr[Mesh.ARRAY_COLOR] is PackedColorArray
+			var src_c: PackedColorArray = (arr[Mesh.ARRAY_COLOR] as PackedColorArray) if has_c else PackedColorArray()
+			if has_n:
+				any_norm = true
+			if has_u:
+				any_uv = true
+
+			var norm_basis := xf.basis.inverse().transposed()
+			var flip_winding := xf.basis.determinant() < 0.0
+			var has_idx: bool = arr[Mesh.ARRAY_INDEX] is PackedInt32Array
+			var src_idx: PackedInt32Array = (arr[Mesh.ARRAY_INDEX] as PackedInt32Array) if has_idx else PackedInt32Array()
+			var count := src_idx.size() if has_idx else src_v.size()
+			var tri_count := int(count / 3)
+			for t in range(tri_count):
+				var b_i := t * 3
+				var i0: int = src_idx[b_i] if has_idx else b_i
+				var i1: int = src_idx[b_i + (2 if flip_winding else 1)] if has_idx else (b_i + (2 if flip_winding else 1))
+				var i2: int = src_idx[b_i + (1 if flip_winding else 2)] if has_idx else (b_i + (1 if flip_winding else 2))
+				var tri_vi: Array[int] = [i0, i1, i2]
+				for vi in tri_vi:
+					if has_c and vi < src_c.size():
+						st.set_color(src_c[vi])
+					if has_u and vi < src_u.size():
+						st.set_uv(src_u[vi])
+					if has_u2 and vi < src_u2.size():
+						st.set_uv2(src_u2[vi])
+					if has_n and vi < src_n.size():
+						st.set_normal((norm_basis * src_n[vi]).normalized())
+					st.add_vertex(xf * src_v[vi])
+
+		if not any_norm:
+			st.generate_normals()
+		if any_uv:
+			st.generate_tangents()
+		st.index()
+		var merged_arr := st.commit_to_arrays()
+		out.append({
+			"prim": Mesh.PRIMITIVE_TRIANGLES,
+			"arrays": merged_arr,
+			"mat": first_mat,
+		})
+
+	return out
+
+
+func _transform_surface_arrays(src_arrays: Array, xf: Transform3D) -> Array:
+	if xf.is_equal_approx(Transform3D.IDENTITY):
+		return src_arrays
+	var arrays := src_arrays.duplicate()
+	var norm_basis := xf.basis.inverse().transposed()
+	var v_src: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
+	var verts_out := PackedVector3Array()
+	verts_out.resize(v_src.size())
+	for i in range(v_src.size()):
+		verts_out[i] = xf * v_src[i]
+	arrays[Mesh.ARRAY_VERTEX] = verts_out
+
+	if arrays[Mesh.ARRAY_NORMAL] is PackedVector3Array:
+		var n_src: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL] as PackedVector3Array
+		var norms_out := PackedVector3Array()
+		norms_out.resize(n_src.size())
+		for i in range(n_src.size()):
+			norms_out[i] = (norm_basis * n_src[i]).normalized()
+		arrays[Mesh.ARRAY_NORMAL] = norms_out
+
+	if arrays[Mesh.ARRAY_TANGENT] is PackedFloat32Array:
+		var t_src: PackedFloat32Array = arrays[Mesh.ARRAY_TANGENT] as PackedFloat32Array
+		var tans_out := t_src.duplicate()
+		var t_cnt := int(tans_out.size() / 4)
+		for i in range(t_cnt):
+			var base_i := i * 4
+			var tv := (xf.basis * Vector3(tans_out[base_i], tans_out[base_i + 1], tans_out[base_i + 2])).normalized()
+			tans_out[base_i] = tv.x
+			tans_out[base_i + 1] = tv.y
+			tans_out[base_i + 2] = tv.z
+		arrays[Mesh.ARRAY_TANGENT] = tans_out
+
+	if xf.basis.determinant() < 0.0 and arrays[Mesh.ARRAY_INDEX] is PackedInt32Array:
+		var i_src: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] as PackedInt32Array
+		var idx_out := i_src.duplicate()
+		var t_cnt2 := int(idx_out.size() / 3)
+		for t in range(t_cnt2):
+			var b := t * 3
+			var tmp: int = idx_out[b + 1]
+			idx_out[b + 1] = idx_out[b + 2]
+			idx_out[b + 2] = tmp
+		arrays[Mesh.ARRAY_INDEX] = idx_out
+
+	return arrays

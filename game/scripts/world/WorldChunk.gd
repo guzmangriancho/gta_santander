@@ -20,6 +20,17 @@ var pois: Array[Dictionary] = []
 var collisions_enabled: bool = false
 
 var _terrain_mi: MeshInstance3D
+const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
+const LANDMARK_EXCLUDED_REFS: Dictionary = {
+	"4922300VP3142D": true,
+	"5025109VP3152E": true,
+	"5542090VP3154D": true,
+	"6837001VP3163F": true,
+	"8034006VP3183C": true,
+	"6257001VP3165E": true,
+}
+var _sardinero: Sardinero
+
 var _buildings_mi: MeshInstance3D
 var _roads_major_mi: MeshInstance3D
 var _roads_minor_mi: MeshInstance3D
@@ -37,6 +48,7 @@ var _debug_mat: Material
 var _has_debug_mesh: bool = false
 var _debug_loaded: bool = false
 var _collider_bodies: Array[StaticBody3D] = []
+var _collider_stage: int = 0
 var _road_segments_loaded: bool = false
 var _road_segments: Array[Dictionary] = []
 
@@ -49,17 +61,20 @@ var _ped_surfaces_cache: Dictionary = {}
 var _zone_overlay: ZoneOverlayRenderer
 var zone_overlay_pending_physics_snap: bool = false
 
+var _terrain_mesh_near: ArrayMesh
+var _terrain_mesh_mid: ArrayMesh
+var _occluder_inst: OccluderInstance3D
+var _occluder_built: bool = false
+var occluder_enabled: bool = false
+var occluder_tri_count: int = 0
+var _raw_buildings_loaded: bool = false
+var _raw_buildings_cache: Dictionary = {}
+var _auto_facades_built: bool = false
 
-func build_from_disk(
+
+func _init_chunk_common(
 	meta: Dictionary,
 	world_dir: String,
-	shared_terrain_indices: PackedInt32Array,
-	terrain_mat: Material,
-	bldg_mats: Array[Material],
-	road_mat: Material,
-	sidewalk_mat: Material,
-	markings_mat: Material,
-	ped_mat: Material,
 	poi_mat: Material,
 	poi_box_mesh: BoxMesh,
 	debug_mat: Material,
@@ -79,85 +94,218 @@ func build_from_disk(
 	junction_count = int(meta.get("junction_count", 0))
 	poi_count = int(meta.get("poi_count", 0))
 
-	var cdir := world_dir.path_join(str(meta["dir"]))
-	_chunk_dir = cdir
+	_chunk_dir = world_dir.path_join(str(meta["dir"]))
 	_poi_mat = poi_mat
 	_poi_box_mesh = poi_box_mesh
 	_debug_mat = debug_mat
 	_has_debug_mesh = bool(meta.get("has_debug_logic_mesh", false))
 
-	if bool(meta.get("has_terrain_mesh", false)):
-		var t_mesh := WorldDataLoader.load_terrain_mesh(
-			cdir.path_join("terrain_mesh.bin"), shared_terrain_indices, terrain_mat
-		)
-		if t_mesh != null:
+	if chunk_id == Sardinero.CHUNK_ID and _sardinero == null:
+		_sardinero = Sardinero.new()
+		_sardinero.name = "CamposDeSportElSardinero"
+		add_child(_sardinero)
+
+
+func _attach_built_meshes(
+	t_pair: Dictionary,
+	b_mesh: ArrayMesh,
+	r_meshes: Dictionary,
+	p_mesh: ArrayMesh,
+) -> void:
+	if not t_pair.is_empty():
+		_terrain_mesh_near = t_pair.get("near") as ArrayMesh
+		_terrain_mesh_mid = t_pair.get("mid") as ArrayMesh
+		var t_heights: PackedFloat32Array = t_pair.get("heights", PackedFloat32Array()) as PackedFloat32Array
+		if t_heights.size() == 101 * 101:
+			_terrain_heights = t_heights
+			_terrain_heights_loaded = true
+		if _terrain_mesh_near != null:
 			_terrain_mi = MeshInstance3D.new()
 			_terrain_mi.name = "Terrain"
-			_terrain_mi.mesh = t_mesh
+			_terrain_mi.mesh = _terrain_mesh_near
+			_terrain_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			add_child(_terrain_mi)
 
-	if bool(meta.get("has_buildings_mesh", false)):
-		var b_mesh := WorldDataLoader.load_buildings_mesh(cdir.path_join("buildings_mesh.bin"), bldg_mats)
-		if b_mesh != null:
-			_buildings_mi = MeshInstance3D.new()
-			_buildings_mi.name = "Buildings"
-			_buildings_mi.mesh = b_mesh
-			add_child(_buildings_mi)
+	if b_mesh != null:
+		_buildings_mi = MeshInstance3D.new()
+		_buildings_mi.name = "Buildings"
+		_buildings_mi.mesh = b_mesh
+		_buildings_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		add_child(_buildings_mi)
 
-	if bool(meta.get("has_roads_mesh", false)):
-		var r_meshes := WorldDataLoader.load_roads_meshes(
-			cdir.path_join("roads_mesh.bin"), road_mat, sidewalk_mat, markings_mat
-		)
-		if r_meshes["major"] != null:
+	if not r_meshes.is_empty():
+		if r_meshes.get("major") != null:
 			_roads_major_mi = MeshInstance3D.new()
 			_roads_major_mi.name = "RoadsMajor"
-			_roads_major_mi.mesh = r_meshes["major"]
+			_roads_major_mi.mesh = r_meshes["major"] as ArrayMesh
+			_roads_major_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_roads_major_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			add_child(_roads_major_mi)
-		if r_meshes["minor"] != null:
+		if r_meshes.get("minor") != null:
 			_roads_minor_mi = MeshInstance3D.new()
 			_roads_minor_mi.name = "RoadsMinor"
-			_roads_minor_mi.mesh = r_meshes["minor"]
+			_roads_minor_mi.mesh = r_meshes["minor"] as ArrayMesh
+			_roads_minor_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_roads_minor_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			_roads_minor_mi.visibility_range_end = 980.0
 			add_child(_roads_minor_mi)
-		if r_meshes["sidewalks"] != null:
+		if r_meshes.get("sidewalks") != null:
 			_sidewalks_mi = MeshInstance3D.new()
 			_sidewalks_mi.name = "Sidewalks"
-			_sidewalks_mi.mesh = r_meshes["sidewalks"]
+			_sidewalks_mi.mesh = r_meshes["sidewalks"] as ArrayMesh
+			_sidewalks_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_sidewalks_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			_sidewalks_mi.visibility_range_end = 980.0
 			add_child(_sidewalks_mi)
-		if r_meshes["markings"] != null:
+		if r_meshes.get("markings") != null:
 			_markings_mi = MeshInstance3D.new()
 			_markings_mi.name = "RoadMarkings"
-			_markings_mi.mesh = r_meshes["markings"]
+			_markings_mi.mesh = r_meshes["markings"] as ArrayMesh
+			_markings_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_markings_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			_markings_mi.visibility_range_end = 380.0
 			add_child(_markings_mi)
 
+	if p_mesh != null:
+		_pedestrian_mi = MeshInstance3D.new()
+		_pedestrian_mi.name = "Pedestrian"
+		_pedestrian_mi.mesh = p_mesh
+		_pedestrian_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_pedestrian_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		_pedestrian_mi.visibility_range_end = 980.0
+		add_child(_pedestrian_mi)
+
+
+func build_from_disk(
+	meta: Dictionary,
+	world_dir: String,
+	shared_terrain_indices: PackedInt32Array,
+	terrain_mat: Material,
+	bldg_mats: Array[Material],
+	road_mat: Material,
+	sidewalk_mat: Material,
+	markings_mat: Material,
+	ped_mat: Material,
+	poi_mat: Material,
+	poi_box_mesh: BoxMesh,
+	debug_mat: Material,
+	shared_terrain_indices_mid: PackedInt32Array = PackedInt32Array(),
+) -> void:
+	_init_chunk_common(meta, world_dir, poi_mat, poi_box_mesh, debug_mat)
+	var t_pair: Dictionary = {}
+	if bool(meta.get("has_terrain_mesh", false)):
+		t_pair = WorldDataLoader.load_terrain_mesh_lod_pair(
+			_chunk_dir.path_join("terrain_mesh.bin"), shared_terrain_indices, shared_terrain_indices_mid, terrain_mat
+		)
+	var b_mesh: ArrayMesh = null
+	if bool(meta.get("has_buildings_mesh", false)):
+		b_mesh = WorldDataLoader.load_buildings_mesh(_chunk_dir.path_join("buildings_mesh.bin"), bldg_mats)
+	var r_meshes: Dictionary = {}
+	if bool(meta.get("has_roads_mesh", false)):
+		r_meshes = WorldDataLoader.load_roads_meshes(
+			_chunk_dir.path_join("roads_mesh.bin"), road_mat, sidewalk_mat, markings_mat
+		)
+	var p_mesh: ArrayMesh = null
 	if bool(meta.get("has_pedestrian_mesh", false)):
-		var p_mesh := WorldDataLoader.load_pedestrian_mesh(cdir.path_join("pedestrian_mesh.bin"), ped_mat)
-		if p_mesh != null:
-			_pedestrian_mi = MeshInstance3D.new()
-			_pedestrian_mi.name = "Pedestrian"
-			_pedestrian_mi.mesh = p_mesh
-			add_child(_pedestrian_mi)
+		p_mesh = WorldDataLoader.load_pedestrian_mesh(_chunk_dir.path_join("pedestrian_mesh.bin"), ped_mat)
+	_attach_built_meshes(t_pair, b_mesh, r_meshes, p_mesh)
+
+
+func build_from_raw_payload(
+	meta: Dictionary,
+	world_dir: String,
+	payload: Dictionary,
+	shared_terrain_indices: PackedInt32Array,
+	terrain_mat: Material,
+	bldg_mats: Array[Material],
+	road_mat: Material,
+	sidewalk_mat: Material,
+	markings_mat: Material,
+	ped_mat: Material,
+	poi_mat: Material,
+	poi_box_mesh: BoxMesh,
+	debug_mat: Material,
+	shared_terrain_indices_mid: PackedInt32Array = PackedInt32Array(),
+) -> void:
+	_init_chunk_common(meta, world_dir, poi_mat, poi_box_mesh, debug_mat)
+	var t_raw: Dictionary = payload.get("terrain", {}) as Dictionary
+	var t_pair: Dictionary = {}
+	if not t_raw.is_empty():
+		t_pair = WorldDataLoader.build_terrain_pair_from_raw(
+			t_raw, shared_terrain_indices, shared_terrain_indices_mid, terrain_mat
+		)
+	var b_raw_bin: Dictionary = payload.get("buildings", {}) as Dictionary
+	var b_mesh: ArrayMesh = WorldDataLoader.build_buildings_mesh_from_raw(b_raw_bin, bldg_mats) if not b_raw_bin.is_empty() else null
+	var r_raw: Dictionary = payload.get("roads", {}) as Dictionary
+	var r_meshes: Dictionary = WorldDataLoader.build_roads_meshes_from_raw(r_raw, road_mat, sidewalk_mat, markings_mat) if not r_raw.is_empty() else {}
+	var p_raw: Dictionary = payload.get("pedestrian", {}) as Dictionary
+	var p_mesh: ArrayMesh = WorldDataLoader.build_pedestrian_mesh_from_raw(p_raw, ped_mat) if not p_raw.is_empty() else null
+	_attach_built_meshes(t_pair, b_mesh, r_meshes, p_mesh)
+
+
+func get_terrain_heights() -> PackedFloat32Array:
+	if not _terrain_heights_loaded:
+		_terrain_heights_loaded = true
+		if not _chunk_dir.is_empty():
+			_terrain_heights = WorldDataLoader.load_terrain_heights(_chunk_dir.path_join("terrain_mesh.bin"))
+	return _terrain_heights
+
+
+func is_pois_loaded() -> bool:
+	return _pois_loaded
+
+
+func get_raw_buildings_data() -> Dictionary:
+	if not _raw_buildings_loaded:
+		_raw_buildings_loaded = true
+		if not _chunk_dir.is_empty() and (building_count > 0 or poi_count > 0):
+			var raw_v: Variant = WorldDataLoader.load_json(_chunk_dir.path_join("buildings_and_pois.json"))
+			if raw_v is Dictionary:
+				_raw_buildings_cache = raw_v as Dictionary
+	return _raw_buildings_cache
+
+
+func release_raw_buildings_data() -> void:
+	_raw_buildings_cache = {}
+	_raw_buildings_loaded = false
+
+
+func is_occluder_built() -> bool:
+	return _occluder_built
+
+
+func apply_precomputed_pois(extracted_pois: Array[Dictionary]) -> void:
+	_pois_loaded = true
+	pois = extracted_pois
+	if _poi_mmi != null or pois.is_empty():
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.instance_count = pois.size()
+	mm.mesh = _poi_box_mesh
+	for i in range(pois.size()):
+		var p_loc: Vector3 = pois[i]["pos_local"]
+		mm.set_instance_transform(i, Transform3D(Basis(), p_loc))
+		mm.set_instance_color(i, _poi_color(str(pois[i]["category"])))
+	_poi_mmi = MultiMeshInstance3D.new()
+	_poi_mmi.name = "PoiMarkers"
+	_poi_mmi.multimesh = mm
+	_poi_mmi.material_override = _poi_mat
+	_poi_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_poi_mmi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	_poi_mmi.visibility_range_end = 340.0
+	add_child(_poi_mmi)
 
 
 func _load_pois_lazy() -> void:
 	_pois_loaded = true
 	if poi_count <= 0 or _chunk_dir.is_empty():
 		return
-	pois = WorldDataLoader.load_chunk_pois(_chunk_dir.path_join("buildings_and_pois.json"), center_xz)
-	if not pois.is_empty():
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		mm.instance_count = pois.size()
-		mm.mesh = _poi_box_mesh
-		for i in range(pois.size()):
-			var p_loc: Vector3 = pois[i]["pos_local"]
-			mm.set_instance_transform(i, Transform3D(Basis(), p_loc))
-			mm.set_instance_color(i, _poi_color(str(pois[i]["category"])))
-		_poi_mmi = MultiMeshInstance3D.new()
-		_poi_mmi.name = "PoiMarkers"
-		_poi_mmi.multimesh = mm
-		_poi_mmi.material_override = _poi_mat
-		add_child(_poi_mmi)
+	var raw_d := get_raw_buildings_data()
+	if raw_d.is_empty():
+		return
+	apply_precomputed_pois(WorldDataLoader.extract_pois_from_dict(raw_d, center_xz))
 
 
 func ensure_pois_loaded() -> void:
@@ -173,25 +321,58 @@ func get_road_segments() -> Array[Dictionary]:
 	return _road_segments
 
 
-func set_collisions_enabled(enabled: bool) -> void:
-	if collisions_enabled == enabled:
-		return
-	collisions_enabled = enabled
-	if _zone_overlay != null:
-		_zone_overlay.set_collisions_enabled(enabled)
-	if not enabled:
-		for body in _collider_bodies:
-			if is_instance_valid(body):
-				body.queue_free()
-		_collider_bodies.clear()
-		return
+func is_collisions_complete() -> bool:
+	return collisions_enabled and _collider_stage >= 4
 
-	_attach_mesh_collider(_terrain_mi, 1, "ColTerrain")
-	_attach_mesh_collider(_roads_major_mi, 1, "ColRoadsMajor")
-	_attach_mesh_collider(_roads_minor_mi, 1, "ColRoadsMinor")
-	_attach_mesh_collider(_sidewalks_mi, 2, "ColSidewalks")
-	_attach_mesh_collider(_pedestrian_mi, 2, "ColPedestrian")
-	_attach_mesh_collider(_buildings_mi, 4, "ColBuildings")
+
+func is_collisions_started() -> bool:
+	return _collider_stage > 0 or collisions_enabled
+
+
+func step_collider_build(sync_all: bool = false) -> bool:
+	if is_collisions_complete():
+		return true
+	while _collider_stage < 4:
+		match _collider_stage:
+			0:
+				_attach_mesh_collider(_terrain_mi, 1, "ColTerrain")
+				_attach_mesh_collider(_roads_major_mi, 1, "ColRoadsMajor")
+			1:
+				_attach_mesh_collider(_roads_minor_mi, 1, "ColRoadsMinor")
+				_attach_mesh_collider(_sidewalks_mi, 2, "ColSidewalks")
+			2:
+				_attach_mesh_collider(_pedestrian_mi, 2, "ColPedestrian")
+				if _sardinero != null:
+					_sardinero.set_physics_active(true)
+				if _zone_overlay != null:
+					_zone_overlay.set_collisions_enabled(true)
+			3:
+				_attach_mesh_collider(_buildings_mi, 4, "ColBuildings")
+				collisions_enabled = true
+		_collider_stage += 1
+		if not sync_all:
+			break
+	if _collider_stage >= 4:
+		collisions_enabled = true
+	return _collider_stage >= 4
+
+
+func set_collisions_enabled(enabled: bool) -> void:
+	if enabled:
+		step_collider_build(true)
+		return
+	if not collisions_enabled and _collider_stage == 0:
+		return
+	collisions_enabled = false
+	_collider_stage = 0
+	if _sardinero != null:
+		_sardinero.set_physics_active(false)
+	if _zone_overlay != null:
+		_zone_overlay.set_collisions_enabled(false)
+	for body in _collider_bodies:
+		if is_instance_valid(body):
+			body.queue_free()
+	_collider_bodies.clear()
 
 
 func _attach_mesh_collider(mi: MeshInstance3D, layer_bits: int, col_name: String) -> void:
@@ -220,10 +401,12 @@ func _load_debug_logic_lazy() -> void:
 		_debug_logic_mi = MeshInstance3D.new()
 		_debug_logic_mi.name = "DebugLogic"
 		_debug_logic_mi.mesh = d_mesh
+		_debug_logic_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_debug_logic_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		add_child(_debug_logic_mi)
 
 
-func apply_lod(tier: int, flags: Dictionary) -> void:
+func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> void:
 	lod_tier = tier
 	var near := (tier == 0)
 	var b_on := bool(flags.get("buildings", true))
@@ -232,13 +415,23 @@ func apply_lod(tier: int, flags: Dictionary) -> void:
 	var p_on := bool(flags.get("pois", true))
 	var dbg_on := bool(flags.get("debug_logic", false))
 
-	if near and p_on and poi_count > 0 and not _pois_loaded:
+	if near and p_on and poi_count > 0 and not _pois_loaded and not (defer_heavy_pois and building_count > 0):
 		_load_pois_lazy()
 	if near and dbg_on and _has_debug_mesh and not _debug_loaded:
 		_load_debug_logic_lazy()
 
+	if _terrain_mi != null:
+		var wanted_t_mesh: ArrayMesh = _terrain_mesh_near if (near or _terrain_mesh_mid == null) else _terrain_mesh_mid
+		if _terrain_mi.mesh != wanted_t_mesh and wanted_t_mesh != null:
+			_terrain_mi.mesh = wanted_t_mesh
+		_terrain_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
 	if _buildings_mi != null:
 		_buildings_mi.visible = b_on
+		_buildings_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if _sardinero != null:
+		_sardinero.visible = b_on
+		_sardinero.set_near(near)
 	if _roads_major_mi != null:
 		_roads_major_mi.visible = r_on
 	if _roads_minor_mi != null:
@@ -254,7 +447,12 @@ func apply_lod(tier: int, flags: Dictionary) -> void:
 	if _debug_logic_mi != null:
 		_debug_logic_mi.visible = dbg_on and near
 	if _zone_overlay != null:
+		_zone_overlay.set_auto_facades_visible(bool(flags.get("auto_facades", true)))
 		_zone_overlay.set_lod_tier(tier)
+
+
+func get_chunk_dir() -> String:
+	return _chunk_dir
 
 
 func is_world_xz_inside(wx: float, wz: float) -> bool:
@@ -330,9 +528,9 @@ func ensure_facades_loaded() -> Dictionary:
 	if not _facades_loaded:
 		_facades_loaded = true
 		if not _chunk_dir.is_empty() and building_count > 0:
-			var b_raw: Variant = WorldDataLoader.load_json(_chunk_dir.path_join("buildings_and_pois.json"))
-			if b_raw is Dictionary:
-				_facades_cache = FacadeBuilder.extract_chunk_facades(b_raw as Dictionary, center_xz)
+			var b_raw := get_raw_buildings_data()
+			if not b_raw.is_empty():
+				_facades_cache = FacadeBuilder.extract_chunk_facades(b_raw, center_xz)
 	if _facades_cache.is_empty():
 		return {"faces_by_id": {}, "faces_list": [], "building_footprints": []}
 	return _facades_cache
@@ -341,10 +539,10 @@ func ensure_facades_loaded() -> Dictionary:
 func get_narrow_wall_faces(building_keys: Dictionary) -> Dictionary:
 	if building_keys.is_empty() or _chunk_dir.is_empty() or building_count <= 0:
 		return {}
-	var b_raw: Variant = WorldDataLoader.load_json(_chunk_dir.path_join("buildings_and_pois.json"))
-	if not (b_raw is Dictionary):
+	var b_raw := get_raw_buildings_data()
+	if b_raw.is_empty():
 		return {}
-	var narrow := FacadeBuilder.extract_chunk_facades(b_raw as Dictionary, center_xz, building_keys)
+	var narrow := FacadeBuilder.extract_chunk_facades(b_raw, center_xz, building_keys)
 	return narrow["faces_by_id"] as Dictionary
 
 
@@ -391,8 +589,10 @@ func rebuild_zone_overlay(
 	catalog: AssetCatalog,
 	space_state: PhysicsDirectSpaceState3D,
 	fallback_sampler: Callable = Callable(),
-	vis_range_m: float = 1500.0,
-	near_only: bool = true
+	vis_range_m: float = 520.0,
+	near_only: bool = true,
+	tier_cfg: Dictionary = {},
+	detail_scale: float = 1.0
 ) -> void:
 	if _zone_overlay != null:
 		_zone_overlay.clear_overlay()
@@ -404,21 +604,25 @@ func rebuild_zone_overlay(
 		_zone_overlay = ZoneOverlayRenderer.new()
 		add_child(_zone_overlay)
 	_zone_overlay.configure(vis_range_m, near_only)
+	_zone_overlay.configure_tiers(tier_cfg, detail_scale)
 
 	var res := interpreter.build_chunk_overlay(self, catalog, space_state, fallback_sampler)
 	_zone_overlay.apply_build_result(catalog, res, center_xz)
 	_zone_overlay.set_lod_tier(lod_tier)
-	_zone_overlay.set_collisions_enabled(collisions_enabled)
-	zone_overlay_pending_physics_snap = not collisions_enabled
+	var col_ready := collisions_enabled or _collider_stage >= 3
+	_zone_overlay.set_collisions_enabled(col_ready)
+	zone_overlay_pending_physics_snap = not col_ready
 
 
 func get_zone_stats() -> Dictionary:
 	if _zone_overlay == null:
-		return {"instances": 0, "mm_groups": 0, "surface_meshes": 0}
+		return {"instances": 0, "mm_groups": 0, "surface_meshes": 0, "auto_instances": 0, "auto_walls": 0}
 	return {
 		"instances": _zone_overlay.instance_count,
 		"mm_groups": _zone_overlay.multimesh_group_count,
 		"surface_meshes": _zone_overlay.surface_mesh_count,
+		"auto_instances": _zone_overlay.auto_instance_count,
+		"auto_walls": _zone_overlay.auto_wall_count,
 	}
 
 
@@ -426,6 +630,262 @@ func clear_zone_overlay() -> void:
 	if _zone_overlay != null:
 		_zone_overlay.clear_overlay()
 	zone_overlay_pending_physics_snap = false
+
+
+func has_auto_facades() -> bool:
+	return _auto_facades_built
+
+
+func clear_auto_facades() -> void:
+	_auto_facades_built = false
+	if _zone_overlay != null:
+		_zone_overlay.clear_auto_facades()
+
+
+func set_detail_scale(scale: float) -> void:
+	if _zone_overlay != null:
+		_zone_overlay.set_detail_scale(scale)
+
+
+func apply_precomputed_auto_facades(
+	res: Dictionary,
+	auto_sys: AutoFacadeSystem,
+	catalog: AssetCatalog,
+	flags: Dictionary,
+	detail_scale: float = 1.0
+) -> void:
+	if auto_sys == null or catalog == null or not auto_sys.enabled or building_count <= 0:
+		clear_auto_facades()
+		return
+	if _zone_overlay == null:
+		_zone_overlay = ZoneOverlayRenderer.new()
+		add_child(_zone_overlay)
+	_zone_overlay.configure_tiers({}, detail_scale)
+	_zone_overlay.apply_auto_facade_result(
+		catalog,
+		res,
+		center_xz,
+		auto_sys.detail_visibility_range_m,
+		auto_sys.wall_visibility_range_m,
+		auto_sys.medium_detail_visibility_range_m,
+		auto_sys.micro_detail_visibility_range_m
+	)
+	_zone_overlay.set_auto_facades_visible(bool(flags.get("auto_facades", true)))
+	_zone_overlay.set_lod_tier(lod_tier)
+	_auto_facades_built = true
+
+
+func rebuild_auto_facades(
+	auto_sys: AutoFacadeSystem,
+	catalog: AssetCatalog,
+	manual_face_ids: Dictionary,
+	flags: Dictionary,
+	detail_scale: float = 1.0
+) -> void:
+	if auto_sys == null or catalog == null or not auto_sys.enabled or building_count <= 0:
+		clear_auto_facades()
+		return
+	var res: Dictionary = auto_sys.build_chunk_auto_facades(self, catalog, manual_face_ids)
+	apply_precomputed_auto_facades(res, auto_sys, catalog, flags, detail_scale)
+
+
+func set_occluder_enabled(enabled: bool) -> void:
+	if occluder_enabled == enabled:
+		return
+	occluder_enabled = enabled
+	if enabled:
+		if not _occluder_built:
+			_build_occluder()
+		if _occluder_inst != null:
+			_occluder_inst.visible = true
+	else:
+		if _occluder_inst != null:
+			_occluder_inst.visible = false
+
+
+static func compute_occluder_arrays(
+	b_raw: Dictionary,
+	terrain_heights: PackedFloat32Array,
+	excluded_refs: Dictionary = LANDMARK_EXCLUDED_REFS
+) -> Dictionary:
+	var occ_verts := PackedVector3Array()
+	var occ_indices := PackedInt32Array()
+
+	# 1. Conservative inward-inset building wall occluders (height >= 7 m, footprint >= 45 m2)
+	if not b_raw.is_empty():
+		var b_list_v: Variant = b_raw.get("buildings", [])
+		if b_list_v is Array:
+			for bv in (b_list_v as Array):
+				if not (bv is Dictionary):
+					continue
+				var b: Dictionary = bv as Dictionary
+				var raw_k: String = str(b.get("ref_catastro", ""))
+				if raw_k.is_empty():
+					raw_k = str(b.get("id", ""))
+				var clean_k: String = FacadeBuilder.clean_key(raw_k)
+				if not clean_k.is_empty() and excluded_refs.has(clean_k):
+					continue
+				var parts_v: Variant = b.get("parts", [])
+				if not (parts_v is Array):
+					continue
+				for pv in (parts_v as Array):
+					if not (pv is Dictionary):
+						continue
+					var part: Dictionary = pv as Dictionary
+					if bool(part.get("is_ground_or_courtyard", false)):
+						continue
+					var h_m: float = float(part.get("height_m", 0.0))
+					if h_m < 7.0:
+						continue
+					var ring_v: Variant = part.get("outer_ring_local", [])
+					if not (ring_v is Array):
+						continue
+					var ring: Array[Vector2] = []
+					for ptv in (ring_v as Array):
+						if ptv is Array and (ptv as Array).size() >= 2:
+							var pa: Array = ptv as Array
+							ring.append(Vector2(float(pa[0]), float(pa[1])))
+					if ring.size() >= 2 and ring[0].is_equal_approx(ring[ring.size() - 1]):
+						ring.pop_back()
+					var n: int = ring.size()
+					if n < 3:
+						continue
+
+					var area2: float = 0.0
+					var min_x: float = 1e12
+					var min_z: float = 1e12
+					var max_x: float = -1e12
+					var max_z: float = -1e12
+					for i in range(n):
+						var p0: Vector2 = ring[i]
+						var p1: Vector2 = ring[(i + 1) % n]
+						area2 += p0.x * p1.y - p1.x * p0.y
+						min_x = minf(min_x, p0.x)
+						min_z = minf(min_z, p0.y)
+						max_x = maxf(max_x, p0.x)
+						max_z = maxf(max_z, p0.y)
+					if absf(area2) * 0.5 < 45.0 or minf(max_x - min_x, max_z - min_z) < 2.2:
+						continue
+
+					var is_cw: bool = area2 > 0.0
+					var base_y: float = float(part.get("base_elevation_m", 0.0))
+					var found_y: float = float(part.get("foundation_bottom_y_m", base_y - 2.0))
+					var y_bot: float = minf(found_y, base_y - 1.5)
+					var y_top: float = base_y + h_m - 0.50
+					if y_top <= y_bot + 2.0:
+						continue
+
+					for i in range(n):
+						var a: Vector2 = ring[i]
+						var b_pt: Vector2 = ring[(i + 1) % n]
+						var d: Vector2 = b_pt - a
+						var w: float = d.length()
+						if w < 3.5:
+							continue
+						var nx: float = (d.y / w) if is_cw else (-d.y / w)
+						var nz: float = (-d.x / w) if is_cw else (d.x / w)
+						var axis_z := Vector3(nx, 0.0, nz)
+						var axis_x := Vector3.UP.cross(axis_z).normalized()
+						var mid := 0.5 * (a + b_pt)
+						var xa: float = Vector3(a.x - mid.x, 0.0, a.y - mid.y).dot(axis_x)
+						var xb: float = Vector3(b_pt.x - mid.x, 0.0, b_pt.y - mid.y).dot(axis_x)
+						var u0: float = minf(xa, xb) + 0.40
+						var u1: float = maxf(xa, xb) - 0.40
+						if u1 <= u0 + 1.5:
+							continue
+						var org := Vector3(mid.x, 0.0, mid.y) - axis_z * 0.50
+						var base_i: int = occ_verts.size()
+						occ_verts.append(org + axis_x * u0 + Vector3(0.0, y_bot, 0.0))
+						occ_verts.append(org + axis_x * u1 + Vector3(0.0, y_bot, 0.0))
+						occ_verts.append(org + axis_x * u1 + Vector3(0.0, y_top, 0.0))
+						occ_verts.append(org + axis_x * u0 + Vector3(0.0, y_top, 0.0))
+						occ_indices.append(base_i)
+						occ_indices.append(base_i + 3)
+						occ_indices.append(base_i + 2)
+						occ_indices.append(base_i)
+						occ_indices.append(base_i + 2)
+						occ_indices.append(base_i + 1)
+
+	# 2. Conservative lowered terrain hill occluder when chunk has >= 6 m relief
+	if terrain_heights.size() == 101 * 101:
+		var min_h: float = 1e9
+		var max_h: float = -1e9
+		for hi in range(terrain_heights.size()):
+			var hv: float = terrain_heights[hi]
+			min_h = minf(min_h, hv)
+			max_h = maxf(max_h, hv)
+		if max_h - min_h >= 6.0:
+			var t_base: int = occ_verts.size()
+			for gr in range(11):
+				var r_c: int = gr * 10
+				var r0: int = maxi(0, r_c - 10)
+				var r1: int = mini(100, r_c + 10)
+				var lz: float = -250.0 + float(gr) * 50.0
+				for gc in range(11):
+					var c_c: int = gc * 10
+					var c0: int = maxi(0, c_c - 10)
+					var c1: int = mini(100, c_c + 10)
+					var lx: float = -250.0 + float(gc) * 50.0
+					var h_low: float = terrain_heights[r_c * 101 + c_c]
+					var rr: int = r0
+					while rr <= r1:
+						var row_off: int = rr * 101
+						var cc: int = c0
+						while cc <= c1:
+							h_low = minf(h_low, terrain_heights[row_off + cc])
+							cc += 2
+						rr += 2
+					occ_verts.append(Vector3(lx, h_low - 1.8, lz))
+			for gr in range(10):
+				var row_a: int = t_base + gr * 11
+				var row_b: int = t_base + (gr + 1) * 11
+				for gc in range(10):
+					var v00: int = row_a + gc
+					var v10: int = row_a + gc + 1
+					var v01: int = row_b + gc
+					var v11: int = row_b + gc + 1
+					occ_indices.append(v00)
+					occ_indices.append(v10)
+					occ_indices.append(v11)
+					occ_indices.append(v00)
+					occ_indices.append(v11)
+					occ_indices.append(v01)
+
+	return {"verts": occ_verts, "indices": occ_indices}
+
+
+func apply_precomputed_occluder(
+	occ_verts: PackedVector3Array,
+	occ_indices: PackedInt32Array,
+	enable_now: bool
+) -> void:
+	if _occluder_built:
+		occluder_enabled = enable_now
+		if _occluder_inst != null:
+			_occluder_inst.visible = enable_now
+		return
+	_occluder_built = true
+	occluder_enabled = enable_now
+	if occ_indices.size() >= 3:
+		var occ := ArrayOccluder3D.new()
+		occ.set_arrays(occ_verts, occ_indices)
+		_occluder_inst = OccluderInstance3D.new()
+		_occluder_inst.name = "ChunkOccluder"
+		_occluder_inst.occluder = occ
+		_occluder_inst.visible = enable_now
+		add_child(_occluder_inst)
+		occluder_tri_count = int(occ_indices.size() / 3)
+
+
+func _build_occluder() -> void:
+	var b_raw: Dictionary = get_raw_buildings_data() if building_count > 0 else {}
+	var th := get_terrain_heights()
+	var arrs := compute_occluder_arrays(b_raw, th, LANDMARK_EXCLUDED_REFS)
+	apply_precomputed_occluder(
+		arrs.get("verts", PackedVector3Array()) as PackedVector3Array,
+		arrs.get("indices", PackedInt32Array()) as PackedInt32Array,
+		occluder_enabled
+	)
 
 
 func get_placed_zone_items() -> Array[Dictionary]:

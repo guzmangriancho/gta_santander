@@ -1,0 +1,411 @@
+"""Build the Palacio de la Magdalena landmark from Catastro 8034006VP3183C (parts 13-17).
+
+Run at any path: python pipeline/landmarks/magdalena_palacio.py
+Build-only requirements: numpy, shapely>=2.1, Pillow + DejaVu Sans Bold.
+Design: Gonzalez Riancho & Bringas, 1909-1911. Masonry with ashlar quoins, steep slate
+roofs, two crenellated towers on the south facade, half-timbered gables and red dormers,
+central gable with oval attic window, double-flight south staircase, flags on the main tower.
+"""
+from __future__ import annotations
+import json, math, struct
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from shapely import union_all, constrained_delaunay_triangles, intersects_xy, prepare
+from shapely.geometry import Polygon, Point, box as rect
+from shapely.geometry.polygon import orient
+
+ROOT = Path(__file__).resolve().parents[2]
+CH = ROOT/'data/processed/world/chunks/c_35_13'
+CHUNKS_TRIM = ['c_34_13','c_35_13']
+REF = '8034006VP3183C'
+PALACE_PARTS = {'part13', 'part14', 'part15', 'part16', 'part17'}
+ANCHOR = np.array([2827.0, -763.0])          # world XZ anchor for the GLB local frame
+MATS = {
+ 'facade':('cfc5ae',.9,0,'sillar'), 'white':('f0ede2',.88,0,None),
+ 'stone':('d8d2c2',.92,0,'stone'), 'slate':('c9ced4',.85,.04,'pizarra'),
+ 'glass':('2e3a3d',.5,.3,None), 'madera':('7a2e25',.85,0,None),
+ 'entramado':('f2ede2',.9,0,'entramado'), 'door':('4a3b2c',.8,.05,None),
+ 'flagred':('c1512f',.88,0,None), 'flagyellow':('e3b73f',.88,0,None),
+ 'flagblue':('2a3f8f',.88,0,None), 'flagwhite':('eef0e6',.88,0,None),
+ 'physics':('ffffff',1.0,0,None),
+}
+
+def norm(v):
+ a=np.asarray(v,float); return a/max(1e-12,np.linalg.norm(a))
+def rgb(s):
+ def lin(c): return c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
+ return [lin(int(s[i:i+2],16)/255) for i in (0,2,4)]+[1.]
+
+class Mesh:
+ def __init__(self): self.b=defaultdict(list)
+ def face(self,m,pts,uv=None,normal=None):
+  a,b,c=map(np.array,pts[:3]); n=norm(np.cross(b-a,c-a)) if normal is None else norm(normal)
+  if abs(np.dot(np.cross(b-a,c-a),n))<1e-9:return
+  if uv is None:
+   axis=int(np.argmax(np.abs(n)))
+   uv=[((p[0] if axis!=0 else p[2])/4,(p[2] if axis==1 else p[1])/4) for p in pts]
+  ix=(0,1,2) if len(pts)==3 else (0,1,2,0,2,3)
+  if np.dot(np.cross(b-a,c-a),n)<0: ix=tuple(i for k in range(0,len(ix),3) for i in (ix[k],ix[k+2],ix[k+1]))
+  self.b[m].extend((*pts[i],*n,*uv[i]) for i in ix)
+ def box(self,m,p,s,dy=0.):
+  x,y,z=p; a,b,c=np.asarray(s)/2.; co,si=math.cos(dy),math.sin(dy)
+  def pt(ix,iy,iz): return (x+co*ix*a+si*iz*c,y+iy*b,z-si*ix*a+co*iz*c)
+  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
+  for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
+   self.face(m,[q[i] for i in f])
+ def beam(self,m,a,b,w,d=None):
+  a,b=np.array(a),np.array(b); d=d or w; v=norm(b-a)
+  if np.linalg.norm(b-a)<1e-5:return
+  u=norm(np.cross(v,(0,1,0) if abs(v[1])<.94 else (1,0,0)))*w*.5
+  k=norm(np.cross(v,u))*d*.5
+  q=[ap+off for ap in (a,b) for off in (-u-k,u-k,u+k,-u+k)]
+  for f in ((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
+   self.face(m,[q[i] for i in f])
+ def polygon(self,m,poly,y,uvscale=.25):
+  for t in constrained_delaunay_triangles(poly).geoms:
+   pts=[(x,y,z) for x,z in list(t.exterior.coords)[:3]]
+   uv=[(p[0]*uvscale,p[2]*uvscale) for p in pts]
+   self.face(m,pts,uv,normal=(0,1,0))
+ def cylinder(self,m,c,r,h,n=16):
+  x,y,z=c
+  for i in range(n):
+   a,b=2*math.pi*i/n,2*math.pi*(i+1)/n
+   pa,pb=(x+r*math.cos(a),z+r*math.sin(a)),(x+r*math.cos(b),z+r*math.sin(b))
+   self.face(m,[(pb[0],y,pb[1]),(pa[0],y,pa[1]),(pa[0],y+h,pa[1]),(pb[0],y+h,pb[1])])
+   self.face(m,[(x,y+h,z),(pa[0],y+h,pa[1]),(pb[0],y+h,pb[1])],normal=(0,1,0))
+ def lathe(self,m,c,r,h,profile,n=16):
+  x,y,z=c
+  rings=[(y+tt*h, rr*r) for tt,rr in profile]
+  for i in range(n):
+   a,b=2*math.pi*i/n,2*math.pi*(i+1)/n
+   for (y0,r0),(y1,r1) in zip(rings,rings[1:]):
+    p00=(x+r0*math.cos(a),y0,z+r0*math.sin(a)); p01=(x+r0*math.cos(b),y0,z+r0*math.sin(b))
+    p10=(x+r1*math.cos(a),y1,z+r1*math.sin(a)); p11=(x+r1*math.cos(b),y1,z+r1*math.sin(b))
+    self.face(m,[p00,p10,p11,p01])
+
+def gable_roof(A,C,poly,y0,rise,mat='slate',over=.7,gable_mat='facade'):
+ """Steep gable roof: ridge full length along the long axis, gable ends flush."""
+ r=poly.minimum_rotated_rectangle
+ co=list(r.exterior.coords)[:4]
+ e=[(np.array(co[i]),np.array(co[(i+1)%4])) for i in range(4)]
+ l=sorted(((np.linalg.norm(b-a),a,b) for a,b in e),key=lambda t:-t[0])
+ L=l[0][0]; W=l[2][0]
+ dirv=norm(l[0][2]-l[0][1]); c=poly.centroid; ctr=np.array([c.x,c.y])
+ p1=ctr-dirv*L/2; p2=ctr+dirv*L/2
+ yr=y0+rise
+ A.beam(mat,(p1[0],yr,p1[1]),(p2[0],yr,p2[1]),.3)
+ # the two long edges become slopes; the two short edges become gable ends
+ for Ln,a,b in l:
+  mid=(a+b)/2
+  side=np.dot(mid-ctr,np.array([dirv[1],-dirv[0]]))
+  a3=(a[0],y0,a[1]); b3=(b[0],y0,b[1])
+  if abs(Ln-L)<0.5:
+   # slope: project edge endpoints onto the ridge line
+   pa=ctr+dirv*np.dot(a-ctr,dirv); pb=ctr+dirv*np.dot(b-ctr,dirv)
+   A.face(mat,[a3,b3,(pb[0],yr,pb[1]),(pa[0],yr,pa[1])])
+   C.face('physics',[a3,b3,(pb[0],yr,pb[1]),(pa[0],yr,pa[1])])
+   # eave skirt with small overhang
+   n2=np.array([dirv[1],-dirv[0]])*(1 if side>0 else -1)
+   a2=a+n2*over; b2=b+n2*over
+   A.face(mat,[a3,(a2[0],y0-.15,a2[1]),(b2[0],y0-.15,b2[1]),b3])
+  else:
+   # gable end triangle + timbered cap
+   apex=ctr+dirv*np.dot(mid-ctr,dirv)
+   A.face(gable_mat,[a3,b3,(apex[0],yr,apex[1])])
+   A.face('entramado',[(a3[0],yr-rise*.55,a3[1]),(b3[0],yr-rise*.55,b3[1]),(apex[0],yr,apex[1])])
+
+def hip_roof(A,C,poly,y0,rise,mat='slate',over=.6):
+ """Steep hip roof over a polygon: ridge along the long axis of its rotated bbox."""
+ r=poly.minimum_rotated_rectangle
+ co=list(r.exterior.coords)[:4]
+ e=[(np.array(co[i]),np.array(co[(i+1)%4])) for i in range(4)]
+ l=[(np.linalg.norm(b-a),a,b) for a,b in e]
+ l.sort(key=lambda t:-t[0]); L=l[0][0]; W=l[2][0]
+ dirv=norm(l[0][2]-l[0][1]); c=Point(poly.centroid); cx,cz=c.x,c.y
+ half_r=max(0.0,(L-W)/2)
+ p1=np.array([cx,cz])-dirv*half_r; p2=np.array([cx,cz])+dirv*half_r
+ yr=y0+rise
+ A.beam(mat,(p1[0],yr,p1[1]),(p2[0],yr,p2[1]),.3)
+ # two slopes + two hip triangles from the rotated-rect edges
+ rect=[np.array(p) for p in co]
+ def ridge_t(p):
+  d=np.array([cx,cz])+dirv*np.clip(np.dot(p-np.array([cx,cz]),dirv),-half_r,half_r)
+  return (d[0],yr,d[1])
+ for a,b in e:
+  a3=(a[0],y0,a[1]); b3=(b[0],y0,b[1])
+  ra=ridge_t(a); rb=ridge_t(b)
+  A.face(mat,[a3,b3,rb,ra]); C.face('physics',[a3,b3,rb,ra])
+ # eaves: small overhang skirt
+ for a,b in e:
+  v=norm(b-a); n2=np.array([v[1],-v[0]])
+  a2=a+n2*over; b2=b+n2*over
+  A.face(mat,[(a[0],y0,a[1]),(a2[0],y0-.12,a2[1]),(b2[0],y0-.12,b2[1]),(b[0],y0,b[1])])
+
+def crenellate(A,poly,y,mat='white'):
+ ring=list(poly.exterior.coords)
+ for a,b in zip(ring,ring[1:]):
+  a,b=np.array(a),np.array(b); L=np.linalg.norm(b-a)
+  if L<.5: continue
+  v=norm(b-a)
+  n=max(2,int(L/1.1))
+  for i in range(n):
+   p=a+v*(i+.5)*L/n
+   A.box(mat,(p[0],y+.3,p[1]),(L/n*.55,.6,.3),dy=math.atan2(-v[1],v[0]))
+
+def dormer(A,C,p,w,dy=0.):
+ x,y,z=p
+ A.box('madera',(x,y+1.1,z),(w,2.2,1.7),dy=dy)
+ A.face('entramado',[(x-w/2-.02,y+2.2,z+.86),(x+w/2+.02,y+2.2,z+.86),(x,y+3.3,z+.86)],normal=(0,0,1))
+ A.face('slate',[(x-w/2-.1,y+2.25,z+.9),(x,y+3.35,z+.9),(x,y+3.35,z-.9)],normal=(-1,.45,0))
+ A.face('slate',[(x+w/2+.1,y+2.25,z+.9),(x,y+3.35,z-.9),(x,y+3.35,z+.9)],normal=(1,.45,0))
+ A.box('glass',(x,y+1.15,z+.88),(w*.55,1.5,.07))
+
+def pngs():
+ rng=np.random.default_rng(417)
+ out={}
+ # Sandstone ashlar wall with the game's kit window language: white multi-pane vano, sill.
+ im=Image.new('RGB',(256,256),(217,208,188)); d=ImageDraw.Draw(im)
+ for yy in range(0,256,20):
+  off=(yy//20%2)*32
+  for xx in range(-64,256,64): d.line((xx+off,yy,xx+off,yy+20),fill=(199,190,168),width=2)
+  d.line((0,yy,255,yy),fill=(199,190,168),width=2)
+ d.rectangle((0,0,255,10),fill=(180,171,150))
+ d.rectangle((80,52,176,214),fill=(240,237,226))
+ d.rectangle((88,60,168,206),fill=(61,74,80))
+ for i in range(1,4): d.line((88+i*20,60,88+i*20,206),fill=(240,237,226),width=4)
+ for i in range(1,4): d.line((88,60+i*36,168,60+i*36),fill=(240,237,226),width=4)
+ d.rectangle((74,214,182,226),fill=(226,220,204))
+ out['sillar']=im
+ # Half-timbered gable: white plaster with red-brown lattice.
+ im=Image.new('RGB',(256,256),(242,237,226)); d=ImageDraw.Draw(im)
+ for x in range(0,257,32): d.line((x,0,x,255),fill=(122,46,37),width=8)
+ for y in range(0,257,42): d.line((0,y,255,y),fill=(122,46,37),width=8)
+ for x in range(-256,256,64): d.line((x,0,x+256,255),fill=(122,46,37),width=4)
+ out['entramado']=im
+ g=np.uint8(np.clip(rng.normal(185,7,(256,256)),0,255)); out['stone']=Image.fromarray(np.stack([g,g*.98,g*.92],2).astype('uint8'))
+ g=np.uint8(np.clip(rng.normal(88,5,(256,256)),0,255)); im=Image.fromarray(np.stack([g*.98,g,g*1.06],2).astype('uint8'))
+ dd=ImageDraw.Draw(im)
+ for x in range(0,256,32): dd.line((x,0,x,255),fill=(66,72,80),width=3)
+ for y in range(0,256,42): dd.line((0,y,255,y),fill=(66,72,80),width=2)
+ out['pizarra']=im
+ return out
+
+def glb(path,mesh,images):
+ import io
+ blob=bytearray(); g={'asset':{'version':'2.0','generator':'gta_santander: Palacio de la Magdalena'},'scene':0,'scenes':[{'nodes':[0]}],
+  'nodes':[{'mesh':0}], 'meshes':[{'primitives':[]}],'materials':[],'bufferViews':[],'accessors':[],'buffers':[]}
+ def view(content,target=None):
+  blob.extend(b'\0'*((-len(blob))%4)); v={'buffer':0,'byteOffset':len(blob),'byteLength':len(content)}
+  if target:v['target']=target
+  g['bufferViews'].append(v);blob.extend(content);return len(g['bufferViews'])-1
+ def attr(arr,ctype,t,target,minmax=False):
+  ac={'bufferView':view(arr.tobytes(),target),'componentType':ctype,'count':len(arr),'type':t}
+  if minmax:ac.update(min=arr.min(axis=0).tolist(),max=arr.max(axis=0).tolist())
+  g['accessors'].append(ac);return len(g['accessors'])-1
+ imap={}
+ for name in sorted(mesh.b):
+  entries=mesh.b[name]
+  if not entries:continue
+  c,r,m,tex=MATS[name]; attrs={'baseColorFactor':rgb(c),'metallicFactor':m,'roughnessFactor':r}
+  if tex:
+   if tex not in imap:
+    f=io.BytesIO();images[tex].save(f,format='PNG',optimize=True)
+    g.setdefault('images',[]).append({'bufferView':view(f.getvalue()),'mimeType':'image/png','name':tex})
+    g.setdefault('textures',[]).append({'source':len(g['images'])-1});imap[tex]=len(g['textures'])-1
+   attrs['baseColorTexture']={'index':imap[tex]}
+  mat={'name':name,'pbrMetallicRoughness':attrs,'doubleSided':name.startswith('flag')}
+  g['materials'].append(mat)
+  vs,idx=np.unique(np.round(np.asarray(entries,dtype=np.float32),5),axis=0,return_inverse=True)
+  p=attr(np.ascontiguousarray(vs[:,:3]),5126,'VEC3',34962,True)
+  n=attr(np.ascontiguousarray(vs[:,3:6]),5126,'VEC3',34962)
+  t=attr(np.ascontiguousarray(vs[:,6:]),5126,'VEC2',34962)
+  idx=idx.astype('<u2' if len(vs)<65536 else '<u4'); ix=attr(idx,5123 if idx.itemsize==2 else 5125,'SCALAR',34963)
+  g['meshes'][0]['primitives'].append({'attributes':{'POSITION':p,'NORMAL':n,'TEXCOORD_0':t},'indices':ix,'material':len(g['materials'])-1})
+  print(f'{path.stem}: {name:9} {len(vs):6} verts {len(idx)//3:6} tris')
+ blob.extend(b'\0'*((-len(blob))%4));g['buffers']=[{'byteLength':len(blob)}]
+ text=json.dumps(g,separators=(',',':')).encode();text+=b' '*((-len(text))%4)
+ path.write_bytes(struct.pack('<4sII',b'glTF',2,28+len(text)+len(blob))+struct.pack('<I4s',len(text),b'JSON')+text+struct.pack('<I4s',len(blob),b'BIN\0')+blob)
+
+def cad_parts():
+ d=json.loads((CH/'buildings_and_pois.json').read_text()); cxz=d['chunk_center_world_xz']
+ b=next(b for b in d['buildings'] if b['ref_catastro']==REF)
+ parts=[]
+ for p in b['parts']:
+  pid=p['part_id'].split('_')[-1]
+  if pid not in PALACE_PARTS: continue
+  poly=Polygon([(x+cxz[0]-ANCHOR[0],z+cxz[1]-ANCHOR[1]) for x,z in p['outer_ring_local']]).buffer(0)
+  parts.append((pid,float(p['base_elevation_m']),float(p['height_m']),poly))
+ return parts,d
+
+def trim_merged_buildings(shell_local):
+ from shapely import affinity
+ # buildings_mesh.bin vertices are chunk-local: world minus chunk_center_world_xz.
+ cc=json.loads((CH/'buildings_and_pois.json').read_text())['chunk_center_world_xz']
+ shell_chunk=affinity.translate(shell_local,xoff=float(ANCHOR[0]-cc[0]),yoff=float(ANCHOR[1]-cc[1]))
+ zone=shell_chunk.buffer(.055);prepare(zone); removed=0
+ for cid in CHUNKS_TRIM:
+  path=ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin'
+  if not path.exists(): continue
+  src=path.read_bytes(); magic,ver,count=struct.unpack_from('<4sII',src);at=12
+  assert (magic,ver)==(b'GTAB',2) and count in (3,4,12)
+  out=bytearray(src[:12])
+  for _ in range(count):
+   nv,ni=struct.unpack_from('<II',src,at);at+=8
+   if nv==0 or ni==0:
+    out+=struct.pack('<II',0,0)
+    continue
+   vs=np.frombuffer(src,dtype='<f4',offset=at,count=nv*3).reshape(-1,3)
+   xyz=src[at:at+24*nv];at+=24*nv
+   ind=np.frombuffer(src,dtype='<i4',offset=at,count=ni).reshape(-1,3);at+=ni*4
+   flag=intersects_xy(zone,vs[:,0],vs[:,2]); filt=flag[ind].all(axis=1); removed+=int(filt.sum()); clean=ind[~filt]
+   if clean.size==0:
+    out+=struct.pack('<II',0,0)
+   else:
+    out+=struct.pack('<II',nv,clean.size)+xyz+clean.astype('<i4').tobytes()
+  assert at==len(src)
+  path.write_bytes(out)
+ assert 50<removed<12000,removed
+ print('Removed palace extrusion faces:',removed)
+
+def walls(A,C,parts):
+ for pid,y0,h,poly in parts:
+  y1=y0+h
+  ring=list(orient(poly,sign=1.).exterior.coords)
+  for a,b in zip(ring,ring[1:]):
+   a,b=np.array(a),np.array(b)
+   if np.linalg.norm(b-a)<.05: continue
+   n=norm(np.array([b[1]-a[1],0,-(b[0]-a[0])]))
+   pts=[(a[0],y0,a[1]),(b[0],y0,b[1]),(b[0],y1,b[1]),(a[0],y1,a[1])]
+   uv=[(a[0]/3.2,y0/3.2),(b[0]/3.2,y0/3.2),(b[0]/3.2,y1/3.2),(a[0]/3.2,y1/3.2)]
+   A.face('facade',pts,uv,normal=n)
+   C.face('physics',pts,normal=n)
+
+def build():
+ A=Mesh(); C=Mesh()
+ parts,_=cad_parts()
+ byid={pid:(y0,h,p) for pid,y0,h,p in parts}
+ walls(A,C,parts)
+ # Roofs: part13 is a wide L (main block + rear gallery around a lightwell):
+ # roof each horizontal bar separately so the hip ridges follow the real bodies.
+ y13,h13,p13=byid['part13']
+ b13=p13.bounds
+ barA=p13.intersection(rect(b13[0]-1,b13[1]-1,b13[2]+1,-3.5))   # south bar (main block)
+ barB=p13.intersection(rect(b13[0]-1,-3.5,b13[2]+1,b13[3]+1))   # north bar (gallery)
+ for bar,rise in ((barA,8.0),(barB,8.0)):
+  for g in getattr(bar,'geoms',[bar]):
+   if g.area>40: gable_roof(A,C,g,y13+h13,rise)
+ # Chimneys along the ridges.
+ for xc in (-34,-12,14,36):
+  A.box('facade',(xc,y13+h13+7.6,(b13[1]+b13[3])/2),(1.4,3.4,1.4))
+  A.box('slate',(xc,y13+h13+9.4,(b13[1]+b13[3])/2),(1.8,.5,1.8))
+ for pid in ('part14','part15'):
+  y0,h,p=byid[pid]; hip_roof(A,C,p,y0+h,min(3.0,h*.7))
+ # Towers: crenellated parapet; main tower (part16) with corner tourelles + flags.
+ # Catastro heights are estimates that miss the crowns; raise the visible stage a bit.
+ RAISE={'part16':2.6,'part17':1.4}
+ for pid in ('part16','part17'):
+  y0,h,p=byid[pid]; y0b,h0=y0,h
+  y0,h,p=byid[pid]
+  ring=list(orient(p,sign=1.).exterior.coords)
+  for a,b in zip(ring,ring[1:]):
+   a,b=np.array(a),np.array(b)
+   if np.linalg.norm(b-a)<.05: continue
+   n=norm(np.array([b[1]-a[1],0,-(b[0]-a[0])]))
+   pts=[(a[0],y0+h,a[1]),(b[0],y0+h,b[1]),(b[0],y0+h+RAISE[pid],b[1]),(a[0],y0+h+RAISE[pid],a[1])]
+   uv=[(a[0]/3.2,(y0+h)/3.2),(b[0]/3.2,(y0+h)/3.2),(b[0]/3.2,(y0+h+RAISE[pid])/3.2),(a[0]/3.2,(y0+h+RAISE[pid])/3.2)]
+   A.face('facade',pts,uv,normal=n); C.face('physics',pts,normal=n)
+  top=y0+h+RAISE[pid]
+  A.polygon('slate',p,top+.05,uvscale=.35); C.polygon('physics',p,top+.05)
+  crenellate(A,p.buffer(.12),top)
+ y16,h16,p16=byid['part16']; top16=y16+h16+RAISE['part16']
+ c=p16.centroid; r=min(p16.bounds[2]-p16.bounds[0],p16.bounds[3]-p16.bounds[1])*.5
+ for ang in (math.radians(45),math.radians(135),math.radians(225),math.radians(315)):
+  tx,tz=c.x+r*.92*math.cos(ang),c.y+r*.92*math.sin(ang)
+  A.cylinder('facade',(tx,top16-1.6,tz),.9,3.4,10)
+  A.lathe('slate',(tx,top16+1.75,tz),1.05,1.3,[(0.0,1.0),(0.7,.55),(1.0,0.06)],10)
+ for i,(m0,m1) in enumerate([('flagred','flagyellow'),('flagwhite','flagred'),('flagblue','flagblue')]):
+  fx=c.x-1.6+i*1.6
+  A.beam('white',(fx,top16+.9,c.y),(fx,top16+4.1,c.y),.05)
+  for k in range(4):
+   t0=k/4
+   A.face(m0 if not(i==0 and k==1) else m1,[(fx,top16+4.0-k*.32,c.y),(fx,top16+4.0-(k+1)*.32,c.y),(fx+1.05,top16+3.86-(k+1)*.32,c.y-.18),(fx+1.05,top16+3.86-k*.32,c.y-.18)])
+ # Red timbered dormers along the show-front (south) roof slope of the north bar
+ # and the north slope of the main block.
+ for zd,skip in ((13.0,True),(-22.0,False)):
+  for i in range(8):
+   x=b13[0]+(b13[2]-b13[0])*(i+.5)/8
+   if skip and abs(x)<7: continue  # central gable bay on the show front
+   dormer(A,C,(x,y13+h13+1.15,zd),1.7)
+ # Central gable + oval window on the south facade (z max side), plus a timbered gable left of it.
+ south=b13[3]
+ gy=y13+h13
+ A.face('entramado',[(-7,gy,south+.1),(0,gy+4.4,south+.1),(7,gy,south+.1)],normal=(0,0,1))
+ A.face('slate',[(-7.3,gy-.05,south+.16),(0,gy+4.55,south+.16),(0,gy+4.55,south-2.2)],normal=(-1,.5,0))
+ A.face('slate',[(7.3,gy-.05,south+.16),(0,gy+4.55,south-2.2),(0,gy+4.55,south+.16)],normal=(1,.5,0))
+ A.box('glass',(0,gy+1.5,south+.16),(1.8,2.2,.14))
+ # Half-timbered gable beside the main tower, as in the real south facade.
+ A.face('entramado',[(-26,gy+1.0,south+.12),(-19,gy+5.2,south+.12),(-12,gy+1.0,south+.12)],normal=(0,0,1))
+ # South grand staircase: from the esplanade edge (37.4) down to the garden parterre (35.3).
+ yT,yG=37.42,35.30; z0,z1=south+2.0,south+12.0
+ n=10
+ for i in range(n):
+  yy=yT-(i+.5)*(yT-yG)/n; zz=z0+(i+.5)*(z1-z0)/n
+  A.box('stone',(0,yy-.14,zz),(8.4,.28,(z1-z0)/n+.06))
+ # solid stair body under the steps + collision ramp
+ A.face('stone',[(-4.2,yG-.05,z1),(4.2,yG-.05,z1),(4.2,yT,z0),(-4.2,yT,z0)],normal=(0,.76,-.65))
+ C.face('physics',[(-4.2,yG,z1),(4.2,yG,z1),(4.2,yT,z0),(-4.2,yT,z0)],normal=(0,.76,-.65))
+ for sgn in (-1,1):
+  A.beam('stone',(sgn*4.3,yT+.8,z0),(sgn*4.3,yG+.8,z1),.34)
+  for i in range(n+1):
+   yy=yT-i*(yT-yG)/n; zz=z0+i*(z1-z0)/n
+   A.box('stone',(sgn*4.3,yy+.4,zz),(.17,.8,.17))
+  A.box('stone',(sgn*4.3,yT+.55,z0-.5),(.5,1.1,.5))
+  A.box('stone',(sgn*4.3,yG+.55,z1+.5),(.5,1.1,.5))
+ # Esplanade balustrade along the south edge, with the stair opening in the middle.
+ yb=37.42
+ for x0,x1 in ((-40,-4.8),(4.8,40)):
+  A.beam('white',(x0,yb+.95,south+1.4),(x1,yb+.95,south+1.4),.22)
+  for x in np.arange(x0,x1,.8):
+   A.box('white',(x,yb+.45,south+1.4),(.14,.9,.14))
+  A.box('white',(x0,yb+.55,south+1.4),(.5,1.1,.5)); A.box('white',(x1,yb+.55,south+1.4),(.5,1.1,.5))
+ # North portico: flat canopy on columns (carriage entrance).
+ y14,h14,p14=byid['part14']; nb=p14.bounds[1]
+ A.box('white',(0,y14+3.6,nb-1.6),(10.5,.5,3.2))
+ for s in (-1,1):
+  A.cylinder('facade',(s*4.2,y14,nb-2.6),.35,3.6,10)
+ A.box('door',(0,y14+2.2,nb+.05),(3.6,4.4,.25))
+ return A,C,union_all([p.buffer(.006) for *_,p in parts]).buffer(.006)
+
+def zone_files(shell):
+ zdir=ROOT/'assets/mapa/zonas/magdalena/palacio'; zdir.mkdir(parents=True,exist_ok=True)
+ (zdir/'zona.json').write_text(json.dumps({"id":"magdalena/palacio","nombre":"Palacio de la Magdalena","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
+ items=[{"id":"palacio_magdalena","asset_id":"palacio_magdalena","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"palacio_colision","collision_layer":4}]
+ (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
+ ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
+ m=idx['recursos']['modelos']
+ m['palacio_magdalena']='assets/biblioteca/local/magdalena/palacio/modelos/palacio_magdalena.glb'
+ m['palacio_colision']='assets/biblioteca/local/magdalena/palacio/modelos/palacio_colision.glb'
+ ipath.write_text(json.dumps(idx,ensure_ascii=False,indent=1)+"\n")
+ zpath=ROOT/'assets/mapa/indice_zonas.json'; zi=json.loads(zpath.read_text())
+ if 'magdalena/palacio' not in zi['zonas']: zi['zonas'].append('magdalena/palacio')
+ zpath.write_text(json.dumps(zi,ensure_ascii=False,indent=2)+"\n")
+ print('palacio zone items:',len(items))
+
+def main():
+ outdir=ROOT/'assets/biblioteca/local/magdalena/palacio/modelos'; outdir.mkdir(parents=True,exist_ok=True)
+ for cid in CHUNKS_TRIM:
+  pr=Path(f'/tmp/piq0/data/processed/world/chunks/{cid}/buildings_mesh.bin')
+  if pr.exists(): (ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin').write_bytes(pr.read_bytes())
+ A,C,shell=build()
+ trim_merged_buildings(shell)
+ imgs=pngs()
+ glb(outdir/'palacio_magdalena.glb',A,imgs)
+ glb(outdir/'palacio_colision.glb',C,imgs)
+ zone_files(shell)
+ (ROOT/'game/landmarks/magdalena_palacio').mkdir(parents=True,exist_ok=True)
+ (ROOT/'game/landmarks/magdalena_palacio/origen.json').write_text(json.dumps({'origen_local_xz':[float(ANCHOR[0]),float(ANCHOR[1])],'giro_y_grados':0.0,'ref':'Catastro 8034006VP3183C partes 13-17'},ensure_ascii=False,indent=1)+"\n")
+
+if __name__=='__main__':main()

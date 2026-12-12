@@ -102,6 +102,10 @@ func reload_all(world_idx: Dictionary, override_mapa_dir: String = "") -> Dictio
 	}
 
 
+func get_manual_facade_ids() -> Dictionary:
+	return _fachadas_by_face_id
+
+
 func has_entries_for_chunk(chunk: WorldChunk) -> bool:
 	var cid := chunk.chunk_id
 	if _objetos_by_chunk.has(cid) or _tramos_by_chunk.has(cid) or _superficies_by_chunk.has(cid) or _areas_by_chunk.has(cid):
@@ -188,8 +192,9 @@ func build_chunk_overlay(
 			if area_v is Dictionary:
 				_build_area(area_v as Dictionary, chunk, catalog, sampler, instances, placed_items)
 
-	# 5. fachadas.json
+	# 5. fachadas.json (batching de quads por material para reducir draw calls)
 	if not _fachadas_by_face_id.is_empty() and chunk.building_count > 0:
+		var wall_quads: Dictionary = {}
 		var fdata := chunk.ensure_facades_loaded()
 		var by_id: Dictionary = fdata.get("faces_by_id", {})
 		if not _narrow_wall_bkeys.is_empty():
@@ -208,7 +213,7 @@ func build_chunk_overlay(
 						continue
 					dressing = {"pisos_material": rule.get("pisos_material", ""), "color": rule.get("color", "#FFFFFF")}
 				FacadeBuilder.build_facade_dressing(
-					fdict, dressing, catalog, sampler, overlay_meshes, instances
+					fdict, dressing, catalog, sampler, overlay_meshes, instances, wall_quads
 				)
 				placed_items.append({
 					"layer": "fachadas",
@@ -216,6 +221,7 @@ func build_chunk_overlay(
 					"zone": str(rule.get("_zone", "")),
 					"pos": fdict.get("mid_world", Vector3.ZERO),
 				})
+		FacadeBuilder.flush_wall_quad_batches(wall_quads, overlay_meshes)
 
 	return {
 		"instances": instances,
@@ -889,7 +895,7 @@ func _chunk_id_for_xz(wx: float, wz: float) -> String:
 	var cy: int = int(floor((_grid_origin_xz.y - wz) / _chunk_size_m))
 	if cx < 0 or cx >= _grid_nx or cy < 0 or cy >= _grid_ny:
 		return ""
-	return "c_%d_%d" % [cx, cy]
+	return "c_%02d_%02d" % [cx, cy]
 
 
 func _scan_subzones_on_disk(zonas_base: String) -> Array[String]:

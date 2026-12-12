@@ -180,7 +180,7 @@ def main() -> int:
         if ch["has_buildings_mesh"]:
             bb = (cdir / "buildings_mesh.bin").read_bytes()
             m, v, ng = struct.unpack("<4sII", bb[:12])
-            _assert(m == b"GTAB" and v == 2 and ng == 3, f"{ch['id']} expected GTAB v2 with 3 groups", failures)
+            _assert(m == b"GTAB" and v == 2 and ng in (3, 12), f"{ch['id']} expected GTAB v2 with 3 or 12 groups", failures)
             off = 12
             for g in range(ng):
                 vc, ic = struct.unpack("<II", bb[off : off + 8])
@@ -407,10 +407,13 @@ def main() -> int:
     _assert(all(spot_markings_vc.get(k, 0) > 0 for k in ("c_31_14", "c_33_13", "c_29_12")), f"Missing RoadMarkings group 3 in key chunks: {spot_markings_vc}", failures)
     _assert(int(r_rep.get("parking_aprons_count", 0)) > 0 and float(r_rep.get("parking_aprons_area_m2", 0.0)) > 50000.0, f"Missing continuous parking aprons: {r_rep.get('parking_aprons_count')} / {r_rep.get('parking_aprons_area_m2')}", failures)
     _assert(int(r_rep.get("median_fills_count", 0)) > 0, f"Missing parallel avenue median fills: {r_rep.get('median_fills_count')}", failures)
+    _assert(int(r_rep.get("median_divider_lines_count", 0)) > 0, f"Missing two-way road median divider lines: {r_rep.get('median_divider_lines_count')}", failures)
+    _assert(int(ub.get("double_dividers_emitted", 0)) > 0, f"Missing baked double divider lines: {ub.get('double_dividers_emitted')}", failures)
     _assert(int(ub.get("sidewalk_bridges_chunks", 0)) > 0, f"Missing sidewalk-curb bridges: {ub.get('sidewalk_bridges_chunks')}", failures)
     print(
         f"  Urban continuity -> parking aprons={r_rep.get('parking_aprons_count')} ({r_rep.get('parking_aprons_area_m2')} m2) | "
         f"medians={r_rep.get('median_fills_count')} ({r_rep.get('median_fills_area_m2')} m2) | "
+        f"dividers={r_rep.get('median_divider_lines_count')} (double_baked={ub.get('double_dividers_emitted')}) | "
         f"sidewalk bridge chunks={ub.get('sidewalk_bridges_chunks')} | spot markings verts={spot_markings_vc}"
     )
 
@@ -431,7 +434,7 @@ def main() -> int:
     _assert("near =" in cam_txt and "clampf" in cam_txt, "FreeFlyCamera missing adaptive near clip", failures)
     root_txt = (game_dir / "scripts/world/WorldRoot.gd").read_text(encoding="utf-8")
     _assert("KEY_L" in root_txt and "debug_logic" in root_txt, "WorldRoot missing [L] debug_logic toggle", failures)
-    for req_tok in ("KEY_F", "KEY_TAB", "KEY_R", "KEY_1", "KEY_6", "KEY_F5", "KEY_F6", "KEY_K", "TELEPORT_SPOTS", "CarController", "PedestrianController", "AssetInspector"):
+    for req_tok in ("KEY_F", "KEY_TAB", "KEY_R", "KEY_1", "KEY_6", "KEY_F5", "KEY_F6", "KEY_F7", "KEY_K", "auto_facades", "TELEPORT_SPOTS", "CarController", "PedestrianController", "AssetInspector"):
         _assert(req_tok in root_txt, f"WorldRoot missing symbol/key {req_tok}", failures)
 
     ldr_txt = (game_dir / "scripts/loaders/WorldDataLoader.gd").read_text(encoding="utf-8")
@@ -445,6 +448,7 @@ def main() -> int:
         "scripts/player/ChaseCamera.gd",
         "scripts/player/PedestrianController.gd",
         "scripts/assets/AssetCatalog.gd",
+        "scripts/assets/AutoFacadeSystem.gd",
         "scripts/assets/FacadeBuilder.gd",
         "scripts/assets/ZoneOverlayRenderer.gd",
         "scripts/assets/ZoneMapInterpreter.gd",
@@ -452,9 +456,15 @@ def main() -> int:
         "scripts/tests/AssetPipelineTest.gd",
         "scenes/tests/AssetPipelineTest.tscn",
         "config/asset_streaming.json",
+        "config/auto_facade_styles.json",
     ):
         _assert((game_dir / rel_player).exists(), f"Missing file {rel_player}", failures)
     _assert(not (game_dir / "scripts/assets/BaseSurfaceMaterials.gd").exists(), "Removed BaseSurfaceMaterials.gd still present", failures)
+
+    auto_cfg = json.loads((game_dir / "config/auto_facade_styles.json").read_text(encoding="utf-8"))
+    _assert(isinstance(auto_cfg.get("presets"), list) and len(auto_cfg["presets"]) >= 6, "auto_facade_styles.json missing presets", failures)
+    _assert(float(auto_cfg.get("detail_visibility_range_m", 0.0)) >= 250.0, "auto_facade_styles.json detail_visibility_range_m too low", failures)
+    _assert(float(auto_cfg.get("wall_visibility_range_m", 0.0)) >= 800.0, "auto_facade_styles.json wall_visibility_range_m too low", failures)
 
     cat_gd_txt = (game_dir / "scripts/assets/AssetCatalog.gd").read_text(encoding="utf-8")
     _assert("invert_normal_y" not in cat_gd_txt, "AssetCatalog.gd must not invert OpenGL +Y normal green channel", failures)
@@ -463,10 +473,11 @@ def main() -> int:
     wc_txt = (game_dir / "scripts/world/WorldChunk.gd").read_text(encoding="utf-8")
     _assert("set_collisions_enabled" in wc_txt and "StaticBody3D" in wc_txt, "WorldChunk missing dynamic colliders", failures)
     _assert("rebuild_zone_overlay" in wc_txt and "sample_surface_y_world" in wc_txt, "WorldChunk missing zone overlay/snapping", failures)
+    _assert("rebuild_auto_facades" in wc_txt and "AutoFacadeSystem" in wc_txt, "WorldChunk missing AutoFacadeSystem integration", failures)
     ap_txt = (game_dir / "scripts/world/AirportGen.gd").read_text(encoding="utf-8")
     _assert("ParayasRunwayCollider" in ap_txt and "is_on_runway" in ap_txt, "AirportGen missing runway collider/detection", failures)
     wm_txt = (game_dir / "scripts/world/WorldManager.gd").read_text(encoding="utf-8")
-    for wm_tok in ("predict_xz", "find_current_street", "find_nearest_poi", "collision_chunks", "reload_asset_zones", "identify_world_hit", "asset_streaming.json"):
+    for wm_tok in ("predict_xz", "find_current_street", "find_nearest_poi", "collision_chunks", "reload_asset_zones", "identify_world_hit", "asset_streaming.json", "auto_facade_system", "c_%02d_%02d"):
         _assert(wm_tok in wm_txt, f"WorldManager missing streaming/asset helper {wm_tok}", failures)
 
     cc_txt = (game_dir / "scripts/player/CarController.gd").read_text(encoding="utf-8")
@@ -484,7 +495,7 @@ def main() -> int:
     c_size = float(world_idx["chunk_size_m"])
     chunk_by_xy = {(int(c["cx"]), int(c["cy"])): c for c in world_idx["chunks"]}
     tp_matches = re.findall(r'"name":\s*"([^"]+)",\s*"pos":\s*Vector3\(\s*([-0-9.]+)\s*,\s*([-0-9.]+)\s*,\s*([-0-9.]+)\s*\)', root_txt)
-    _assert(len(tp_matches) == 6, f"Expected 6 TELEPORT_SPOTS in WorldRoot.gd, found {len(tp_matches)}", failures)
+    _assert(len(tp_matches) >= 6, f"Expected >= 6 TELEPORT_SPOTS in WorldRoot.gd, found {len(tp_matches)}", failures)
     for tname, tx_s, ty_s, tz_s in tp_matches:
         tx, tz = float(tx_s), float(tz_s)
         tcx = int(math.floor((tx - gx0) / c_size))
@@ -529,17 +540,88 @@ def main() -> int:
     _assert(not cat_missing, f"Missing asset catalog paths ({len(cat_missing)}): {cat_missing[:5]}", failures)
     _assert(not runtime_missing, f"Missing synced runtime assets ({len(runtime_missing)}): {runtime_missing[:5]}", failures)
 
-    # Verifica que assets/mapa/zonas/ quede vacio y limpio
+    # Valida indice_zonas.json y todas las referencias en assets/mapa/zonas/ contra catalogo + runtime
     z_idx_path = repo_root / "assets/mapa/indice_zonas.json"
     _assert(z_idx_path.exists(), "Missing assets/mapa/indice_zonas.json", failures)
-    if z_idx_path.exists():
-        z_idx = json.loads(z_idx_path.read_text(encoding="utf-8"))
-        _assert(z_idx.get("zonas") == [], f"assets/mapa/indice_zonas.json must start clean with zonas=[], found {z_idx.get('zonas')}", failures)
     zonas_dir = repo_root / "assets/mapa/zonas"
     _assert(zonas_dir.exists(), "Missing assets/mapa/zonas directory", failures)
-    if zonas_dir.exists():
-        zonas_contents = list(zonas_dir.iterdir())
-        _assert(not zonas_contents, f"assets/mapa/zonas/ must stay empty, found {[p.name for p in zonas_contents]}", failures)
+
+    rt_idx_path = runtime_dir / "biblioteca/catalogo/indice.json"
+    rt_idx = json.loads(rt_idx_path.read_text(encoding="utf-8")) if rt_idx_path.exists() else {}
+    rt_rec = rt_idx.get("recursos") or {}
+    cat_models = set((rec.get("modelos") or {}).keys())
+    rt_models = set((rt_rec.get("modelos") or {}).keys())
+    cat_mats = set((rec.get("texturas") or {}).keys()) | set((rec.get("materiales") or {}).keys())
+    rt_mats = set((rt_rec.get("texturas") or {}).keys()) | set((rt_rec.get("materiales") or {}).keys())
+
+    z_ids: list[str] = []
+    if z_idx_path.exists():
+        z_idx = json.loads(z_idx_path.read_text(encoding="utf-8"))
+        raw_zs = z_idx.get("zonas", [])
+        _assert(isinstance(raw_zs, list) and len(raw_zs) >= 3, f"indice_zonas.json must list authored zones, found {raw_zs}", failures)
+        for zi in raw_zs:
+            zid = zi.get("id") if isinstance(zi, dict) else str(zi)
+            if zid:
+                z_ids.append(zid)
+        for req_z in ("centro/pereda", "centro/puerto_chico", "sardinero/el_camello"):
+            _assert(req_z in z_ids, f"indice_zonas.json missing {req_z}", failures)
+
+    authored_face_ids_to_check: list[str] = []
+    for zid in z_ids:
+        zdir = zonas_dir / zid
+        _assert(zdir.is_dir(), f"Missing zone directory assets/mapa/zonas/{zid}", failures)
+        if not zdir.is_dir():
+            continue
+        obj_p = zdir / "objetos.json"
+        if obj_p.exists():
+            odata = json.loads(obj_p.read_text(encoding="utf-8"))
+            olist = odata if isinstance(odata, list) else odata.get("objetos", odata.get("items", []))
+            for item in olist:
+                if not isinstance(item, dict):
+                    continue
+                aid = str(item.get("asset_id", item.get("modelo", "")))
+                if aid and not aid.startswith("barandilla_") and aid not in ("camello_barandilla",):
+                    _assert(aid in cat_models and aid in rt_models, f"Zone {zid} asset_id {aid} missing in catalog/runtime", failures)
+                cid = str(item.get("collision_asset_id", ""))
+                if cid:
+                    _assert(cid in cat_models and cid in rt_models, f"Zone {zid} collision_asset_id {cid} missing in catalog/runtime", failures)
+        fach_p = zdir / "fachadas.json"
+        if fach_p.exists():
+            fdata = json.loads(fach_p.read_text(encoding="utf-8"))
+            flist = fdata if isinstance(fdata, list) else fdata.get("reglas", fdata.get("fachadas", fdata.get("items", [])))
+            for rule in flist:
+                if not isinstance(rule, dict):
+                    continue
+                if zid == "centro/puerto_chico":
+                    fid_ref = str(rule.get("face_id", rule.get("id", "")))
+                    if fid_ref:
+                        authored_face_ids_to_check.append(fid_ref)
+                for mk in ("material", "pisos_material", "zocalo_material"):
+                    mv = str(rule.get(mk, ""))
+                    if mv:
+                        _assert(mv in cat_mats and mv in rt_mats, f"Zone {zid} facade material {mv} missing in catalog/runtime", failures)
+        sup_p = zdir / "superficies.json"
+        if sup_p.exists():
+            sdata = json.loads(sup_p.read_text(encoding="utf-8"))
+            slist = sdata if isinstance(sdata, list) else sdata.get("superficies", sdata.get("items", []))
+            for sup in slist:
+                if not isinstance(sup, dict):
+                    continue
+                mv = str(sup.get("material", ""))
+                if mv:
+                    _assert(mv in cat_mats and mv in rt_mats, f"Zone {zid} surface material {mv} missing in catalog/runtime", failures)
+
+    # Verifica exclusiones de Pereda (Centro Botin / Jardines)
+    for pereda_cid in ("c_28_11", "c_29_11"):
+        bp_path = out_dir / "chunks" / pereda_cid / "buildings_and_pois.json"
+        if bp_path.exists():
+            bp = json.loads(bp_path.read_text(encoding="utf-8"))
+            found_excluded = [
+                b.get("ref_catastro")
+                for b in bp.get("buildings", [])
+                if b.get("ref_catastro") in ("4922300VP3142D", "5025109VP3152E")
+            ]
+            _assert(not found_excluded, f"{pereda_cid} still contains excluded Pereda refs {found_excluded}", failures)
 
     # Verifica IDs estables sin colisiones en docs_agente_assets/
     guide_dir = repo_root / "docs_agente_assets"
@@ -567,12 +649,124 @@ def main() -> int:
                 all_face_ids.add(fid)
     _assert(face_collisions == 0, f"Detected {face_collisions} geometry face_id collisions across island", failures)
 
+    guide_matched = [fid for fid in authored_face_ids_to_check if fid in all_face_ids]
+    _assert(len(guide_matched) >= 1000, f"Expected >= 1000 puerto_chico rules in >=1.5m guide, got {len(guide_matched)}", failures)
+
+    # Incluye panos estrechos (0.15 <= width < 1.5 m) de WorldChunk.get_narrow_wall_faces para validar 100% de puerto_chico
+    target_bkeys = set()
+    for fid in authored_face_ids_to_check:
+        parts = fid.split("_")
+        if len(parts) >= 3 and parts[0] == "edif":
+            target_bkeys.add(parts[1])
+
+    def _q10(v: float) -> int:
+        return int(math.floor(v * 10.0 + 0.5))
+
+    def _fnv1a_32(txt: str) -> int:
+        h = 0x811C9DC5
+        for ch_b in txt.encode("ascii", errors="ignore"):
+            h ^= ch_b
+            h = (h * 0x01000193) & 0xFFFFFFFF
+        return h
+
+    def _az_card(nx: float, nz: float) -> tuple[int, str]:
+        deg = math.degrees(math.atan2(nx, -nz)) % 360.0
+        az_i = int(math.floor(deg + 0.5)) % 360
+        dirs = ("N", "NE", "E", "SE", "S", "SO", "O", "NO")
+        return az_i, dirs[int(math.floor((deg + 22.5) / 45.0)) % 8]
+
+    all_puerto_fids: set[str] = set(all_face_ids)
+    for bjson in (out_dir / "chunks").glob("*/buildings_and_pois.json"):
+        bd = json.loads(bjson.read_text(encoding="utf-8"))
+        ccx, ccz = bd.get("chunk_center_world_xz", [0.0, 0.0])
+        for b in bd.get("buildings", []):
+            raw_k = str(b.get("ref_catastro") or b.get("id") or "").strip().replace(" ", "_").replace("/", "_").replace("\\", "_")
+            if raw_k not in target_bkeys:
+                continue
+            for p in b.get("parts", []):
+                if p.get("is_ground_or_courtyard") or float(p.get("height_m", 0.0)) < 2.0:
+                    continue
+                ring = [(float(pt[0]), float(pt[1])) for pt in p.get("outer_ring_local", []) if len(pt) >= 2]
+                if len(ring) >= 2 and abs(ring[0][0] - ring[-1][0]) < 1e-4 and abs(ring[0][1] - ring[-1][1]) < 1e-4:
+                    ring.pop()
+                if len(ring) < 3:
+                    continue
+                area2 = sum(ring[i][0] * ring[(i + 1) % len(ring)][1] - ring[(i + 1) % len(ring)][0] * ring[i][1] for i in range(len(ring)))
+                if abs(area2) < 1e-4:
+                    continue
+                is_cw = area2 > 0.0
+                base_y = float(p.get("base_elevation_m", 0.0))
+                height_m = float(p.get("height_m", 0.0))
+                for i in range(len(ring)):
+                    ax, az = ring[i]
+                    bx, bz = ring[(i + 1) % len(ring)]
+                    dx, dz = bx - ax, bz - az
+                    w = math.hypot(dx, dz)
+                    if w < 0.15:
+                        continue
+                    nx = (dz / w) if is_cw else (-dz / w)
+                    nz = (-dx / w) if is_cw else (dx / w)
+                    mw_x = 0.5 * (ax + bx) + ccx
+                    mw_z = 0.5 * (az + bz) + ccz
+                    az_i, card = _az_card(nx, nz)
+                    sig = f"{raw_k}|{_q10(mw_x)}|{_q10(mw_z)}|{_q10(base_y)}|{_q10(height_m)}|{_q10(w)}|{az_i}"
+                    all_puerto_fids.add(f"edif_{raw_k}_{card}_{_fnv1a_32(sig):08x}")
+
+    missing_authored_fids = [fid for fid in authored_face_ids_to_check if fid not in all_puerto_fids]
+    _assert(not missing_authored_fids, f"puerto_chico/fachadas.json references {len(missing_authored_fids)} missing face_ids (including narrow walls): {missing_authored_fids[:5]}", failures)
+
+    # Verifica escalon maximo en Plaza de Canadio proyectando sobre segmentos de spline_points_local (<= 6 m)
+    canadio_steps = []
+    for pjson in (out_dir / "chunks").glob("*/pedestrian_zones.json"):
+        pd = json.loads(pjson.read_text(encoding="utf-8"))
+        for ar in pd.get("areas", []):
+            aname = str(ar.get("name") or "")
+            if "cañad" not in aname.lower() and "canad" not in aname.lower():
+                continue
+            rg_path = pjson.parent / "road_graph.json"
+            rg = json.loads(rg_path.read_text(encoding="utf-8")) if rg_path.exists() else {}
+            segs = []
+            for ed in rg.get("edges", []):
+                pts = ed.get("spline_points_local", [])
+                for i in range(len(pts) - 1):
+                    p0, p1 = pts[i], pts[i + 1]
+                    if len(p0) >= 3 and len(p1) >= 3:
+                        segs.append((p0[0], p0[1], p0[2], p1[0], p1[1], p1[2]))
+            ring = ar.get("outer_ring_local", [])
+            ring_y = ar.get("outer_ring_y", [])
+            if len(ring) == len(ring_y) and segs:
+                for (px, pz), py in zip(ring, ring_y):
+                    best_d2 = 1e12
+                    best_ry = float(py)
+                    for ax, ay, az, bx, by, bz in segs:
+                        vx, vz = bx - ax, bz - az
+                        l2 = vx * vx + vz * vz
+                        t = max(0.0, min(1.0, ((px - ax) * vx + (pz - az) * vz) / l2)) if l2 > 1e-8 else 0.0
+                        qx, qz = ax + t * vx, az + t * vz
+                        d2 = (px - qx) ** 2 + (pz - qz) ** 2
+                        if d2 < best_d2:
+                            best_d2 = d2
+                            best_ry = ay + t * (by - ay)
+                    if best_d2 <= 6.0 ** 2:
+                        canadio_steps.append(abs(float(py) - best_ry))
+    _assert(bool(canadio_steps), "Plaza de Canadio not found next to road splines in pedestrian_zones.json", failures)
+    if canadio_steps:
+        max_c_step = max(canadio_steps)
+        _assert(max_c_step <= 0.35, f"Plaza de Canadio step to street spline {max_c_step:.3f} m > 0.35 m", failures)
+        print(f"  Plaza de Canadio street step audit (<=6m): max={max_c_step:.3f} m across {len(canadio_steps)} border pts")
+
     # Auditoria estatica Godot 4.7 de inferencias peligrosas `var x := dict_or_untyped_arr[k]`
     for asset_gd in (
         game_dir / "scripts/assets/AssetCatalog.gd",
+        game_dir / "scripts/assets/AutoFacadeSystem.gd",
         game_dir / "scripts/assets/FacadeBuilder.gd",
         game_dir / "scripts/assets/ZoneOverlayRenderer.gd",
         game_dir / "scripts/assets/ZoneMapInterpreter.gd",
+        game_dir / "scripts/world/WorldManager.gd",
+        game_dir / "scripts/world/WorldChunk.gd",
+        game_dir / "scripts/world/WorldRoot.gd",
+        game_dir / "scripts/world/SardineroStadium.gd",
+        game_dir / "scripts/ui/DebugHUD.gd",
         game_dir / "scripts/ui/AssetInspector.gd",
         game_dir / "scripts/tests/AssetPipelineTest.gd",
         game_dir / "scripts/player/CarController.gd",
@@ -585,10 +779,10 @@ def main() -> int:
             if not m_inf:
                 continue
             rhs = m_inf.group(2).strip()
-            if re.match(r"^[a-zA-Z_]\w*\[", rhs) and not re.match(r"^(dirs|pts|tris|verts|norms|uvs|raw_areas|raw_wks|items|bars|_wheel_pivots|WHEEL_LOCAL_POS|TELEPORT_SPOTS)\[", rhs):
+            if re.match(r"^[a-zA-Z_]\w*\[", rhs) and not re.match(r"^(dirs|pts|tris|verts|norms|uvs|raw_areas|raw_wks|items|bars|_wheel_pivots|WHEEL_LOCAL_POS|TELEPORT_SPOTS|_terrain_heights|colors)\[", rhs):
                 failures.append(f"Godot 4.7 untyped subscript inference in {asset_gd.name}:{ln_no}: {ln.strip()}")
 
-    print(f"  Asset sync ({len(rec.get('modelos', {}))} GLB), empty zonas/, {total_guide_faces} unique face IDs (0 collisions), and Godot typing verified.")
+    print(f"  Asset sync ({len(rec.get('modelos', {}))} GLB), {len(z_ids)} zones ({len(authored_face_ids_to_check)} Puerto Chico faces), {total_guide_faces} unique face IDs (0 collisions), and Godot typing verified.")
 
     total_bytes = sum(f.stat().st_size for f in out_dir.rglob("*") if f.is_file())
     print(f"  Output disk footprint: {total_bytes / (1024 * 1024):.1f} MB")

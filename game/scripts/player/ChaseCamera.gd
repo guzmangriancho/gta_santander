@@ -24,7 +24,7 @@ var _pivot_pos: Vector3 = Vector3.ZERO
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	near = 0.25
-	far = 18000.0
+	far = 10500.0
 	fov = base_fov
 
 

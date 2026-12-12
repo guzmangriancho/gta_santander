@@ -30,8 +30,8 @@
     "runway_apron_blend_m": 15.0,
     "road_carve_clearance_m": 0.08,
     "road_carve_grid_pad_m": 3.0,
-    "plaza_carve_clearance_m": 0.10,
-    "plaza_carve_shoulder_m": 8.0
+    "plaza_carve_clearance_m": 0.08,
+    "plaza_carve_shoulder_m": 5.0
   },
   "buildings": {
     "channel_safety_margin_m": 5.0,
