@@ -54,7 +54,7 @@ class Mesh:
  def box(self,m,p,s,dy=0.):
   x,y,z=p; a,b,c=np.asarray(s)/2.; co,si=math.cos(dy),math.sin(dy)
   def pt(ix,iy,iz): return (x+co*ix*a+si*iz*c,y+iy*b,z-si*ix*a+co*iz*c)
-  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
+  q=[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,-1,1),pt(-1,1,-1),pt(1,1,-1),pt(1,1,1),pt(-1,1,1)]
   for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
    self.face(m,[q[i] for i in f])
  def beam(self,m,a,b,w,d=None):
@@ -115,7 +115,7 @@ def gable_roof(A,C,poly,y0,rise,mat='slate',over=.28,gable_mat='facade'):
 def hip_roof(A,C,poly,y0,rise,mat='slate',over=.6):
  """Steep hip roof over a polygon: ridge along the long axis of its rotated bbox."""
  r=poly.minimum_rotated_rectangle
- co=list(r.exterior.coords)[:4]
+ co=list(orient(r,sign=1.).exterior.coords)[:4]
  e=[(np.array(co[i]),np.array(co[(i+1)%4])) for i in range(4)]
  l=[(np.linalg.norm(b-a),a,b) for a,b in e]
  l.sort(key=lambda t:-t[0]); L=l[0][0]; W=l[2][0]
@@ -132,7 +132,10 @@ def hip_roof(A,C,poly,y0,rise,mat='slate',over=.6):
  for a,b in e:
   a3=(a[0],y0,a[1]); b3=(b[0],y0,b[1])
   ra=ridge_t(a); rb=ridge_t(b)
-  A.face(mat,[a3,b3,rb,ra]); C.face('physics',[a3,b3,rb,ra])
+  for tri in ([a3,b3,rb],[a3,rb,ra]):
+   n=np.cross(np.subtract(tri[1],tri[0]),np.subtract(tri[2],tri[0]))
+   if n[1]<0: n=-n
+   A.face(mat,tri,normal=n); C.face('physics',tri,normal=n)
  # eaves: small overhang skirt
  for a,b in e:
   v=norm(b-a); n2=np.array([v[1],-v[0]])
