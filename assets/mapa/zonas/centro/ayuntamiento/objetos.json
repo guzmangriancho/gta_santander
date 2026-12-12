@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "ayuntamiento",
+   "asset_id": "ayuntamiento",
+   "pos_xz": [
+    -716.0,
+    -38.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "ayuntamiento_colision",
+   "collision_layer": 4
+  }
+ ]
+}

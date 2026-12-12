@@ -11,6 +11,12 @@
     "magdalena/bikinis",
     "magdalena/caminos",
     "sardinero/playas",
-    "sardinero/cabo_mayor"
+    "sardinero/cabo_mayor",
+    "centro/banco",
+    "centro/catedral",
+    "centro/plaza_porticada",
+    "centro/ayuntamiento",
+    "centro/mercado",
+    "centro/palacio"
   ]
 }

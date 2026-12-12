@@ -2,7 +2,9 @@
 ::res://::1797034589
 ::res://config/::1797034584
 asset_streaming.json::JSON::-1::1797034584::0::1::::<><><>0<>0<><>::
-::res://landmarks/::1797034989
+::res://landmarks/::1797037250
+::res://landmarks/cabo_mayor/::1797037250
+origen.json::JSON::-1::1797037250::0::1::::<><><>0<>0<><>::
 ::res://landmarks/el_sardinero/::1797034922
 colision.glb::PackedScene::3125234345679882990::1797034589::1797034920::1::::<><><>0<>0<>d2dc69c97569460a9df16bf7ff20c515<>res://.godot/imported/colision.glb-8328fe8aa672a3b8622ee24488787cd2.scn::
 estadio.glb::PackedScene::3712575896344105122::1797034589::1797034922::1::::<><><>0<>0<>e07c69a1298fefaf80577b20842fd101<>res://.godot/imported/estadio.glb-c23298edfc5ad7131bac12166f1b8122.scn::
@@ -32,11 +34,12 @@ CarController.gd::GDScript::3589068357381300801::1797034584::0::1::::CarControll
 ChaseCamera.gd::GDScript::4593351207301739457::1797034584::0::1::::ChaseCamera<>Camera3D<><>0<>0<><>::
 PedestrianController.gd::GDScript::5958258731197517658::1797034584::0::1::::PedestrianController<>CharacterBody3D<><>0<>0<><>::
 SkidmarkSystem.gd::GDScript::3264710685450256848::1797034584::0::1::::SkidmarkSystem<>Node3D<><>0<>0<><>::
-::res://scripts/tests/::1797034993
+::res://scripts/tests/::1797037250
 AssetPipelineTest.gd::GDScript::5299104357077329223::1797034584::0::1::::<>Node3D<><>0<>0<><>::
 MagdalenaSmokeTest.gd::GDScript::5038533625959956824::1797034989::0::1::::<>SceneTree<><>0<>0<><>::
 PeredaSmokeTest.gd::GDScript::919706904942171003::1797034584::0::1::::<>SceneTree<><>0<>0<><>::
 PiquioCasinoSmokeTest.gd::GDScript::2803926281923583794::1797034955::0::1::::<>SceneTree<><>0<>0<><>::
+PlayasFaroSmokeTest.gd::GDScript::4120122567287024405::1797037250::0::1::::<>SceneTree<><>0<>0<><>::
 SardineroSmokeTest.gd::GDScript::7096632362534267289::1797034589::0::1::::<>SceneTree<><>0<>0<><>::
 ::res://scripts/ui/::1797034989
 AssetInspector.gd::GDScript::1375524874886546444::1797034584::0::1::::AssetInspector<>RefCounted<><>0<>0<><>::

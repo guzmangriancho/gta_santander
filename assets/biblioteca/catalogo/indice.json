@@ -395,7 +395,19 @@
    "bola_mundo_colision": "assets/biblioteca/comun/modelos/jardin/bola_mundo_colision.glb",
    "banco_azul_jardin": "assets/biblioteca/comun/modelos/banco/banco_azul_jardin.glb",
    "faro_cabo_mayor": "assets/biblioteca/local/sardinero/cabo_mayor/modelos/faro_cabo_mayor.glb",
-   "faro_colision": "assets/biblioteca/local/sardinero/cabo_mayor/modelos/faro_colision.glb"
+   "faro_colision": "assets/biblioteca/local/sardinero/cabo_mayor/modelos/faro_colision.glb",
+   "banco_santander": "assets/biblioteca/local/centro/banco/modelos/banco_santander.glb",
+   "banco_colision": "assets/biblioteca/local/centro/banco/modelos/banco_colision.glb",
+   "catedral_casco": "assets/biblioteca/local/centro/catedral/modelos/catedral_casco.glb",
+   "catedral_colision": "assets/biblioteca/local/centro/catedral/modelos/catedral_colision.glb",
+   "plaza_porticada": "assets/biblioteca/local/centro/plaza_porticada/modelos/plaza_porticada.glb",
+   "plaza_colision": "assets/biblioteca/local/centro/plaza_porticada/modelos/plaza_colision.glb",
+   "ayuntamiento": "assets/biblioteca/local/centro/ayuntamiento/modelos/ayuntamiento.glb",
+   "ayuntamiento_colision": "assets/biblioteca/local/centro/ayuntamiento/modelos/ayuntamiento_colision.glb",
+   "mercado_esperanza": "assets/biblioteca/local/centro/mercado/modelos/mercado_esperanza.glb",
+   "mercado_colision": "assets/biblioteca/local/centro/mercado/modelos/mercado_colision.glb",
+   "palacio_festivales": "assets/biblioteca/local/centro/palacio/modelos/palacio_festivales.glb",
+   "festivales_colision": "assets/biblioteca/local/centro/palacio/modelos/palacio_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "palacio_festivales",
+   "asset_id": "palacio_festivales",
+   "pos_xz": [
+    940.5,
+    -80.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "festivales_colision",
+   "collision_layer": 4
+  }
+ ]
+}

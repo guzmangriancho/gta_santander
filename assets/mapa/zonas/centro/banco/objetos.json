@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "banco_santander",
+   "asset_id": "banco_santander",
+   "pos_xz": [
+    -186.5,
+    -3.5
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "banco_colision",
+   "collision_layer": 4
+  }
+ ]
+}
