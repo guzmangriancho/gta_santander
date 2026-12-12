@@ -63,6 +63,8 @@ func _run() -> void:
 		["aerea", Vector3(-10462, 218, 1775), Vector3(-10462, 65, 1775)],
 		["iglesia", Vector3(-10479.0, 71.05, 1815.27), Vector3(-10449.0, 72.25, 1798.8)],
 		["bulevar", Vector3(-10510.6, 71.05, 1826.3), Vector3(-10489.3, 71.35, 1813.2)],
+		["costura", Vector3(-10499.5, 70.6, 1807.6), Vector3(-10495.5, 69.7, 1805.7)],
+		["cruce", Vector3(-10500.5, 70.3, 1812.5), Vector3(-10494.0, 69.9, 1805.5)],
 	]
 	wm.update_streaming(focus, true)
 	await process_frame

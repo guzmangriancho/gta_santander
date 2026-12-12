@@ -60,16 +60,24 @@ func _run() -> void:
 	var ped := PedestrianController.new()
 	root.add_child(ped)
 	ped.set_active(true)
-	ped.set_physics_process(false)
-
+	ped._walk_toggled = true
 	for direction: float in [1.0,-1.0]:
-		ped.position = pos(CROSS,-11.7*direction,down(st,CROSS,-11.7*direction)+.09)
-		await physics_frame
-		for i in range(2200):
+		var start := pos(CROSS,-11.7*direction,down(st,CROSS,-11.7*direction))
+		ped.teleport_to(start, atan2(-SOUTH.x*direction,-SOUTH.z*direction))
+		for i in range(10): await physics_frame
+		var key := InputEventKey.new()
+		key.physical_keycode = KEY_W
+		key.pressed = true
+		Input.parse_input_event(key)
+		Input.flush_buffered_events()
+		for i in range(2600):
 			await physics_frame
-			ped.velocity = SOUTH*(2.55*direction) + Vector3.DOWN*1.25
-			ped.move_and_slide()
-			if direction * (ped.position-WEST).dot(SOUTH) > 11.2: break
+			if direction*(ped.position-WEST).dot(SOUTH)>11.2: break
 		var reached := (ped.position-WEST).dot(SOUTH)
-		check(reached*direction>11.0 and ped.is_on_floor(),"real player capsule crosses both parking rows and island (%.2fm)" % reached)
+		check(reached*direction>11.0 and ped.is_on_floor(),"player using automatic curb handling crosses both rows and island (%.2fm)" % reached)
+		key = InputEventKey.new()
+		key.physical_keycode = KEY_W
+		key.pressed = false
+		Input.parse_input_event(key)
+		Input.flush_buffered_events()
 	quit(1 if failed else 0)

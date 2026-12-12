@@ -2,7 +2,7 @@
 
 North-up georeferenced trace, in metres; axis follows the two semicircular
 heads. The patch keeps the terrain and road network and covers just the island
-and its immediate parking shoulders. Run after the church generator, if used.
+and leaves the original shoulders and road markings unchanged. Run after the church generator, if used.
 """
 from __future__ import annotations
 
@@ -136,10 +136,6 @@ def build():
     edge=core.buffer(-.22)
     crossing=box(XING-crossing_width/2,-16,XING+crossing_width/2,16)
     beds=box(2.4,-1.77,LENGTH-1.65,1.77).difference(crossing.buffer(.5,join_style=2))
-    # Widen only the inner shoulder, preserving the outer driving lanes. A light
-    # curb and ramps cut from the same grade replace the misleading grass edge.
-    apron=LineString([(0,0),(LENGTH-1,0)]).buffer(10.66,quad_segs=26)
-    apron=apron.intersection(box(-8.7,-10.7,LENGTH+8.85,10.7)).difference(core)
     @lru_cache(maxsize=None)
     def local_envelope(s,t):
         # Span the inherited raised sidewalk that used to border the grass.
@@ -154,8 +150,8 @@ def build():
     def deck(s,t):
         fade=min(1,max(0,(abs(s-XING)-1.40)/.95))
         return bay(s,t)+.007+.13*fade
-    approach=box(XING-1.85,-14.0,XING+1.85,14.0).difference(core)
-    mesh_floor('asphalt',apron.union(approach),bay,.75,True,4.65)
+    # The added asphalt shoulder and parking paint over the live road were
+    # retired (user direction): keep the island, its furniture and the original roadway.
     mesh_floor('paver',edge.difference(beds),deck,solid=True)
     mesh_floor('edge',core.difference(edge),deck,.61,True)
     mesh_floor('bed',beds,lambda s,t:deck(s,t)+.010,1.1,True)
@@ -169,19 +165,6 @@ def build():
                 ub,vb=pt(*u,ground(*u)-.045),pt(*v,ground(*v)-.045)
                 vis.face('sill',[ua,va,vb,ub])
                 if abs((u[0]+v[0])/2-XING)>1.85: col.face('physics',[ua,va,vb,ub])
-    paint=[]
-    for start,end in ((.6,XING-2.8),(XING+2.9,LENGTH-.85)):
-        for s in np.linspace(start,end,round((end-start)/2.48)+1):
-            for side in (-1,1):
-                a,b=sorted((side*5.85,side*10.28))
-                paint.append(box(s-.055,a,s+.055,b))
-                paint.append(box(s-.22,b-.075 if side==1 else a,s+.22,b if side==1 else a+.075))
-    for side in (-1,1):
-        for c in np.arange(6.05,13.12,.78):
-            a,b=sorted((side*c,side*(c+.35)))
-            paint.append(box(XING-1.35,a,XING+1.35,b))
-    for p in paint:
-        mesh_floor('white',p,lambda s,t:bay(s,t)+.024,.90)
 
     def box3(material,s,y,t,dims,collide=False):
         pos=pt(s,t,y); vis.box(material,pos,dims,angles)
@@ -254,9 +237,9 @@ def main():
     cp=ROOT/'assets/biblioteca/catalogo/indice.json'; cat=json.loads(cp.read_text())
     for label,mesh in [('mortera_plaza_condes',vis),('mortera_plaza_condes_colision',col)]:
         fp=folder/f'{label}.glb'
-        glb(fp,mesh,{k:texture(k) for k in ('paver','asphalt')} if mesh is vis else {},label,materials=MATS)
+        glb(fp,mesh,{'paver':texture('paver')} if mesh is vis else {},label,materials=MATS)
         cat['recursos']['modelos'][label]=fp.relative_to(ROOT).as_posix()
-    out(cp,cat)
+    if cat != json.loads(cp.read_text()): out(cp,cat)
     items.insert(0,dict(id='mortera_plaza_condes',asset_id='mortera_plaza_condes',pos_xz=[round(v,5) for v in WEST],
                        y_offset=0,rot_deg=0,scale=1,snap_to_ground=False,
                        collision_asset_id='mortera_plaza_condes_colision',collision_layer=2))
