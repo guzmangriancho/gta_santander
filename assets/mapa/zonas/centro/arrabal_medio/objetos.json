@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "id": "arrabal_fachadas",
+   "asset_id": "arrabal_fachadas",
+   "pos_xz": [
+    -272.0,
+    -128.0
+   ],
+   "snap_to_ground": false
+  },
+  {
+   "id": "arrabal_pavimento",
+   "asset_id": "arrabal_pavimento",
+   "pos_xz": [
+    -272.0,
+    -128.0
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "arrabal_pavimento_colision",
+   "collision_layer": 2
+  }
+ ]
+}

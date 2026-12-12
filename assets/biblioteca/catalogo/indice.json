@@ -455,7 +455,10 @@
    "casa_pombo": "assets/biblioteca/local/centro/casa_pombo/modelos/casa_pombo.glb",
    "casa_pombo_colision": "assets/biblioteca/local/centro/casa_pombo/modelos/casa_pombo_colision.glb",
    "mercado_este": "assets/biblioteca/local/centro/mercado_este/modelos/mercado_este.glb",
-   "mercado_este_colision": "assets/biblioteca/local/centro/mercado_este/modelos/mercado_este_colision.glb"
+   "mercado_este_colision": "assets/biblioteca/local/centro/mercado_este/modelos/mercado_este_colision.glb",
+   "arrabal_fachadas": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_fachadas.glb",
+   "arrabal_pavimento": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_pavimento.glb",
+   "arrabal_pavimento_colision": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_pavimento_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
