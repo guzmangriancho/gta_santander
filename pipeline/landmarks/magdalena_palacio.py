@@ -7,14 +7,15 @@ roofs, two crenellated towers on the south facade, half-timbered gables and red 
 central gable with oval attic window, double-flight south staircase, flags on the main tower.
 """
 from __future__ import annotations
-import json, math, struct
+import argparse, json, math, struct
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from shapely import union_all, constrained_delaunay_triangles, intersects_xy, prepare
-from shapely.geometry import Polygon, Point, box as rect
+from shapely.geometry import LineString, Polygon, Point
+from shapely.ops import split
 from shapely.geometry.polygon import orient
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -86,36 +87,30 @@ class Mesh:
     p10=(x+r1*math.cos(a),y1,z+r1*math.sin(a)); p11=(x+r1*math.cos(b),y1,z+r1*math.sin(b))
     self.face(m,[p00,p10,p11,p01])
 
-def gable_roof(A,C,poly,y0,rise,mat='slate',over=.7,gable_mat='facade'):
- """Steep gable roof: ridge full length along the long axis, gable ends flush."""
- r=poly.minimum_rotated_rectangle
- co=list(r.exterior.coords)[:4]
- e=[(np.array(co[i]),np.array(co[(i+1)%4])) for i in range(4)]
- l=sorted(((np.linalg.norm(b-a),a,b) for a,b in e),key=lambda t:-t[0])
- L=l[0][0]; W=l[2][0]
- dirv=norm(l[0][2]-l[0][1]); c=poly.centroid; ctr=np.array([c.x,c.y])
- p1=ctr-dirv*L/2; p2=ctr+dirv*L/2
- yr=y0+rise
- A.beam(mat,(p1[0],yr,p1[1]),(p2[0],yr,p2[1]),.3)
- # the two long edges become slopes; the two short edges become gable ends
- for Ln,a,b in l:
-  mid=(a+b)/2
-  side=np.dot(mid-ctr,np.array([dirv[1],-dirv[0]]))
-  a3=(a[0],y0,a[1]); b3=(b[0],y0,b[1])
-  if abs(Ln-L)<0.5:
-   # slope: project edge endpoints onto the ridge line
-   pa=ctr+dirv*np.dot(a-ctr,dirv); pb=ctr+dirv*np.dot(b-ctr,dirv)
-   A.face(mat,[a3,b3,(pb[0],yr,pb[1]),(pa[0],yr,pa[1])])
-   C.face('physics',[a3,b3,(pb[0],yr,pb[1]),(pa[0],yr,pa[1])])
-   # eave skirt with small overhang
-   n2=np.array([dirv[1],-dirv[0]])*(1 if side>0 else -1)
-   a2=a+n2*over; b2=b+n2*over
-   A.face(mat,[a3,(a2[0],y0-.15,a2[1]),(b2[0],y0-.15,b2[1]),b3])
-  else:
-   # gable end triangle + timbered cap
-   apex=ctr+dirv*np.dot(mid-ctr,dirv)
-   A.face(gable_mat,[a3,b3,(apex[0],yr,apex[1])])
-   A.face('entramado',[(a3[0],yr-rise*.55,a3[1]),(b3[0],yr-rise*.55,b3[1]),(apex[0],yr,apex[1])])
+def gable_roof(A,C,poly,y0,rise,mat='slate',over=.28,gable_mat='facade'):
+ """Clip both roof pitches to the actual footprint and close the eaves."""
+ co=list(poly.minimum_rotated_rectangle.exterior.coords)[:4]
+ edges=[np.subtract(co[(i+1)%4],co[i]) for i in range(4)]
+ axis=norm(max(edges,key=np.linalg.norm)); cross=np.array([-axis[1],axis[0]])
+ center=np.mean(co,axis=0)
+ shell=poly.buffer(over,join_style=2) if over else poly
+ width=max(abs(np.dot(np.subtract(q,center),cross)) for q in shell.exterior.coords)
+ length=max(np.linalg.norm(np.subtract(q,center)) for q in shell.exterior.coords)+5
+ ridge=LineString([center-axis*length,center+axis*length])
+ def top(x,z): return y0+rise*max(0.,1.-abs(np.dot(np.subtract((x,z),center),cross))/width)
+ for shard in split(shell,ridge).geoms:
+  for tri in constrained_delaunay_triangles(shard).geoms:
+   roof=[(x,top(x,z),z) for x,z in list(tri.exterior.coords)[:3]]
+   n=np.cross(np.subtract(roof[1],roof[0]),np.subtract(roof[2],roof[0])); n*=1 if n[1]>0 else -1
+   A.face(mat,roof,normal=n); C.face('physics',roof,normal=n)
+ ring=list(orient(poly,sign=1.).exterior.coords)
+ for a,b in zip(ring,ring[1:]):
+  d=np.subtract(b,a); n=(d[1],0,-d[0]); sa=np.dot(np.subtract(a,center),cross); sb=np.dot(np.subtract(b,center),cross)
+  seg=[a,b] if sa*sb>=0 else [a,np.asarray(a)+d*sa/(sa-sb),b]
+  for (x,z),(xx,zz) in zip(seg,seg[1:]):
+   lower=[(x,y0-.035,z),(xx,y0-.035,zz)]; upper=[(xx,top(xx,zz),zz),(x,top(x,z),z)]
+   A.face(gable_mat,lower+upper,normal=n); C.face('physics',lower+upper,normal=n)
+ return top
 
 def hip_roof(A,C,poly,y0,rise,mat='slate',over=.6):
  """Steep hip roof over a polygon: ridge along the long axis of its rotated bbox."""
@@ -282,26 +277,23 @@ def build():
  parts,_=cad_parts()
  byid={pid:(y0,h,p) for pid,y0,h,p in parts}
  walls(A,C,parts)
- # Roofs: part13 is a wide L (main block + rear gallery around a lightwell):
- # roof each horizontal bar separately so the hip ridges follow the real bodies.
+ # Roof rises above the real part13 outline, including its offset rear wing
+ # and lightwell, rather than bridging those voids with a rectangular sheet.
  y13,h13,p13=byid['part13']
  b13=p13.bounds
- barA=p13.intersection(rect(b13[0]-1,b13[1]-1,b13[2]+1,-3.5))   # south bar (main block)
- barB=p13.intersection(rect(b13[0]-1,-3.5,b13[2]+1,b13[3]+1))   # north bar (gallery)
- for bar,rise in ((barA,8.0),(barB,8.0)):
-  for g in getattr(bar,'geoms',[bar]):
-   if g.area>40: gable_roof(A,C,g,y13+h13,rise)
- # Chimneys along the ridges.
+ roof_y=gable_roof(A,C,p13,y13+h13,8.0)
+ # Chimney bases follow the slate elevations, including where the ridge steps.
  for xc in (-34,-12,14,36):
-  A.box('facade',(xc,y13+h13+7.6,(b13[1]+b13[3])/2),(1.4,3.4,1.4))
-  A.box('slate',(xc,y13+h13+9.4,(b13[1]+b13[3])/2),(1.8,.5,1.8))
+  z=(b13[1]+b13[3])/2
+  if not p13.contains(Point(xc,z)): continue
+  y=roof_y(xc,z)
+  A.box('facade',(xc,y+1.3,z),(1.4,3.1,1.4))
+  A.box('slate',(xc,y+2.9,z),(1.8,.4,1.8))
  for pid in ('part14','part15'):
   y0,h,p=byid[pid]; hip_roof(A,C,p,y0+h,min(3.0,h*.7))
- # Towers: crenellated parapet; main tower (part16) with corner tourelles + flags.
- # Catastro heights are estimates that miss the crowns; raise the visible stage a bit.
+ # Towers: steep slate spires behind a crenellated parapet (no flat cap visible).
  RAISE={'part16':2.6,'part17':1.4}
  for pid in ('part16','part17'):
-  y0,h,p=byid[pid]; y0b,h0=y0,h
   y0,h,p=byid[pid]
   ring=list(orient(p,sign=1.).exterior.coords)
   for a,b in zip(ring,ring[1:]):
@@ -312,7 +304,7 @@ def build():
    uv=[(a[0]/3.2,(y0+h)/3.2),(b[0]/3.2,(y0+h)/3.2),(b[0]/3.2,(y0+h+RAISE[pid])/3.2),(a[0]/3.2,(y0+h+RAISE[pid])/3.2)]
    A.face('facade',pts,uv,normal=n); C.face('physics',pts,normal=n)
   top=y0+h+RAISE[pid]
-  A.polygon('slate',p,top+.05,uvscale=.35); C.polygon('physics',p,top+.05)
+  gable_roof(A,C,p,top,1.6,mat='slate',over=.12,gable_mat='facade')
   crenellate(A,p.buffer(.12),top)
  y16,h16,p16=byid['part16']; top16=y16+h16+RAISE['part16']
  c=p16.centroid; r=min(p16.bounds[2]-p16.bounds[0],p16.bounds[3]-p16.bounds[1])*.5
@@ -332,16 +324,22 @@ def build():
   for i in range(8):
    x=b13[0]+(b13[2]-b13[0])*(i+.5)/8
    if skip and abs(x)<7: continue  # central gable bay on the show front
-   dormer(A,C,(x,y13+h13+1.15,zd),1.7)
- # Central gable + oval window on the south facade (z max side), plus a timbered gable left of it.
+   if p13.buffer(-1.0).contains(Point(x,zd)):
+    dormer(A,C,(x,roof_y(x,zd)-.48,zd),1.7)
+ # Solid half-timbered frontons: continue both roof slopes inwards until
+ # they intersect the main slate roof, instead of using single front faces.
  south=b13[3]
  gy=y13+h13
- A.face('entramado',[(-7,gy,south+.1),(0,gy+4.4,south+.1),(7,gy,south+.1)],normal=(0,0,1))
- A.face('slate',[(-7.3,gy-.05,south+.16),(0,gy+4.55,south+.16),(0,gy+4.55,south-2.2)],normal=(-1,.5,0))
- A.face('slate',[(7.3,gy-.05,south+.16),(0,gy+4.55,south-2.2),(0,gy+4.55,south+.16)],normal=(1,.5,0))
+ for xc,w,h,bottom in ((0.,7.,4.4,gy),(-19.,7.,5.2,gy+1.0)):
+  front=south+.12; back=south-9.4
+  lo=(xc-w,bottom,front); hi=(xc+w,bottom,front); peak=(xc,bottom+h,front)
+  lo_b=(xc-w,bottom,back); hi_b=(xc+w,bottom,back); peak_b=(xc,bottom+h,back)
+  for obj,roof,wall in ((A,'slate','entramado'),(C,'physics','physics')):
+   obj.face(wall,[lo,hi,peak],normal=(0,0,1))
+   obj.face(wall,[lo_b,hi_b,peak_b],normal=(0,0,-1))
+   obj.face(roof,[lo,peak,peak_b,lo_b],normal=(-h,w,0))
+   obj.face(roof,[peak,hi,hi_b,peak_b],normal=(h,w,0))
  A.box('glass',(0,gy+1.5,south+.16),(1.8,2.2,.14))
- # Half-timbered gable beside the main tower, as in the real south facade.
- A.face('entramado',[(-26,gy+1.0,south+.12),(-19,gy+5.2,south+.12),(-12,gy+1.0,south+.12)],normal=(0,0,1))
  # South grand staircase: from the esplanade edge (37.4) down to the garden parterre (35.3).
  yT,yG=37.42,35.30; z0,z1=south+2.0,south+12.0
  n=10
@@ -390,11 +388,15 @@ def zone_files(shell):
 
 def main():
  outdir=ROOT/'assets/biblioteca/local/magdalena/palacio/modelos'; outdir.mkdir(parents=True,exist_ok=True)
- for cid in CHUNKS_TRIM:
-  pr=Path(f'/tmp/piq0/data/processed/world/chunks/{cid}/buildings_mesh.bin')
-  if pr.exists(): (ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin').write_bytes(pr.read_bytes())
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument('--trim-pristine',type=Path,help='Directory with original, untrimmed chunk folders')
+ args=parser.parse_args()
  A,C,shell=build()
- trim_merged_buildings(shell)
+ if args.trim_pristine is not None:
+  original={cid:(args.trim_pristine/cid/'buildings_mesh.bin').read_bytes() for cid in CHUNKS_TRIM}
+  for cid,contents in original.items():
+   (ROOT/'data/processed/world/chunks'/cid/'buildings_mesh.bin').write_bytes(contents)
+  trim_merged_buildings(shell)
  imgs=pngs()
  glb(outdir/'palacio_magdalena.glb',A,imgs)
  glb(outdir/'palacio_colision.glb',C,imgs)
