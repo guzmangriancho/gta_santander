@@ -36,7 +36,8 @@ MATS = {
  'ventana':('c9bfa0',.9,0,'ventana'), 'arco':('c9bfa0',.9,0,'arco'),
  'campana':('b5aa8e',.9,0,'campana'), 'oculo':('c9bfa0',.9,0,'oculo'),
  'door':('3a2e22',.85,0,'puerta'), 'hierro':('23262b',.7,.4,None),
- 'blanco':('f0ede4',.9,0,'placa'), 'placa_negra':('1c1c1e',.6,.1,'placa_negra'),
+ 'blanco':('f0ede4',.9,0,None), 'placa_blanca':('f0ede4',.9,0,'placa'),
+ 'placa_negra':('1c1c1e',.6,.1,'placa_negra'),
  'physics':('ffffff',1.0,0,None),
 }
 
@@ -410,28 +411,37 @@ def build():
 def monolito():
  """White pylon on Plaza de los Condes facing the church (snap-to-ground asset)."""
  L=Mesh()
- L.box('stone',(0,0.14,0),(2.0,0.28,2.0))
- L.box('blanco',(0,0.55,0),(1.6,0.55,1.6))
- L.box('blanco',(0,1.9,0),(0.95,2.4,0.95))
- L.box('blanco',(0,3.25,0),(1.25,0.32,1.25))
- L.box('blanco',(0,3.48,0),(1.05,0.14,1.05))
- # Crowned relief plaque on the south face, black plaque below the capital on the east.
- L.face('blanco',[( -0.35,1.55,-0.48),(0.35,1.55,-0.48),(0.35,2.55,-0.48),(-0.35,2.55,-0.48)],uv=[(0,1),(1,1),(1,0),(0,0)],normal=(0,0,-1))
- L.face('placa_negra',[(0.48,2.3,-0.32),(0.48,2.3,0.32),(0.48,3.05,0.32),(0.48,3.05,-0.32)],uv=[(0,1),(1,1),(1,0),(0,0)],normal=(1,0,0))
+ def square(m,p,s):
+  # Closed box with counterclockwise outward faces. Keep the church builder unchanged.
+  x,y,z=p; a,b,c=np.asarray(s)/2
+  q=[(x+u*a,y+v*b,z+w*c) for u,v,w in
+     [(-1,-1,-1),(1,-1,-1),(1,-1,1),(-1,-1,1),(-1,1,-1),(1,1,-1),(1,1,1),(-1,1,1)]]
+  for f in ((0,1,2,3),(4,7,6,5),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)):
+   L.face(m,[q[i] for i in f])
+ square('stone',(0,0.14,0),(2.0,0.28,2.0))
+ square('blanco',(0,0.55,0),(1.6,0.55,1.6))
+ square('blanco',(0,1.9,0),(0.95,2.4,0.95))
+ square('blanco',(0,3.25,0),(1.25,0.32,1.25))
+ square('blanco',(0,3.48,0),(1.05,0.14,1.05))
+ # Black dedicatory plaque on the main (-Z) face, crowned relief on the adjacent (+X).
+ L.face('placa_negra',[(-0.32,2.25,-0.495),(0.32,2.25,-0.495),(0.32,3.02,-0.495),(-0.32,3.02,-0.495)],uv=[(1,1),(0,1),(0,0),(1,0)],normal=(0,0,-1))
+ L.face('placa_blanca',[(0.495,1.55,-0.35),(0.495,1.55,0.35),(0.495,2.55,0.35),(0.495,2.55,-0.35)],uv=[(1,1),(0,1),(0,0),(1,0)],normal=(1,0,0))
  return L
 
 def zone_files(shell):
  zdir=ROOT/'assets/mapa/zonas/pielagos/mortera_iglesia'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"pielagos/mortera_iglesia","nombre":"Iglesia de Mortera y Plaza de los Condes","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
  items=[{"id":"mortera_iglesia","asset_id":"mortera_iglesia","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"mortera_iglesia_colision","collision_layer":4}]
- items.append({"id":"monolito_condes","asset_id":"monolito_condes","pos_xz":[-10447.0,1792.0],"y_offset":0.0,"rot_deg":25.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
+ # Plaza de los Condes = bulevar frente a la iglesia (entre la calle Barrio La
+ # Puntania, x~-10447.7, y el muro oeste de la iglesia, x~-10434.8).
+ items.append({"id":"monolito_condes","asset_id":"monolito_condes","pos_xz":[-10440.0,1790.0],"y_offset":0.0,"rot_deg":90.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
  # Campa trees (local spots -> world), leafy plaza trees around the church.
  spots=[(-12,-9.5),(-4,-9.8),(4,-9.5),(-8,12.5),(-14,13.5),(6,11.5),(-18,12.5)]
  for i,sp in enumerate(spots):
   w=l2w(sp)
   items.append({"id":f"campa_arbol_{i+1}","asset_id":"arbol_pereda","pos_xz":[round(float(w[0]),1),round(float(w[1]),1)],"y_offset":0.0,"rot_deg":float((i*47)%360),"scale":1.1,"snap_to_ground":True,"collision_layer":0})
- items.append({"id":"campa_banco_1","asset_id":"banco_piedra","pos_xz":[-10445.0,1796.0],"rot_deg":205.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
- items.append({"id":"campa_banco_2","asset_id":"banco_piedra","pos_xz":[-10449.0,1787.0],"rot_deg":115.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
+ items.append({"id":"campa_banco_1","asset_id":"banco_piedra","pos_xz":[-10441.8,1796.0],"rot_deg":250.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
+ items.append({"id":"campa_banco_2","asset_id":"banco_piedra","pos_xz":[-10441.8,1785.0],"rot_deg":290.0,"scale":1,"snap_to_ground":True,"collision_layer":0})
  (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
  m=idx['recursos']['modelos']

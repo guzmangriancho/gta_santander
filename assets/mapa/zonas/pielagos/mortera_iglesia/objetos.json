@@ -18,11 +18,11 @@
    "id": "monolito_condes",
    "asset_id": "monolito_condes",
    "pos_xz": [
-    -10447.0,
-    1792.0
+    -10440.0,
+    1790.0
    ],
    "y_offset": 0.0,
-   "rot_deg": 25.0,
+   "rot_deg": 90.0,
    "scale": 1,
    "snap_to_ground": true,
    "collision_layer": 0
@@ -122,10 +122,10 @@
    "id": "campa_banco_1",
    "asset_id": "banco_piedra",
    "pos_xz": [
-    -10445.0,
+    -10441.8,
     1796.0
    ],
-   "rot_deg": 205.0,
+   "rot_deg": 250.0,
    "scale": 1,
    "snap_to_ground": true,
    "collision_layer": 0
@@ -134,10 +134,10 @@
    "id": "campa_banco_2",
    "asset_id": "banco_piedra",
    "pos_xz": [
-    -10449.0,
-    1787.0
+    -10441.8,
+    1785.0
    ],
-   "rot_deg": 115.0,
+   "rot_deg": 290.0,
    "scale": 1,
    "snap_to_ground": true,
    "collision_layer": 0
