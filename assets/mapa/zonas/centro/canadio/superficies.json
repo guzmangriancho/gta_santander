@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "id": "canadio_losas_y_fajas",
+      "surface_id": "plaza_45744817_4f4182",
+      "aplicacion": "malla_peatonal",
+      "chunk": "c_29_12",
+      "origin_xz": [-73.1, -155.7],
+      "grid_m": [10.65, 6.8],
+      "angle_deg": -7.4
+    }
+  ]
+}

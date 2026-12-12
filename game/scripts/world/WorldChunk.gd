@@ -1031,3 +1031,64 @@ func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vect
 
 static func _is_promenade_deck(color: Color) -> bool:
 	return absf(color.r - 0.85) < 0.005 and absf(color.g - 0.77) < 0.005 and absf(color.b - 0.66) < 0.005
+
+
+## Reasigna únicamente las caras superiores de la plaza cartografiada.
+## Las posiciones, normales y el colisionador GTAP original no cambian.
+func apply_plaza_pavement(rule: Dictionary) -> int:
+	var base := _pedestrian_base_mesh
+	if _pedestrian_mi == null or base == null or base.get_surface_count() != 1:
+		return 0
+	var sid := str(rule.get("surface_id", ""))
+	var by_id: Dictionary = ensure_pedestrian_surfaces_loaded().get("areas_by_id", {})
+	if not by_id.has(sid):
+		push_warning("Plaza no encontrada: %s en %s" % [sid, chunk_id])
+		return 0
+	var area: Dictionary = by_id[sid]
+	var ring := PackedVector2Array(area["outer_ring_world_xz"])
+	var arrays := base.surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var original := PackedInt32Array()
+	var selected := PackedInt32Array()
+	for i in range(0, indices.size(), 3):
+		var a := indices[i]
+		var b := indices[i + 1]
+		var c := indices[i + 2]
+		var mid := (vertices[a] + vertices[b] + vertices[c]) / 3.0
+		var top := normals[a].y > 0.65 and normals[b].y > 0.65 and normals[c].y > 0.65
+		var in_plaza := _is_promenade_deck(colors[a]) and _is_promenade_deck(colors[b]) and _is_promenade_deck(colors[c])
+		if top and in_plaza and Geometry2D.is_point_in_polygon(Vector2(mid.x, mid.z) + center_xz, ring):
+			selected.append(a)
+			selected.append(b)
+			selected.append(c)
+		else:
+			original.append(a)
+			original.append(b)
+			original.append(c)
+	if selected.is_empty() or original.is_empty():
+		return 0
+	var mesh := ArrayMesh.new()
+	arrays[Mesh.ARRAY_INDEX] = original
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.surface_set_material(0, base.surface_get_material(0))
+	var uv := PackedVector2Array()
+	uv.resize(vertices.size())
+	for i in range(vertices.size()):
+		uv[i] = Vector2(vertices[i].x, vertices[i].z) + center_xz
+	arrays[Mesh.ARRAY_INDEX] = selected
+	arrays[Mesh.ARRAY_TEX_UV] = uv
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mat := ShaderMaterial.new()
+	mat.resource_name = str(rule.get("id", "plaza_pavimento"))
+	mat.shader = preload("res://shaders/plaza_pavement.gdshader")
+	var origin: Array = rule.get("origin_xz", [0.0, 0.0])
+	var grid: Array = rule.get("grid_m", [10.0, 7.0])
+	mat.set_shader_parameter("origin_xz", Vector2(origin[0], origin[1]))
+	mat.set_shader_parameter("grid_m", Vector2(grid[0], grid[1]))
+	mat.set_shader_parameter("angle_rad", deg_to_rad(float(rule.get("angle_deg", 0.0))))
+	mesh.surface_set_material(1, mat)
+	_pedestrian_mi.mesh = mesh
+	return selected.size() / 3

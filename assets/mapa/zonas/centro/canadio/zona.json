@@ -1,0 +1,9 @@
+{
+  "id": "centro/canadio",
+  "nombre": "Plaza de Cañadío",
+  "version": 1,
+  "activa": true,
+  "chunk": "c_29_12",
+  "osm_way": 45744817,
+  "bounds_world_xz": [-81.55, -171.71, -23.30, -114.79]
+}

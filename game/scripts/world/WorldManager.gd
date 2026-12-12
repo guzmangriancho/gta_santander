@@ -518,6 +518,10 @@ func set_occlusion_enabled(enabled: bool) -> bool:
 func _apply_pedestrian_material(chunk: WorldChunk) -> void:
 	chunk.reset_promenade_material()
 	for rule in zone_interpreter.get_pedestrian_material_rules(chunk):
+		if str(rule.get("surface_id", "")).begins_with("plaza_"):
+			if chunk.apply_plaza_pavement(rule) > 0:
+				break
+			continue
 		var texture_id := str(rule.get("material", ""))
 		var texture := asset_catalog.get_texture_pair(texture_id).get("albedo") as Texture2D
 		if chunk.apply_promenade_material(rule, texture, asset_catalog.get_material_tile_m(texture_id)) > 0:

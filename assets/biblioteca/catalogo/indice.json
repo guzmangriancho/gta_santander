@@ -10,6 +10,16 @@
  },
  "recursos": {
   "modelos": {
+   "mesa_terraza_cuadrada": "assets/biblioteca/comun/modelos/plaza_y_barrio/mesa_terraza_cuadrada.glb",
+   "parasol_terraza_marfil": "assets/biblioteca/comun/modelos/plaza_y_barrio/parasol_terraza_marfil.glb",
+   "silla_terraza_listones": "assets/biblioteca/comun/modelos/plaza_y_barrio/silla_terraza_listones.glb",
+   "canadio_arbol_col": "assets/biblioteca/local/centro/canadio/modelos/canadio_arbol_col.glb",
+   "canadio_banco_col": "assets/biblioteca/local/centro/canadio/modelos/canadio_banco_col.glb",
+   "canadio_escalinata": "assets/biblioteca/local/centro/canadio/modelos/canadio_escalinata.glb",
+   "canadio_escalinata_col": "assets/biblioteca/local/centro/canadio/modelos/canadio_escalinata_col.glb",
+   "canadio_farola_col": "assets/biblioteca/local/centro/canadio/modelos/canadio_farola_col.glb",
+   "canadio_maceta_col": "assets/biblioteca/local/centro/canadio/modelos/canadio_maceta_col.glb",
+   "canadio_mesa_col": "assets/biblioteca/local/centro/canadio/modelos/canadio_mesa_col.glb",
    "pereda_elementos_colision": "assets/biblioteca/local/centro/pereda/modelos/pereda_elementos_colision.glb",
    "centro_botin_colision": "assets/biblioteca/local/centro/pereda/modelos/centro_botin_colision.glb",
    "jardines_colision": "assets/biblioteca/local/centro/pereda/modelos/jardines_colision.glb",
