@@ -125,7 +125,11 @@ class Mesh:
     def P(t,a): return (x+r*math.sin(t)*math.cos(a),y+r*math.cos(t),z+r*math.sin(t)*math.sin(a))
     q=[P(t0,a0),P(t0,a1),P(t1,a1),P(t1,a0)]
     uv=[(a0/6.2832,t0/3.1416),(a1/6.2832,t0/3.1416),(a1/6.2832,t1/3.1416),(a0/6.2832,t1/3.1416)]
-    self.face(m,q,uv)
+    for ids in ((0,1,2),(0,2,3)):
+     pts=[q[k] for k in ids]
+     normal=np.cross(np.subtract(pts[1],pts[0]),np.subtract(pts[2],pts[0]))
+     if np.dot(normal,np.mean(pts,axis=0)-c)<0: normal=-normal
+     self.face(m,pts,[uv[k] for k in ids],normal=normal)
  def ring(self,m,c,r0,r1,y,n=36,uv='radial'):
   x,z=c
   for i in range(n):
