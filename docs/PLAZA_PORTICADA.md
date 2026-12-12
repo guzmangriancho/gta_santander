@@ -7,3 +7,5 @@ Se abren pasos en el eje existente hacia Juan de Herrera y Plaza del Príncipe. 
 Referencias: ortofoto PNOA 80 × 80 m, EPSG:25830 `434733,4812423,434813,4812503`, IGN/SCNE CC BY 4.0; satélite de Google Maps y Street View de Juan de Herrera 26, agosto de 2025 (`2TMrguYD93GeMvuoNj_9QA`, solo como referencia).
 
 Regenerar con `python pipeline/landmarks/plaza_porticada.py`; `--trim-east-portal` se aplica al GTAB original y comprueba cuántos triángulos retira. Validar con `CentroSmokeTest.gd -- porticada muralla` y `PorticadaCapture.gd`.
+
+`PorticadaTraversalTest.gd` recorre los dos pasos con el controlador del jugador en ambas direcciones. F1 oculta y recupera la arquitectura de la zona.
