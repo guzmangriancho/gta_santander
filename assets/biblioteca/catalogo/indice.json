@@ -575,7 +575,9 @@
    "bolera_cueto": "assets/biblioteca/local/centro/bolera_cueto/modelos/bolera_cueto.glb",
    "bolera_cueto_col": "assets/biblioteca/local/centro/bolera_cueto/modelos/bolera_cueto_col.glb",
    "hotel_real": "assets/biblioteca/local/centro/hotel_real/modelos/hotel_real.glb",
-   "hotel_real_col": "assets/biblioteca/local/centro/hotel_real/modelos/hotel_real_col.glb"
+   "hotel_real_col": "assets/biblioteca/local/centro/hotel_real/modelos/hotel_real_col.glb",
+   "casa_pardo": "assets/biblioteca/local/centro/casa_pardo/modelos/casa_pardo.glb",
+   "casa_pardo_col": "assets/biblioteca/local/centro/casa_pardo/modelos/casa_pardo_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

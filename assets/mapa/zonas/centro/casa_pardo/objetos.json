@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "id": "casa_pardo_recinto",
+      "asset_id": "casa_pardo",
+      "pos_xz": [
+        1606.0,
+        -417.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "casa_pardo_col",
+      "collision_layer": 4,
+      "ref_catastro": "6730054VP3163B"
+    },
+    {
+      "id": "casa_pardo_arbol_00",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1584.408834045557,
+        -427.57457104225483
+      ],
+      "scale": 1.27,
+      "rot_deg": 0.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_01",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1586.46934531617,
+        -430.8171461460384
+      ],
+      "scale": 0.72,
+      "rot_deg": 71.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_02",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1586.9331703633986,
+        -435.94402300486416
+      ],
+      "scale": 0.81,
+      "rot_deg": 142.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_03",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1591.5118176170265,
+        -436.772267731287
+      ],
+      "scale": 0.63,
+      "rot_deg": 213.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_05",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1613.289393637885,
+        -434.29493395165076
+      ],
+      "scale": 0.89,
+      "rot_deg": 355.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_06",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1618.6936854775242,
+        -430.8607485006291
+      ],
+      "scale": 0.78,
+      "rot_deg": 66.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_07",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1591.8328349524306,
+        -401.57756716613983
+      ],
+      "scale": 0.8,
+      "rot_deg": 137.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_08",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1596.7901026521145,
+        -394.8192022045777
+      ],
+      "scale": 0.77,
+      "rot_deg": 208.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_09",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1600.505703299967,
+        -392.92069968267333
+      ],
+      "scale": 0.91,
+      "rot_deg": 279.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_10",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1611.5603002643215,
+        -394.5927899779873
+      ],
+      "scale": 0.72,
+      "rot_deg": 350.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_11",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1622.1456718898237,
+        -399.48665425379386
+      ],
+      "scale": 0.72,
+      "rot_deg": 61.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "casa_pardo_arbol_12",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1627.9137833762543,
+        -409.49559475117456
+      ],
+      "scale": 0.74,
+      "rot_deg": 132.0,
+      "snap_to_ground": true,
+      "is_building": true
+    }
+  ]
+}
