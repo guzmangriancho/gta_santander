@@ -104,6 +104,12 @@ func _test() -> void:
 		var hit := root.world_3d.direct_space_state.intersect_ray(query)
 		var depth := start.distance_to(hit.position) - 0.4 if not hit.is_empty() else 0.0
 		_check(depth >= 4.4 and depth <= 4.8, "right-flank bay at z=%.1f ends at %.2f m" % [mouth.y, depth])
+	for mouth: Vector2 in [Vector2(-438.328, -28.732), Vector2(-438.763, -33.228), Vector2(-439.147, -37.2)]:
+		var direction := Vector2(-0.995, 0.096)
+		var outside := mouth - direction * 1.6
+		var inside := mouth + direction * 3.4
+		await _walk(outside, inside, "right bay %.1f from plaza" % mouth.y)
+		await _walk(inside, outside, "right bay %.1f back to plaza" % mouth.y)
 	var overlay: Node = wm._loaded_chunks[Vector2i(28,11)].get_node("ZoneOverlay")
 	wm.toggle_layer("buildings")
 	_check(not overlay._building_root.visible,"F1 hides the architectural meshes")

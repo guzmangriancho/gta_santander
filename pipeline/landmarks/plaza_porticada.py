@@ -458,6 +458,66 @@ def trim_replaced_buildings():
  if removed: path.write_bytes(out)
  print('Native Porticada triangles removed:',removed)
 
+def repair_west_gallery_paving():
+ """Extend the existing west paving to its gallery wall, replacing its inner skirts."""
+ import hashlib
+ path=CH/'pedestrian_mesh.bin'; src=path.read_bytes()
+ digest=hashlib.sha256(src).hexdigest()
+ if digest=='f85d0578d883dc383c2cdf704e760f4061b2547560289f06438da30995686ef2': return
+ assert digest=='a208e05ac19e3a96a1a7bb5b121122b9e0f2d41215b4c6389974f1d35142b035', 'Unexpected Porticada pedestrian mesh'
+ magic,ver,groups,n,m=struct.unpack_from('<4sIIII',src)
+ assert (magic,ver,groups)==(b'GTAP',2,1)
+ pos=np.frombuffer(src,'<f4',3*n,20).reshape(n,3)
+ normals=np.frombuffer(src,'<f4',3*n,20+12*n).reshape(n,3)
+ colors=np.frombuffer(src,'<f4',4*n,20+24*n).reshape(n,4)
+ tris=np.frombuffer(src,'<i4',m,20+40*n).reshape(-1,3)
+ assert 20+40*n+4*m==len(src)
+ add_pos=[]; add_normal=[]; add_color=[]; add_tris=[]; removed=set()
+ def face(a,b,c,color,up=False):
+  normal=np.cross(c-a,b-a); mag=np.linalg.norm(normal)
+  if mag<1e-6: return
+  if up and normal[1]<0: b,c=c,b; normal=-normal
+  k=n+len(add_pos)
+  add_pos.extend((a,b,c)); add_normal.extend([normal/mag]*3); add_color.extend([color]*3)
+  add_tris.append((k,k+1,k+2))
+ terrain=(CH/'terrain_mesh.bin').read_bytes()
+ _,_,gw,gh=struct.unpack_from('<4sIII',terrain)
+ grid=np.frombuffer(terrain,'<f4',3*gw*gh,16).reshape(gh,gw,3)
+ def ground(x,z):
+  u,v=(x+250.)/5.,(z+250.)/5.
+  i,j=int(u),int(v); u-=i; v-=j
+  a,b=grid[j,i:i+2,1]; c,d=grid[j+1,i:i+2,1]
+  return a+(b-a)*u+(d-b)*v if u>=v else a+(c-a)*v+(d-c)*u
+ # These are the exact upper boundary vertices, not the coarser skirt vertices.
+ # Use them at the seam so the original height variations and tessellation match.
+ runs=(
+  ([661,565,460,461,462,463,464,459,318,319], range(3095,3109)),
+  ([358,292,290,291], range(2877,2881)),
+ )
+ for ids,skirts in runs:
+  left=pos[ids]
+  removed.update(skirts)
+  # Both strips terminate behind their rear wall; neither crosses the street.
+  right=left+np.array([-3.85,0.,.372],dtype=np.float32)
+  for q in right: q[1]=max(q[1],ground(q[0],q[2])+.045)
+  top_color=np.array([.85,.77,.66,1.],dtype=np.float32)
+  edge_color=np.array([.61,.55,.47,1.],dtype=np.float32)
+  down=np.array([0.,.65,0.],dtype=np.float32)
+  for a,b,c,d in zip(left,left[1:],right,right[1:]):
+   face(a,b,d,top_color,True); face(a,d,c,top_color,True)
+   face(c,d,c-down,edge_color); face(d,d-down,c-down,edge_color)
+  for a,c in ((left[0],right[0]),(right[-1],left[-1])):
+   face(a,c,a-down,edge_color); face(c,c-down,a-down,edge_color)
+ keep=np.ones(len(tris),dtype=bool); keep[list(removed)]=False
+ out_tris=np.concatenate((tris[keep],add_tris)).astype('<i4')
+ out=(struct.pack('<4sIIII',magic,ver,groups,n+len(add_pos),out_tris.size)
+      +np.concatenate((pos,add_pos)).astype('<f4').tobytes()
+      +np.concatenate((normals,add_normal)).astype('<f4').tobytes()
+      +np.concatenate((colors,add_color)).astype('<f4').tobytes()+out_tris.tobytes())
+ assert len(removed)==18
+ path.write_bytes(out)
+ print('West gallery paving:',len(removed),'old skirt faces removed,',len(add_tris),'replacement faces')
+
 def zone_files():
  zdir=ROOT/'assets/mapa/zonas/centro/plaza_porticada'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"centro/plaza_porticada","nombre":"Plaza Porticada (Plaza de Pedro Velarde)","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
@@ -475,7 +535,8 @@ def zone_files():
 
 def main():
  import argparse
- parser=argparse.ArgumentParser(); parser.add_argument('--trim-east-portal',action='store_true'); parser.add_argument('--trim-replaced-buildings',action='store_true'); opts=parser.parse_args()
+ parser=argparse.ArgumentParser(); parser.add_argument('--trim-east-portal',action='store_true'); parser.add_argument('--trim-replaced-buildings',action='store_true'); parser.add_argument('--repair-west-gallery-paving',action='store_true'); opts=parser.parse_args()
+ if opts.repair_west_gallery_paving: repair_west_gallery_paving()
  if opts.trim_east_portal: trim_east_portal()
  if opts.trim_replaced_buildings: trim_replaced_buildings()
  outdir=ROOT/'assets/biblioteca/local/centro/plaza_porticada/modelos'; outdir.mkdir(parents=True,exist_ok=True)
