@@ -189,3 +189,18 @@ la geometría ni la colisión. Se atenúa según el tamaño del píxel en el mun
 y no se aplica a arena, césped ni modelos curados. No añade texturas ni
 afecta al agua. `mag-rock grain-close` guarda el detalle norte; añadir
 `grain-control` para el encuadre sin el efecto.
+
+## Rugosidad de vértices en la plataforma rocosa ancha
+
+60 vértices únicos en dos chunks, con un cambio máximo de 0,46 m. Se usa
+la cuadrícula existente de 5 m y se ajustan su malla de suelo, alturas de
+colisión y normales en conjunto. El patrón oblicuo acompaña la dirección
+de las lastras. Solo en roca baja y tendida, fuera de las guardas de
+pavimento, edificios, objetos, playa y derrumbes. Los vértices modificados
+partían de 3,92 m o más, fuera del pie mojado. La silueta no cambia a
+ras de agua. La variación es deliberadamente discreta, no nueva topología.
+
+Añadir `python pipeline/pilots/magdalena_platform_relief.py` después de las
+lastras y antes de la espuma. Usa la malla del padre publicado `02c926f`
+para que la pasada sea idempotente. El test `MagdalenaPlatformSmokeTest`
+comprueba con rayos dos cotas realmente modificadas.

@@ -160,6 +160,10 @@ func _run() -> void:
 			camera.position = Vector3(2590, 7.5, -1028)
 			camera.look_at(Vector3(2640, 0.8, -989))
 			await _save_view(shot, out_dir.path_join("mag-rock-orilla.png"))
+			if arg.has("platform-detail"):
+				camera.position = Vector3(2658, 10.2, -981)
+				camera.look_at(Vector3(2643, 6.1, -966))
+				await _save_view(shot, out_dir.path_join("mag-platform-detail.png"))
 			if arg.has("grain-close"):
 				camera.position = Vector3(2615, 3.0, -1017)
 				camera.look_at(Vector3(2615, 0.9, -1002))
