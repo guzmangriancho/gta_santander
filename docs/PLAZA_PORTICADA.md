@@ -9,3 +9,7 @@ Referencias: ortofoto PNOA 80 × 80 m, EPSG:25830 `434733,4812423,434813,4812503
 Regenerar con `python pipeline/landmarks/plaza_porticada.py`; `--trim-east-portal` se aplica al GTAB original y comprueba cuántos triángulos retira. Validar con `CentroSmokeTest.gd -- porticada muralla` y `PorticadaCapture.gd`.
 
 `PorticadaTraversalTest.gd` recorre los dos pasos con el controlador del jugador en ambas direcciones. F1 oculta y recupera la arquitectura de la zona.
+
+## Galería porticada
+
+Los muros de planta baja de los dos cerramientos propios quedan retranqueados 3 m tras el plano de los arcos, con techo de galería y escaparates: la planta baja es una galería continua como en la plaza real. Las plantas altas mantienen su línea y huecos. Los dos pasos principales no cambian y los recorridos peatonales siguen pasando. Quedan pendientes los volúmenes genéricos del perímetro este y sur, que no forman parte de los cerramientos propios.

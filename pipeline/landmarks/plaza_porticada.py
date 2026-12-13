@@ -281,9 +281,9 @@ def build_blocks(A,C):
     def vert(u,y,offset=0.):
      x,z=a+t*u+n[[0,2]]*offset
      return (x,y,z)
-    def wall(u,v,y,z):
+    def wall(u,v,y,z,off=0.):
      if v-u<.015 or z-y<.015: return
-     pts=[vert(u,y),vert(v,y),vert(v,z),vert(u,z)]
+     pts=[vert(u,y,off),vert(v,y,off),vert(v,z,off),vert(u,z,off)]
      A.face('tan',pts,normal=n);C.face('physics',pts,normal=n)
     cut=None
     if ref=='4827325VP3142F':
@@ -301,8 +301,17 @@ def build_blocks(A,C):
     if cut:
      lo,hi=cut;wall(0,lo,y0,y1);wall(hi,length,y0,y1);wall(lo,hi,11.90,y1)
     else:
-     wall(0,length,y0,y1)
      q=(a+b)/2+n[[0,2]]*1.3
+     gallery=length>=2.35 and np.dot(n[[0,2]], -(a+b)/2)>0 and surveyed_courtyard().buffer(2.5).covers(Point(q)) and y1-y0>6.5
+     if gallery:
+      wall(0,length,y0+5.2,y1)
+      wall(0,length,y0,y0+5.2,-3.0)
+      A.face('liso',[vert(0,y0+5.2,0.),vert(length,y0+5.2,0.),vert(length,y0+5.2,-3.0),vert(0,y0+5.2,-3.0)],normal=(0,-1,0))
+      for u in ((np.arange(max(1,round(length/3.1)))+.5)*length/max(1,round(length/3.1))):
+       A.face('glass',[vert(u-.95,y0+.15,-2.975),vert(u+.95,y0+.15,-2.975),vert(u+.95,y0+3.4,-2.975),vert(u-.95,y0+3.4,-2.975)],normal=n)
+       A.beam('liso',vert(u-1.05,y0+3.45,-2.95),vert(u+1.05,y0+3.45,-2.95),.12)
+     else:
+      wall(0,length,y0,y1)
      if length>=2.35 and np.dot(n[[0,2]], -(a+b)/2)>0 and surveyed_courtyard().buffer(2.5).covers(Point(q)):
       for height in (y0+6.45,y0+9.65,y0+12.85,y0+16.05):
        if height+1.1>y1: break
