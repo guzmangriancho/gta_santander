@@ -65,6 +65,8 @@ uniform bool magdalena_wet_toe = true;
 uniform bool magdalena_grain = true;
 uniform sampler2D magdalena_coast_mask : filter_linear, repeat_disable;
 uniform sampler2D coast_grains : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool sardinero_sand_enabled = false;
+uniform sampler2D sardinero_sand : filter_linear, repeat_disable;
 uniform bool pilot_enabled = false;
 uniform bool pilot_coast = false;
 uniform bool pilot_beach = false;
@@ -332,6 +334,18 @@ void fragment() {
 			}
 		}
 	}
+	// Photo-checked Piquío atlas on the existing dry beach at every terrain tier.
+	// Paved surfaces apply afterwards. This never edits terrain or the sea shader.
+	if (sardinero_sand_enabled && y > .15 && !pilot_enabled) {
+		vec2 uv_sard = (v_world_pos.xz - vec2(928.,-2175.))/vec2(1072.,1310.);
+		if (min(uv_sard.x,uv_sard.y)>0. && max(uv_sard.x,uv_sard.y)<1.) {
+			float sand_cover = texture(sardinero_sand,uv_sard).r;
+			sand_cover *= smoothstep(.15,.42,y)*(1.-smoothstep(7.,9.,y))*(1.-smoothstep(.19,.42,slope));
+			vec3 grain = texture(coast_grains,v_world_pos.xz/8.).rgb;
+			vec3 broad = texture(coast_grains,v_world_pos.xz/33.+vec2(.4,.7)).rgb;
+			col = mix(col,vec3(.73,.64,.47)*(.87+grain.r*.13+broad.r*.06),sand_cover);
+		}
+	}
 	// Surface gradient, in view space, avoids tangent data or seams between chunks.
 	vec3 px=dFdx(VERTEX), py=dFdy(VERTEX);
 	vec3 cx=cross(py,NORMAL), cy=cross(NORMAL,px);
@@ -457,6 +471,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_sea_mi)
 
+	var sardinero_mask := load("res://pilot_coastal_materials/atlas-sardinero-arena-seca.png") as Texture2D
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
 	var grass := _load_pereda_grass()
@@ -473,6 +488,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		var ov_mat := create_terrain_material(
 			true, _chunk_mask_tex, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 		)
+		_set_sardinero_sand(ov_mat, sardinero_mask)
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		_set_urban_material(ov_mat, urban)
 		_set_urban_pages(ov_mat, urban_pages)
@@ -495,6 +511,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var detail := create_terrain_material(
 		false, null, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 	)
+	_set_sardinero_sand(detail, sardinero_mask)
 	_set_magdalena_material(detail, magdalena_mask, grains)
 	_set_urban_material(detail, urban)
 	_set_urban_pages(detail, urban_pages)
@@ -505,6 +522,12 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
 	_set_coast_pages(detail,coast_pages)
 	return detail
+
+
+static func _set_sardinero_sand(mat: ShaderMaterial, atlas: Texture2D) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("sardinero_sand", atlas)
+		mat.set_shader_parameter("sardinero_sand_enabled", true)
 
 
 static func _set_coast_rollout(mat: ShaderMaterial, atlas: Texture2D, bounds: Vector4) -> void:
