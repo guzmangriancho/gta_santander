@@ -47,6 +47,11 @@ const LANDMARK_EXCLUDED_REFS: Dictionary = {
 	"5126101VP3152E": true,
 	"6327002VP3162E": true,
 	"6828001VP3162H": true,
+	"4827309VP3142F": true,
+	"4827325VP3142F": true,
+	"4827315VP3142F": true,
+	"4827317VP3142F": true,
+	"4827314VP3142F": true,
 }
 var _sardinero: Sardinero
 

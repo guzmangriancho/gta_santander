@@ -9,11 +9,12 @@ The plaza keeps its original ground and routes; the arcade meshes contain only a
 from __future__ import annotations
 import json, math, struct
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from shapely import union_all, constrained_delaunay_triangles, intersects_xy, prepare
+from shapely import union_all, constrained_delaunay_triangles, intersects_xy, prepare, dwithin, points
 from shapely.geometry import LineString, Polygon, Point, box as rect
 from shapely.geometry.polygon import orient
 
@@ -191,6 +192,7 @@ def terrace():
  (CH/'terrain_heightmap.bin').write_bytes(arr.astype('<f4').tobytes())
  print('terraced',ix0,ix1,iz0,iz1)
 
+@lru_cache(maxsize=1)
 def surveyed_courtyard():
  # OSM 16328474 includes the southern entrance apron. Use the inner court's
  # five wall runs (north/east/west plus either side of the open south entrance).
@@ -212,30 +214,74 @@ def build():
   if L>18.5 and min(a[1],b[1])>30.: continue
   nrm=(-dz,0.,dx); nx,nz=nrm[0],nrm[2]
   n=max(2,int(round(L/4.4))); ex,ez=(a+b)/2; yaw=math.atan2(-dz,dx)
-  A.box('slate',(ex+nx*.8,LEVEL+6.05,ez+nz*.8),(L,.18,2.1),dy=yaw)
+  A.box('slate',(ex+nx*.8,LEVEL+6.20,ez+nz*.8),(L,.18,2.1),dy=yaw)
   A.box('liso',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),(L,1.5,.5),dy=yaw)
   C.box('physics',(ex+nx*1.6,LEVEL+5.2,ez+nz*1.6),(L,1.5,.5),dy=yaw)
   pts=[a+v*i/n+np.array([nx,nz])*1.6 for i in range(n+1)]
-  for px,pz in pts:
-   A.box('liso',(px,LEVEL+2.25,pz),(1.1,4.5,1.1)); C.box('physics',(px,LEVEL+2.25,pz),(1.1,4.5,1.1))
+  ens=ensemble_parts()
+  portal_segs=[LineString([np.asarray(st)-ANCHOR,np.asarray(en)-ANCHOR]) for _,st,en,_,_ in PORTALS.values()]
+  tx,tz=v/L
   for (p0,p1) in zip(pts,pts[1:]):
    mx,mz=(p0+p1)/2
    arch_ring(A,C,(mx,LEVEL+2.85,mz),(L/n-1.1)/2,LEVEL+2.85,nrm)
-  A.beam('white',(pts[0][0],LEVEL+6.0,pts[0][1]),(pts[-1][0],LEVEL+6.0,pts[-1][1]),.5,.3)
+   behind=Point(float(mx-nx*2.8),float(mz-nz*2.8))
+   if any(poly.distance(behind)<0.5 for _,_,_,poly in ens): continue
+   if any(seg.distance(Point(mx,mz))<3.0 for seg in portal_segs): continue
+   bx,bz=mx-nx*1.6,mz-nz*1.6
+   ring_pt=Point(float(bx),float(bz))
+   depth=3.0
+   for npoly in non_ensemble_parts():
+    depth=min(depth,float(npoly.distance(ring_pt))-0.35)
+   depth=max(0.0,depth)
+   r0=(bx-tx*(L/n)/2,bz-tz*(L/n)/2); r1=(bx+tx*(L/n)/2,bz+tz*(L/n)/2)
+   w0=(r0[0]-nx*depth,LEVEL,r0[1]-nz*depth); w1=(r1[0]-nx*depth,LEVEL,r1[1]-nz*depth)
+   A.face('tan',[w0,w1,(w1[0],LEVEL+5.2,w1[2]),(w0[0],LEVEL+5.2,w0[2])],normal=nrm)
+   C.face('physics',[w0,w1,(w1[0],LEVEL+5.2,w1[2]),(w0[0],LEVEL+5.2,w0[2])],normal=nrm)
+   A.face('liso',[(r0[0],LEVEL+5.15,r0[1]),(r1[0],LEVEL+5.15,r1[1]),w1[:1]+(LEVEL+5.15,)+w1[2:],w0[:1]+(LEVEL+5.15,)+w0[2:]],normal=(0,-1,0))
+   if depth>1.0:
+    gx,gz=bx-nx*(depth-0.03),bz-nz*(depth-0.03)
+    A.face('glass',[(gx-tx*.95,LEVEL+.15,gz-tz*.95),(gx+tx*.95,LEVEL+.15,gz+tz*.95),(gx+tx*.95,LEVEL+3.4,gz+tz*.95),(gx-tx*.95,LEVEL+3.4,gz-tz*.95)],normal=nrm)
+  for px,pz in pts:
+   A.box('liso',(px,LEVEL+2.25,pz),(1.1,4.5,1.1)); C.box('physics',(px,LEVEL+2.25,pz),(1.1,4.5,1.1))
+  A.beam('white',(pts[0][0],LEVEL+6.0,pts[0][1]),(pts[-1][0],LEVEL+6.0,pts[-1][1]),.62,.3)
  return A,C
 
-def ring_blocks():
+@lru_cache(maxsize=1)
+def non_ensemble_parts():
+ """Later infill (post-1950 or undated) that native facades still draw."""
  d=json.loads((CH/'buildings_and_pois.json').read_text()); cx,cz=d['chunk_center_world_xz']
- void=rect(X0-ANCHOR[0],Z0-ANCHOR[1],X1-ANCHOR[0],Z1-ANCHOR[1]).buffer(1.5)
  out=[]
  for b in d['buildings']:
-  parts=[]
+  year=str(b.get('year_built') or '')
+  if year.isdigit() and 1940<=int(year)<=1950: continue
   for pt in b['parts']:
+   if pt['is_ground_or_courtyard']: continue
    poly=Polygon([(x+cx-ANCHOR[0],z+cz-ANCHOR[1]) for x,z in pt['outer_ring_local']]).buffer(0)
-   if poly.intersects(void):
-    parts.append((float(pt['base_elevation_m']),float(pt['height_m']),poly))
-  if parts: out.append((b['ref_catastro'],parts))
+   out.append(poly)
  return out
+
+@lru_cache(maxsize=1)
+def ensemble_parts():
+ """Parts of the post-fire plaza ensemble (1940-1950), not later infill."""
+ d=json.loads((CH/'buildings_and_pois.json').read_text()); cx,cz=d['chunk_center_world_xz']
+ out=[]
+ for b in d['buildings']:
+  year=str(b.get('year_built') or '')
+  if not year.isdigit() or not 1940<=int(year)<=1950: continue
+  for pt in b['parts']:
+   if pt['is_ground_or_courtyard']: continue
+   poly=Polygon([(x+cx-ANCHOR[0],z+cz-ANCHOR[1]) for x,z in pt['outer_ring_local']]).buffer(0)
+   out.append((b['ref_catastro'],float(pt['base_elevation_m']),float(pt['height_m']),poly))
+ return out
+
+
+def ring_blocks():
+ edge=surveyed_courtyard().exterior.buffer(3.0)
+ grouped={}
+ for ref,y0,h,poly in ensemble_parts():
+  grouped.setdefault(ref,[]).append((y0,h,poly,edge.intersects(poly)))
+ # A building with any part on the courtyard edge is a perimeter building: rebuild it whole.
+ return [(ref,[(y0,h,poly) for y0,h,poly,_ in parts]) for ref,parts in grouped.items() if any(t for *_,t in parts)]
 
 def open_arch(a, c, left, right, base, span, spring, depth, direction, height):
  # A capped arch profile, with paired fronts and vault. No geometry on the road.
@@ -267,8 +313,10 @@ PORTALS = {
 
 
 def build_blocks(A,C):
- # The original complete north and west shell footprints remain, with masonry
- # textures and real-sized inset openings on the upper floors, not UV windows.
+ # Rebuild the post-fire perimeter parcels from their complete part footprints.
+ # The gallery and upper window bays are modeled as architectural geometry.
+ court=surveyed_courtyard()
+ gallery_buffer=court.buffer(2.5); internal_buffer=court.buffer(4.5)
  shells=[]
  for ref,parts in ring_blocks():
   for y0,h,poly in parts:
@@ -279,14 +327,22 @@ def build_blocks(A,C):
     if length<.05: continue
     t=(b-a)/length; n=np.array([t[1],0,-t[0]])
     def vert(u,y,offset=0.):
-     x,z=a+t*u+n[[0,2]]*offset
+     x,z=a+t*u+n[[0,2]]*(offset+.055)
      return (x,y,z)
     def wall(u,v,y,z,off=0.):
      if v-u<.015 or z-y<.015: return
      pts=[vert(u,y,off),vert(v,y,off),vert(v,z,off),vert(u,z,off)]
      A.face('tan',pts,normal=n);C.face('physics',pts,normal=n)
+    # Inner light-well faces inside the gallery zone duplicate a neighbouring
+    # part's recessed gallery wall on the same line: open the ground floor so
+    # the corridor runs continuous to that recessed wall.
+    if np.dot(n[[0,2]], -(a+b)/2)<=0 and internal_buffer.covers(Point((a+b)/2)):
+     behind_pt=Point(float((a[0]+b[0])/2+n[0]*4.0),float((a[1]+b[1])/2+n[2]*4.0))
+     if any(opoly is not poly and opoly.distance(behind_pt)<0.5 for _,_,opoly in parts):
+      wall(0,length,y0+5.2,y1)
+      continue
     cut=None
-    if ref=='4827325VP3142F':
+    if ref in PORTALS:
      _,start,end,half,spring=PORTALS[ref]
      axis=norm(np.subtract(end,start)); local_start=np.asarray(start)-ANCHOR
      crossing=abs(float(np.dot(axis,t)))<.52
@@ -302,22 +358,23 @@ def build_blocks(A,C):
      lo,hi=cut;wall(0,lo,y0,y1);wall(hi,length,y0,y1);wall(lo,hi,11.90,y1)
     else:
      q=(a+b)/2+n[[0,2]]*1.3
-     gallery=length>=2.35 and np.dot(n[[0,2]], -(a+b)/2)>0 and surveyed_courtyard().buffer(2.5).covers(Point(q)) and y1-y0>6.5
+     gallery=length>=1.0 and np.dot(n[[0,2]], -(a+b)/2)>0 and gallery_buffer.covers(Point(q)) and y1-y0>6.5
      if gallery:
       wall(0,length,y0+5.2,y1)
-      wall(0,length,y0,y0+5.2,-3.0)
-      A.face('liso',[vert(0,y0+5.2,0.),vert(length,y0+5.2,0.),vert(length,y0+5.2,-3.0),vert(0,y0+5.2,-3.0)],normal=(0,-1,0))
+      wall(0,length,y0,y0+5.2,-3.06)
+      A.face('liso',[vert(0,y0+5.2,-.06),vert(length,y0+5.2,-.06),vert(length,y0+5.2,-3.06),vert(0,y0+5.2,-3.06)],normal=(0,-1,0))
       for u in ((np.arange(max(1,round(length/3.1)))+.5)*length/max(1,round(length/3.1))):
-       A.face('glass',[vert(u-.95,y0+.15,-2.975),vert(u+.95,y0+.15,-2.975),vert(u+.95,y0+3.4,-2.975),vert(u-.95,y0+3.4,-2.975)],normal=n)
-       A.beam('liso',vert(u-1.05,y0+3.45,-2.95),vert(u+1.05,y0+3.45,-2.95),.12)
+       half=min(.95,u-.08,length-u-.08)
+       A.face('glass',[vert(u-half,y0+.15,-3.03),vert(u+half,y0+.15,-3.03),vert(u+half,y0+3.4,-3.03),vert(u-half,y0+3.4,-3.03)],normal=n)
+       A.beam('liso',vert(u-half,y0+3.45,-3.05),vert(u+half,y0+3.45,-3.05),.12)
      else:
       wall(0,length,y0,y1)
-     if length>=2.35 and np.dot(n[[0,2]], -(a+b)/2)>0 and surveyed_courtyard().buffer(2.5).covers(Point(q)):
+     if length>=2.35 and np.dot(n[[0,2]], -(a+b)/2)>0 and gallery_buffer.covers(Point(q)):
       for height in (y0+6.45,y0+9.65,y0+12.85,y0+16.05):
        if height+1.1>y1: break
        for u in ((np.arange(max(1,round(length/3.1)))+.5)*length/max(1,round(length/3.1))):
-        A.face('glass',[vert(u-.47,height-.72,.022),vert(u+.47,height-.72,.022),vert(u+.47,height+.72,.022),vert(u-.47,height+.72,.022)],normal=n)
-        A.beam('liso',vert(u-.61,height-.75,.065),vert(u+.61,height-.75,.065),.12)
+        A.face('glass',[vert(u-.47,height-.72,.03),vert(u+.47,height-.72,.03),vert(u+.47,height+.72,.03),vert(u-.47,height+.72,.03)],normal=n)
+        A.beam('liso',vert(u-.61,height-.75,.075),vert(u+.61,height-.75,.075),.12)
    A.polygon('tan',poly,y1-.05)
   shells.append(union_all([p for _,_,p in parts]).buffer(.6))
  return shells
@@ -360,6 +417,41 @@ def trim_east_portal():
  if removed: path.write_bytes(out)
  print('East portal end-wall triangles removed:',removed)
 
+def trim_replaced_buildings():
+ """Remove attributable native triangles only; preserve touching parcels' geometry."""
+ data=json.loads((CH/'buildings_and_pois.json').read_text())
+ refs={ref for ref,_ in ring_blocks()}
+ parts=[]
+ for b in data['buildings']:
+  for part in b['parts']:
+   if not part['is_ground_or_courtyard']:
+    outline=Polygon(part['outer_ring_local']).buffer(0).boundary
+    parts.append((b['ref_catastro'] in refs,outline,part['foundation_bottom_y_m'],part['base_elevation_m']+part['height_m']))
+ path=CH/'buildings_mesh.bin'; src=path.read_bytes()
+ assert struct.unpack_from('<4sII',src)==(b'GTAB',2,12)
+ at=12; out=bytearray(src[:12]); removed=0
+ for _ in range(12):
+  nv,ni=struct.unpack_from('<II',src,at); at+=8
+  vertices=np.frombuffer(src,dtype='<f4',offset=at,count=nv*3).reshape(-1,3)
+  attrs=src[at:at+24*nv]; at+=24*nv
+  tris=np.frombuffer(src,dtype='<i4',offset=at,count=ni).reshape(-1,3); at+=ni*4
+  pos=vertices[tris]; lo=pos[:,:,1].min(axis=1); hi=pos[:,:,1].max(axis=1)
+  xz=points(pos[:,:,[0,2]])
+  owned=np.zeros(len(tris),dtype=bool); other=owned.copy()
+  # Each native wall triangle includes either the top or foundation bottom.
+  # Roof triangles have all vertices on the footprint boundary at the top.
+  eps=.002
+  for replaced,boundary,bottom,top in sorted(parts,key=lambda item:not item[0]):
+   possible=(lo>=bottom-eps)&(hi<=top+eps)&((abs(hi-top)<eps)|(abs(lo-bottom)<eps))
+   if not replaced: possible&=owned
+   ids=np.flatnonzero(possible)
+   (owned if replaced else other)[ids[dwithin(boundary,xz[ids],eps).all(axis=1)]]=True
+  cut=owned&~other; clean=tris[~cut]; removed+=int(cut.sum())
+  out+=struct.pack('<II',nv,clean.size)+attrs+clean.tobytes()
+ assert at==len(src) and removed in (0,2589),removed
+ if removed: path.write_bytes(out)
+ print('Native Porticada triangles removed:',removed)
+
 def zone_files():
  zdir=ROOT/'assets/mapa/zonas/centro/plaza_porticada'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"centro/plaza_porticada","nombre":"Plaza Porticada (Plaza de Pedro Velarde)","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
@@ -377,8 +469,9 @@ def zone_files():
 
 def main():
  import argparse
- parser=argparse.ArgumentParser(); parser.add_argument('--trim-east-portal',action='store_true'); opts=parser.parse_args()
+ parser=argparse.ArgumentParser(); parser.add_argument('--trim-east-portal',action='store_true'); parser.add_argument('--trim-replaced-buildings',action='store_true'); opts=parser.parse_args()
  if opts.trim_east_portal: trim_east_portal()
+ if opts.trim_replaced_buildings: trim_replaced_buildings()
  outdir=ROOT/'assets/biblioteca/local/centro/plaza_porticada/modelos'; outdir.mkdir(parents=True,exist_ok=True)
  A,C=build()
  # Adjacent custom shells continue replacing the original cadastral duplicate.

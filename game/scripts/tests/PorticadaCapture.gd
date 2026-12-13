@@ -59,7 +59,11 @@ func _run() -> void:
 		["sur", Vector3(-417, 7.3, 8), Vector3(-419, 8.6, -30)],
 		["norte", Vector3(-419, 7.4, -33), Vector3(-417, 9.2, 8)],
 		["oeste", Vector3(-429, 7.1, -24.6), Vector3(-449, 9.2, -22.6)],
+		["oeste_arcos", Vector3(-441.5, 6.8, -19), Vector3(-437.5, 7.0, -31)],
+		["galeria", Vector3(-440.4, 6.9, -17.2), Vector3(-438.4, 7.05, 1.3)],
 		["este", Vector3(-396, 7.1, -28), Vector3(-377, 9.2, -30)],
+		["zoom_este", Vector3(-398, 11.5, -42), Vector3(-384, 11.2, -28)],
+		["zoom_este2", Vector3(-397.4, 11.9, -41.2), Vector3(-384.3, 11.1, -28.4)],
 	]
 	wm.update_streaming(focus, true)
 	await process_frame

@@ -1,5 +1,5 @@
 extends SceneTree
-## godot --headless --path game --disable-render-loop --fixed-fps 120 --script res://scripts/tests/HernanCortesSmokeTest.gd
+## godot --headless --path game --disable-render-loop --fixed-fps 120 --script res://scripts/tests/PorticadaTraversalTest.gd
 const FOCUS := Vector3(-419, 7, -23)
 const CHUNKS := [Vector2i(28,11), Vector2i(28,12), Vector2i(29,12), Vector2i(30,12), Vector2i(29,11)]
 var failures := 0
@@ -55,7 +55,8 @@ func _walk(start: Vector2, finish: Vector2, description: String) -> void:
 		print("walk end ", player.position, " floor ", landed, " velocity ", player.velocity)
 		for i in range(player.get_slide_collision_count()):
 			var collision := player.get_slide_collision(i)
-			print(" obstacle ", collision.get_collider(), " at ", collision.get_position(), " normal ", collision.get_normal())
+			var col := collision.get_collider()
+			print(" obstacle ", col, " at ", collision.get_position(), " normal ", collision.get_normal(), " path ", col.get_path() if col else "?", " layer ", col.collision_layer if col else -1)
 	var key_up := InputEventKey.new()
 	key_up.physical_keycode = KEY_W
 	key_up.pressed = false
@@ -75,9 +76,24 @@ func _test() -> void:
 	wm._auto_facade_radius = 0.0
 	wm._occlusion_enabled = false
 	await _load(FOCUS)
-	for route in [[Vector2(-431,-24.56),Vector2(-453,-22.07),"Juan de Herrera"], [Vector2(-397,-28.68),Vector2(-371,-30.64),"Plaza del Príncipe"]]:
-		await _walk(route[0],route[1],route[2]+" outward")
-		await _walk(route[1],route[0],route[2]+" inward")
+	var streets := [
+		[Vector2(-431, -24.56), Vector2(-453, -22.07), "Juan de Herrera"],
+		[Vector2(-397, -28.68), Vector2(-371, -30.64), "Plaza del Príncipe"],
+	]
+	for route in streets:
+		await _walk(route[0], route[1], route[2] + " outward")
+		await _walk(route[1], route[0], route[2] + " inward")
+	var bays := [
+		[Vector2(-434.1, -10.94), Vector2(-440.5, -10.4), "west small arch at z=-10.6"],
+		[Vector2(-435.5035, -24.4674), Vector2(-440.4803, -23.9857), "west small arch beside main passage"],
+	]
+	for bay in bays:
+		await _walk(bay[0], bay[1], bay[2] + " from plaza")
+		await _walk(bay[1], bay[0], bay[2] + " back to plaza")
+	var gallery_south := Vector2(-438.5, 2.0)
+	var gallery_north := Vector2(-440.1, -18.0)
+	await _walk(gallery_south, gallery_north, "west gallery northbound")
+	await _walk(gallery_north, gallery_south, "west gallery southbound")
 	var overlay: Node = wm._loaded_chunks[Vector2i(28,11)].get_node("ZoneOverlay")
 	wm.toggle_layer("buildings")
 	_check(not overlay._building_root.visible,"F1 hides the architectural meshes")
