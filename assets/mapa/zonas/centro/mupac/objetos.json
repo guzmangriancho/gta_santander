@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "mupac_edificio",
+      "asset_id": "mupac_edificio",
+      "pos_xz": [
+        400,
+        -205
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mupac_colision",
+      "collision_layer": 4
+    }
+  ]
+}

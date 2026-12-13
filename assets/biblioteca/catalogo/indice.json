@@ -506,6 +506,8 @@
    "banco_espana_edificio": "assets/biblioteca/local/centro/banco_espana/modelos/banco_espana_edificio.glb",
    "banco_espana_colision": "assets/biblioteca/local/centro/banco_espana/modelos/banco_espana_colision.glb",
    "mas_edificio": "assets/biblioteca/local/centro/mas/modelos/mas_edificio.glb",
+   "mupac_edificio": "assets/biblioteca/local/centro/mupac/modelos/mupac_edificio.glb",
+   "mupac_colision": "assets/biblioteca/local/centro/mupac/modelos/mupac_colision.glb",
    "mas_colision": "assets/biblioteca/local/centro/mas/modelos/mas_colision.glb",
    "mas_cartel_exposiciones": "assets/biblioteca/local/centro/mas/modelos/mas_cartel_exposiciones.glb",
    "mp_biblioteca": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_biblioteca.glb",
