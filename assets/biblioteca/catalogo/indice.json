@@ -495,7 +495,10 @@
    "botin_sede_aceras": "assets/biblioteca/local/centro/fundacion_botin/modelos/botin_sede_aceras.glb",
    "botin_sede_aceras_colision": "assets/biblioteca/local/centro/fundacion_botin/modelos/botin_sede_aceras_colision.glb",
    "filmoteca_edificio": "assets/biblioteca/local/centro/filmoteca/modelos/filmoteca_edificio.glb",
-   "filmoteca_edificio_colision": "assets/biblioteca/local/centro/filmoteca/modelos/filmoteca_edificio_colision.glb"
+   "filmoteca_edificio_colision": "assets/biblioteca/local/centro/filmoteca/modelos/filmoteca_edificio_colision.glb",
+   "principe_refugio": "assets/biblioteca/local/centro/principe_refugio/modelos/principe_refugio.glb",
+   "principe_refugio_colision": "assets/biblioteca/local/centro/principe_refugio/modelos/principe_refugio_colision.glb",
+   "principe_mobiliario": "assets/biblioteca/local/centro/principe_refugio/modelos/principe_mobiliario.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

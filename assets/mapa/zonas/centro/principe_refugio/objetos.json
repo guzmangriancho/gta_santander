@@ -1,0 +1,25 @@
+{
+ "items": [
+  {
+   "id": "principe_refugio",
+   "asset_id": "principe_refugio",
+   "pos_xz": [
+    -365.4,
+    -35.23
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "principe_refugio_colision",
+   "collision_layer": 4,
+   "is_building": true
+  },
+  {
+   "id": "principe_mobiliario",
+   "asset_id": "principe_mobiliario",
+   "pos_xz": [
+    -365.4,
+    -35.23
+   ],
+   "snap_to_ground": false
+  }
+ ]
+}
