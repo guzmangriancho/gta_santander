@@ -26,6 +26,18 @@
       "collision_layer": 4
     },
     {
+      "id": "los_pinares_caseta",
+      "asset_id": "los_pinares_caseta",
+      "pos_xz": [
+        1172.7,
+        -1059.18
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "los_pinares_caseta_col",
+      "collision_layer": 4
+    },
+    {
       "id": "san_roque_pino_00",
       "asset_id": "san_roque_pinonero",
       "pos_xz": [
@@ -694,6 +706,528 @@
       ],
       "scale": 0.75,
       "rot_deg": 300,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_00_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1273.0,
+        -1123.53
+      ],
+      "scale": 0.82,
+      "rot_deg": 0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_00_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1273.0,
+        -1113.08
+      ],
+      "scale": 1.079,
+      "rot_deg": 41,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_00_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1273.0,
+        -1101.83
+      ],
+      "scale": 1.0419999999999998,
+      "rot_deg": 82,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_01_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1282.0,
+        -1122.504
+      ],
+      "scale": 0.9309999999999999,
+      "rot_deg": 101,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_01_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1282.0,
+        -1112.0539999999999
+      ],
+      "scale": 0.8939999999999999,
+      "rot_deg": 142,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_01_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1282.0,
+        -1100.8039999999999
+      ],
+      "scale": 0.857,
+      "rot_deg": 183,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_02_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1291.0,
+        -1121.478
+      ],
+      "scale": 1.0419999999999998,
+      "rot_deg": 202,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_03_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1300.0,
+        -1120.452
+      ],
+      "scale": 0.857,
+      "rot_deg": 303,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_03_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1300.0,
+        -1110.002
+      ],
+      "scale": 0.82,
+      "rot_deg": 344,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_03_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1300.0,
+        -1098.752
+      ],
+      "scale": 1.079,
+      "rot_deg": 385,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_04_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1309.0,
+        -1119.426
+      ],
+      "scale": 0.968,
+      "rot_deg": 404,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_04_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1309.0,
+        -1108.9759999999999
+      ],
+      "scale": 0.9309999999999999,
+      "rot_deg": 445,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_04_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1309.0,
+        -1097.7259999999999
+      ],
+      "scale": 0.8939999999999999,
+      "rot_deg": 486,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_banco_04",
+      "asset_id": "banco_paseo_maritimo_marron",
+      "pos_xz": [
+        1312.4,
+        -1110.376
+      ],
+      "rot_deg": 174.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_05_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1318.0,
+        -1118.3999999999999
+      ],
+      "scale": 1.079,
+      "rot_deg": 505,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_05_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1318.0,
+        -1107.9499999999998
+      ],
+      "scale": 1.0419999999999998,
+      "rot_deg": 546,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_05_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1318.0,
+        -1096.6999999999998
+      ],
+      "scale": 1.005,
+      "rot_deg": 587,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_06_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1327.0,
+        -1117.374
+      ],
+      "scale": 0.8939999999999999,
+      "rot_deg": 606,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_06_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1327.0,
+        -1106.924
+      ],
+      "scale": 0.857,
+      "rot_deg": 647,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_06_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1327.0,
+        -1095.674
+      ],
+      "scale": 0.82,
+      "rot_deg": 688,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_banco_06",
+      "asset_id": "banco_paseo_maritimo_marron",
+      "pos_xz": [
+        1330.4,
+        -1108.324
+      ],
+      "rot_deg": 174.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_07_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1336.0,
+        -1116.348
+      ],
+      "scale": 1.005,
+      "rot_deg": 707,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_07_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1336.0,
+        -1105.898
+      ],
+      "scale": 0.968,
+      "rot_deg": 748,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_07_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1336.0,
+        -1094.648
+      ],
+      "scale": 0.9309999999999999,
+      "rot_deg": 789,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_08_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1345.0,
+        -1093.6219999999998
+      ],
+      "scale": 1.0419999999999998,
+      "rot_deg": 890,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_banco_08",
+      "asset_id": "banco_paseo_maritimo_marron",
+      "pos_xz": [
+        1348.4,
+        -1106.272
+      ],
+      "rot_deg": 174.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_09_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1354.0,
+        -1114.296
+      ],
+      "scale": 0.9309999999999999,
+      "rot_deg": 909,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_09_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1354.0,
+        -1103.846
+      ],
+      "scale": 0.8939999999999999,
+      "rot_deg": 950,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_09_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1354.0,
+        -1092.596
+      ],
+      "scale": 0.857,
+      "rot_deg": 991,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_10_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1363.0,
+        -1113.27
+      ],
+      "scale": 1.0419999999999998,
+      "rot_deg": 1010,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_10_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1363.0,
+        -1102.82
+      ],
+      "scale": 1.005,
+      "rot_deg": 1051,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_10_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1363.0,
+        -1091.57
+      ],
+      "scale": 0.968,
+      "rot_deg": 1092,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_banco_10",
+      "asset_id": "banco_paseo_maritimo_marron",
+      "pos_xz": [
+        1366.4,
+        -1104.22
+      ],
+      "rot_deg": 174.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_11_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1372.0,
+        -1112.244
+      ],
+      "scale": 0.857,
+      "rot_deg": 1111,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_11_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1372.0,
+        -1101.7939999999999
+      ],
+      "scale": 0.82,
+      "rot_deg": 1152,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_11_2",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1372.0,
+        -1090.5439999999999
+      ],
+      "scale": 1.079,
+      "rot_deg": 1193,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_12_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1381.0,
+        -1111.2179999999998
+      ],
+      "scale": 0.968,
+      "rot_deg": 1212,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_12_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1381.0,
+        -1100.7679999999998
+      ],
+      "scale": 0.9309999999999999,
+      "rot_deg": 1253,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_banco_12",
+      "asset_id": "banco_paseo_maritimo_marron",
+      "pos_xz": [
+        1384.4,
+        -1102.168
+      ],
+      "rot_deg": 174.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_13_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1390.0,
+        -1110.192
+      ],
+      "scale": 1.079,
+      "rot_deg": 1313,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_13_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1390.0,
+        -1099.742
+      ],
+      "scale": 1.0419999999999998,
+      "rot_deg": 1354,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_14_0",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1399.0,
+        -1109.166
+      ],
+      "scale": 0.8939999999999999,
+      "rot_deg": 1414,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_frondoso_14_1",
+      "asset_id": "san_roque_frondoso",
+      "pos_xz": [
+        1399.0,
+        -1098.716
+      ],
+      "scale": 0.857,
+      "rot_deg": 1455,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_banco_14",
+      "asset_id": "banco_paseo_maritimo_marron",
+      "pos_xz": [
+        1402.4,
+        -1100.116
+      ],
+      "rot_deg": 174.0,
       "snap_to_ground": true,
       "is_building": true
     }

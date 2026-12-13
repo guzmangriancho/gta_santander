@@ -584,7 +584,10 @@
    "san_roque_auditorio_col": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_auditorio_col.glb",
    "los_pinares_bolera": "assets/biblioteca/local/sardinero/san_roque/modelos/los_pinares_bolera.glb",
    "los_pinares_bolera_col": "assets/biblioteca/local/sardinero/san_roque/modelos/los_pinares_bolera_col.glb",
-   "san_roque_pinonero": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_pinonero.glb"
+   "san_roque_pinonero": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_pinonero.glb",
+   "los_pinares_caseta": "assets/biblioteca/local/sardinero/san_roque/modelos/los_pinares_caseta.glb",
+   "los_pinares_caseta_col": "assets/biblioteca/local/sardinero/san_roque/modelos/los_pinares_caseta_col.glb",
+   "san_roque_frondoso": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_frondoso.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

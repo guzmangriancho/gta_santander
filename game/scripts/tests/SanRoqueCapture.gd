@@ -22,9 +22,9 @@ func _run() -> void:
 	root.use_occlusion_culling = false
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-47.0, 133.0, 0.0)
-	sun.light_energy = 1.16
+	sun.light_energy = 0.72
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 118.0
+	sun.directional_shadow_max_distance = 128.0
 	stage.add_child(sun)
 	var lighting := WorldEnvironment.new()
 	var env := Environment.new()
@@ -38,7 +38,7 @@ func _run() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.79, 0.79, 0.77)
-	env.ambient_light_energy = 0.68
+	env.ambient_light_energy = 0.54
 	lighting.environment = env
 	stage.add_child(lighting)
 	var camera := Camera3D.new()
@@ -57,10 +57,11 @@ func _run() -> void:
 	var views := [
 		["calentamiento", Vector3(1281,22,-1109), Vector3(1251,22,-1079)],
 		["aerea", Vector3(1263,406,-1078), Vector3(1263,25,-1078)],
-		["auditorio", Vector3(1272,21,-1102), Vector3(1250,21.5,-1079)],
-		["exterior", Vector3(1256,23,-1068), Vector3(1250,23,-1079)],
-		["jardines", Vector3(1237,25,-1129), Vector3(1297,18,-1096)],
-		["bolera", Vector3(1177,34.2,-1028), Vector3(1164,33.2,-1053)],
+		["auditorio", Vector3(1259,23.7,-1101), Vector3(1250,22.8,-1083)],
+		["exterior", Vector3(1269,23,-1068), Vector3(1250,24,-1080)],
+		["jardines", Vector3(1271,20.8,-1116), Vector3(1373,15.0,-1106)],
+		["f1-calle", Vector3(1405,13.9,-1082.45), Vector3(1368,16.8,-1080.5)],
+		["bolera", Vector3(1172,34.2,-1033.0), Vector3(1165.5,32.8,-1057)],
 	]
 	wm.update_streaming(focus, true)
 	await process_frame
@@ -73,12 +74,17 @@ func _run() -> void:
 		printerr("Falta c_31_14")
 		quit(1)
 		return
-	ch.rebuild_auto_facades(wm.auto_facade_system, wm.asset_catalog, {}, wm.get_layer_flags())
+	for key in [Vector2i(31,13),Vector2i(31,14),Vector2i(32,13),Vector2i(32,14)]:
+		if wm._loaded_chunks.has(key):
+			var surrounding:WorldChunk=wm._loaded_chunks[key]
+			surrounding.rebuild_auto_facades(wm.auto_facade_system, wm.asset_catalog, {}, wm.get_layer_flags())
 	print("San Roque auto facades built: ", ch.has_auto_facades())
 	if arg[0].contains("f1"):
 		wm.toggle_layer("buildings")
 	for view: Array in views:
 		var name := str(view[0])
+		if name == "f1-calle" and not arg[0].contains("f1"):
+			continue
 		camera.position = view[1]
 		if name == "aerea":
 			root.size = Vector2i(960, 960)
@@ -92,7 +98,7 @@ func _run() -> void:
 			camera.fov = 53.0 if name != "bolera" else 66.0
 			camera.near = 0.3
 			camera.look_at(view[2])
-			sun.shadow_enabled = false
+			sun.shadow_enabled = not arg[0].contains("f1")
 		for k in range(6):
 			await process_frame
 			await RenderingServer.frame_post_draw
