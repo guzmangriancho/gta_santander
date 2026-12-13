@@ -24,6 +24,8 @@ uniform ivec2 grid_size_xy = ivec2(44, 20);
 
 // Local production material. Separate from the opt-in capture pilots, so
 // neither the rest of Santander nor the accepted Mataleñas look is repainted.
+uniform bool centro_paving = false;
+uniform sampler2D centro_paving_mask : filter_linear, repeat_disable;
 uniform bool magdalena_cliffs = false;
 uniform bool magdalena_wet_toe = true;
 uniform bool magdalena_grain = true;
@@ -236,6 +238,19 @@ void fragment() {
 		grad*=min(1.0,.20/max(length(grad),.0001));
 		NORMAL=normalize(NORMAL-grad);
 	}
+	if (centro_paving) {
+		vec2 uv_city=(v_world_pos.xz-vec2(-488.0,88.0))/vec2(114.0,100.0);
+		if (min(uv_city.x,uv_city.y)>0.0 && max(uv_city.x,uv_city.y)<1.0) {
+			float cover=texture(centro_paving_mask,uv_city).r*(1.0-smoothstep(.18,.44,slope));
+			vec2 grid=v_world_pos.xz/.65;
+			vec2 cell=abs(fract(grid+.5)-.5);
+			float near_grid=1.0-smoothstep(.07,.28,length(fwidth(grid)));
+			float seam=(1.0-smoothstep(.018,.045,min(cell.x,cell.y)))*near_grid;
+			float variation=coast_hash(floor(grid+.5))-.5;
+			vec3 slabs=vec3(.56,.54,.50)*(1.0+.10*variation*near_grid-.13*seam);
+			col=mix(col,slabs,cover);
+		}
+	}
 	ALBEDO = col;
 	ROUGHNESS = surface_roughness;
 	METALLIC = 0.0;
@@ -303,6 +318,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
+	var urban := load("res://pilot_coastal_materials/atlas-centro-pavimento.png") as Texture2D
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
 	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
 	if ov_meta is Dictionary:
@@ -314,6 +330,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 			true, _chunk_mask_tex, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 		)
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
+		_set_urban_material(ov_mat, urban)
 		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
 		if ov_mesh != null:
 			_overview_mi = MeshInstance3D.new()
@@ -328,6 +345,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		false, null, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 	)
 	_set_magdalena_material(detail, magdalena_mask, grains)
+	_set_urban_material(detail, urban)
 	return detail
 
 
@@ -336,6 +354,12 @@ static func _set_magdalena_material(mat: ShaderMaterial, mask: Texture2D, grains
 		mat.set_shader_parameter("magdalena_coast_mask", mask)
 		mat.set_shader_parameter("coast_grains", grains)
 		mat.set_shader_parameter("magdalena_cliffs", true)
+
+
+static func _set_urban_material(mat: ShaderMaterial, tex: Texture2D) -> void:
+	if tex != null:
+		mat.set_shader_parameter("centro_paving_mask", tex)
+		mat.set_shader_parameter("centro_paving", true)
 
 
 func set_overview_visible(vis: bool) -> void:

@@ -58,7 +58,13 @@ func _run() -> void:
 		["aerea", Vector3(-437, 137, 134), Vector3(-437, 5, 134)],
 		["fachada", Vector3(-413.3, 6.6, 129.7), Vector3(-426, 10.5, 132.4)],
 		["esquina", Vector3(-413.0, 6.5, 105.3), Vector3(-434, 11.5, 132)],
+		["paseo", Vector3(-406, 8.0, 148.3), Vector3(-425, 6.0, 122)],
 	]
+	if arg.has("paving-control"):
+		wm._terrain_mat.set_shader_parameter("centro_paving", false)
+		if wm._overview._overview_mi != null:
+			var ov := wm._overview._overview_mi.mesh.surface_get_material(0) as ShaderMaterial
+			ov.set_shader_parameter("centro_paving", false)
 	wm.update_streaming(focus, true)
 	await process_frame
 	for i in range(2):
