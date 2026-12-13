@@ -1,0 +1,113 @@
+{
+  "items": [
+    {
+      "id": "san_lorenzo_exterior",
+      "asset_id": "san_lorenzo",
+      "pos_xz": [
+        -5040.0,
+        1472.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "san_lorenzo_col",
+      "collision_layer": 4,
+      "ref_catastro": "0312613VP3101A"
+    },
+    {
+      "id": "san_lorenzo_arbol_00",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -5040.1,
+        1490.4
+      ],
+      "scale": 0.87,
+      "rot_deg": 0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_lorenzo_arbol_01",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5032.6,
+        1491.2
+      ],
+      "scale": 1.06,
+      "rot_deg": 31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_lorenzo_arbol_02",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -5025.7,
+        1491.0
+      ],
+      "scale": 0.91,
+      "rot_deg": 62,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_lorenzo_arbol_03",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5017.6,
+        1488.4
+      ],
+      "scale": 0.72,
+      "rot_deg": 93,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_lorenzo_arbol_04",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -5036.0,
+        1442.1
+      ],
+      "scale": 0.94,
+      "rot_deg": 124,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_lorenzo_arbol_05",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5031.2,
+        1438.0
+      ],
+      "scale": 1.05,
+      "rot_deg": 155,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_lorenzo_arbol_06",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -5026.4,
+        1435.9
+      ],
+      "scale": 0.91,
+      "rot_deg": 186,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_lorenzo_arbol_07",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5008.8,
+        1423.2
+      ],
+      "scale": 0.87,
+      "rot_deg": 217,
+      "snap_to_ground": true,
+      "is_building": true
+    }
+  ]
+}
