@@ -1,0 +1,161 @@
+{
+  "items": [
+    {
+      "id": "hotel_real_recinto",
+      "asset_id": "hotel_real",
+      "pos_xz": [
+        1536.0,
+        -420.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "hotel_real_col",
+      "collision_layer": 4,
+      "ref_catastro": "6730039VP3163B"
+    },
+    {
+      "id": "hotel_real_arbol_00",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1521.1231966309265,
+        -383.19401242300484
+      ],
+      "scale": 0.62,
+      "rot_deg": 0.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_01",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1524.0913569159097,
+        -368.35521110609756
+      ],
+      "scale": 0.74,
+      "rot_deg": 43.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_02",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1535.4699713776815,
+        -369.08125031327336
+      ],
+      "scale": 0.73,
+      "rot_deg": 86.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_03",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1545.9025347513152,
+        -369.4832720230319
+      ],
+      "scale": 0.77,
+      "rot_deg": 129.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_04",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1556.95713171567,
+        -371.15536231834585
+      ],
+      "scale": 0.71,
+      "rot_deg": 172.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_05",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1565.7436061981032,
+        -379.44981023062707
+      ],
+      "scale": 0.74,
+      "rot_deg": 215.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_06",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1568.8537741517075,
+        -385.8001531584045
+      ],
+      "scale": 0.78,
+      "rot_deg": 258.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_07",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1567.829718851228,
+        -394.96264794648266
+      ],
+      "scale": 0.68,
+      "rot_deg": 301.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_08",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1505.6863630194034,
+        -452.9557796601538
+      ],
+      "scale": 0.89,
+      "rot_deg": 344.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_09",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1494.605764650935,
+        -454.4458601266716
+      ],
+      "scale": 1.03,
+      "rot_deg": 387.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_10",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1485.4172684587431,
+        -456.5839755880241
+      ],
+      "scale": 1.01,
+      "rot_deg": 430.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "hotel_real_arbol_11",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1496.0958451174529,
+        -465.5264584951399
+      ],
+      "scale": 0.92,
+      "rot_deg": 473.0,
+      "snap_to_ground": true,
+      "is_building": true
+    }
+  ]
+}
