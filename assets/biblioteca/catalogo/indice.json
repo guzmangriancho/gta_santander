@@ -10,6 +10,9 @@
  },
  "recursos": {
   "modelos": {
+   "hernan_30_12_mobiliario": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_30_12_mobiliario.glb",
+   "hernan_29_12_mobiliario": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_29_12_mobiliario.glb",
+   "hernan_28_11_mobiliario": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_28_11_mobiliario.glb",
    "bajo_comercial_toldo_06": "assets/biblioteca/comun/modelos/bajos_comerciales/bajo_comercial_toldo_06.glb",
    "bajo_comercial_toldo_05": "assets/biblioteca/comun/modelos/bajos_comerciales/bajo_comercial_toldo_05.glb",
    "bajo_comercial_toldo_04": "assets/biblioteca/comun/modelos/bajos_comerciales/bajo_comercial_toldo_04.glb",
@@ -482,26 +485,10 @@
    "casa_pombo_colision": "assets/biblioteca/local/centro/casa_pombo/modelos/casa_pombo_colision.glb",
    "mercado_este": "assets/biblioteca/local/centro/mercado_este/modelos/mercado_este.glb",
    "mercado_este_colision": "assets/biblioteca/local/centro/mercado_este/modelos/mercado_este_colision.glb",
-
-   "arrabal_pavimento": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_pavimento.glb",
-   "arrabal_pavimento_colision": "assets/biblioteca/local/centro/arrabal_medio/modelos/arrabal_pavimento_colision.glb",
    "mortera_plaza_condes": "assets/biblioteca/local/pielagos/mortera_plaza_condes/modelos/mortera_plaza_condes.glb",
    "mortera_plaza_condes_colision": "assets/biblioteca/local/pielagos/mortera_plaza_condes/modelos/mortera_plaza_condes_colision.glb",
    "sagrado_corazon": "assets/biblioteca/local/centro/sagrado_corazon/modelos/sagrado_corazon.glb",
    "sagrado_corazon_colision": "assets/biblioteca/local/centro/sagrado_corazon/modelos/sagrado_corazon_colision.glb",
-
-   "hernan_28_11_calle": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_28_11_calle.glb",
-   "hernan_28_11_colision": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_28_11_colision.glb",
-
-   "hernan_28_12_calle": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_28_12_calle.glb",
-   "hernan_28_12_colision": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_28_12_colision.glb",
-
-   "hernan_29_12_calle": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_29_12_calle.glb",
-   "hernan_29_12_colision": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_29_12_colision.glb",
-
-   "hernan_30_12_calle": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_30_12_calle.glb",
-   "hernan_30_12_colision": "assets/biblioteca/local/centro/hernan_cortes/modelos/hernan_30_12_colision.glb",
-
    "filmoteca_carteles_programacion": "assets/biblioteca/local/centro/filmoteca/modelos/filmoteca_carteles_programacion.glb",
    "filmoteca_carteles_archivo": "assets/biblioteca/local/centro/filmoteca/modelos/filmoteca_carteles_archivo.glb",
    "botin_sede_fachada": "assets/biblioteca/local/centro/fundacion_botin/modelos/botin_sede_fachada.glb",

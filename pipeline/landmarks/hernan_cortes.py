@@ -1,4 +1,4 @@
-"""Dress the surviving cadastral street fronts and ground along Calle Hernán Cortés."""
+"""Place street furniture without changing the base streets or buildings."""
 from __future__ import annotations
 import json
 import math
@@ -6,8 +6,7 @@ from functools import lru_cache
 
 import numpy as np
 from PIL import Image, ImageDraw
-from shapely import constrained_delaunay_triangles
-from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import linemerge, unary_union
 
 from arrabal_medio import ROOT, read, write
@@ -112,44 +111,6 @@ def market_mask():
                     for x,z in [(-30.05,-26.3),(31.65,-26.3),(31.65,25.25),(-30.05,25.25)]])
 
 
-def surfaces(axis,cross,building):
-    # Keep authored paving at the Mercado and at Pombo's Cañadío passage.
-    pombo=Polygon([(-149,-68),(-147,-28),(-8,-44),(-12,-86)]).union(
-          Polygon([(-59.5,-85.45),(-51.8,-86.4),(-51.3,-76.8),(-60.2,-75.8)]))
-    reserved=market_mask().union(pombo).union(building.buffer(-.04)).union(cross)
-    west_east=box(-329,-210,-239,0).union(box(326,-210,363,0))
-    ped=box(-152.75,-210,-11.10,0)
-    lane=axis.buffer(2.045,cap_style='flat',join_style='mitre')
-    full=axis.buffer(5.6,cap_style='flat',join_style='mitre')
-    # Small triangular setbacks remain free where the street meets a wider plaza.
-    edge=full.difference(axis.buffer(2.12,cap_style='flat',join_style='mitre'))
-    return [
-        ('hc_setts',lane.intersection(west_east).difference(reserved),ASPHALT+.070,1.92),
-        ('hc_ped',full.intersection(ped).difference(reserved),SIDEWALK+.014,2.38),
-        ('hc_slab',edge.difference(ped).difference(reserved),SIDEWALK+.013,2.30),
-    ]
-
-
-def pave(chunk,surfaces):
-    draw,collision=Mesh(),Mesh(); a,b=center(chunk)
-    square=box(a-250,b-250,a+250,b+250)
-    for mat,area,offset,scale in surfaces:
-        geom=area.intersection(square)
-        if geom.is_empty: continue
-        x0,z0,x1,z1=geom.bounds
-        for x in range(math.floor(x0/5)*5,math.ceil(x1/5)*5,5):
-            for z in range(math.floor(z0/5)*5,math.ceil(z1/5)*5,5):
-                if not geom.intersects(box(x,z,x+5,z+5)): continue
-                for cell in (Polygon([(x,z),(x+5,z),(x+5,z+5)]),Polygon([(x,z),(x+5,z+5),(x,z+5)])):
-                    for t in constrained_delaunay_triangles(geom.intersection(cell)).geoms:
-                        xy=list(t.exterior.coords)[:3]
-                        p=[(u-a,ground(u,v)+offset,v-b) for u,v in xy]
-                        uv=[((.993*u-.12*v)/scale,(.12*u+.993*v)/scale) for u,v in xy]
-                        draw.face(mat,p,uv,normal=(0,1,0))
-                        collision.face('physics',p,normal=(0,1,0))
-    return draw,collision
-
-
 def props(chunk,axis,cross,building,draw):
     a,b=center(chunk)
     def pos(x,side,distance):
@@ -192,29 +153,23 @@ def main():
     axis,cross=street_geometry(); parts=all_parts(axis)
     all_polys=[g for group in parts.values() for p,g,ref in group if p['height_m']>1]
     building=unary_union(all_polys)
-    geometry=surfaces(axis,cross,building)
     out=ROOT/ASSETS; out.mkdir(parents=True,exist_ok=True)
-    textures={'hc_granite':tile(241,16,8,(117,114,109),(84,83,81)),
-              'hc_limestone':tile(243,32,32,(156,151,140),(127,122,115))}
     catalog=ROOT/'assets/biblioteca/catalogo/indice.json'; ci=read(catalog)
+    models = ci['recursos']['modelos']
+    for chunk in BUILD_CHUNKS:
+        for stem in ('fachadas','calle','colision'):
+            legacy = f'hernan_{chunk[2:]}_{stem}'
+            models.pop(legacy, None)
+            (out/f'{legacy}.glb').unlink(missing_ok=True)
     items=[]
-    for ch in BUILD_CHUNKS:
-        origin=center(ch)
-        retired=f'hernan_{ch[2:]}_fachadas'
-        ci['recursos']['modelos'].pop(retired,None)
-        (out/f'{retired}.glb').unlink(missing_ok=True)
-        deck,coll=pave(ch,geometry)
-        props(ch,axis,cross,building,deck)
-        print(ch, 'terrain faces',sum(len(v)//3 for v in deck.b.values()))
-        for stem,mesh in (('calle',deck),('colision',coll)):
-            if not mesh.b: continue
-            name=f'hernan_{ch[2:]}_{stem}'
-            glb(out/f'{name}.glb',mesh,textures,name)
-            ci['recursos']['modelos'][name]=f'{ASSETS}/{name}.glb'
-            if stem=='colision': continue
-            item=dict(id=name,asset_id=name,pos_xz=origin.tolist(),snap_to_ground=False)
-            if stem=='calle' and coll.b: item.update(collision_asset_id=f'hernan_{ch[2:]}_colision',collision_layer=2)
-            items.append(item)
+    for chunk in BUILD_CHUNKS:
+        furniture = Mesh()
+        props(chunk,axis,cross,building,furniture)
+        if not furniture.b: continue
+        name=f'hernan_{chunk[2:]}_mobiliario'
+        glb(out/f'{name}.glb',furniture,{},name)
+        models[name]=f'{ASSETS}/{name}.glb'
+        items.append(dict(id=name,asset_id=name,pos_xz=center(chunk).tolist(),snap_to_ground=False))
     write(catalog,ci)
     zone=ROOT/'assets/mapa/zonas'/REL; zone.mkdir(parents=True,exist_ok=True)
     write(zone/'zona.json',{'id':REL,'nombre':'Calle Hernán Cortés','activa':True,'version':1})

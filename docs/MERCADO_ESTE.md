@@ -16,3 +16,7 @@ CAPTURE_DIR=/tmp/capturas godot --path game --rendering-method gl_compatibility 
 ```
 
 La prueba recorre los tres ejes norte-sur a pie sin saltar (46 m por eje), comprueba el acceso al vestíbulo, y verifica que se preservan los 75 elementos de Plaza Pombo y la instancia de Casa Pombo. Descarga y vuelve a cargar el mercado para comprobar que no se duplica.
+
+## Corrección de la solera norte
+
+La solera peatonal norte quedaba apoyada sobre la calzada llana de San José y bloqueaba el paso en sentido este. Se recorta al borde exacto de los triángulos de calzada nativa y se retranquea en una banda de 1,35 m siguiendo las cotas nativas de calzada y acera, de modo que nunca queda por debajo de la acera ni por encima de la calzada. En la puerta oeste, donde no existe paso rebajado nativo, una rampa a ras cubre la cara del bordillo dentro de la huella original de la solera. Los tres recorridos peatonales del mercado y el corredor completo de San José pasan; no se modifican calzada nativa ni controlador.

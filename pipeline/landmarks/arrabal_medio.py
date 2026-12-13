@@ -162,62 +162,14 @@ def frontage(parts, lanes, ground, *, origin=ORIGIN, reach=(5.9,10.1,6.5),
     return models
 
 
-def pavement(lanes, parts, ground):
-    bounds=(5.70,10.5,6.5)
-    # Two pedestrian lanes and light stone margins behind the upper street's existing sidewalks.
-    walls=unary_union([poly for part,poly,_ in parts if part['height_m']>1.0]).buffer(-.075)
-    mesh=Mesh(); collision=Mesh()
-    zones=[lane.buffer(w,cap_style=2,join_style=2) for lane,w in zip(lanes,bounds)]
-    upper=zones[1].difference(lanes[1].buffer(2.95,cap_style=2,join_style=2))
-    paths=zones[0].union(zones[2]).difference(walls)
-    for geom,mat in ((paths,'am_pave'),(upper.difference(paths).difference(walls),'am_side')):
-        for x in range(-347,-197,5):
-            for z in range(-200,-60,5):
-                for cell in (Polygon([(x,z),(x+5,z),(x+5,z+5)]),Polygon([(x,z),(x+5,z+5),(x,z+5)])):
-                    poly=geom.intersection(cell)
-                    for tr in constrained_delaunay_triangles(poly).geoms:
-                        xz=list(tr.exterior.coords)[:3]
-                        coords=[(x-ORIGIN[0],ground(x,z)+.375,z-ORIGIN[1]) for x,z in xz]
-                        uv=[((x+.41*z)/1.6,(z-.41*x)/1.6) for x,z in xz]
-                        mesh.face(mat,coords,uv,normal=(0,1,0))
-                        collision.face('physics',coords,normal=(0,1,0))
-    im=Image.new('RGB',(128,128)); draw=ImageDraw.Draw(im)
-    rng=np.random.default_rng(426)
-    for row in range(8):
-        for col in range(-1,8):
-            x=col*32+16*(row%2); y=row*16; v=int(rng.integers(132,161))
-            draw.rectangle((x,y,x+31,y+15),fill=(106,102,96))
-            draw.rectangle((x+1,y+1,x+30,y+14),fill=(v+5,v+2,v-2))
-    return mesh,collision,im
-
-
 def main():
-    lanes=corridors(); ground=terrain(); parts=[]
-    limit=unary_union([lane.buffer(15) for lane in lanes])
-    for b in read(CHUNK/'buildings_and_pois.json')['buildings']:
-        for p in b['parts']:
-            if p.get('is_ground_or_courtyard') or len(p.get('outer_ring_local',[]))<3: continue
-            geom=Polygon(np.asarray(p['outer_ring_local'])+[-442,-310])
-            if not geom.is_valid: geom=geom.buffer(0)
-            for poly in ([geom] if geom.geom_type=='Polygon' else geom.geoms):
-                if poly.intersects(limit): parts.append((p,poly,b['ref_catastro']))
-    # Processed centerlines are also chunk-local.
-    out=ROOT/ASSET_DIR; out.mkdir(parents=True,exist_ok=True)
-    pav,coll,img=pavement(lanes,parts,ground)
-    names=['arrabal_pavimento','arrabal_pavimento_colision']
-    for name,mesh in zip(names,(pav,coll)):
-        glb(out/f'{name}.glb',mesh,{'am_tiles':img},name)
-    catalog=ROOT/'assets/biblioteca/catalogo/indice.json'; ci=read(catalog)
-    ci['recursos']['modelos'].pop('arrabal_fachadas',None)
-    (out/'arrabal_fachadas.glb').unlink(missing_ok=True)
-    for name in names: ci['recursos']['modelos'][name]=f'{ASSET_DIR}/{name}.glb'
-    write(catalog,ci)
-    zi_path=ROOT/'assets/mapa/indice_zonas.json'; zi=read(zi_path)
-    if REL not in zi['zonas']: zi['zonas'].append(REL); zi_path.write_text(json.dumps(zi, ensure_ascii=False, indent=2)+'\n')
-    zone=ROOT/'assets/mapa/zonas'/REL; zone.mkdir(parents=True,exist_ok=True)
-    write(zone/'zona.json',{'id':REL,'nombre':'El Arrabal y la Calle del Medio','activa':True,'version':1})
-    entries=[dict(id=names[0],asset_id=names[0],pos_xz=ORIGIN.tolist(),snap_to_ground=False,collision_asset_id=names[1],collision_layer=2)]
-    write(zone/'objetos.json',{'items':entries})
+    # Arrabal's stock road and building meshes are the only placements.
+    catalog=ROOT/'assets/biblioteca/catalogo/indice.json'; index=read(catalog)
+    models=index['recursos']['modelos']; folder=ROOT/ASSET_DIR
+    for name in ('arrabal_fachadas','arrabal_pavimento','arrabal_pavimento_colision'):
+        models.pop(name,None); (folder/f'{name}.glb').unlink(missing_ok=True)
+    write(catalog,index)
+    write(ROOT/'assets/mapa/zonas'/REL/'objetos.json', {'items':[]})
 
 
 if __name__=='__main__': main()

@@ -5,12 +5,13 @@ import argparse
 import json
 import math
 import struct
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from shapely import intersects_xy, union_all
-from shapely.geometry import Polygon
+from shapely import constrained_delaunay_triangles, intersects_xy, union_all
+from shapely.geometry import Point, Polygon, box as rect
 
 from casa_pombo import box
 from mortera_iglesia import Mesh, MATS, glb
@@ -122,8 +123,9 @@ def facade(a,c,sign):
             b('me_iron',x+off-.045,x+off+.045,FLOOR,8.31,Z-.64,Z-.44)
         if x==0: skin(a,'me_name',x-1.32,x+1.32,crown-.21,crown-.02,Z+.241,tf)
         # Visible low treads; a shallow collision slope provides uninterrupted travel.
-        foot=5.231 if sign==-1 else south_y(x)+.015
         reach=2.77 if sign==1 else 2.65
+        lx,_,lz=tf((x,0.,Z+reach))
+        foot=apron_height(lx,lz,5.231) if sign==-1 else south_y(x)+.015
         for i in range(3):
             b('me_entry',x-r+.02,x+r-.02,4.40,foot+(FLOOR-foot)*(2-i)/3,Z+i*reach/3,Z+(i+1)*reach/3)
         p=[(x-r+.03,FLOOR+.018,Z-.20),(x-r+.03,foot,Z+reach),(x+r-.03,foot,Z+reach),(x+r-.03,FLOOR+.018,Z-.20)]
@@ -180,16 +182,122 @@ def south_y(x):
     return float(np.interp(x,[-30,-23,0,12,23,31],[5.165,5.16,5.08,5.02,4.74,4.65]))
 
 
+@lru_cache(maxsize=1)
+def native_carriageway():
+    """Read the exact native driving triangles where market paving could overlap."""
+    raw=(CHUNK/'roads_mesh.bin').read_bytes()
+    magic,version,groups=struct.unpack_from('<4sII',raw)
+    assert (magic,version,groups)==(b'GTAR',3,4)
+    metadata=json.loads((CHUNK/'buildings_and_pois.json').read_text())
+    at=12; footprints=[]; near=rect(-32.,-27.,33.,-18.)
+    center=np.asarray(metadata['chunk_center_world_xz'])-ANCHOR
+    for group in range(groups):
+        nv,ni=struct.unpack_from('<II',raw,at); at+=8
+        if group<2:
+            xz=np.frombuffer(raw,'<f4',nv*3,at).reshape(-1,3)[:,[0,2]]+center
+            xz=xz@np.array([[CO,SI],[-SI,CO]])
+            idx=np.frombuffer(raw,'<i4',ni,at+nv*40).reshape(-1,3)
+            for tri in xz[idx]:
+                if np.all(tri.max(axis=0)>=(-32,-27)) and np.all(tri.min(axis=0)<=(33,-18)):
+                    poly=Polygon(tri)
+                    if poly.area>1e-7: footprints.append(poly.intersection(near))
+        at+=nv*40+ni*4
+    assert at==len(raw) and footprints
+    return union_all(footprints).buffer(.035)
+
+
+@lru_cache(maxsize=1)
+def native_surface_tris():
+    """Native carriageway and sidewalk triangles beside the market, local frame."""
+    metadata=json.loads((CHUNK/'buildings_and_pois.json').read_text())
+    center=np.asarray(metadata['chunk_center_world_xz'])-ANCHOR
+    rot=np.array([[CO,SI],[-SI,CO]]); tris=[]
+    def collect(name,wanted,magic,version):
+        raw=(CHUNK/name).read_bytes(); at=12
+        mg,vr,groups=struct.unpack_from('<4sII',raw)
+        assert (mg,vr)==(magic,version)
+        for group in range(groups):
+            nv,ni=struct.unpack_from('<II',raw,at); at+=8
+            if group in wanted:
+                pos=np.frombuffer(raw,'<f4',nv*3,at).reshape(-1,3).copy()
+                idx=np.frombuffer(raw,'<i4',ni,at+nv*40).reshape(-1,3)
+                pos[:,[0,2]]=(pos[:,[0,2]]+center)@rot
+                t=pos[idx]
+                keep=np.all(t[...,[0,2]].max(axis=1)>=(-34.,-29.),axis=1)&np.all(t[...,[0,2]].min(axis=1)<=(35.,-16.),axis=1)
+                tris.append(t[keep])
+            at+=nv*40+ni*4
+        assert at==len(raw)
+    collect('roads_mesh.bin',{0,1,2},b'GTAR',3)
+    t=np.concatenate(tris); assert len(t)
+    return t
+
+
+def native_height(x,z):
+    """Highest native road/sidewalk surface at a local point, or None."""
+    t=native_surface_tris(); a,b,cv=t[:,0],t[:,1],t[:,2]
+    v0=np.stack([cv[:,0]-a[:,0],cv[:,2]-a[:,2]],1)
+    v1=np.stack([b[:,0]-a[:,0],b[:,2]-a[:,2]],1)
+    v2=np.array([x,z])-np.stack([a[:,0],a[:,2]],1)
+    den=v0[:,0]*v1[:,1]-v1[:,0]*v0[:,1]; ok=np.abs(den)>1e-12
+    u=np.where(ok,(v2[:,0]*v1[:,1]-v1[:,0]*v2[:,1])/np.where(ok,den,1),-1.)
+    v=np.where(ok,(v0[:,0]*v2[:,1]-v2[:,0]*v0[:,1])/np.where(ok,den,1),-1.)
+    inside=ok&(u>=-.01)&(v>=-.01)&(u+v<=1.02)
+    if not inside.any(): return None
+    w=1-u-v
+    return float((a[:,1]*w+b[:,1]*v+cv[:,1]*u)[inside].max())
+
+
+def apron_height(x,z,original):
+    from hernan_cortes import ground, ASPHALT
+    d=min(1.,native_carriageway().distance(Point(x,z))/1.35)
+    native=native_height(x,z)
+    if native is None:
+        native=ground(ANCHOR[0]+CO*x+SI*z,ANCHOR[1]-SI*x+CO*z)+ASPHALT
+    base=native+.011
+    return base+(original-base)*d
+
+
+WEST_DOOR=rect(-24.66,-22.45,-21.46,-21.70)  # flush curb ramp at the west market door
+
+
+def west_door_ramp(x,z):
+    """Rises from the carriageway over the native curb face to the sidewalk edge."""
+    from hernan_cortes import ground, ASPHALT
+    t=min(1.,max(0.,(z+22.45)/.65))
+    carr=ground(ANCHOR[0]+CO*x+SI*z,ANCHOR[1]-SI*x+CO*z)+ASPHALT+.011
+    side=(native_height(x,-21.55) or 5.197)+.011
+    return carr+(side-carr)*t
+
+
 def public_paving(a,c):
-    """Pedestrian granite on both market fronts and down the Bailén edge."""
-    def quad(poly):
+    """Pedestrian granite, clipped against the native carriageway footprint."""
+    road=native_carriageway()
+    def emit(poly):
         uv=[(x*.42,z*.42) for x,y,z in poly]
         a.face('me_entry',poly,uv=uv,normal=(0,1,0))
         c.face('physics',poly,normal=(0,1,0))
-    def band(x0,x1,z0,z1,y0,y1,back0,back1):
-        quad([(x0,y0,z0),(x1,y1,z0),(x1,back1,z1),(x0,back0,z1)])
-    band(-29.76,31.34,-25.2,-19.27,5.23,5.23,5.23,5.23)
-    band(-29.76,31.34,-26.07,-25.2,5.18,5.16,5.23,5.23)
+    def band(x0,x1,z0,z1,y0,y1,back0,back1,clip=False):
+        corners=[(x0,y0,z0),(x1,y1,z0),(x1,back1,z1),(x0,back0,z1)]
+        if not clip: emit(corners); return
+        def plane_at(x,z):
+            t=(z-z0)/(z1-z0); f=(x-x0)/(x1-x0)
+            return (y0+(back0-y0)*t)*(1-f)+(y1+(back1-y1)*t)*f
+        region=rect(x0,z0,x1,z1).difference(road)
+        if z0<=-21.70<=z1: region=region.union(WEST_DOOR)
+        minx,minz,maxx,maxz=region.bounds; step=.3
+        gz=minz
+        while gz<maxz-1e-9:
+            gx=minx
+            while gx<maxx-1e-9:
+                cell=rect(gx,gz,min(gx+step,maxx),min(gz+step,maxz)).intersection(region)
+                if cell.area>1e-6:
+                    for p in constrained_delaunay_triangles(cell).geoms:
+                        pts=list(p.exterior.coords)[:3]
+                        emit([(x,west_door_ramp(x,z) if WEST_DOOR.covers(Point(x,z)) else apron_height(x,z,plane_at(x,z)),z) for x,z in pts])
+                gx+=step
+            gz+=step
+    band(-29.76,31.34,-25.2,-19.27,5.23,5.23,5.23,5.23,clip=True)
+    band(-29.76,31.34,-26.07,-25.2,5.18,5.16,5.23,5.23,clip=True)
     for x0,x1 in zip([-29.8,-23,0,12,23],[ -23,0,12,23,31.34]):
         y0,y1=south_y(x0),south_y(x1)
         band(x0,x1,19.27,24.2,y0,y1,y0,y1)

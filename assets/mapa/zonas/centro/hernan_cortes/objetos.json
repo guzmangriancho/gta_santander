@@ -1,48 +1,31 @@
 {
  "items": [
   {
-   "id": "hernan_28_11_calle",
-   "asset_id": "hernan_28_11_calle",
+   "id": "hernan_28_11_mobiliario",
+   "asset_id": "hernan_28_11_mobiliario",
    "pos_xz": [
     -442.0,
     190.0
    ],
-   "snap_to_ground": false,
-   "collision_asset_id": "hernan_28_11_colision",
-   "collision_layer": 2
+   "snap_to_ground": false
   },
   {
-   "id": "hernan_28_12_calle",
-   "asset_id": "hernan_28_12_calle",
-   "pos_xz": [
-    -442.0,
-    -310.0
-   ],
-   "snap_to_ground": false,
-   "collision_asset_id": "hernan_28_12_colision",
-   "collision_layer": 2
-  },
-  {
-   "id": "hernan_29_12_calle",
-   "asset_id": "hernan_29_12_calle",
+   "id": "hernan_29_12_mobiliario",
+   "asset_id": "hernan_29_12_mobiliario",
    "pos_xz": [
     58.0,
     -310.0
    ],
-   "snap_to_ground": false,
-   "collision_asset_id": "hernan_29_12_colision",
-   "collision_layer": 2
+   "snap_to_ground": false
   },
   {
-   "id": "hernan_30_12_calle",
-   "asset_id": "hernan_30_12_calle",
+   "id": "hernan_30_12_mobiliario",
+   "asset_id": "hernan_30_12_mobiliario",
    "pos_xz": [
     558.0,
     -310.0
    ],
-   "snap_to_ground": false,
-   "collision_asset_id": "hernan_30_12_colision",
-   "collision_layer": 2
+   "snap_to_ground": false
   }
  ]
 }

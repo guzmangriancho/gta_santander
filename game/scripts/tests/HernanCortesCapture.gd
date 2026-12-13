@@ -55,6 +55,12 @@ func _run() -> void:
 	wm._auto_facade_radius = 160.0
 	root.size = Vector2i(1100, 675)
 	var views := [
+		["sanjose", Vector3(-329, 8.5, -48), Vector3(-312, 9.0, -52)],
+		["sautuola", Vector3(-192, 8.2, -65), Vector3(-157, 8.3, -73)],
+		["pombo", Vector3(-110, 8.0, -76), Vector3(-66, 8.0, -82)],
+		["pancho", Vector3(-14, 8.2, -88), Vector3(24, 8.2, -92)],
+		["lope", Vector3(126, 8.2, -104), Vector3(176, 8.2, -110)],
+		["gandara", Vector3(226, 8.2, -116), Vector3(275, 8.2, -121)],
 		["aerea", Vector3(17.5, 325, -92.5), Vector3(17.5, 6, -92.5)],
 		["oeste", Vector3(-323, 7.55, -49.78), Vector3(-275, 9.0, -55.2)],
 		["bailen", Vector3(-243.9, 7.12, -59.48), Vector3(-208, 8, -63.9)],
@@ -65,6 +71,8 @@ func _run() -> void:
 	await process_frame
 	for i in range(2):
 		await physics_frame
+	if arg.has("f1"):
+		wm.toggle_layer("buildings")
 	for view: Array in views:
 		var name := str(view[0])
 		camera.position = view[1]

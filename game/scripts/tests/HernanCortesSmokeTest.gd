@@ -76,16 +76,16 @@ func _test() -> void:
 	wm._layer_flags["pois"] = false
 	wm._occlusion_enabled = false
 	await _load(FOCUS)
-	_check(_present(), "only four existing ground groups remain; no frontage overlay")
+	_check(_present(), "only the three furniture groups are placed across the five examined chunks")
+	var modules := wm.asset_catalog.get_model_ids_by_prefix("bajo_comercial_")
+	var complete := modules.size() == 24
+	for id in modules:
+		complete = complete and wm.asset_catalog.get_model_mesh(id, false) != null
+	_check(complete, "all 24 independent shopfront modules load from the catalog")
 	wm.toggle_layer("buildings")
-	_check(_present(), "F1: only the existing ground groups, never a standalone facade")
+	_check(_present(), "F1 cannot leave behind a Hernán facade or ground overlay")
 	wm.toggle_layer("buildings")
-	var variants := wm.asset_catalog.get_model_ids_by_prefix("bajo_comercial_")
-	var valid_variants := variants.size() == 24
-	for id in variants:
-		valid_variants = valid_variants and wm.asset_catalog.get_model_mesh(id,false) != null
-	_check(valid_variants, "all 24 reusable shopfront variations load")
-	await _walk(Vector2(-331,-48.8), Vector2(-271,-55.4), "west setts and San José approach")
+	await _walk(Vector2(-331,-48.8), Vector2(-271,-55.4), "San José approach on the original road")
 	await _walk(Vector2(-250,-58.3), Vector2(-205,-64.4), "west chunk seam and Bailén crossing")
 	await _walk(Vector2(-219,-63.4), Vector2(-160,-70.1), "Marcelino Sanz de Sautuola and west X chunk seam")
 	await _walk(Vector2(-147,-71.85), Vector2(-77,-81.63), "Pombo north pedestrian spine")
@@ -93,7 +93,7 @@ func _test() -> void:
 	await _walk(Vector2(-17,-88.16), Vector2(48,-94.72), "Pancho Cossío and Eduardo Benot crossings")
 	await _walk(Vector2(92,-100.0), Vector2(156,-107.64), "Lope de Vega crossing")
 	await _walk(Vector2(202,-113.19), Vector2(248,-118.85), "La Gándara crossing")
-	await _walk(Vector2(286,-123.7), Vector2(360,-132.9), "east chunk seam and Puertochico setts")
+	await _walk(Vector2(286,-123.7), Vector2(360,-132.9), "east chunk seam and original Puertochico roadway")
 	await _walk(Vector2(334,-126.4), Vector2(350,-128.45), "Puertochico café sidewalk behind bollards")
 	_check(_placed(Vector2i(28,11),"centro/mercado_este") == 1 and _placed(Vector2i(29,11),"centro/casa_pombo") == 1, "Mercado del Este and Casa Pombo stay mounted independently")
 	await _load(Vector3(2500,8,2400))
@@ -102,7 +102,7 @@ func _test() -> void:
 		unloaded = unloaded and not wm._loaded_chunks.has(cid)
 	_check(unloaded, "all touched chunks unload")
 	await _load(FOCUS)
-	_check(_present(), "original ground groups reload without any frontage")
+	_check(_present(), "reload restores only the furniture, without old overlay meshes")
 	print("HERNAN_RESULT failures=", failures)
 	quit(0 if failures == 0 else 1)
 
@@ -112,14 +112,14 @@ func _placed(cid: Vector2i, zone_id: String) -> int:
 	return ch.get_placed_zone_items().filter(func(item: Dictionary) -> bool: return item.get("zone", "") == zone_id).size()
 
 func _present() -> bool:
-	var seen: Dictionary = {}
+	var found := {}
 	for cid: Vector2i in CHUNKS:
 		var ch: WorldChunk = wm._loaded_chunks.get(cid)
 		if ch == null: return false
 		for item in ch.get_placed_zone_items():
 			if item.get("zone", "") != "centro/hernan_cortes": continue
 			var id := str(item.get("id", ""))
-			if not id.ends_with("_calle") or str(item.get("collision_asset_id", "")).is_empty() or seen.has(id):
+			if not id.ends_with("_mobiliario") or not str(item.get("collision_asset_id", "")).is_empty() or found.has(id):
 				return false
-			seen[id] = true
-	return seen.size() == 4
+			found[id] = true
+	return found.size() == 3

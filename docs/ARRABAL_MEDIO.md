@@ -8,6 +8,6 @@ Trama de Catastro y seis ejes de OSM conservados (chunk `c_28_12`), con 89 frent
 
 Generación: `python pipeline/landmarks/arrabal_medio.py` (NumPy, Pillow y Shapely 2.1), luego `python pipeline/sync_game_assets.py --mode link`. `ArrabalSmokeTest.gd`: seis recorridos con el controlador peatonal y tres comprobaciones de carga y descarga. `ArrabalCapture.gd`: vistas a ras de calle y planta ortográfica con el encuadre de PNOA.
 
-## Corrección parcial
+La revisión retira el frente decorativo y el pavimento anterior sin cambiar los datos base.
 
-Se retira el frente decorativo de 89 fachadas que quedaba visible con F1. La capa de suelo y su colisión se mantienen temporalmente y no se dan por corregidas.
+Hay dos excepciones de movimiento en Calle del Medio: los saltos de cota nativos miden 14,9 y 15,0 cm. La revisión de capas no alcanza a los bordillos normales. Se conservan las seis pruebas de recorrido y se aplaza el controlador.
