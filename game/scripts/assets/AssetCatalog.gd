@@ -50,6 +50,7 @@ void fragment() {
 }
 """
 
+var _sidewalk_material: StandardMaterial3D
 var _initialized := false
 var _model_paths: Dictionary = {}
 var _texture_dirs: Dictionary = {}
@@ -363,18 +364,16 @@ func get_model_mesh(model_id: String, keep_cached: bool = true) -> ArrayMesh:
 		push_warning("AssetCatalog: sin superficies en '%s'" % resolved)
 		return null
 
-	if model_id == "pereda_empalme_acera":
-		var tile := StandardMaterial3D.new()
-		tile.albedo_texture = get_texture_pair("tex_baldosa").get("albedo") as Texture2D
-		tile.albedo_color = Color(0.74, 0.71, 0.67)
-		tile.roughness = 0.88
-		tile.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-		tile.uv1_triplanar = true
-		tile.uv1_world_triplanar = true
-		var meters := get_material_tile_m("tex_baldosa")
-		tile.uv1_scale = Vector3(1.0 / meters.x, 1.0 / meters.y, 1.0 / meters.y)
-		for spec: Dictionary in collected:
-			spec["mat"] = tile
+	# Keep authored levels and furnishings, but use one material for the
+	# sidewalk and the two authored additions that continue its surface.
+	if model_id in ["mortera_plaza_condes", "pereda_empalme_acera"]:
+		var tile := get_sidewalk_material()
+		if tile.albedo_texture != null:
+			for spec: Dictionary in collected:
+				var source := spec.get("mat") as StandardMaterial3D
+				if model_id == "pereda_empalme_acera" or (source != null and source.albedo_texture != null):
+					spec["mat"] = tile
+
 
 	var finalized := _merge_surface_specs(collected)
 	if finalized.is_empty():
@@ -419,6 +418,29 @@ func get_model_mesh(model_id: String, keep_cached: bool = true) -> ArrayMesh:
 		_mesh_cache[model_id] = baked
 		_mesh_aabb_cache[model_id] = baked.get_aabb()
 	return baked
+
+
+func get_sidewalk_material() -> StandardMaterial3D:
+	if _sidewalk_material == null:
+		_sidewalk_material = make_ground_material("tex_baldosa", 0.88, Color(0.74, 0.71, 0.67))
+		_sidewalk_material.resource_name = "baldosa_acera"
+	return _sidewalk_material
+
+
+func make_ground_material(id: String, rough: float, tint: Color) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.roughness = rough
+	mat.albedo_texture = get_texture_pair(id).get("albedo") as Texture2D
+	if mat.albedo_texture == null:
+		mat.vertex_color_use_as_albedo = true
+		return mat
+	mat.albedo_color = tint
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	mat.uv1_triplanar = true
+	mat.uv1_world_triplanar = true
+	var tile := get_material_tile_m(id)
+	mat.uv1_scale = Vector3(1.0 / tile.x, 1.0 / tile.y, 1.0 / tile.y)
+	return mat
 
 
 func get_texture_pair(mat_or_tex_id: String) -> Dictionary:

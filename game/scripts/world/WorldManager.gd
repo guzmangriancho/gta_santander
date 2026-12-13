@@ -297,7 +297,7 @@ func initialize(world_dir: String) -> Dictionary:
 	_overview = OverviewTerrain.new()
 	_overview.name = "OverviewAndSea"
 	add_child(_overview)
-	_terrain_mat = _overview.build(_world_dir, world_index)
+	_terrain_mat = _overview.build(_world_dir, world_index, _sidewalk_mat, _road_mat)
 
 	_airport = AirportGen.new()
 	_airport.name = "ParayasAirport"
@@ -406,32 +406,14 @@ func _init_building_materials() -> void:
 	_bldg_mats = next_mats
 
 
-func _native_ground_material(id: String, rough: float, tint: Color) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.roughness = rough
-	var pair := asset_catalog.get_texture_pair(id)
-	mat.albedo_texture = pair.get("albedo") as Texture2D
-	if mat.albedo_texture == null:
-		mat.vertex_color_use_as_albedo = true
-		return mat
-	mat.albedo_color = tint
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	mat.uv1_triplanar = true
-	mat.uv1_world_triplanar = true
-	var tile := asset_catalog.get_material_tile_m(id)
-	mat.uv1_scale = Vector3(1.0 / tile.x, 1.0 / tile.y, 1.0 / tile.y)
-	return mat
-
-
 func _init_shared_resources() -> void:
 	_shared_terrain_indices = WorldDataLoader.build_grid_indices(101, 101)
 	_shared_terrain_indices_mid = WorldDataLoader.build_grid_indices(51, 51)
 	_init_building_materials()
 
-	_road_mat = _native_ground_material("tex_asfalto", 0.84, Color.WHITE)
+	_road_mat = asset_catalog.make_ground_material("tex_asfalto", 0.84, Color.WHITE)
 	_road_mat.resource_name = "asfalto_calzada"
-	_sidewalk_mat = _native_ground_material("tex_baldosa", 0.88, Color(0.74, 0.71, 0.67))
-	_sidewalk_mat.resource_name = "baldosa_acera"
+	_sidewalk_mat = asset_catalog.get_sidewalk_material()
 
 	_markings_mat = StandardMaterial3D.new()
 	_markings_mat.vertex_color_use_as_albedo = true

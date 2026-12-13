@@ -35,6 +35,18 @@ uniform vec2 paving_grid_origin;
 uniform ivec2 paving_grid_size;
 uniform float paving_page_m;
 uniform float paving_gutter_m;
+uniform bool paving_rollout_enabled = false;
+uniform sampler2D paving_rollout_index : filter_nearest, repeat_disable;
+uniform sampler2DArray paving_rollout_atlas : filter_linear, repeat_disable;
+uniform vec2 paving_rollout_origin;
+uniform ivec2 paving_rollout_size;
+uniform sampler2D paving_road_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 paving_road_tile_m = vec2(2.);
+uniform bool paving_road_texture_enabled = false;
+uniform bool paving_tiles_enabled = false;
+uniform sampler2D paving_tiles : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 paving_tile_size_m = vec2(2.);
+uniform vec4 paving_tint : source_color = vec4(.74,.71,.67,1.);
 uniform bool coast_rollout_enabled = false;
 uniform sampler2D coast_rollout_atlas : filter_linear, repeat_disable;
 uniform vec4 coast_rollout_bounds;
@@ -132,6 +144,21 @@ vec4 sample_coast_pages(vec2 pos) {
 	vec2 offset=packed_side*vec2(mod(slot,2.),floor(slot*.5));
 	vec2 uv=(offset+fract(grid)*coast_page_m+6.)/(2.*packed_side);
 	return texture(coast_page_masks,vec3(uv,floor((id-1.)*.25)));
+}
+
+// Each 125 m core includes a six-metre halo. Sixteen cores per array layer
+// fit the world rollout on GPUs with the OpenGL minimum of 256 layers.
+vec2 sample_paving_rollout(vec2 pos) {
+	vec2 page=(pos-paving_rollout_origin)/125.;
+	ivec2 cell=ivec2(floor(page));
+	if (any(lessThan(cell,ivec2(0))) || any(greaterThanEqual(cell,paving_rollout_size))) { return vec2(0.); }
+	vec2 encoded=texelFetch(paving_rollout_index,cell,0).rg;
+	float id=round(255.*encoded.r)+256.*round(255.*encoded.g)-1.;
+	if (id<0.) { return vec2(0.); }
+	float slot=mod(id,16.);
+	vec2 base=137.*vec2(mod(slot,4.),floor(slot/4.));
+	vec2 uv=(base+125.*fract(page)+6.)/548.;
+	return texture(paving_rollout_atlas,vec3(uv,floor(id/16.))).rg;
 }
 
 void fragment() {
@@ -315,7 +342,7 @@ void fragment() {
 		grad*=min(1.0,.20/max(length(grad),.0001));
 		NORMAL=normalize(NORMAL-grad);
 	}
-	if ((centro_paving || paving_pages_enabled) && y > 1.65) {
+	if ((centro_paving || paving_pages_enabled || paving_rollout_enabled) && y > 1.15) {
 		vec2 uv_city=(v_world_pos.xz-vec2(-900.0,-350.0))/vec2(1530.0,610.0);
 		bool in_centre=min(uv_city.x,uv_city.y)>0.0 && max(uv_city.x,uv_city.y)<1.0;
 		float paved=0.0;
@@ -333,16 +360,26 @@ void fragment() {
 				}
 			}
 		}
+		vec2 rollout=paving_rollout_enabled ? sample_paving_rollout(v_world_pos.xz) : vec2(0.);
+		paved=max(paved,rollout.r);
+
 		if (paved>0.0) {
 			float cover=smoothstep(.14,.8,paved)*smoothstep(1.65,2.2,y);
-			vec2 grid=v_world_pos.xz/1.14;
-			vec2 cell=abs(fract(grid+.5)-.5);
-			float near_grid=1.0-smoothstep(.07,.28,length(fwidth(grid)));
-			float seam=(1.0-smoothstep(.018,.045,min(cell.x,cell.y)))*near_grid;
-			float variation=coast_hash(floor(grid+.5))-.5;
-			vec3 slabs=vec3(.59,.565,.523)*(1.0+.065*variation*near_grid-.085*seam);
+			// Same shared albedo, world-space repeat and tint as the road sidewalk.
+			// Hardware mip levels blend tile joints into their mean colour, so
+			// there is no arbitrary distance that swaps the pavement pattern.
+			vec2 tile_uv = v_world_pos.xz / paving_tile_size_m;
+			vec3 slabs = paving_tiles_enabled ? texture(paving_tiles,tile_uv).rgb*paving_tint.rgb : vec3(.59,.565,.523);
+			surface_roughness = mix(surface_roughness,.88,cover);
 			col=mix(col,slabs,cover);
 		}
+		if (rollout.g>.0) {
+			float finish=smoothstep(.22,.79,rollout.g)*smoothstep(1.15,2.,y);
+			vec3 asphalt=paving_road_texture_enabled ? texture(paving_road_tex,v_world_pos.xz/paving_road_tile_m).rgb : vec3(.23,.24,.27);
+			col=mix(col,asphalt,finish);
+			surface_roughness=mix(surface_roughness,.84,finish);
+		}
+
 	}
 	ALBEDO = col;
 	ROUGHNESS = surface_roughness;
@@ -371,7 +408,7 @@ static func create_terrain_material(
 	return mat
 
 
-func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
+func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3D, road: StandardMaterial3D) -> ShaderMaterial:
 	var gxy: Array = world_idx["grid_size_x_y"]
 	_grid_nx = int(gxy[0])
 	_grid_ny = int(gxy[1])
@@ -424,6 +461,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
 	var grass := _load_pereda_grass()
 	var urban := load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
+	var general := _load_paving_rollout(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny))
 	var urban_pages := _load_urban_pages(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), chunk_size)
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
 	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
@@ -438,6 +476,8 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		_set_urban_material(ov_mat, urban)
 		_set_urban_pages(ov_mat, urban_pages)
+		_set_paving_tiles(ov_mat, sidewalk)
+		_set_paving_rollout(ov_mat, general, road)
 		_set_pereda_grass(ov_mat, grass)
 		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
 		_set_covachos_coast(ov_mat, covachos_atlas, covachos_bounds)
@@ -458,6 +498,8 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_set_magdalena_material(detail, magdalena_mask, grains)
 	_set_urban_material(detail, urban)
 	_set_urban_pages(detail, urban_pages)
+	_set_paving_tiles(detail, sidewalk)
+	_set_paving_rollout(detail, general, road)
 	_set_pereda_grass(detail, grass)
 	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
@@ -608,6 +650,71 @@ static func _set_coast_pages(mat: ShaderMaterial, pages: Dictionary) -> void:
 	mat.set_shader_parameter("coast_page_size", Vector2(pages.size))
 	mat.set_shader_parameter("coast_page_m", pages.cell_m)
 	mat.set_shader_parameter("coast_pages_enabled", true)
+
+
+static func _load_paving_rollout(origin: Vector2, size: Vector2i) -> Dictionary:
+	const SIDE := 4
+	const CORE := 125
+	const PADDED := 137
+	const SLOT_COUNT := SIDE * SIDE
+	var folder := "res://pilot_coastal_materials/pavimento-mapa/"
+	var index := Image.create_empty(size.x * SIDE, size.y * SIDE, false, Image.FORMAT_RG8)
+	var layers: Array[Image] = []
+	var parts := 0
+	for iz in range(size.y):
+		for ix in range(size.x):
+			var path := folder + "%02d_%02d.png" % [ix,iz]
+			if not ResourceLoader.exists(path, "Texture2D"):
+				continue
+			var tex := load(path) as Texture2D
+			if tex == null:
+				continue
+			var source := tex.get_image()
+			if source.get_size() != Vector2i(512,512):
+				push_warning("Invalid urban rollout page: " + path)
+				continue
+			source.convert(Image.FORMAT_RG8)
+			for z in range(SIDE):
+				for x in range(SIDE):
+					var crop := source.get_region(Rect2i(x * CORE,z * CORE,PADDED,PADDED))
+					if crop.get_data().count(0) == PADDED * PADDED * 2:
+						continue
+					var slot := parts % SLOT_COUNT
+					if slot == 0:
+						layers.append(Image.create_empty(SIDE * PADDED,SIDE * PADDED,false,Image.FORMAT_RG8))
+					layers.back().blit_rect(crop,Rect2i(0,0,PADDED,PADDED),Vector2i(slot % SIDE,slot / SIDE) * PADDED)
+					parts += 1
+					index.set_pixel(ix * SIDE + x,iz * SIDE + z,Color(float(parts & 255)/255.,float(parts >> 8)/255.,0.))
+	if layers.is_empty() or layers.size() > 256:
+		return {}
+	var atlas := Texture2DArray.new()
+	if atlas.create_from_images(layers) != OK:
+		push_warning("Could not build the sparse urban atlas")
+		return {}
+	return {"index":ImageTexture.create_from_image(index),"atlas":atlas,"origin":origin,"size":size * SIDE}
+
+
+static func _set_paving_rollout(mat: ShaderMaterial, pages: Dictionary, road: StandardMaterial3D) -> void:
+	if pages.is_empty():
+		return
+	mat.set_shader_parameter("paving_rollout_index",pages.index)
+	mat.set_shader_parameter("paving_rollout_atlas",pages.atlas)
+	mat.set_shader_parameter("paving_rollout_origin",pages.origin)
+	mat.set_shader_parameter("paving_rollout_size",pages.size)
+	mat.set_shader_parameter("paving_rollout_enabled",true)
+	if road != null and road.albedo_texture != null:
+		mat.set_shader_parameter("paving_road_tex",road.albedo_texture)
+		mat.set_shader_parameter("paving_road_tile_m",Vector2(1./road.uv1_scale.x,1./road.uv1_scale.z))
+		mat.set_shader_parameter("paving_road_texture_enabled",true)
+
+
+static func _set_paving_tiles(mat: ShaderMaterial, sidewalk: StandardMaterial3D) -> void:
+	if sidewalk == null or sidewalk.albedo_texture == null:
+		return
+	mat.set_shader_parameter("paving_tiles", sidewalk.albedo_texture)
+	mat.set_shader_parameter("paving_tile_size_m", Vector2(1. / sidewalk.uv1_scale.x, 1. / sidewalk.uv1_scale.y))
+	mat.set_shader_parameter("paving_tint", sidewalk.albedo_color)
+	mat.set_shader_parameter("paving_tiles_enabled", true)
 
 
 static func _set_urban_pages(mat: ShaderMaterial, pages: Dictionary) -> void:

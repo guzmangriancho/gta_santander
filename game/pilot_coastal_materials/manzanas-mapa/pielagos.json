@@ -25,5 +25,25 @@
       "orthophoto_blocks": 14,
       "paving_m2": 248246
     }
+  },
+  "edge_refinement": {
+    "liencres": {
+      "prior_m2": 315776,
+      "refined_m2": 341174,
+      "pnoa_neutral_m2_before": 130635,
+      "pnoa_neutral_m2_after": 192939,
+      "pnoa_green_m2_before": 81091,
+      "pnoa_green_m2_after": 40238,
+      "plaza_fallback_m2": 0
+    },
+    "mortera": {
+      "prior_m2": 248309,
+      "refined_m2": 261821,
+      "pnoa_neutral_m2_before": 94588,
+      "pnoa_neutral_m2_after": 120190,
+      "pnoa_green_m2_before": 39994,
+      "pnoa_green_m2_after": 24107,
+      "plaza_fallback_m2": 585
+    }
   }
 }

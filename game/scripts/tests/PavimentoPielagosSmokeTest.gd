@@ -25,6 +25,21 @@ func _run() -> void:
 		quit(1)
 		return
 	_check(mid.get_shader_parameter("paving_page_masks") == atlas, "terrain LODs share the atlas")
+	var sidewalk := world._sidewalk_mat
+	_check(sidewalk.albedo_texture != null and sidewalk.uv1_triplanar and sidewalk.uv1_world_triplanar,
+		"native sidewalk uses world-space tile albedo")
+	for lod: ShaderMaterial in [mat, mid]:
+		_check(lod.get_shader_parameter("paving_tiles_enabled") and lod.get_shader_parameter("paving_tiles") == sidewalk.albedo_texture,
+			"each terrain LOD uses the exact sidewalk texture")
+		_check(lod.get_shader_parameter("paving_tile_size_m") == Vector2(2., 2.)
+			and lod.get_shader_parameter("paving_tint") == sidewalk.albedo_color, "each LOD matches sidewalk scale and tint")
+	var plaza := world.asset_catalog.get_model_mesh("mortera_plaza_condes")
+	var floor_surfaces := 0
+	for i in range(plaza.get_surface_count()):
+		if plaza.surface_get_material(i) == sidewalk:
+			floor_surfaces += 1
+	_check(floor_surfaces == 1 and plaza.get_surface_count() > 1,
+		"one authored plaza floor shares the sidewalk material; other surfaces stay separate")
 	var directory := "res://pilot_coastal_materials/manzanas-mapa/"
 	var metadata: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(directory + "pielagos.json"))
 	_check(metadata.pages.size() == 13, "13 mask pages")
@@ -43,7 +58,7 @@ func _run() -> void:
 			imported.convert(Image.FORMAT_R8)
 			_check(imported.get_data() == raw.get_data(), "raw atlas bytes " + file)
 	for row: Array in [[-10384,83,true],[-10084,-156,true],[-10229,39,false],[-10487,176,false],
-		[-10177,1649,true],[-9982,1838,true],[-10173,1900,false],[-10015,1743,false],[-10488,1822,false],[-9591,1367,false]]:
+		[-10177,1649,true],[-9982,1838,false],[-10000,1830,true],[-10173,1900,false],[-10015,1743,false],[-10488,1822,false],[-9591,1367,false],[-10513,1824,true],[-10515,1822,false]]:
 		var grid := (Vector2(row[0], row[1]) - origin) / cell
 		var at := lookup.get_pixel(floori(grid.x),floori(grid.y))
 		var id := roundi(at.r * 255.) + roundi(at.g * 255.) * 256
