@@ -1,0 +1,345 @@
+{
+ "items": [
+  {
+   "id": "covachos_toe_000",
+   "asset_id": "covachos_toe_000",
+   "pos_xz": [
+    -9134.564432607414,
+    -1380.7689760562953
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_000_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_001",
+   "asset_id": "covachos_toe_001",
+   "pos_xz": [
+    -9101.434772525603,
+    -1399.949779227987
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_001_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_002",
+   "asset_id": "covachos_toe_002",
+   "pos_xz": [
+    -9062.990898140612,
+    -1410.487989650836
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_002_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_003",
+   "asset_id": "covachos_toe_003",
+   "pos_xz": [
+    -9023.84053089849,
+    -1421.2320170636813
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_003_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_004",
+   "asset_id": "covachos_toe_004",
+   "pos_xz": [
+    -8995.46775494131,
+    -1440.485536146573
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_004_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_005",
+   "asset_id": "covachos_toe_005",
+   "pos_xz": [
+    -8964.529567424564,
+    -1443.78190020183
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_005_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_006",
+   "asset_id": "covachos_toe_006",
+   "pos_xz": [
+    -8794.524582431073,
+    -1286.8601990241325
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_006_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_007",
+   "asset_id": "covachos_toe_007",
+   "pos_xz": [
+    -8762.853691623464,
+    -1309.4001529626976
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_007_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_008",
+   "asset_id": "covachos_toe_008",
+   "pos_xz": [
+    -8729.648236721576,
+    -1330.9501854876444
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_008_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_009",
+   "asset_id": "covachos_toe_009",
+   "pos_xz": [
+    -8799.293344703725,
+    -1554.9343384438216
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_009_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_010",
+   "asset_id": "covachos_toe_010",
+   "pos_xz": [
+    -8823.492176565229,
+    -1581.8683296171753
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_010_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_011",
+   "asset_id": "covachos_toe_011",
+   "pos_xz": [
+    -8804.301952980542,
+    -1621.9626545730198
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_011_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_012",
+   "asset_id": "covachos_toe_012",
+   "pos_xz": [
+    -8785.386285879074,
+    -1661.3933240611918
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_012_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_013",
+   "asset_id": "covachos_toe_013",
+   "pos_xz": [
+    -8766.352650788911,
+    -1699.3259820212133
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_013_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_014",
+   "asset_id": "covachos_toe_014",
+   "pos_xz": [
+    -8743.32827407027,
+    -1736.9459939990093
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_014_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_015",
+   "asset_id": "covachos_toe_015",
+   "pos_xz": [
+    -8719.009399509103,
+    -1773.0734654958123
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_015_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_016",
+   "asset_id": "covachos_toe_016",
+   "pos_xz": [
+    -8681.964204406722,
+    -1788.9766049495065
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_016_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_017",
+   "asset_id": "covachos_toe_017",
+   "pos_xz": [
+    -8640.504397158846,
+    -1774.0746803627176
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_017_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_018",
+   "asset_id": "covachos_toe_018",
+   "pos_xz": [
+    -8605.658051036258,
+    -1799.3868939992408
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_018_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_019",
+   "asset_id": "covachos_toe_019",
+   "pos_xz": [
+    -8563.831376214093,
+    -1803.4834470941755
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_019_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_020",
+   "asset_id": "covachos_toe_020",
+   "pos_xz": [
+    -8522.211549875821,
+    -1820.5645485016466
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_020_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_021",
+   "asset_id": "covachos_toe_021",
+   "pos_xz": [
+    -8481.843203313649,
+    -1827.639159043851
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_021_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_022",
+   "asset_id": "covachos_toe_022",
+   "pos_xz": [
+    -8505.28354682296,
+    -1802.0679244868193
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_022_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_023",
+   "asset_id": "covachos_toe_023",
+   "pos_xz": [
+    -8531.983091778282,
+    -1768.8154136500402
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_023_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_024",
+   "asset_id": "covachos_toe_024",
+   "pos_xz": [
+    -8564.857533712211,
+    -1740.4612807496806
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_024_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_025",
+   "asset_id": "covachos_toe_025",
+   "pos_xz": [
+    -8595.370379315653,
+    -1710.2244327575104
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_025_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_026",
+   "asset_id": "covachos_toe_026",
+   "pos_xz": [
+    -8623.633921446617,
+    -1683.1439033797526
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_026_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_027",
+   "asset_id": "covachos_toe_027",
+   "pos_xz": [
+    -8649.45995935252,
+    -1647.9792189864588
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_027_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_028",
+   "asset_id": "covachos_toe_028",
+   "pos_xz": [
+    -8671.498277606734,
+    -1618.9667985537887
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_028_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_029",
+   "asset_id": "covachos_toe_029",
+   "pos_xz": [
+    -8485.810403158806,
+    -1490.5092957004244
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_029_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "covachos_toe_030",
+   "asset_id": "covachos_toe_030",
+   "pos_xz": [
+    -8462.759674015586,
+    -1503.2465948593062
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "covachos_toe_030_colision",
+   "collision_layer": 4
+  }
+ ]
+}

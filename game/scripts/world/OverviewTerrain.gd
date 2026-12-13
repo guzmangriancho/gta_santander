@@ -38,6 +38,9 @@ uniform float paving_gutter_m;
 uniform bool coast_rollout_enabled = false;
 uniform sampler2D coast_rollout_atlas : filter_linear, repeat_disable;
 uniform vec4 coast_rollout_bounds;
+uniform bool covachos_coast_enabled = false;
+uniform sampler2D covachos_coast_atlas : filter_linear, repeat_disable;
+uniform vec4 covachos_coast_bounds;
 uniform bool magdalena_cliffs = false;
 uniform bool magdalena_wet_toe = true;
 uniform bool magdalena_grain = true;
@@ -207,13 +210,23 @@ void fragment() {
 			col = mix(col, rock_p, rock_cover);
 		}
 	}
-	if ((magdalena_cliffs || coast_rollout_enabled) && !pilot_enabled && y >= -0.08) {
+	if ((magdalena_cliffs || coast_rollout_enabled || covachos_coast_enabled) && !pilot_enabled && y >= -0.08) {
 		vec2 uv = (v_world_pos.xz - vec2(2100.0,-1280.0)) / vec2(990.0,950.0);
 		vec2 rollout_uv = (v_world_pos.xz - coast_rollout_bounds.xy) / max(vec2(1.),coast_rollout_bounds.zw);
 		bool mag = magdalena_cliffs && min(uv.x,uv.y) > 0.0 && max(uv.x,uv.y) < 1.0;
 		bool rollout = coast_rollout_enabled && min(rollout_uv.x,rollout_uv.y)>0.0 && max(rollout_uv.x,rollout_uv.y)<1.0;
-		if (mag || rollout) {
-			vec3 masks = mag ? texture(magdalena_coast_mask,uv).rgb : vec3(0.,texture(coast_rollout_atlas,rollout_uv).g,0.);
+		vec2 cov_uv=(v_world_pos.xz-covachos_coast_bounds.xy)/max(vec2(1.),covachos_coast_bounds.zw);
+		bool cov=covachos_coast_enabled && min(cov_uv.x,cov_uv.y)>0.0 && max(cov_uv.x,cov_uv.y)<1.0;
+		if (mag || rollout || cov) {
+			vec3 masks;
+			if (mag) {
+				masks=texture(magdalena_coast_mask,uv).rgb;
+			} else if (rollout) {
+				masks=vec3(0.,texture(coast_rollout_atlas,rollout_uv).g,0.);
+			} else {
+				vec4 c=texture(covachos_coast_atlas,cov_uv);
+				masks=vec3(c.a,c.g,0.);
+			}
 			vec2 p=v_world_pos.xz;
 			vec3 grain=texture(coast_grains,p/8.0).rgb;
 			vec3 broad=texture(coast_grains,p/37.0).rgb;
@@ -350,6 +363,8 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_sea_mi = MeshInstance3D.new()
 	_sea_mi.name = "SeaSurface"
 	_sea_mi.mesh = plane
+	var covachos_atlas := load("res://pilot_coastal_materials/atlas-costa-covachos.png") as Texture2D
+	var covachos_bounds := Vector4(-9157.0, -1910.0, 700.0, 700.0)
 	var rollout_atlas := load("res://pilot_coastal_materials/atlas-costa-cabo-mayor-oeste.png") as Texture2D
 	var rollout_bounds := Vector4(50.0, -3540.0, 1040.0, 480.0)
 	var foam_atlas := load("res://pilot_coastal_materials/atlas-mag-foam.png") as Texture2D
@@ -363,6 +378,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 			foam_mat.set_shader_parameter("coast_rollout_atlas", rollout_atlas)
 			foam_mat.set_shader_parameter("coast_rollout_bounds", rollout_bounds)
 			foam_mat.set_shader_parameter("coast_rollout_enabled", true)
+		_set_covachos_coast(foam_mat, covachos_atlas, covachos_bounds)
 		_sea_mi.material_override = foam_mat
 	else:
 		_sea_mi.material_override = sea_mat
@@ -391,6 +407,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		_set_urban_pages(ov_mat, urban_pages)
 		_set_pereda_grass(ov_mat, grass)
 		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
+		_set_covachos_coast(ov_mat, covachos_atlas, covachos_bounds)
 		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
 		if ov_mesh != null:
 			_overview_mi = MeshInstance3D.new()
@@ -409,6 +426,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_set_urban_pages(detail, urban_pages)
 	_set_pereda_grass(detail, grass)
 	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
+	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
 	return detail
 
 
@@ -417,6 +435,13 @@ static func _set_coast_rollout(mat: ShaderMaterial, atlas: Texture2D, bounds: Ve
 		mat.set_shader_parameter("coast_rollout_atlas", atlas)
 		mat.set_shader_parameter("coast_rollout_bounds", bounds)
 		mat.set_shader_parameter("coast_rollout_enabled", true)
+
+
+static func _set_covachos_coast(mat: ShaderMaterial, atlas: Texture2D, bounds: Vector4) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("covachos_coast_atlas", atlas)
+		mat.set_shader_parameter("covachos_coast_bounds", bounds)
+		mat.set_shader_parameter("covachos_coast_enabled", true)
 
 
 static func _load_pereda_grass() -> ImageTexture:

@@ -7,6 +7,9 @@ uniform bool foam_enabled = true;
 uniform bool coast_rollout_enabled = false;
 uniform sampler2D coast_rollout_atlas : filter_linear, repeat_disable;
 uniform vec4 coast_rollout_bounds;
+uniform bool covachos_coast_enabled = false;
+uniform sampler2D covachos_coast_atlas : filter_linear, repeat_disable;
+uniform vec4 covachos_coast_bounds;
 uniform float frozen_phase = -1.0;
 varying vec2 world_xz;
 
@@ -28,8 +31,10 @@ void fragment() {
 	vec2 ext=(world_xz-coast_rollout_bounds.xy)/max(vec2(1.),coast_rollout_bounds.zw);
 	bool mag=min(uv.x,uv.y)>0.0 && max(uv.x,uv.y)<1.0;
 	bool rollout=coast_rollout_enabled && min(ext.x,ext.y)>0.0 && max(ext.x,ext.y)<1.0;
-	if (foam_enabled && (mag || rollout)) {
-		vec2 shore=mag ? texture(shore_atlas,uv).rg : texture(coast_rollout_atlas,ext).rb;
+	vec2 cov_uv=(world_xz-covachos_coast_bounds.xy)/max(vec2(1.),covachos_coast_bounds.zw);
+	bool cov=covachos_coast_enabled && min(cov_uv.x,cov_uv.y)>0.0 && max(cov_uv.x,cov_uv.y)<1.0;
+	if (foam_enabled && (mag || rollout || cov)) {
+		vec2 shore=mag ? texture(shore_atlas,uv).rg : (rollout ? texture(coast_rollout_atlas,ext).rb : texture(covachos_coast_atlas,cov_uv).rb);
 		if (shore.g>.004) {
 			float phase=frozen_phase>=0.0 ? frozen_phase : TIME;
 			float d=10.0*shore.r;
