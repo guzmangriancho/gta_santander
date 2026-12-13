@@ -536,7 +536,10 @@
    "alameda_platano_3": "assets/biblioteca/local/centro/alameda/modelos/alameda_platano_3.glb",
    "alameda_platano_4": "assets/biblioteca/local/centro/alameda/modelos/alameda_platano_4.glb",
    "alameda_banco": "assets/biblioteca/local/centro/alameda/modelos/alameda_banco.glb",
-   "alameda_banco_colision": "assets/biblioteca/local/centro/alameda/modelos/alameda_banco_colision.glb"
+   "alameda_banco_colision": "assets/biblioteca/local/centro/alameda/modelos/alameda_banco_colision.glb",
+   "cuatro_esfera": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_esfera.glb",
+   "cuatro_esfera_colision": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_esfera_colision.glb",
+   "cuatro_jardin": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_jardin.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
