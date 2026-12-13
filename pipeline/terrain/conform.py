@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, Polygon
 
 from ..tunnels.mesh_io import read_chunks
 
@@ -143,7 +143,62 @@ def adjust_canopy(path, old_v, new_v, center):
     return int(moved.sum())
 
 
-def conform_chunk(chunk, dry_run=False):
+
+def _tongue_sweep(v, old, changed, sp, sh, tris, bins, cap, node_mask=None):
+    """Lower terrain-cell corner nodes that lean over source samples.
+
+    At most `cap` metres below the original height `old`, and only nodes
+    selected by `node_mask` when given. Returns the count of violating
+    samples seen across iterations.
+    """
+    if not len(sp):
+        return 0
+    xs = v[0, 0, 0, 0] + np.arange(101) * 5.
+    zs = v[0, 0, 0, 2] + np.arange(101) * 5.
+    tongue_samples = 0
+    for _ in range(4):
+        t_h = grid_heights(v, sp)
+        bad = t_h > sh + TOL_M
+        tongue_samples += int(bad.sum())
+        if not bad.any():
+            break
+        sweep = 0
+        for p in sp[bad]:
+            # The violating terrain cell's own corner nodes.
+            i = int(np.clip(np.floor((p[0] - xs[0]) / 5), 0, 99))
+            j = int(np.clip(np.floor((p[1] - zs[0]) / 5), 0, 99))
+            # Surface height at this sample: recompute against the covering
+            # source triangles (few candidates via the spatial bin).
+            best = np.nan
+            for k in bins.get((int(np.floor(p[0] / 5)), int(np.floor(p[1] / 5))), []):
+                origin, inv, ys, lo, hi = tris[k]
+                if p[0] < lo[0] - .01 or p[0] > hi[0] + .01 or p[1] < lo[1] - .01 or p[1] > hi[1] + .01:
+                    continue
+                uv = (p - origin) @ inv.T
+                w = np.array([1. - uv.sum(), uv[0], uv[1]])
+                if (w >= -0.02).all():
+                    best = np.fmax(best, float(w @ ys))
+            if np.isnan(best):
+                continue
+            for dj in (0, 1):
+                for di in (0, 1):
+                    if node_mask is not None and not node_mask[j + dj, i + di]:
+                        continue
+                    exc = v[0, j + dj, i + di, 1] - best
+                    if TOL_M < exc and (node_mask is not None or exc <= cap):
+                        pass
+                    else:
+                        continue
+                    target = max(best - INSET_M, old[j + dj, i + di] - cap)
+                    if target < v[0, j + dj, i + di, 1]:
+                        v[0, j + dj, i + di, 1] = target
+                        changed[j + dj, i + di] = True
+                        sweep += 1
+        if not sweep:
+            break
+    return tongue_samples
+
+def conform_chunk(chunk, dry_run=False, sites=None):
     terrain_path = chunk / 'terrain_mesh.bin'
     graph_path = chunk / 'road_graph.json'
     if not terrain_path.exists() or not graph_path.exists():
@@ -225,47 +280,30 @@ def conform_chunk(chunk, dry_run=False):
         for cx in range(int(np.floor(lo[0] / 5)), int(np.floor(hi[0] / 5)) + 1):
             for cz in range(int(np.floor(lo[1] / 5)), int(np.floor(hi[1] / 5)) + 1):
                 bins.setdefault((cx, cz), []).append(k)
-    tongue_samples = 0
-    for _ in range(4):
-        t_h = grid_heights(v, sp)
-        bad = t_h > sh + TOL_M
-        tongue_samples += int(bad.sum())
-        if not bad.any():
-            break
-        sweep = 0
-        for p in sp[bad]:
-            # The violating terrain cell's own corner nodes.
-            i = int(np.clip(np.floor((p[0] - xs[0]) / 5), 0, 99))
-            j = int(np.clip(np.floor((p[1] - zs[0]) / 5), 0, 99))
-            # Surface height at this sample: recompute against the covering
-            # source triangles (few candidates via the spatial bin).
-            best = np.nan
-            for k in bins.get((int(np.floor(p[0] / 5)), int(np.floor(p[1] / 5))), []):
-                origin, inv, ys, lo, hi = tris[k]
-                if p[0] < lo[0] - .01 or p[0] > hi[0] + .01 or p[1] < lo[1] - .01 or p[1] > hi[1] + .01:
-                    continue
-                uv = (p - origin) @ inv.T
-                w = np.array([1. - uv.sum(), uv[0], uv[1]])
-                if (w >= -0.02).all():
-                    best = np.fmax(best, float(w @ ys))
-            if np.isnan(best):
-                continue
-            for dj in (0, 1):
-                for di in (0, 1):
-                    exc = v[0, j + dj, i + di, 1] - best
-                    if TOL_M < exc <= BANK_MAX_M:
-                        target = max(best - INSET_M, old[j + dj, i + di] - BANK_MAX_M)
-                        if target < v[0, j + dj, i + di, 1]:
-                            v[0, j + dj, i + di, 1] = target
-                            changed[j + dj, i + di] = True
-                            sweep += 1
-        if not sweep:
-            break
+    tongue_samples = _tongue_sweep(v, old, changed, sp, sh, tris, bins, BANK_MAX_M)
+
+    # Site-scoped passes: a local polygon may allow a larger cumulative drop
+    # (e.g. a walkable path cut into the foot of a retained bank) without
+    # relaxing the general BANK_MAX_M limit anywhere else.
+    for site in sites or []:
+        before = int(changed.sum())
+        poly = Polygon(site['polygon'])
+        cap = float(site.get('bank_max_m', BANK_MAX_M))
+        gx, gz = np.meshgrid(xs, zs)
+        inside = np.array([poly.covers(Point(q)) for q in np.c_[gx.ravel(), gz.ravel()]]).reshape(101, 101)
+        s_mask = np.array([poly.covers(Point(q)) for q in sp])
+        if not s_mask.any():
+            continue
+        _tongue_sweep(v, old, changed, sp[s_mask], sh[s_mask], tris, bins, cap,
+                      node_mask=inside)
+        site['nodes_lowered'] = int(changed.sum()) - before
 
     # Residual violations left by the bank cap or intentional separations.
     residual = int((grid_heights(v, sp) > sh + TOL_M).sum()) if len(sp) else 0
 
     delta = old - v[0, :, :, 1]
+    site_reports = [{'name': t['name'], 'nodes_lowered': int(t.get('nodes_lowered', 0))}
+                    for t in sites or []]
     report = {
         'chunk': chunk.name,
         'nodes_lowered': int(changed.sum()),
@@ -274,6 +312,7 @@ def conform_chunk(chunk, dry_run=False):
         'tongue_samples': tongue_samples,
         'residual_samples': residual,
         'canopy_rows': 0,
+        'sites': site_reports,
     }
     if not changed.any():
         return report
@@ -292,13 +331,16 @@ def main():
     ap.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
     ap.add_argument('--chunks', nargs='*')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--sites', type=Path, help='JSON list of site-scoped passes')
     ap.add_argument('--report', type=Path)
     args = ap.parse_args()
     base = args.root / 'data/processed/world/chunks'
     names = args.chunks or sorted(p.name for p in base.iterdir() if p.is_dir())
+    all_sites = json.loads(args.sites.read_text()) if args.sites else []
     reports = []
     for name in names:
-        r = conform_chunk(base / name, dry_run=args.dry_run)
+        r = conform_chunk(base / name, dry_run=args.dry_run,
+                          sites=[t for t in all_sites if t['chunk'] == name])
         if r:
             reports.append(r)
             print(json.dumps(r, ensure_ascii=False))

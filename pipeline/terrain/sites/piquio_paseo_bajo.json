@@ -1,0 +1,9 @@
+[
+  {
+    "name": "piquio_paseo_bajo",
+    "chunk": "c_32_14",
+    "comment": "Tramo transitable del paseo bajo de Piquio ajustado al muro (base 10.8): el pie del talud este baja hasta el borde del paseo entre z -1246 y -1265.5. Al sur (z<-1266, zigzag de bajada y union con el paseo maritimo) despejarlo exige rebajar nodos 4-6 m y recorta el pie del talud en cascada: remodelacion del talud, fuera de este ajuste.",
+    "polygon": [[1406, -1246], [1432, -1246], [1432, -1265.5], [1406, -1265.5]],
+    "bank_max_m": 2.5
+  }
+]
