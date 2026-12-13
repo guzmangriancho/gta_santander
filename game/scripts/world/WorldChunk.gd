@@ -20,6 +20,7 @@ var pois: Array[Dictionary] = []
 var collisions_enabled: bool = false
 
 var _terrain_mi: MeshInstance3D
+var _terrain_canopy: Node3D
 const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
 const LANDMARK_EXCLUDED_REFS: Dictionary = {
 	"4929201VP3142H": true,
@@ -443,8 +444,35 @@ func _load_debug_logic_lazy() -> void:
 		add_child(_debug_logic_mi)
 
 
+func mount_terrain_canopy(flags: Dictionary) -> void:
+	if _terrain_canopy != null:
+		return
+	_terrain_canopy = TerrainCanopy.attach(self,_chunk_dir.path_join("terrain_canopy.bin"))
+	update_terrain_canopy(flags)
+
+
+func update_terrain_canopy(flags: Dictionary) -> void:
+	if _terrain_canopy == null:
+		return
+	_terrain_canopy.visible = bool(flags.get("canopy",true))
+	for batch: MultiMeshInstance3D in _terrain_canopy.get_children():
+		if int(batch.get_meta("lod",-1)) != lod_tier:
+			batch.set_meta("lod",lod_tier)
+			var near: Array = batch.get_meta("near_transforms")
+			var mid: PackedFloat32Array = batch.get_meta("mid_heights")
+			for i in range(near.size()):
+				var transform_at: Transform3D = near[i]
+				if lod_tier!=0:
+					var origin_mid := transform_at.origin
+					origin_mid.y = mid[i]
+					transform_at = Transform3D(transform_at.basis,origin_mid)
+				batch.multimesh.set_instance_transform(i,transform_at)
+		batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod_tier==0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
 func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> void:
 	lod_tier = tier
+	update_terrain_canopy(flags)
 	var near := (tier == 0)
 	var b_on := bool(flags.get("buildings", true))
 	var r_on := bool(flags.get("roads", true))

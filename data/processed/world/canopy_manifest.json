@@ -1,0 +1,54 @@
+{
+  "source": {
+    "service": "https://wcs-mds.idee.es/mds",
+    "coverage": "mdsn_v025",
+    "campaign_cantabria": 2012,
+    "acknowledgement": "Obra derivada de PNOA-LiDAR 1ª cobertura, IGN / SCNE, CC BY 4.0 scne.es",
+    "product_url": "https://centrodedescargas.cnig.es/CentroDescargas/modelo-digital-superficies-vegetacion-mdsnv2_5-primera-cobertura"
+  },
+  "coverage_metrics": {
+    "land_samples": 12956439,
+    "height_covered": 12956439,
+    "photo_height_overlap": 12837623,
+    "lidar_high": 758525,
+    "supported": 164604,
+    "playable_tiles": 429,
+    "candidate_tiles": 329,
+    "candidate_instances": 20321,
+    "tiles_height_raster_incomplete": 0,
+    "tiles_with_land_no_candidate": 79,
+    "tiles_without_high_land": 21
+  },
+  "input_windows": [
+    {
+      "filename": "veg-0.tif",
+      "bounds": [
+        420500.0,
+        4806500.0,
+        428000.0,
+        4816500.0
+      ],
+      "sha256": "712067c8081c612f54db9468743ece6abebf9d9d00b7b26910bcdb29b5bb7009"
+    },
+    {
+      "filename": "veg-1.tif",
+      "bounds": [
+        428000.0,
+        4806500.0,
+        435500.0,
+        4816500.0
+      ],
+      "sha256": "8d733f30505472c37b5f6832bf76f7d9579b655363cca5ec3ff48fe98e5f28cf"
+    },
+    {
+      "filename": "veg-2.tif",
+      "bounds": [
+        435500.0,
+        4806500.0,
+        442500.00000000006,
+        4816500.0
+      ],
+      "sha256": "62909c5de13351c6d1044789cfcec286304e50428f3fe36425138f064d67e257"
+    }
+  ]
+}

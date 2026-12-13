@@ -197,6 +197,7 @@ var _layer_flags: Dictionary = {
 	"pois": true,
 	"auto_facades": true,
 	"overview": true,
+	"canopy": true,
 	"debug_logic": false,
 }
 
@@ -517,6 +518,7 @@ func _mount_new_chunk(chunk: WorldChunk, key: Vector2i, d_min: float, defer_heav
 	chunk.apply_lod(tier, _layer_flags, defer_heavy_pois)
 	add_child(chunk)
 	_loaded_chunks[key] = chunk
+	chunk.mount_terrain_canopy(_layer_flags)
 	if _overview != null:
 		_overview.set_chunk_loaded(key.x, key.y, true)
 	if zone_interpreter != null and zone_interpreter.has_entries_for_chunk(chunk):
