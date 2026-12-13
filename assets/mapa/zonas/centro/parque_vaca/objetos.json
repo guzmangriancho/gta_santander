@@ -1,0 +1,3724 @@
+{
+ "items": [
+  {
+   "id": "vaca_monumento",
+   "asset_id": "vaca_monumento",
+   "pos_xz": [
+    -2864.428,
+    772.661
+   ],
+   "snap_to_ground": false,
+   "is_building": true,
+   "collision_asset_id": "vaca_monumento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "vaca_skate",
+   "asset_id": "vaca_skate",
+   "pos_xz": [
+    -2974,
+    782
+   ],
+   "snap_to_ground": false,
+   "is_building": true,
+   "collision_asset_id": "vaca_skate_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "vaca_fuente",
+   "asset_id": "vaca_fuente",
+   "pos_xz": [
+    -2765,
+    767
+   ],
+   "snap_to_ground": false,
+   "is_building": true,
+   "collision_asset_id": "vaca_fuente_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "vaca_arbol_001",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3695.841,
+    699.573
+   ],
+   "rot_deg": 358.71,
+   "scale": 0.963,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_002",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3661.786,
+    713.578
+   ],
+   "rot_deg": 76.45,
+   "scale": 0.994,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_003",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3669.74,
+    723.463
+   ],
+   "rot_deg": 63.33,
+   "scale": 0.851,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_004",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3650.562,
+    724.513
+   ],
+   "rot_deg": 141.53,
+   "scale": 0.652,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_005",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3639.882,
+    711.326
+   ],
+   "rot_deg": 20.54,
+   "scale": 1.123,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_006",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3646.612,
+    734.274
+   ],
+   "rot_deg": 354.93,
+   "scale": 1.075,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_007",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3628.516,
+    716.898
+   ],
+   "rot_deg": 126.05,
+   "scale": 0.788,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_008",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3612.985,
+    689.012
+   ],
+   "rot_deg": 182.01,
+   "scale": 1.005,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_009",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3614.383,
+    724.069
+   ],
+   "rot_deg": 134.71,
+   "scale": 0.956,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_010",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3600.755,
+    677.839
+   ],
+   "rot_deg": 193.26,
+   "scale": 1.012,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_011",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3607.72,
+    698.685
+   ],
+   "rot_deg": 339.12,
+   "scale": 0.743,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_012",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3602.52,
+    713.983
+   ],
+   "rot_deg": 264.45,
+   "scale": 0.924,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_013",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3607.575,
+    727.513
+   ],
+   "rot_deg": 23.74,
+   "scale": 0.707,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_014",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3592.805,
+    676.017
+   ],
+   "rot_deg": 199.94,
+   "scale": 0.684,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_015",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3593.771,
+    702.117
+   ],
+   "rot_deg": 133.07,
+   "scale": 1.13,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_016",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3587.652,
+    718.377
+   ],
+   "rot_deg": 75.65,
+   "scale": 0.937,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_017",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3583.734,
+    675.969
+   ],
+   "rot_deg": 64.54,
+   "scale": 0.755,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_018",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3576.488,
+    688.467
+   ],
+   "rot_deg": 240.07,
+   "scale": 0.645,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_019",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3577.252,
+    705.209
+   ],
+   "rot_deg": 35.32,
+   "scale": 1.106,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_020",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3581.567,
+    709.452
+   ],
+   "rot_deg": 132.79,
+   "scale": 0.742,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_021",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3568.178,
+    659.544
+   ],
+   "rot_deg": 256.94,
+   "scale": 0.641,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_022",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3565.787,
+    681.847
+   ],
+   "rot_deg": 237.29,
+   "scale": 0.754,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_023",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3551.784,
+    675.699
+   ],
+   "rot_deg": 130.26,
+   "scale": 1.137,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_024",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3553.859,
+    691.228
+   ],
+   "rot_deg": 258.57,
+   "scale": 0.899,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_025",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3551.768,
+    702.368
+   ],
+   "rot_deg": 230.06,
+   "scale": 0.847,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_026",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3551.942,
+    711.837
+   ],
+   "rot_deg": 167.08,
+   "scale": 0.928,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_027",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3547.041,
+    689.488
+   ],
+   "rot_deg": 284.11,
+   "scale": 0.957,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_028",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3540.395,
+    704.403
+   ],
+   "rot_deg": 39.47,
+   "scale": 1.097,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_029",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3546.622,
+    714.603
+   ],
+   "rot_deg": 242.54,
+   "scale": 0.661,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_030",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3533.553,
+    681.859
+   ],
+   "rot_deg": 260.98,
+   "scale": 0.706,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_031",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3532.215,
+    712.194
+   ],
+   "rot_deg": 195.61,
+   "scale": 0.873,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_032",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3520.175,
+    666.087
+   ],
+   "rot_deg": 189.86,
+   "scale": 0.879,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_033",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3517.032,
+    680.633
+   ],
+   "rot_deg": 16.74,
+   "scale": 1.061,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_034",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3522.261,
+    702.295
+   ],
+   "rot_deg": 280.4,
+   "scale": 0.689,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_035",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3508.842,
+    667.857
+   ],
+   "rot_deg": 140.42,
+   "scale": 1.101,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_036",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3506.783,
+    676.188
+   ],
+   "rot_deg": 278.3,
+   "scale": 1.12,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_037",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3511.268,
+    687.976
+   ],
+   "rot_deg": 139.09,
+   "scale": 1.103,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_038",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3496.964,
+    652.871
+   ],
+   "rot_deg": 83.63,
+   "scale": 0.875,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_039",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3499.198,
+    683.586
+   ],
+   "rot_deg": 132.56,
+   "scale": 0.757,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_040",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3494.827,
+    703.681
+   ],
+   "rot_deg": 249.11,
+   "scale": 0.992,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_041",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3478.273,
+    649.462
+   ],
+   "rot_deg": 109.62,
+   "scale": 0.704,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_042",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3483.51,
+    687.754
+   ],
+   "rot_deg": 87.62,
+   "scale": 0.766,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_043",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3461.782,
+    639.257
+   ],
+   "rot_deg": 223.61,
+   "scale": 0.737,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_044",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3459.959,
+    692.93
+   ],
+   "rot_deg": 217.02,
+   "scale": 0.73,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_045",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3441.078,
+    650.009
+   ],
+   "rot_deg": 124.37,
+   "scale": 0.718,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_046",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3446.201,
+    680.607
+   ],
+   "rot_deg": 266.66,
+   "scale": 0.623,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_047",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3427.971,
+    597.501
+   ],
+   "rot_deg": 192.34,
+   "scale": 0.63,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_048",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3435.84,
+    621.12
+   ],
+   "rot_deg": 222.66,
+   "scale": 1.016,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_049",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3429.703,
+    639.032
+   ],
+   "rot_deg": 320.59,
+   "scale": 0.66,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_050",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3430.67,
+    657.556
+   ],
+   "rot_deg": 106.23,
+   "scale": 1.047,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_051",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3435.937,
+    691.496
+   ],
+   "rot_deg": 37.96,
+   "scale": 0.821,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_052",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3424.387,
+    643.539
+   ],
+   "rot_deg": 77.55,
+   "scale": 0.646,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_053",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3423.06,
+    657.193
+   ],
+   "rot_deg": 186.29,
+   "scale": 0.779,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_054",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3421.785,
+    667.565
+   ],
+   "rot_deg": 128.12,
+   "scale": 0.916,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_055",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3405.281,
+    589.311
+   ],
+   "rot_deg": 326.35,
+   "scale": 0.793,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_056",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3408.488,
+    609.044
+   ],
+   "rot_deg": 339.03,
+   "scale": 1.037,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_057",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3412.078,
+    622.019
+   ],
+   "rot_deg": 351.49,
+   "scale": 0.911,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_058",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3411.566,
+    629.767
+   ],
+   "rot_deg": 74.61,
+   "scale": 0.684,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_059",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3413.704,
+    665.912
+   ],
+   "rot_deg": 173.5,
+   "scale": 0.68,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_060",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3404.199,
+    691.223
+   ],
+   "rot_deg": 47.16,
+   "scale": 0.636,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_061",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3400.236,
+    580.427
+   ],
+   "rot_deg": 168.53,
+   "scale": 0.958,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_062",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3394.393,
+    609.365
+   ],
+   "rot_deg": 142.73,
+   "scale": 0.62,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_063",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3399.756,
+    626.6
+   ],
+   "rot_deg": 107.39,
+   "scale": 0.725,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_064",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3397.342,
+    644.909
+   ],
+   "rot_deg": 90.71,
+   "scale": 0.953,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_065",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3388.84,
+    591.533
+   ],
+   "rot_deg": 268.46,
+   "scale": 0.838,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_066",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3382.009,
+    605.391
+   ],
+   "rot_deg": 295.73,
+   "scale": 0.791,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_067",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3379.859,
+    652.035
+   ],
+   "rot_deg": 89.89,
+   "scale": 1.066,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_068",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3379.427,
+    692.254
+   ],
+   "rot_deg": 206.62,
+   "scale": 0.702,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_069",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3385.628,
+    703.319
+   ],
+   "rot_deg": 32.78,
+   "scale": 0.846,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_070",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3371.066,
+    571.636
+   ],
+   "rot_deg": 224.06,
+   "scale": 0.886,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_071",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3374.82,
+    585.31
+   ],
+   "rot_deg": 124.04,
+   "scale": 0.811,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_072",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3372.239,
+    594.04
+   ],
+   "rot_deg": 228.84,
+   "scale": 0.648,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_073",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3370.367,
+    601.928
+   ],
+   "rot_deg": 49.58,
+   "scale": 0.701,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_074",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3366.704,
+    633.448
+   ],
+   "rot_deg": 166.2,
+   "scale": 0.922,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_075",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3366.312,
+    685.38
+   ],
+   "rot_deg": 114.57,
+   "scale": 0.717,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_076",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3375.181,
+    698.776
+   ],
+   "rot_deg": 300.6,
+   "scale": 0.915,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_077",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3356.754,
+    562.123
+   ],
+   "rot_deg": 203.83,
+   "scale": 0.714,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_078",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3355.298,
+    582.418
+   ],
+   "rot_deg": 180.72,
+   "scale": 0.803,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_079",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3363.262,
+    622.715
+   ],
+   "rot_deg": 249.23,
+   "scale": 1.105,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_080",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3361.818,
+    653.694
+   ],
+   "rot_deg": 63.1,
+   "scale": 1.102,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_081",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3342.435,
+    542.242
+   ],
+   "rot_deg": 151.54,
+   "scale": 1.124,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_082",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3351.232,
+    597.093
+   ],
+   "rot_deg": 256.18,
+   "scale": 1.081,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_083",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3350.014,
+    611.374
+   ],
+   "rot_deg": 354.9,
+   "scale": 0.972,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_084",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3350.968,
+    629.09
+   ],
+   "rot_deg": 95.92,
+   "scale": 0.655,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_085",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3342.02,
+    644.403
+   ],
+   "rot_deg": 20.57,
+   "scale": 0.764,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_086",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3344.971,
+    677.185
+   ],
+   "rot_deg": 165.4,
+   "scale": 1.033,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_087",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3336.958,
+    631.807
+   ],
+   "rot_deg": 350.79,
+   "scale": 0.639,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_088",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3336.515,
+    638.914
+   ],
+   "rot_deg": 34.64,
+   "scale": 0.984,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_089",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3338.212,
+    652.34
+   ],
+   "rot_deg": 63.72,
+   "scale": 1.063,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_090",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3336.503,
+    703.542
+   ],
+   "rot_deg": 262.15,
+   "scale": 0.631,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_091",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3326.09,
+    555.165
+   ],
+   "rot_deg": 76.91,
+   "scale": 1.053,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_092",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3324.789,
+    605.846
+   ],
+   "rot_deg": 143.41,
+   "scale": 0.643,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_093",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3319.167,
+    615.743
+   ],
+   "rot_deg": 34.55,
+   "scale": 0.688,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_094",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3325.492,
+    657.679
+   ],
+   "rot_deg": 98.48,
+   "scale": 0.965,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_095",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3317.666,
+    703.028
+   ],
+   "rot_deg": 88.15,
+   "scale": 0.978,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_096",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3305.983,
+    559.268
+   ],
+   "rot_deg": 79.52,
+   "scale": 0.822,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_097",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3306.022,
+    595.794
+   ],
+   "rot_deg": 238.49,
+   "scale": 1.128,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_098",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3313.401,
+    646.527
+   ],
+   "rot_deg": 68.55,
+   "scale": 0.61,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_099",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3314.516,
+    667.369
+   ],
+   "rot_deg": 32.45,
+   "scale": 0.751,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_100",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3305.728,
+    713.459
+   ],
+   "rot_deg": 2.21,
+   "scale": 0.983,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_101",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3294.511,
+    554.313
+   ],
+   "rot_deg": 180.07,
+   "scale": 0.741,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_102",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3294.412,
+    613.624
+   ],
+   "rot_deg": 183.33,
+   "scale": 0.664,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_103",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3297.635,
+    637.438
+   ],
+   "rot_deg": 92.67,
+   "scale": 1.04,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_104",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3297.162,
+    655.205
+   ],
+   "rot_deg": 309.86,
+   "scale": 1.113,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_105",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3297.848,
+    678.674
+   ],
+   "rot_deg": 243.68,
+   "scale": 0.985,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_106",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3300.845,
+    698.801
+   ],
+   "rot_deg": 227.03,
+   "scale": 0.99,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_107",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3295.878,
+    709.744
+   ],
+   "rot_deg": 0.83,
+   "scale": 1.071,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_108",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3284.171,
+    558.662
+   ],
+   "rot_deg": 325.25,
+   "scale": 1.064,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_109",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3282.297,
+    575.334
+   ],
+   "rot_deg": 139.1,
+   "scale": 1.136,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_110",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3285.432,
+    583.815
+   ],
+   "rot_deg": 181.25,
+   "scale": 0.962,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_111",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3289.782,
+    608.66
+   ],
+   "rot_deg": 58.17,
+   "scale": 0.805,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_112",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3285.717,
+    616.364
+   ],
+   "rot_deg": 256.27,
+   "scale": 1.129,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_113",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3287.126,
+    635.643
+   ],
+   "rot_deg": 245.11,
+   "scale": 0.845,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_114",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3286.385,
+    655.201
+   ],
+   "rot_deg": 1.98,
+   "scale": 1.053,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_115",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3281.367,
+    673.477
+   ],
+   "rot_deg": 29.59,
+   "scale": 1.082,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_116",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3289.89,
+    705.993
+   ],
+   "rot_deg": 205.15,
+   "scale": 0.891,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_117",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3275.83,
+    587.253
+   ],
+   "rot_deg": 139.53,
+   "scale": 0.772,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_118",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3277.115,
+    644.307
+   ],
+   "rot_deg": 85.46,
+   "scale": 0.874,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_119",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3277.785,
+    657.739
+   ],
+   "rot_deg": 210.42,
+   "scale": 1.107,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_120",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3260.78,
+    579.388
+   ],
+   "rot_deg": 89.62,
+   "scale": 0.964,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_121",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3262.524,
+    601.931
+   ],
+   "rot_deg": 14.96,
+   "scale": 1.124,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_122",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3263.339,
+    714.819
+   ],
+   "rot_deg": 125.36,
+   "scale": 1.06,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_123",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3251.925,
+    605.378
+   ],
+   "rot_deg": 323.78,
+   "scale": 0.826,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_124",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3246.162,
+    617.079
+   ],
+   "rot_deg": 178.51,
+   "scale": 1.031,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_125",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3251.478,
+    654.544
+   ],
+   "rot_deg": 224.5,
+   "scale": 1.012,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_126",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3250.826,
+    706.048
+   ],
+   "rot_deg": 323.81,
+   "scale": 1.005,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_127",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3243.341,
+    716.801
+   ],
+   "rot_deg": 90.08,
+   "scale": 0.791,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_128",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3251.832,
+    725.173
+   ],
+   "rot_deg": 148.26,
+   "scale": 0.992,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_129",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3232.862,
+    618.442
+   ],
+   "rot_deg": 132.79,
+   "scale": 1.084,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_130",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3237.307,
+    631.429
+   ],
+   "rot_deg": 282.4,
+   "scale": 0.776,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_131",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3234.651,
+    653.247
+   ],
+   "rot_deg": 83.74,
+   "scale": 1.135,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_132",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3234.454,
+    741.253
+   ],
+   "rot_deg": 148.01,
+   "scale": 0.867,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_133",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3226.883,
+    633.973
+   ],
+   "rot_deg": 299.73,
+   "scale": 0.707,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_134",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3220.183,
+    745.475
+   ],
+   "rot_deg": 6.62,
+   "scale": 0.685,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_135",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3212.61,
+    639.522
+   ],
+   "rot_deg": 340.56,
+   "scale": 1.059,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_136",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3216.294,
+    714.733
+   ],
+   "rot_deg": 349.61,
+   "scale": 0.649,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_137",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3207.857,
+    742.329
+   ],
+   "rot_deg": 63.15,
+   "scale": 0.903,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_138",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3196.88,
+    645.073
+   ],
+   "rot_deg": 143.37,
+   "scale": 0.649,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_139",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3196.006,
+    686.952
+   ],
+   "rot_deg": 129.68,
+   "scale": 0.893,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_140",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3204.062,
+    706.703
+   ],
+   "rot_deg": 334.53,
+   "scale": 0.893,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_141",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3194.709,
+    727.688
+   ],
+   "rot_deg": 320.1,
+   "scale": 0.861,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_142",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3181.806,
+    657.419
+   ],
+   "rot_deg": 14.22,
+   "scale": 0.759,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_143",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3190.041,
+    678.689
+   ],
+   "rot_deg": 288.47,
+   "scale": 0.998,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_144",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3191.814,
+    710.957
+   ],
+   "rot_deg": 316.8,
+   "scale": 0.706,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_145",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3187.255,
+    752.475
+   ],
+   "rot_deg": 278.88,
+   "scale": 0.883,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_146",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3173.734,
+    654.223
+   ],
+   "rot_deg": 223.1,
+   "scale": 1.125,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_147",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3178.384,
+    692.166
+   ],
+   "rot_deg": 287.9,
+   "scale": 0.787,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_148",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3177.267,
+    705.463
+   ],
+   "rot_deg": 350.53,
+   "scale": 0.766,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_149",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3171.78,
+    709.332
+   ],
+   "rot_deg": 225.53,
+   "scale": 0.705,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_150",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3175.645,
+    741.777
+   ],
+   "rot_deg": 259.17,
+   "scale": 1.071,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_151",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3171.854,
+    754.573
+   ],
+   "rot_deg": 325.04,
+   "scale": 0.671,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_152",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3166.391,
+    656.823
+   ],
+   "rot_deg": 104.25,
+   "scale": 0.663,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_153",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3166.84,
+    703.779
+   ],
+   "rot_deg": 124.89,
+   "scale": 0.861,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_154",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3165.127,
+    717.198
+   ],
+   "rot_deg": 53.02,
+   "scale": 1.107,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_155",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3157.793,
+    722.955
+   ],
+   "rot_deg": 328.41,
+   "scale": 0.93,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_156",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3163.502,
+    751.491
+   ],
+   "rot_deg": 311.66,
+   "scale": 1.092,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_157",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3162.234,
+    758.527
+   ],
+   "rot_deg": 189.56,
+   "scale": 1.018,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_158",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3155.32,
+    674.45
+   ],
+   "rot_deg": 62.99,
+   "scale": 0.822,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_159",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3150.72,
+    729.356
+   ],
+   "rot_deg": 140.04,
+   "scale": 0.728,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_160",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3142.77,
+    654.945
+   ],
+   "rot_deg": 148.63,
+   "scale": 1.057,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_161",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3137.489,
+    699.779
+   ],
+   "rot_deg": 302.87,
+   "scale": 0.892,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_162",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3134.872,
+    713.486
+   ],
+   "rot_deg": 324.26,
+   "scale": 0.784,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_163",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3125.986,
+    659.942
+   ],
+   "rot_deg": 224.36,
+   "scale": 1.064,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_164",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3129.048,
+    667.905
+   ],
+   "rot_deg": 129.8,
+   "scale": 0.934,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_165",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3121.004,
+    740.159
+   ],
+   "rot_deg": 123.44,
+   "scale": 1.078,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_166",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3109.999,
+    664.995
+   ],
+   "rot_deg": 271.15,
+   "scale": 0.768,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_167",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3116.23,
+    788.682
+   ],
+   "rot_deg": 73.79,
+   "scale": 1.076,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_168",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3105.631,
+    680.711
+   ],
+   "rot_deg": 311.37,
+   "scale": 1.039,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_169",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3083.533,
+    685.8
+   ],
+   "rot_deg": 140.59,
+   "scale": 0.776,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_170",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3080.045,
+    673.962
+   ],
+   "rot_deg": 186.24,
+   "scale": 0.748,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_171",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3062.617,
+    679.612
+   ],
+   "rot_deg": 218.35,
+   "scale": 1.015,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_172",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3067.638,
+    764.418
+   ],
+   "rot_deg": 326.47,
+   "scale": 1.005,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_173",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3068.043,
+    771.976
+   ],
+   "rot_deg": 219.22,
+   "scale": 0.913,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_174",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3068.18,
+    798.78
+   ],
+   "rot_deg": 214.93,
+   "scale": 1.034,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_175",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -3048.615,
+    675.905
+   ],
+   "rot_deg": 328.1,
+   "scale": 0.669,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_176",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3056.355,
+    761.885
+   ],
+   "rot_deg": 80.82,
+   "scale": 0.793,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_177",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3053.424,
+    783.604
+   ],
+   "rot_deg": 322.93,
+   "scale": 0.889,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_178",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3048.523,
+    799.188
+   ],
+   "rot_deg": 316.99,
+   "scale": 0.969,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_179",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3038.516,
+    673.815
+   ],
+   "rot_deg": 160.57,
+   "scale": 1.139,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_180",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3034.257,
+    748.539
+   ],
+   "rot_deg": 347.21,
+   "scale": 0.663,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_181",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3036.707,
+    778.762
+   ],
+   "rot_deg": 309.13,
+   "scale": 0.935,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_182",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3042.247,
+    791.554
+   ],
+   "rot_deg": 273.56,
+   "scale": 1.04,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_183",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3023.197,
+    772.561
+   ],
+   "rot_deg": 159.93,
+   "scale": 1.052,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_184",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3031.403,
+    789.097
+   ],
+   "rot_deg": 315.24,
+   "scale": 0.794,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_185",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3012.145,
+    676.851
+   ],
+   "rot_deg": 32.28,
+   "scale": 0.637,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_186",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3017.849,
+    740.333
+   ],
+   "rot_deg": 188.63,
+   "scale": 0.771,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_187",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2998.043,
+    716.153
+   ],
+   "rot_deg": 159.9,
+   "scale": 1.101,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_188",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2997.712,
+    745.338
+   ],
+   "rot_deg": 167.67,
+   "scale": 0.912,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_189",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -3007.017,
+    786.374
+   ],
+   "rot_deg": 308.74,
+   "scale": 0.723,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_190",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2989.564,
+    742.931
+   ],
+   "rot_deg": 119.79,
+   "scale": 1.043,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_191",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2994.227,
+    802.039
+   ],
+   "rot_deg": 135.19,
+   "scale": 0.995,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_192",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2972.952,
+    707.652
+   ],
+   "rot_deg": 168.4,
+   "scale": 1.107,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_193",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2978.234,
+    719.816
+   ],
+   "rot_deg": 341.26,
+   "scale": 1.042,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_194",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2969.058,
+    658.941
+   ],
+   "rot_deg": 3.78,
+   "scale": 1.043,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_195",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2966.878,
+    700.548
+   ],
+   "rot_deg": 337.29,
+   "scale": 0.67,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_196",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2969.428,
+    725.165
+   ],
+   "rot_deg": 138.5,
+   "scale": 1.007,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_197",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2970.79,
+    752.066
+   ],
+   "rot_deg": 215.42,
+   "scale": 0.8,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_198",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2957.89,
+    655.921
+   ],
+   "rot_deg": 121.03,
+   "scale": 0.929,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_199",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2956.626,
+    710.622
+   ],
+   "rot_deg": 298.55,
+   "scale": 0.672,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_200",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2957.19,
+    729.641
+   ],
+   "rot_deg": 13.51,
+   "scale": 1.015,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_201",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2950.054,
+    814.482
+   ],
+   "rot_deg": 93.79,
+   "scale": 0.704,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_202",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2937.122,
+    687.117
+   ],
+   "rot_deg": 265.77,
+   "scale": 0.931,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_203",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2944.953,
+    724.952
+   ],
+   "rot_deg": 249.97,
+   "scale": 0.699,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_204",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2923.963,
+    656.869
+   ],
+   "rot_deg": 145.4,
+   "scale": 0.705,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_205",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2926.092,
+    663.885
+   ],
+   "rot_deg": 230.67,
+   "scale": 0.88,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_206",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2929.502,
+    682.003
+   ],
+   "rot_deg": 16.29,
+   "scale": 1.036,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_207",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2930.083,
+    707.234
+   ],
+   "rot_deg": 42.94,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_208",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2927.457,
+    820.301
+   ],
+   "rot_deg": 296.51,
+   "scale": 0.802,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_209",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2918.05,
+    632.42
+   ],
+   "rot_deg": 47.96,
+   "scale": 0.722,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_210",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2911.004,
+    642.052
+   ],
+   "rot_deg": 252.37,
+   "scale": 0.663,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_211",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2914.714,
+    651.257
+   ],
+   "rot_deg": 213.3,
+   "scale": 0.975,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_212",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2913.409,
+    661.95
+   ],
+   "rot_deg": 112.62,
+   "scale": 0.991,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_213",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2912.535,
+    680.629
+   ],
+   "rot_deg": 198.26,
+   "scale": 1.019,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_214",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2917.138,
+    685.653
+   ],
+   "rot_deg": 341.47,
+   "scale": 0.864,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_215",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2917.627,
+    700.077
+   ],
+   "rot_deg": 251.54,
+   "scale": 0.772,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_216",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2900.721,
+    630.356
+   ],
+   "rot_deg": 330.29,
+   "scale": 0.782,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_217",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2903.747,
+    654.738
+   ],
+   "rot_deg": 176.97,
+   "scale": 0.966,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_218",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2903.117,
+    671.223
+   ],
+   "rot_deg": 16.98,
+   "scale": 1.146,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_219",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2907.223,
+    705.165
+   ],
+   "rot_deg": 349.26,
+   "scale": 0.963,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_220",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2899.003,
+    714.336
+   ],
+   "rot_deg": 258.59,
+   "scale": 1.02,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_221",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2899.261,
+    741.544
+   ],
+   "rot_deg": 85.97,
+   "scale": 0.959,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_222",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2888.999,
+    652.846
+   ],
+   "rot_deg": 124.99,
+   "scale": 0.902,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_223",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2894.552,
+    671.4
+   ],
+   "rot_deg": 141.0,
+   "scale": 1.146,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_224",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2891.884,
+    676.617
+   ],
+   "rot_deg": 350.75,
+   "scale": 0.882,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_225",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2888.048,
+    690.472
+   ],
+   "rot_deg": 194.6,
+   "scale": 0.665,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_226",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2893.802,
+    710.132
+   ],
+   "rot_deg": 88.92,
+   "scale": 0.854,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_227",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2897.125,
+    722.525
+   ],
+   "rot_deg": 355.93,
+   "scale": 0.74,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_228",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2895.452,
+    813.238
+   ],
+   "rot_deg": 92.26,
+   "scale": 0.866,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_229",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2874.618,
+    619.643
+   ],
+   "rot_deg": 160.7,
+   "scale": 1.023,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_230",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2881.4,
+    663.413
+   ],
+   "rot_deg": 281.82,
+   "scale": 0.61,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_231",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2880.435,
+    692.373
+   ],
+   "rot_deg": 268.06,
+   "scale": 0.908,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_232",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2877.221,
+    702.747
+   ],
+   "rot_deg": 273.18,
+   "scale": 1.023,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_233",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2869.786,
+    613.899
+   ],
+   "rot_deg": 217.29,
+   "scale": 0.896,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_234",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2870.06,
+    641.635
+   ],
+   "rot_deg": 258.66,
+   "scale": 1.119,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_235",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2869.071,
+    649.893
+   ],
+   "rot_deg": 148.04,
+   "scale": 0.662,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_236",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2872.298,
+    666.709
+   ],
+   "rot_deg": 276.77,
+   "scale": 0.858,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_237",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2863.813,
+    730.945
+   ],
+   "rot_deg": 273.82,
+   "scale": 1.129,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_238",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2834.278,
+    688.921
+   ],
+   "rot_deg": 33.75,
+   "scale": 0.943,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_239",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2805.926,
+    754.208
+   ],
+   "rot_deg": 62.78,
+   "scale": 1.077,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_240",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2790.665,
+    751.048
+   ],
+   "rot_deg": 171.45,
+   "scale": 1.09,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_241",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2786.276,
+    755.447
+   ],
+   "rot_deg": 228.61,
+   "scale": 0.905,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_242",
+   "asset_id": "castano_copa_extensa",
+   "pos_xz": [
+    -2766.316,
+    721.833
+   ],
+   "rot_deg": 73.42,
+   "scale": 1.082,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_243",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2753.168,
+    740.766
+   ],
+   "rot_deg": 317.44,
+   "scale": 0.721,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_243",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3519.489,
+    655.636
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_244",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3469.147,
+    667.626
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_244",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -3469.955,
+    673.773
+   ],
+   "rot_deg": -7.49,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_246",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3443.596,
+    670.266
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_247",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3391.412,
+    673.136
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_248",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3365.615,
+    676.812
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_248",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -3366.591,
+    682.934
+   ],
+   "rot_deg": -9.06,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_250",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3314.265,
+    685.015
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_251",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3288.588,
+    689.208
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_252",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3262.938,
+    693.461
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_252",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -3263.952,
+    699.577
+   ],
+   "rot_deg": -9.41,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_254",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3237.284,
+    697.575
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_255",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3373.442,
+    544.234
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_256",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3347.593,
+    550.201
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_257",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3303.113,
+    577.994
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_258",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3284.285,
+    596.206
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_259",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3266.187,
+    614.214
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_260",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3224.493,
+    645.082
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_261",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3202.635,
+    658.608
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_262",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3180.144,
+    671.652
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_263",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3082.875,
+    706.264
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_264",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3058.26,
+    714.637
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_265",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3188.614,
+    771.911
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_266",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3111.967,
+    755.283
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_267",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3088.388,
+    748.677
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_268",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3067.915,
+    732.65
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_268",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -3064.093,
+    737.532
+   ],
+   "rot_deg": 38.06,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_270",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3020.558,
+    709.654
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_271",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2996.375,
+    700.152
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_272",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2972.22,
+    690.533
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_272",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -2969.926,
+    696.293
+   ],
+   "rot_deg": 21.71,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_274",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2958.011,
+    674.427
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_275",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2948.217,
+    650.187
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_276",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2837.792,
+    736.418
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_276",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -2839.913,
+    730.592
+   ],
+   "rot_deg": -159.99,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_278",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2888.158,
+    750.989
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_279",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2914.788,
+    751.055
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_280",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2940.89,
+    747.104
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_280",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -2939.297,
+    741.112
+   ],
+   "rot_deg": 165.11,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_282",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2965.176,
+    736.602
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_283",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2989.232,
+    729.909
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_284",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2821.77,
+    700.069
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_285",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2836.499,
+    678.644
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_286",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2851.063,
+    656.765
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_287",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2890.191,
+    636.811
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_288",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2763.509,
+    745.721
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_288",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -2760.222,
+    740.464
+   ],
+   "rot_deg": 147.98,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_290",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2911.701,
+    789.663
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_291",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2875.569,
+    752.295
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_292",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2833.859,
+    771.071
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_292",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -2833.217,
+    777.238
+   ],
+   "rot_deg": 5.94,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_294",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2808.318,
+    769.153
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_295",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2759.457,
+    754.287
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_296",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3682.391,
+    713.106
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_banco_296",
+   "asset_id": "banco_rural_tablon",
+   "pos_xz": [
+    -3677.272,
+    716.603
+   ],
+   "rot_deg": 55.67,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_298",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2948.605,
+    695.698
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_299",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2915.541,
+    735.946
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_300",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -2785.957,
+    777.581
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_farola_301",
+   "asset_id": "farola_parque_seta",
+   "pos_xz": [
+    -3222.926,
+    613.202
+   ],
+   "rot_deg": 0,
+   "scale": 0.96,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_marco_0",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2873,
+    764.2
+   ],
+   "rot_deg": 30,
+   "scale": 1.08,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_marco_1",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2858.9,
+    763.55
+   ],
+   "rot_deg": 87,
+   "scale": 0.92,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_marco_2",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2853.1,
+    766.7
+   ],
+   "rot_deg": 144,
+   "scale": 0.86,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_marco_4",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2765.8,
+    753.6
+   ],
+   "rot_deg": 258,
+   "scale": 0.94,
+   "snap_to_ground": true,
+   "is_building": true
+  },
+  {
+   "id": "vaca_arbol_marco_5",
+   "asset_id": "arbol_pereda",
+   "pos_xz": [
+    -2784.6,
+    759.0
+   ],
+   "rot_deg": 315,
+   "scale": 1.05,
+   "snap_to_ground": true,
+   "is_building": true
+  }
+ ]
+}

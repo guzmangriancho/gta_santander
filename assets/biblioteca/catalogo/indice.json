@@ -554,7 +554,13 @@
    "pronillo_capilla_colision": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_capilla_colision.glb",
    "pronillo_cierre": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_cierre.glb",
    "pronillo_cierre_colision": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_cierre_colision.glb",
-   "pronillo_patio": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_patio.glb"
+   "pronillo_patio": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_patio.glb",
+   "vaca_monumento": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_monumento.glb",
+   "vaca_monumento_colision": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_monumento_colision.glb",
+   "vaca_skate": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_skate.glb",
+   "vaca_skate_colision": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_skate_colision.glb",
+   "vaca_fuente": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_fuente.glb",
+   "vaca_fuente_colision": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_fuente_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
