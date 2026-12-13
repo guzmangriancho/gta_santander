@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "id": "correos_edificio",
+      "asset_id": "correos_edificio",
+      "pos_xz": [
+        -460.75,
+        82.65
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "correos_edificio_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "correos_plaza",
+      "asset_id": "correos_plaza",
+      "pos_xz": [
+        -460.75,
+        82.65
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "correos_plaza_colision",
+      "collision_layer": 4
+    }
+  ]
+}

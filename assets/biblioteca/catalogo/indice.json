@@ -498,7 +498,11 @@
    "filmoteca_edificio_colision": "assets/biblioteca/local/centro/filmoteca/modelos/filmoteca_edificio_colision.glb",
    "principe_refugio": "assets/biblioteca/local/centro/principe_refugio/modelos/principe_refugio.glb",
    "principe_refugio_colision": "assets/biblioteca/local/centro/principe_refugio/modelos/principe_refugio_colision.glb",
-   "principe_mobiliario": "assets/biblioteca/local/centro/principe_refugio/modelos/principe_mobiliario.glb"
+   "principe_mobiliario": "assets/biblioteca/local/centro/principe_refugio/modelos/principe_mobiliario.glb",
+   "correos_edificio": "assets/biblioteca/local/centro/correos/modelos/correos_edificio.glb",
+   "correos_edificio_colision": "assets/biblioteca/local/centro/correos/modelos/correos_edificio_colision.glb",
+   "correos_plaza": "assets/biblioteca/local/centro/correos/modelos/correos_plaza.glb",
+   "correos_plaza_colision": "assets/biblioteca/local/centro/correos/modelos/correos_plaza_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
