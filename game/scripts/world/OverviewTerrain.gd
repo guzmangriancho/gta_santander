@@ -238,16 +238,16 @@ void fragment() {
 		grad*=min(1.0,.20/max(length(grad),.0001));
 		NORMAL=normalize(NORMAL-grad);
 	}
-	if (centro_paving) {
-		vec2 uv_city=(v_world_pos.xz-vec2(-488.0,88.0))/vec2(114.0,100.0);
+	if (centro_paving && y > 1.65) {
+		vec2 uv_city=(v_world_pos.xz-vec2(-900.0,-350.0))/vec2(1530.0,610.0);
 		if (min(uv_city.x,uv_city.y)>0.0 && max(uv_city.x,uv_city.y)<1.0) {
-			float cover=texture(centro_paving_mask,uv_city).r*(1.0-smoothstep(.18,.44,slope));
-			vec2 grid=v_world_pos.xz/.65;
+			float cover=smoothstep(.14,.8,texture(centro_paving_mask,uv_city).r)*smoothstep(1.65,2.2,y);
+			vec2 grid=v_world_pos.xz/1.14;
 			vec2 cell=abs(fract(grid+.5)-.5);
 			float near_grid=1.0-smoothstep(.07,.28,length(fwidth(grid)));
 			float seam=(1.0-smoothstep(.018,.045,min(cell.x,cell.y)))*near_grid;
 			float variation=coast_hash(floor(grid+.5))-.5;
-			vec3 slabs=vec3(.56,.54,.50)*(1.0+.10*variation*near_grid-.13*seam);
+			vec3 slabs=vec3(.59,.565,.523)*(1.0+.065*variation*near_grid-.085*seam);
 			col=mix(col,slabs,cover);
 		}
 	}
@@ -318,7 +318,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
-	var urban := load("res://pilot_coastal_materials/atlas-centro-pavimento.png") as Texture2D
+	var urban := load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
 	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
 	if ov_meta is Dictionary:

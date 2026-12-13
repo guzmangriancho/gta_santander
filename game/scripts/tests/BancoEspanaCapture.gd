@@ -65,6 +65,13 @@ func _run() -> void:
 		if wm._overview._overview_mi != null:
 			var ov := wm._overview._overview_mi.mesh.surface_get_material(0) as ShaderMaterial
 			ov.set_shader_parameter("centro_paving", false)
+	if arg.has("district"):
+		focus = Vector3(-180,15,-12)
+		camera.far = 1900
+		wm._near_radius = 650.0
+		wm._mid_radius = 650.0
+		wm._unload_radius = 680.0
+		views = [["distrito",Vector3(-180,720,-12),Vector3(-180,0,-12)]]
 	wm.update_streaming(focus, true)
 	await process_frame
 	for i in range(2):
@@ -74,10 +81,10 @@ func _run() -> void:
 	for view: Array in views:
 		var name := str(view[0])
 		camera.position = view[1]
-		if name == "aerea":
+		if name in ["aerea","distrito"]:
 			root.size = Vector2i(800, 800)
 			camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-			camera.size = 80.0
+			camera.size = 80.0 if name=="aerea" else 860.0
 			camera.look_at(view[2], Vector3.FORWARD)
 			sun.shadow_enabled = false
 		else:
