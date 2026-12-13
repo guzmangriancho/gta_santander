@@ -597,7 +597,11 @@
    "hotel_chiqui": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/hotel_chiqui.glb",
    "hotel_chiqui_col": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/hotel_chiqui_col.glb",
    "chiqui_mirador": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/chiqui_mirador.glb",
-   "chiqui_mirador_col": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/chiqui_mirador_col.glb"
+   "chiqui_mirador_col": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/chiqui_mirador_col.glb",
+   "escalinata_matalenas": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/escalinata_matalenas.glb",
+   "escalinata_matalenas_col": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/escalinata_matalenas_col.glb",
+   "concha_matalenas": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/concha_matalenas.glb",
+   "concha_matalenas_col": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/concha_matalenas_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
