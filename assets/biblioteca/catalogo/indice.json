@@ -529,7 +529,14 @@
    "sotileza_paredon": "assets/biblioteca/local/centro/sotileza/modelos/sotileza_paredon.glb",
    "sotileza_paredon_colision": "assets/biblioteca/local/centro/sotileza/modelos/sotileza_paredon_colision.glb",
    "sotileza_mastil": "assets/biblioteca/local/centro/sotileza/modelos/sotileza_mastil.glb",
-   "sotileza_mastil_colision": "assets/biblioteca/local/centro/sotileza/modelos/sotileza_mastil_colision.glb"
+   "sotileza_mastil_colision": "assets/biblioteca/local/centro/sotileza/modelos/sotileza_mastil_colision.glb",
+   "alameda_platano_1": "assets/biblioteca/local/centro/alameda/modelos/alameda_platano_1.glb",
+   "alameda_tronco_colision": "assets/biblioteca/local/centro/alameda/modelos/alameda_tronco_colision.glb",
+   "alameda_platano_2": "assets/biblioteca/local/centro/alameda/modelos/alameda_platano_2.glb",
+   "alameda_platano_3": "assets/biblioteca/local/centro/alameda/modelos/alameda_platano_3.glb",
+   "alameda_platano_4": "assets/biblioteca/local/centro/alameda/modelos/alameda_platano_4.glb",
+   "alameda_banco": "assets/biblioteca/local/centro/alameda/modelos/alameda_banco.glb",
+   "alameda_banco_colision": "assets/biblioteca/local/centro/alameda/modelos/alameda_banco_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

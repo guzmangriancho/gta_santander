@@ -1,0 +1,1446 @@
+{
+  "items": [
+    {
+      "id": "alameda_platano_0_00",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1989.233,
+        359.577
+      ],
+      "y_offset": 32.531,
+      "rot_deg": 233.812,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_01",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1977.527,
+        355.409
+      ],
+      "y_offset": 32.16,
+      "rot_deg": 296.353,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_02",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1965.992,
+        351.303
+      ],
+      "y_offset": 31.952,
+      "rot_deg": 83.157,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_03",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1952.754,
+        346.59
+      ],
+      "y_offset": 31.752,
+      "rot_deg": 73.967,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_04",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1939.126,
+        341.739
+      ],
+      "y_offset": 31.485,
+      "rot_deg": 53.293,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_05",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1926.605,
+        337.281
+      ],
+      "y_offset": 31.262,
+      "rot_deg": 251.486,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_06",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1913.792,
+        332.72
+      ],
+      "y_offset": 30.984,
+      "rot_deg": 218.92,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_08",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1891.14,
+        324.656
+      ],
+      "y_offset": 30.235,
+      "rot_deg": 257.203,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_09",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1875.757,
+        319.179
+      ],
+      "y_offset": 29.655,
+      "rot_deg": 301.095,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_10",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1864.4,
+        315.137
+      ],
+      "y_offset": 29.349,
+      "rot_deg": 289.132,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_11",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1852.723,
+        310.979
+      ],
+      "y_offset": 28.977,
+      "rot_deg": 141.751,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_12",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1840.1,
+        306.486
+      ],
+      "y_offset": 28.593,
+      "rot_deg": 252.371,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_14",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1814.964,
+        297.537
+      ],
+      "y_offset": 27.899,
+      "rot_deg": 197.186,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_15",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1802.752,
+        293.19
+      ],
+      "y_offset": 27.59,
+      "rot_deg": 240.362,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_16",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1789.596,
+        288.506
+      ],
+      "y_offset": 27.281,
+      "rot_deg": 352.687,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_18",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1765.495,
+        279.926
+      ],
+      "y_offset": 26.556,
+      "rot_deg": 329.29,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_19",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1755.136,
+        276.239
+      ],
+      "y_offset": 26.33,
+      "rot_deg": 308.535,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_20",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1739.702,
+        270.744
+      ],
+      "y_offset": 25.818,
+      "rot_deg": 181.964,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_21",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1729.565,
+        267.135
+      ],
+      "y_offset": 25.63,
+      "rot_deg": 100.047,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_29",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1627.782,
+        230.45
+      ],
+      "y_offset": 22.686,
+      "rot_deg": 16.109,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_30",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1617.605,
+        227.277
+      ],
+      "y_offset": 22.53,
+      "rot_deg": 125.742,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_31",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1604.471,
+        222.602
+      ],
+      "y_offset": 22.093,
+      "rot_deg": 146.762,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_32",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1593.244,
+        218.605
+      ],
+      "y_offset": 21.846,
+      "rot_deg": 272.068,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_33",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1578.554,
+        213.375
+      ],
+      "y_offset": 21.521,
+      "rot_deg": 118.322,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_34",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1567.354,
+        209.388
+      ],
+      "y_offset": 21.164,
+      "rot_deg": 43.618,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_35",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1556.102,
+        205.382
+      ],
+      "y_offset": 20.86,
+      "rot_deg": 241.4,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_36",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1543.361,
+        200.847
+      ],
+      "y_offset": 20.384,
+      "rot_deg": 54.511,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_37",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1530.886,
+        196.405
+      ],
+      "y_offset": 20.095,
+      "rot_deg": 236.088,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_38",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1517.688,
+        191.707
+      ],
+      "y_offset": 19.747,
+      "rot_deg": 171.462,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_39",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1504.813,
+        187.123
+      ],
+      "y_offset": 19.536,
+      "rot_deg": 141.868,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_40",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1494.224,
+        183.354
+      ],
+      "y_offset": 19.373,
+      "rot_deg": 127.635,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_41",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1480.06,
+        178.311
+      ],
+      "y_offset": 18.919,
+      "rot_deg": 218.856,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_42",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1466.705,
+        173.557
+      ],
+      "y_offset": 18.585,
+      "rot_deg": 2.399,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_43",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1454.337,
+        169.154
+      ],
+      "y_offset": 18.327,
+      "rot_deg": 355.602,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_45",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1432.238,
+        161.287
+      ],
+      "y_offset": 17.477,
+      "rot_deg": 290.128,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_46",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1417.313,
+        155.974
+      ],
+      "y_offset": 16.946,
+      "rot_deg": 11.688,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_47",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1405.248,
+        151.678
+      ],
+      "y_offset": 16.468,
+      "rot_deg": 132.214,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_48",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1392.044,
+        146.978
+      ],
+      "y_offset": 15.952,
+      "rot_deg": 138.112,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_49",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1382.691,
+        143.648
+      ],
+      "y_offset": 15.717,
+      "rot_deg": 205.872,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_0_50",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1368.073,
+        138.444
+      ],
+      "y_offset": 15.282,
+      "rot_deg": 235.079,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_00",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1985.619,
+        370.19
+      ],
+      "y_offset": 33.776,
+      "rot_deg": 352.723,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_01",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1976.22,
+        366.844
+      ],
+      "y_offset": 33.508,
+      "rot_deg": 214.259,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_02",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1963.642,
+        362.366
+      ],
+      "y_offset": 33.085,
+      "rot_deg": 322.819,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_03",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1949.476,
+        357.323
+      ],
+      "y_offset": 32.704,
+      "rot_deg": 316.388,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_04",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1936.678,
+        352.767
+      ],
+      "y_offset": 32.312,
+      "rot_deg": 264.699,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_05",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1924.516,
+        348.438
+      ],
+      "y_offset": 32.025,
+      "rot_deg": 215.564,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_06",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1913.023,
+        344.346
+      ],
+      "y_offset": 31.722,
+      "rot_deg": 36.912,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_07",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1901.326,
+        340.182
+      ],
+      "y_offset": 31.282,
+      "rot_deg": 1.188,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_08",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1888.683,
+        335.681
+      ],
+      "y_offset": 30.858,
+      "rot_deg": 242.772,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_09",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1875.648,
+        331.041
+      ],
+      "y_offset": 30.462,
+      "rot_deg": 309.76,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_10",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1864.118,
+        326.936
+      ],
+      "y_offset": 30.117,
+      "rot_deg": 116.963,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_11",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1852.82,
+        322.914
+      ],
+      "y_offset": 29.819,
+      "rot_deg": 61.191,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_12",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1839.919,
+        318.321
+      ],
+      "y_offset": 29.431,
+      "rot_deg": 128.67,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_14",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1815.552,
+        309.647
+      ],
+      "y_offset": 28.81,
+      "rot_deg": 219.661,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_15",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1803.083,
+        305.207
+      ],
+      "y_offset": 28.451,
+      "rot_deg": 68.877,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_16",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1791.6,
+        301.12
+      ],
+      "y_offset": 28.169,
+      "rot_deg": 155.331,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_18",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1767.692,
+        292.608
+      ],
+      "y_offset": 26.989,
+      "rot_deg": 215.319,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_19",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1755.489,
+        288.264
+      ],
+      "y_offset": 26.711,
+      "rot_deg": 181.535,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_20",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1741.754,
+        283.374
+      ],
+      "y_offset": 26.31,
+      "rot_deg": 210.76,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_21",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1729.894,
+        279.152
+      ],
+      "y_offset": 25.945,
+      "rot_deg": 228.474,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_30",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1622.458,
+        240.905
+      ],
+      "y_offset": 22.856,
+      "rot_deg": 112.524,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_31",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1610.096,
+        236.504
+      ],
+      "y_offset": 22.64,
+      "rot_deg": 213.017,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_32",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1595.229,
+        231.211
+      ],
+      "y_offset": 22.172,
+      "rot_deg": 193.848,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_33",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1584.144,
+        227.265
+      ],
+      "y_offset": 21.978,
+      "rot_deg": 322.819,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_34",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1570.847,
+        222.532
+      ],
+      "y_offset": 21.737,
+      "rot_deg": 79.478,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_35",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1558.431,
+        218.111
+      ],
+      "y_offset": 21.361,
+      "rot_deg": 279.478,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_37",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1534.448,
+        209.573
+      ],
+      "y_offset": 20.78,
+      "rot_deg": 68.975,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_38",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1524.314,
+        205.966
+      ],
+      "y_offset": 20.546,
+      "rot_deg": 265.809,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_39",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1512.32,
+        201.696
+      ],
+      "y_offset": 20.181,
+      "rot_deg": 238.093,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_40",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1497.477,
+        196.412
+      ],
+      "y_offset": 19.922,
+      "rot_deg": 117.745,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_41",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1487.094,
+        192.716
+      ],
+      "y_offset": 19.741,
+      "rot_deg": 195.83,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_42",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1475.187,
+        188.477
+      ],
+      "y_offset": 19.386,
+      "rot_deg": 260.013,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_43",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1460.455,
+        183.232
+      ],
+      "y_offset": 19.039,
+      "rot_deg": 345.099,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_44",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1450.991,
+        179.863
+      ],
+      "y_offset": 18.829,
+      "rot_deg": 245.147,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_46",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1424.423,
+        170.405
+      ],
+      "y_offset": 18.111,
+      "rot_deg": 80.374,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_47",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1413.908,
+        166.661
+      ],
+      "y_offset": 17.909,
+      "rot_deg": 149.301,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_48",
+      "asset_id": "alameda_platano_2",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1399.99,
+        161.707
+      ],
+      "y_offset": 17.481,
+      "rot_deg": 303.263,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_49",
+      "asset_id": "alameda_platano_3",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1388.479,
+        157.609
+      ],
+      "y_offset": 17.152,
+      "rot_deg": 84.881,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_50",
+      "asset_id": "alameda_platano_4",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1377.836,
+        153.82
+      ],
+      "y_offset": 16.933,
+      "rot_deg": 38.652,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_platano_1_51",
+      "asset_id": "alameda_platano_1",
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1363.781,
+        148.816
+      ],
+      "y_offset": 16.516,
+      "rot_deg": 193.589,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_00",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1964.0,
+        351.884
+      ],
+      "y_offset": 32.084,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_01",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1920.0,
+        336.22
+      ],
+      "y_offset": 31.246,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_02",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1861.0,
+        315.216
+      ],
+      "y_offset": 29.409,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_03",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1805.0,
+        295.28
+      ],
+      "y_offset": 27.713,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_04",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1762.0,
+        279.972
+      ],
+      "y_offset": 26.589,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_05",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1736.0,
+        270.366
+      ],
+      "y_offset": 25.772,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_06",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1611.0,
+        225.166
+      ],
+      "y_offset": 22.317,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_07",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1570.0,
+        210.92
+      ],
+      "y_offset": 21.254,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_08",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1522.0,
+        194.182
+      ],
+      "y_offset": 19.865,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_09",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1486.0,
+        181.716
+      ],
+      "y_offset": 19.141,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_0_11",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1385.0,
+        145.76
+      ],
+      "y_offset": 15.862,
+      "rot_deg": 19.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_00",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1960.6,
+        359.374
+      ],
+      "y_offset": 32.958,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_01",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1916.6,
+        343.71
+      ],
+      "y_offset": 31.812,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_02",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1857.6,
+        322.706
+      ],
+      "y_offset": 29.933,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_03",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1801.6,
+        302.77
+      ],
+      "y_offset": 28.338,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_04",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1758.6,
+        287.462
+      ],
+      "y_offset": 26.77,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_05",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1732.6,
+        278.206
+      ],
+      "y_offset": 25.995,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_06",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1607.6,
+        233.706
+      ],
+      "y_offset": 22.535,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_07",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1566.6,
+        219.11
+      ],
+      "y_offset": 21.593,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_08",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1518.6,
+        202.022
+      ],
+      "y_offset": 20.283,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_09",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1482.6,
+        189.206
+      ],
+      "y_offset": 19.589,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_10",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1413.6,
+        164.642
+      ],
+      "y_offset": 17.865,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "alameda_banco_1_11",
+      "asset_id": "alameda_banco",
+      "collision_asset_id": "alameda_banco_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -1381.6,
+        153.25
+      ],
+      "y_offset": 16.94,
+      "rot_deg": 199.6,
+      "snap_to_ground": false,
+      "is_building": true
+    }
+  ]
+}
