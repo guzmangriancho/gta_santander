@@ -116,6 +116,7 @@ func _run() -> void:
 	if magdalena:
 		for mat in materials:
 			mat.set_shader_parameter("magdalena_cliffs", false)
+			mat.set_shader_parameter("magdalena_wet_toe", not arg.has("dry-control"))
 	for k in range(2):
 		await process_frame
 		await RenderingServer.frame_post_draw

@@ -25,6 +25,7 @@ uniform ivec2 grid_size_xy = ivec2(44, 20);
 // Local production material. Separate from the opt-in capture pilots, so
 // neither the rest of Santander nor the accepted Mataleñas look is repainted.
 uniform bool magdalena_cliffs = false;
+uniform bool magdalena_wet_toe = true;
 uniform sampler2D magdalena_coast_mask : filter_linear, repeat_disable;
 uniform sampler2D coast_grains : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool pilot_enabled = false;
@@ -104,6 +105,7 @@ void fragment() {
 	vec3 col_hill_top = vec3(0.42, 0.44, 0.30);
 	vec3 col_cliff = vec3(0.46, 0.45, 0.42);
 
+	float surface_roughness = 0.92;
 	vec3 col;
 	if (y < -0.15) {
 		col = col_seabed;
@@ -185,12 +187,25 @@ void fragment() {
 				float foot=max(rock,face);
 				float detail=1.0-smoothstep(.24,.98,length(fwidth(p)));
 				vec3 limestone=coast_limestone(v_world_pos,vec2(grain.g,broad.g),.30+.7*detail);
+				if (magdalena_wet_toe && y < 2.9 && masks.g > .39 && masks.r < .23) {
+					// World-space patches hug the splash zone, not the sand or the upper cliff.
+					float fringe=1.0-smoothstep(.24,2.9,y);
+					float shelter=.66*coast_noise(p*.40)+.34*coast_noise(p*1.31+vec2(8.13,2.17));
+					float wet=fringe*(.45+.55*smoothstep(.18,.7,shelter));
+					limestone*=mix(vec3(1.0),vec3(.71,.73,.72),wet);
+					// Dark algae at the lowest exposed foot, olive growth in sheltered pockets above it.
+					float growth=smoothstep(.51,.69,shelter)*(1.0-smoothstep(1.15,2.4,y));
+					growth*=smoothstep(.43,.68,masks.g)*(1.0-smoothstep(.12,.46,slope));
+					vec3 tint=mix(vec3(.175,.194,.142),vec3(.309,.338,.238),smoothstep(.24,.98,y));
+					limestone=mix(limestone,tint,growth*.57);
+					surface_roughness=mix(.92,.46,wet*foot*(1.0-.55*growth));
+				}
 				col=mix(col,limestone,foot);
 			}
 		}
 	}
 	ALBEDO = col;
-	ROUGHNESS = 0.92;
+	ROUGHNESS = surface_roughness;
 	METALLIC = 0.0;
 }
 """

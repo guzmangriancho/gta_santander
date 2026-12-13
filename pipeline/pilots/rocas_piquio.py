@@ -32,7 +32,7 @@ MATS = {
 }
 
 
-def glb(path, groups, normals=None):
+def glb(path, groups, normals=None, colors=None):
     """groups: {material: (n,9) float array of triangles (3 verts xyz each)}."""
     blob = bytearray()
     g = {'asset': {'version': '2.0', 'generator': 'gta_santander: rocas piloto'},
@@ -66,8 +66,13 @@ def glb(path, groups, normals=None):
         nn = attr(np.ascontiguousarray(ns), 5126, 'VEC3', 34962)
         tt = attr(uv, 5126, 'VEC2', 34962)
         ix = attr(np.arange(len(vs), dtype='<u4'), 5125, 'SCALAR', 34963)
+        attributes = {'POSITION': p, 'NORMAL': nn, 'TEXCOORD_0': tt}
+        if colors is not None:
+            rgba = np.ascontiguousarray(colors[name], dtype='<f4').reshape(-1, 4)
+            assert len(rgba) == len(vs)
+            attributes['COLOR_0'] = attr(rgba, 5126, 'VEC4', 34962)
         g['meshes'][0]['primitives'].append(
-            {'attributes': {'POSITION': p, 'NORMAL': nn, 'TEXCOORD_0': tt},
+            {'attributes': attributes,
              'indices': ix, 'material': len(g['materials']) - 1})
     blob.extend(b'\0' * ((-len(blob)) % 4)); g['buffers'] = [{'byteLength': len(blob)}]
     text = json.dumps(g, separators=(',', ':')).encode(); text += b' ' * ((-len(text)) % 4)

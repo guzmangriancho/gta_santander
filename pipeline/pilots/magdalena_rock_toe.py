@@ -91,10 +91,24 @@ def mesh(path,left,keep,origin):
     return model,ns
 
 
+def damp_colors(geom, origin):
+    """Linear vertex tint on new shelves; no topology or collision changes."""
+    result={}
+    for material,tri in geom.items():
+        x,y,z=(np.concatenate(tri)+origin).T
+        lower=np.clip((1.85-y)/1.75,0,1)
+        grain=.5+.23*np.sin(.47*x+.68*z)+.18*np.sin(1.38*x-.54*z)
+        wet=lower*(.52+.48*grain)
+        moss=lower*np.clip((grain-.59)*2.6,0,1)*np.clip(y*3.1,0,1)
+        result[material]=np.column_stack([1-.37*wet-.23*moss,1-.31*wet-.055*moss,
+                                          1-.26*wet-.30*moss,np.ones_like(y)])
+    return result
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True); ZONE.mkdir(parents=True,exist_ok=True)
-    MATS.update(wet=((.105,.116,.121),.89),fissure=((.158,.164,.163),.98),
-                ash=((.202,.208,.207),.96),high=((.237,.241,.233),.96))
+    MATS.update(wet=((.108,.111,.108),.51),fissure=((.155,.158,.148),.77),
+                ash=((.192,.194,.181),.81),high=((.218,.222,.204),.85))
     index=ROOT/'assets/biblioteca/catalogo/indice.json'; catalog=json.loads(index.read_text())
     models=catalog['recursos']['modelos']; old={k for k in models if k.startswith('mag_toe_')}
     items=[]; tris=0; all_clear=[]; lengths=[]
@@ -109,7 +123,9 @@ def main():
         name=f'mag_toe_{len(items):02d}'
         hull=union_all(fp); all_clear.append([pavement.distance(hull), buildings.distance(hull),min(p.distance(hull) for p in props)])
         for ident,data in ((name,geom),(name+'_colision',{'colision':np.concatenate(list(geom.values()))})):
-            p=OUT/(ident+'.glb'); glb(p,data); models[ident]=p.relative_to(ROOT).as_posix(); old.discard(ident)
+            p=OUT/(ident+'.glb')
+            glb(p,data,colors=damp_colors(geom,origin) if ident==name else None)
+            models[ident]=p.relative_to(ROOT).as_posix(); old.discard(ident)
         items.append(dict(id=name,asset_id=name,pos_xz=world.tolist(),snap_to_ground=False,
                           collision_asset_id=name+'_colision',collision_layer=4))
         tris+=count; lengths.append(float(np.linalg.norm(np.diff(path,axis=0),axis=1).sum()))

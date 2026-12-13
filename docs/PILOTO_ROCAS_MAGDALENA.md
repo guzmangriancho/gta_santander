@@ -152,3 +152,17 @@ python pipeline/pilots/magdalena_rock_toe.py
 
 Conservar el padre `c9ff601` en el historial: contiene la malla base que
 lee el generador de la Magdalena, incluso si la rama se clona de nuevo.
+
+## Roca húmeda y musgo junto al agua
+
+Solo en la plataforma rocosa de la Magdalena: una franja de salpicadura
+oscurece la caliza y reduce la rugosidad visual por debajo de 2,9 m, con
+manchas pequeñas verdosas en recovecos bajos. La máscara existente evita
+aplicarla a la arena o a las laderas de césped. Las 27 lastras usan el mismo
+relieve y reciben tintes procedurales por vértice y materiales menos mates
+en la cara húmeda. No cambia la cota del agua, la colisión ni la malla base.
+
+Reproducir con los cinco pasos anteriores. Para aislar solo el cambio del
+terreno en capturas de comparación, añadir `dry-control` a `mag-rock` o
+`mag-east`; para recuperar también el color anterior de las lastras, usar
+el padre del commit (que conserva exactamente los mismos encuadres).
