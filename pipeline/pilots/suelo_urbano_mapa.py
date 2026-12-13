@@ -188,6 +188,24 @@ def somo_pavement(proposed, asphalt, x, z):
     proposed[near] = np.rint(np.maximum.reduce([proposed[near],230.*add,255.*join])).astype(np.uint8)
 
 
+
+# Somo town centre: the open paved courtyard between two apartment blocks.
+# Georeferenced PNOA crop, EPSG:25830 bbox 439683.55,4811324,440196.45,4811674;
+# 850 x 580 pixels. Stop at the planted area east of the courtyard.
+SOMO_COURT = Polygon([(337,397),(352,377),(369,371),(401,354),
+                      (412,352),(443,377),(425,384),(395,395),(365,410),(334,420)])
+
+
+def somo_courtyard(proposed, protect, asphalt, x, z):
+    u, v = (x-4748.)*(580./350.)+425., (z-941.)*(580./350.)+290.
+    near = (u>=331)&(u<=446)&(v>=349)&(v<=423)&~protect
+    if not near.any():
+        return
+    sample = points(u[near], v[near])
+    cover = np.clip(1.-distance(SOMO_COURT,sample)/2.,0.,1.)
+    proposed[near] = np.rint(np.maximum(proposed[near],255.*cover*(1.-asphalt[near]/255.))).astype(np.uint8)
+
+
 def generate(cells, x0, z0, trees, floor, planters, condes, out, selected_cells):
     pnoa = Raster('ortofoto_ref_continuo.tif')
     height = Raster('mdt05_continuo.tif')
@@ -274,6 +292,9 @@ def generate(cells, x0, z0, trees, floor, planters, condes, out, selected_cells)
         if ix == 40 and iz in (9, 10):
             asphalt = np.rint(road_alpha[mask,mask]*255).astype(np.uint8)
             somo_pavement(proposed, asphalt, xx, yy)
+        if (ix, iz) == (38, 10):
+            asphalt = np.rint(road_alpha[mask,mask]*255).astype(np.uint8)
+            somo_courtyard(proposed, protect[mask,mask], asphalt, xx, yy)
         old_area=(prior>127)
         u0,v0,u1,v1=CENTRO
         center=(xx>=u0)&(xx<u1)&(yy>=v0)&(yy<v1)
