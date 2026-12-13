@@ -106,6 +106,10 @@ static func _read_terrain_raw(bin_path: String) -> Dictionary:
 	var norms := f.get_buffer(byte_len).to_vector3_array()
 	f.close()
 
+	# Optional conforming mesh for authored cuts. Keep the regular grid for
+	# surface-height queries and never bring back its faces at another LOD.
+	var contour := _read_terrain_contour(bin_path.get_base_dir().path_join("terrain_contour.bin"))
+
 	var mid_verts := PackedVector3Array()
 	var mid_norms := PackedVector3Array()
 	if gw == 101 and gh == 101:
@@ -133,7 +137,25 @@ static func _read_terrain_raw(bin_path: String) -> Dictionary:
 		"mid_verts": mid_verts,
 		"mid_norms": mid_norms,
 		"heights": heights,
+		"contour": contour,
 	}
+
+
+static func _read_terrain_contour(path: String) -> Dictionary:
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return {}
+	var magic := f.get_buffer(4).get_string_from_ascii()
+	var version := f.get_32()
+	var vc := f.get_32()
+	var ic := f.get_32()
+	if magic != "GTCT" or version != 1 or vc < 3 or ic < 3 or ic % 3 != 0 or f.get_length() != 16 + 24 * vc + 4 * ic:
+		push_error("WorldDataLoader: invalid terrain contour " + path)
+		return {}
+	var verts := f.get_buffer(vc * 12).to_vector3_array()
+	var norms := f.get_buffer(vc * 12).to_vector3_array()
+	var indices := f.get_buffer(ic * 4).to_int32_array()
+	return {"verts": verts, "norms": norms, "indices": indices}
 
 
 static func build_terrain_pair_from_raw(
@@ -146,11 +168,17 @@ static func build_terrain_pair_from_raw(
 		return {"near": null, "mid": null, "heights": PackedFloat32Array()}
 	var verts: PackedVector3Array = raw.get("verts", PackedVector3Array()) as PackedVector3Array
 	var norms: PackedVector3Array = raw.get("norms", PackedVector3Array()) as PackedVector3Array
+	var contour: Dictionary = raw.get("contour", {})
+	var near_indices := shared_indices_near
+	if not contour.is_empty():
+		verts = contour["verts"]
+		norms = contour["norms"]
+		near_indices = contour["indices"]
 	var near_arrays := []
 	near_arrays.resize(Mesh.ARRAY_MAX)
 	near_arrays[Mesh.ARRAY_VERTEX] = verts
 	near_arrays[Mesh.ARRAY_NORMAL] = norms
-	near_arrays[Mesh.ARRAY_INDEX] = shared_indices_near
+	near_arrays[Mesh.ARRAY_INDEX] = near_indices
 	var near_mesh := ArrayMesh.new()
 	near_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, near_arrays)
 	if mat != null:
@@ -159,7 +187,7 @@ static func build_terrain_pair_from_raw(
 	var mid_mesh: ArrayMesh = null
 	var mid_verts: PackedVector3Array = raw.get("mid_verts", PackedVector3Array()) as PackedVector3Array
 	var mid_norms: PackedVector3Array = raw.get("mid_norms", PackedVector3Array()) as PackedVector3Array
-	if mid_verts.size() == 51 * 51 and shared_indices_mid.size() == 50 * 50 * 6:
+	if contour.is_empty() and mid_verts.size() == 51 * 51 and shared_indices_mid.size() == 50 * 50 * 6:
 		var mid_arrays := []
 		mid_arrays.resize(Mesh.ARRAY_MAX)
 		mid_arrays[Mesh.ARRAY_VERTEX] = mid_verts

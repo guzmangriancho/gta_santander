@@ -422,6 +422,26 @@ static func create_terrain_material(
 	return mat
 
 
+func _load_tunnel_sea_mesh(path: String) -> ArrayMesh:
+	if not FileAccess.file_exists(path):
+		return null
+	var bytes := FileAccess.get_file_as_bytes(path)
+	if bytes.size() < 36 or bytes.size() % 36 != 0:
+		push_error("Invalid cut sea mesh: " + path)
+		return null
+	var vertices := bytes.to_vector3_array()
+	var normals := PackedVector3Array()
+	normals.resize(vertices.size())
+	normals.fill(Vector3.UP)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+
 func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3D, road: StandardMaterial3D) -> ShaderMaterial:
 	var gxy: Array = world_idx["grid_size_x_y"]
 	_grid_nx = int(gxy[0])
@@ -445,6 +465,9 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_sea_mi = MeshInstance3D.new()
 	_sea_mi.name = "SeaSurface"
 	_sea_mi.mesh = plane
+	var sea_cut := _load_tunnel_sea_mesh(world_dir.path_join("tunnel_sea_mesh.bin"))
+	if sea_cut != null:
+		_sea_mi.mesh = sea_cut
 	var coast_pages := _load_coast_pages(Vector2(wb[0],wb[1]), Vector2i(_grid_nx,_grid_ny), chunk_size)
 	var covachos_atlas := load("res://pilot_coastal_materials/atlas-costa-covachos.png") as Texture2D
 	var covachos_bounds := Vector4(-9157.0, -1910.0, 700.0, 700.0)

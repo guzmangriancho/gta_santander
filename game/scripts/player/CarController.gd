@@ -47,6 +47,7 @@ var _is_braking_lights: bool = false
 var _is_reversing: bool = false
 var _is_drifting: bool = false
 var _in_water: bool = false
+var dry_tunnel_regions: Array[PackedVector2Array] = []
 var _current_gear: String = "N"
 var _gear_idx: int = 1
 var _slope_percent: float = 0.0
@@ -314,7 +315,7 @@ func _physics_process(delta: float) -> void:
 	var speed := linear_velocity.length()
 	var fwd_speed := linear_velocity.dot(fwd)
 	var lat_speed := linear_velocity.dot(right)
-	_in_water = global_position.y < -0.22
+	_in_water = global_position.y < -0.22 and not TunnelWater.contains(Vector2(global_position.x,global_position.z),dry_tunnel_regions)
 
 	# Speed-sensitive steering curve + gentle keyboard counter-steer assist
 	var speed_t := clampf((absf(fwd_speed) - 10.0) / 36.0, 0.0, 1.0)

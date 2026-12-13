@@ -114,6 +114,7 @@ func _ready() -> void:
 	add_child(_skidmarks)
 
 	_car = CarController.new()
+	_car.dry_tunnel_regions = TunnelWater.load_regions(world_dir)
 	_car.name = "PlayerCar"
 	_car.skidmark_system = _skidmarks
 	add_child(_car)
