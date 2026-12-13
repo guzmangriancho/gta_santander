@@ -12,3 +12,7 @@ El tramo occidental y la llegada a Puertochico tienen adoquín; el eje central c
 - `CAPTURE_DIR=/tmp godot --path game --rendering-method gl_compatibility --script res://scripts/tests/HernanCortesCapture.gd -- hernan`
 
 La captura aérea y la ortofoto PNOA Máxima Actualidad del Instituto Geográfico Nacional tienen el mismo encuadre, al norte: EPSG:25830 `434842,4812450,435577,4812615`. Para el aspecto de calle se consultaron las vistas públicas desde los números 1, 11, 35 y 63 y la [vista aérea del eje](https://www.google.com/maps/@43.46289,-3.80103,420m/data=!3m1!1e3), además del [paseo monumental y comercial municipal](https://turismo.santander.es/que-hacer/paseos-por-santander/santander-monumental-y-comercial). El montaje no redistribuye fotogramas de Street View.
+
+## Corrección parcial
+
+Se retiran los cinco frentes que quedaban visibles con F1. Se conservan temporalmente los cuatro grupos de suelo y sus colisiones: retirarlos sin corregir primero la solera del Mercado deja bloqueada la calzada llana de San José en sentido este. No se ha cambiado la calzada original ni el movimiento. Los 24 bajos comerciales quedan como recursos sin colocación.

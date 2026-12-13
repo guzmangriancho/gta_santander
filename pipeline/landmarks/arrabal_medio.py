@@ -203,20 +203,20 @@ def main():
                 if poly.intersects(limit): parts.append((p,poly,b['ref_catastro']))
     # Processed centerlines are also chunk-local.
     out=ROOT/ASSET_DIR; out.mkdir(parents=True,exist_ok=True)
-    facades=frontage(parts,lanes,ground)
     pav,coll,img=pavement(lanes,parts,ground)
-    names=['arrabal_fachadas','arrabal_pavimento','arrabal_pavimento_colision']
-    for name,mesh in zip(names,(facades,pav,coll)):
+    names=['arrabal_pavimento','arrabal_pavimento_colision']
+    for name,mesh in zip(names,(pav,coll)):
         glb(out/f'{name}.glb',mesh,{'am_tiles':img},name)
     catalog=ROOT/'assets/biblioteca/catalogo/indice.json'; ci=read(catalog)
+    ci['recursos']['modelos'].pop('arrabal_fachadas',None)
+    (out/'arrabal_fachadas.glb').unlink(missing_ok=True)
     for name in names: ci['recursos']['modelos'][name]=f'{ASSET_DIR}/{name}.glb'
     write(catalog,ci)
     zi_path=ROOT/'assets/mapa/indice_zonas.json'; zi=read(zi_path)
     if REL not in zi['zonas']: zi['zonas'].append(REL); zi_path.write_text(json.dumps(zi, ensure_ascii=False, indent=2)+'\n')
     zone=ROOT/'assets/mapa/zonas'/REL; zone.mkdir(parents=True,exist_ok=True)
     write(zone/'zona.json',{'id':REL,'nombre':'El Arrabal y la Calle del Medio','activa':True,'version':1})
-    entries=[dict(id=n,asset_id=n,pos_xz=ORIGIN.tolist(),snap_to_ground=False) for n in names[:2]]
-    entries[1].update(collision_asset_id=names[2],collision_layer=2)
+    entries=[dict(id=names[0],asset_id=names[0],pos_xz=ORIGIN.tolist(),snap_to_ground=False,collision_asset_id=names[1],collision_layer=2)]
     write(zone/'objetos.json',{'items':entries})
 
 

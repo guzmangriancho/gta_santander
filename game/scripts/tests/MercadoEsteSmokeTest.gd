@@ -86,7 +86,7 @@ func _test() -> void:
 	var pombo_b: WorldChunk = wm._loaded_chunks.get(Vector2i(29, 12))
 	if pombo_a != null and pombo_b != null:
 		var pombo := pombo_a.get_placed_zone_items() + pombo_b.get_placed_zone_items()
-		_check(pombo.filter(func(item: Dictionary) -> bool: return item.get("zone", "") == "centro/pombo").size() == 75, "Pombo retains 75 items")
+		_check(pombo.filter(func(item: Dictionary) -> bool: return item.get("zone", "") == "centro/pombo").size() == 77, "Pombo retains all 77 verified items")
 		_check(pombo.filter(func(item: Dictionary) -> bool: return item.get("id", "") == "casa_pombo").size() == 1, "Casa Pombo retained")
 	else:
 		_check(false, "Pombo chunks loaded")

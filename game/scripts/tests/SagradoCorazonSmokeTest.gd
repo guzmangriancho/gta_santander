@@ -74,7 +74,7 @@ func _test() -> void:
 	wm._layer_flags["pois"] = false
 	await _load(FOCUS)
 	_check(_count("centro/sagrado_corazon") == 1, "church loads once")
-	_check(_count("centro/arrabal_medio") == 2, "Arrabal overlays retained")
+	_check(_count("centro/arrabal_medio") == 1, "only the Arrabal ground group remains nearby")
 	await _walk(_xz(-.48,13.85), _xz(-.48,3.92), "west approach to the church doors")
 	await _walk(_xz(12,13.9), _xz(12,4.8), "upper terrace via the southern flight")
 	await _walk(_xz(-4.4,6.85), _xz(16,6.85), "walk across the landing")
@@ -87,7 +87,7 @@ func _test() -> void:
 	await _load(Vector3(2500, 8, 2400))
 	_check(not wm._loaded_chunks.has(CHUNK), "target unloads")
 	await _load(FOCUS)
-	_check(_count("centro/sagrado_corazon") == 1 and _count("centro/arrabal_medio") == 2, "target and Arrabal reload once")
+	_check(_count("centro/sagrado_corazon") == 1 and _count("centro/arrabal_medio") == 1, "target and Arrabal reload once")
 	print("SAGRADO_CORAZON_RESULT failures=", failures)
 	quit(0 if failures == 0 else 1)
 

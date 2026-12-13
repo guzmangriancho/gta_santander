@@ -76,7 +76,15 @@ func _test() -> void:
 	wm._layer_flags["pois"] = false
 	wm._occlusion_enabled = false
 	await _load(FOCUS)
-	_check(_present(), "all nine Hernán overlays mount once across five touched chunks")
+	_check(_present(), "only four existing ground groups remain; no frontage overlay")
+	wm.toggle_layer("buildings")
+	_check(_present(), "F1: only the existing ground groups, never a standalone facade")
+	wm.toggle_layer("buildings")
+	var variants := wm.asset_catalog.get_model_ids_by_prefix("bajo_comercial_")
+	var valid_variants := variants.size() == 24
+	for id in variants:
+		valid_variants = valid_variants and wm.asset_catalog.get_model_mesh(id,false) != null
+	_check(valid_variants, "all 24 reusable shopfront variations load")
 	await _walk(Vector2(-331,-48.8), Vector2(-271,-55.4), "west setts and San José approach")
 	await _walk(Vector2(-250,-58.3), Vector2(-205,-64.4), "west chunk seam and Bailén crossing")
 	await _walk(Vector2(-219,-63.4), Vector2(-160,-70.1), "Marcelino Sanz de Sautuola and west X chunk seam")
@@ -94,7 +102,7 @@ func _test() -> void:
 		unloaded = unloaded and not wm._loaded_chunks.has(cid)
 	_check(unloaded, "all touched chunks unload")
 	await _load(FOCUS)
-	_check(_present(), "facades and ground reload exactly once")
+	_check(_present(), "original ground groups reload without any frontage")
 	print("HERNAN_RESULT failures=", failures)
 	quit(0 if failures == 0 else 1)
 
@@ -104,7 +112,14 @@ func _placed(cid: Vector2i, zone_id: String) -> int:
 	return ch.get_placed_zone_items().filter(func(item: Dictionary) -> bool: return item.get("zone", "") == zone_id).size()
 
 func _present() -> bool:
+	var seen: Dictionary = {}
 	for cid: Vector2i in CHUNKS:
-		if _placed(cid, "centro/hernan_cortes") != (1 if cid == Vector2i(29,11) else 2):
-			return false
-	return true
+		var ch: WorldChunk = wm._loaded_chunks.get(cid)
+		if ch == null: return false
+		for item in ch.get_placed_zone_items():
+			if item.get("zone", "") != "centro/hernan_cortes": continue
+			var id := str(item.get("id", ""))
+			if not id.ends_with("_calle") or str(item.get("collision_asset_id", "")).is_empty() or seen.has(id):
+				return false
+			seen[id] = true
+	return seen.size() == 4

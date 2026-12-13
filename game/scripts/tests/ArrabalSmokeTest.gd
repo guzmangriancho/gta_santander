@@ -74,7 +74,7 @@ func _test() -> void:
 	wm._layer_flags["pois"] = false
 	wm._occlusion_enabled = false
 	await _load(FOCUS)
-	_check(_present(), "facades and ground load once")
+	_check(_present(), "existing ground loads once, without frontage")
 	await _walk(Vector2(-339,-91.3), Vector2(-319,-100.8), "Arrabal west entrance")
 	await _walk(Vector2(-321,-99.8), Vector2(-267.5,-126.5), "Arrabal pedestrian lane")
 	await _walk(Vector2(-260.0,-134.5), Vector2(-231.4,-183.1), "upper Arrabal carriageway")
@@ -84,10 +84,10 @@ func _test() -> void:
 	await _load(Vector3(2500,8,2400))
 	_check(not wm._loaded_chunks.has(CHUNK), "target unloads")
 	await _load(FOCUS)
-	_check(_present(), "authored visuals and ground reload once")
+	_check(_present(), "ground reloads without frontage")
 	print("ARRABAL_RESULT failures=", failures)
 	quit(0 if failures == 0 else 1)
 
 func _present() -> bool:
 	var ch: WorldChunk = wm._loaded_chunks.get(CHUNK)
-	return ch != null and ch.get_placed_zone_items().filter(func(item: Dictionary) -> bool: return item.get("zone", "") == "centro/arrabal_medio").size() == 2
+	return ch != null and ch.get_placed_zone_items().filter(func(item: Dictionary) -> bool: return item.get("zone", "") == "centro/arrabal_medio").map(func(item: Dictionary) -> String: return str(item.get("id", ""))) == ["arrabal_pavimento"]

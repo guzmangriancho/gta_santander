@@ -10,7 +10,7 @@ from shapely import constrained_delaunay_triangles
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import linemerge, unary_union
 
-from arrabal_medio import ROOT, frontage, read, write
+from arrabal_medio import ROOT, read, write
 from mortera_iglesia import Mesh, MATS, glb
 from mercado_este import ANCHOR as MARKET, CO, SI
 
@@ -199,13 +199,14 @@ def main():
     catalog=ROOT/'assets/biblioteca/catalogo/indice.json'; ci=read(catalog)
     items=[]
     for ch in BUILD_CHUNKS:
-        origin=center(ch); others=[par for k,group in parts.items() if k!=ch for par in group]
-        fac=frontage(parts[ch]+others,[axis],ground,origin=origin,reach=(9.1,),commercial=True,
-                     protected=PROTECTED, owned_ids={id(p) for p,_,_ in parts[ch]})
+        origin=center(ch)
+        retired=f'hernan_{ch[2:]}_fachadas'
+        ci['recursos']['modelos'].pop(retired,None)
+        (out/f'{retired}.glb').unlink(missing_ok=True)
         deck,coll=pave(ch,geometry)
         props(ch,axis,cross,building,deck)
         print(ch, 'terrain faces',sum(len(v)//3 for v in deck.b.values()))
-        for stem,mesh in (('fachadas',fac),('calle',deck),('colision',coll)):
+        for stem,mesh in (('calle',deck),('colision',coll)):
             if not mesh.b: continue
             name=f'hernan_{ch[2:]}_{stem}'
             glb(out/f'{name}.glb',mesh,textures,name)
