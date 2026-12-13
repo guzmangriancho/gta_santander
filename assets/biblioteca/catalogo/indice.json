@@ -591,7 +591,9 @@
    "mesones_estanque": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_estanque.glb",
    "mesones_estanque_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_estanque_col.glb",
    "mesones_banco_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_banco_col.glb",
-   "mesones_farola_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_farola_col.glb"
+   "mesones_farola_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_farola_col.glb",
+   "palacio_exposiciones": "assets/biblioteca/local/sardinero/palacio_exposiciones/modelos/palacio_exposiciones.glb",
+   "palacio_exposiciones_col": "assets/biblioteca/local/sardinero/palacio_exposiciones/modelos/palacio_exposiciones_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

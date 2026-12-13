@@ -53,6 +53,10 @@ static func _dist_pt_to_seg_sq_2d(px: float, pz: float, ax: float, az: float, bx
 
 ## Complete custom landmarks can replace just a few parts of a shared parcel.
 const CUSTOM_LANDMARK_PART_IDS := {
+	"ES.SDGC.BU.6241010VP3164A_part1": true,
+	"ES.SDGC.BU.6241010VP3164A_part2": true,
+	"ES.SDGC.BU.6241010VP3164A_part3": true,
+	"ES.SDGC.BU.6241010VP3164A_part4": true,
 	"ES.SDGC.BU.6637801VP3163F_part1": true,
 	"ES.SDGC.BU.6835101VP3163F_part2": true,
 	"ES.SDGC.BU.6835101VP3163F_part3": true,

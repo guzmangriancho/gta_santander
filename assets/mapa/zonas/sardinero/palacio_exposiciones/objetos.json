@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "palacio_exposiciones_recinto",
+      "asset_id": "palacio_exposiciones",
+      "pos_xz": [
+        740.42,
+        -1464.95
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "palacio_exposiciones_col",
+      "collision_layer": 4,
+      "ref_catastro": "6241010VP3164A"
+    }
+  ]
+}
