@@ -66,8 +66,8 @@ func _run() -> void:
 	var views := [
 		["aerea", Vector3(779,370,-1450), Vector3(779,8,-1450)],
 		["plaza", Vector3(722,10.4,-1494), Vector3(768,12,-1480)],
-		["gradas", Vector3(718,13.3,-1405), Vector3(778,16,-1441)],
-		["inscripcion", Vector3(776,9.8,-1518), Vector3(778,10.9,-1505)],
+		["gradas", Vector3(729,11.9,-1443), Vector3(785,16.5,-1438)],
+		["inscripcion", Vector3(781,9.5,-1523), Vector3(778,10.1,-1505)],
 		["f1-calle", Vector3(715,10,-1494), Vector3(814,9,-1525)],
 	]
 	wm.update_streaming(focus, true)

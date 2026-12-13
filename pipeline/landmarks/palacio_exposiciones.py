@@ -11,7 +11,7 @@ from shapely.geometry.polygon import orient
 from bolera_mateo import save
 from hernan_cortes import ROOT, WORLD, center, ground, read
 from mortera_iglesia import MATS, Mesh, glb
-from parque_vaca import forms, native, surface
+from parque_vaca import ell, forms, native, surface
 
 C='c_30_14'; REF='6241010VP3164A'; ID='palacio_exposiciones'; ZONE=f'sardinero/{ID}'
 ASSET=f'assets/biblioteca/local/{ZONE}/modelos'
@@ -23,6 +23,8 @@ MATS.update({'expo_'+k:(v,r,met,t and 'expo_'+t) for k,v,r,met,t in [
  ('brick','b48f77',.92,0,'brick'),('stone','b7bab8',.93,0,'stone'),('metal','737875',.81,.14,'metal'),
  ('copper','524440',.85,.10,'copper'),('trim','383c39',.83,.10,None),('glass','526567',.48,.18,None),
  ('pane','657a7b',.48,.18,None),('frame','89654a',.65,.1,None),('wall','c3beb4',.89,0,None),
+ ('roof_light','8f9390',.81,.10,'metal'),('roof_mid','808683',.84,.09,'metal'),
+ ('leaf','657b47',.92,0,None),('leaf_light','81904d',.91,0,None),('bark','5e5142',.95,0,None),
  ('pave','b0ada5',.95,0,'pave'),('basin','a6a29a',.94,0,'pave'),('sign','ffffff',.92,0,'sign')]})
 
 def w(x,z):return O+R@[x,z]
@@ -66,7 +68,7 @@ def build():
     def cube(mat,pos,size,collide=False):
         m.box_outward('expo_'+mat,pos,size)
         if collide:c.box_outward('physics',pos,size)
-    def solid(p,low,top):
+    def solid(p,low,top,roof):
         for s in forms(p):
             for A,B,n in edges(s):
                 strip('stone',A,B,low,10.77,n)
@@ -76,21 +78,21 @@ def build():
                 if abs(A[0]-B[0])<.15 and np.linalg.norm(B-A)>5:
                     for t in (.09,.91):
                         x,z=A+t*(B-A)+n*.035; ceiling=top((x,z));cube('trim',(x,(10.37+ceiling)/2,z),(.10,ceiling-10.37,.10))
-            surface(m,c,s,top,'expo_metal',4)
+            surface(m,c,s,top,'expo_'+roof,4)
     hall=PARTS[4]
     levels=[(-.03,10.78,17.57,18.14),(10.78,20.76,20.05,20.51),(20.76,30.76,22.39,22.96),
             (30.76,40.61,24.80,25.33),(40.61,50.59,27.26,26.78),(50.59,60.59,24.87,24.41),
             (60.59,70.69,22.46,22.00),(70.69,80.39,20.04,19.60),(80.39,92.0,17.68,17.13)]
-    for za,zb,ya,yb in levels:
+    for band,(za,zb,ya,yb) in enumerate(levels):
         plane=lambda q:ya+(yb-ya)*np.clip((q[1]-za)/(zb-za),0,1)
-        s=hall.intersection(box(-1,za,49,zb));solid(s,3.65,plane)
+        s=hall.intersection(box(-1,za,49,zb));solid(s,3.65,plane,('roof_light','roof_mid','metal')[band%3])
         # Narrow standing seams along the drainage slope.
         for x in np.arange(.39,48,.77):
             line=s.intersection(LineString([(x,za+.045),(x,zb-.045)]))
             for l in (line.geoms if hasattr(line,'geoms') else [line]):
                 if l.geom_type=='LineString' and l.length>.42:
                     A,B=list(l.coords)[0],list(l.coords)[-1]
-                    m.beam('expo_trim',(A[0],plane(A)+.014,A[1]),(B[0],plane(B)+.014,B[1]),.025,.022)
+                    m.beam('expo_'+('roof_mid' if band%3==0 else 'metal'),(A[0],plane(A)+.024,A[1]),(B[0],plane(B)+.024,B[1]),.023,.029)
     # Rare front window in the blind brick face. Frames are part of the complete building.
     for xx in [7.0,8.02,9.04,10.06]:
         cube('pane',(xx,12.16,-.044),(1.0,2.52,.034))
@@ -98,27 +100,32 @@ def build():
     for y in (10.86,12.06,13.47):cube('frame',(8.53,y,-.055),(4.17,.10,.095))
     # The Catastro canopy is a roof outline. The glazed entrance sits behind the canopy.
     annex=PARTS[1]; wing=PARTS[3]; canopy=union_all([annex.intersection(box(0,-27,70,.018)),wing]).buffer(.012,join_style=2)
-    shell(canopy,11.52,13.07,'copper','metal')
+    shell(canopy,11.49,13.07,'copper','metal')
+    for s in forms(canopy):
+        for t in constrained_delaunay_triangles(s).geoms:
+            m.face('expo_copper',[(x,11.49,z) for x,z in list(t.exterior.coords)[:3]],normal=(0,-1,0))
     lobby=annex.intersection(box(29.44,-24.55,70,.035)).intersection(Polygon([(37,-25),(65,-25),(65,1),(29.44,1),(29.44,-12.7),(37,-16.1)]))
     for s in forms(lobby):
         for A,B,n in edges(s):
             signwall=A[1]<-24.5 and B[1]<-24.5
-            strip('stone' if signwall or n[0]>.59 else 'glass',A,B,7.05,11.56,n)
+            strip('stone' if signwall or n[0]>.59 else 'glass',A,B,7.05,11.67,n)
             strip('stone',A,B,7.05,11.79,n,c)
             L=np.linalg.norm(B-A)
             if not signwall and n[0]<.58 and L>2.0:
                 for t in np.linspace(.03,.97,max(3,round(L/1.35))):
                     x,z=A+(B-A)*t+n*.028;cube('frame',(x,10.06,z),(.095,3.35,.095))
         m.polygon('expo_pave',s,8.56)
-    sign=41.,62.; z=-24.574
-    m.face('expo_sign',[(sign[0],8.02,z),(sign[1],8.02,z),(sign[1],11.92,z),(sign[0],11.92,z)],[(1,1),(0,1),(0,0),(1,0)],(0,0,-1))
+    sign=40.1,62.5; z=-24.574
+    m.face('expo_sign',[(sign[0],8.02,z),(sign[1],8.02,z),(sign[1],11.37,z),(sign[0],11.37,z)],[(1,1),(0,1),(0,0),(1,0)],(0,0,-1))
     for x,z in [(20.65,-23.85),(21.28,-19.00),(28.75,-15.58),(35.68,-23.88)]:cube('trim',(x,(11.54+g(x,z))/2,z),(.20,11.54-g(x,z),.20),True)
     for p,k in ((annex.intersection(box(0,.054,70,22.56)),0),(annex.intersection(box(0,22.56,70,52.69)),1),(annex.intersection(box(0,52.69,70,84)),0)):
         high=(lambda q:14.98+.051*q[1]) if k else (lambda q:13.04)
         shell(p,5.8,high,'brick','metal')
     shell(PARTS[2],6.7,lambda q:17.18-.104*(q[1]-90.39),'brick','metal')
     # Forecourt reads as part of the site, with no new surface on GTAR or GTAP.
-    plaza=Polygon([(-29,-24.3),(35,-24.3),(30,-1.0),(.06,-.02),(-5,-4.2),(-14,-4.9),(-18,-11.4),(-26,-12.2)]).difference(exclusion)
+    plaza=Polygon([(-30,-29.3),(63.8,-29.3),(63.8,-24.6),(36.45,-24.6),(30,-1.0),(.06,-.02),(-5,-4.2),(-14,-4.9),(-18,-11.4),(-26,-12.2)]).difference(exclusion)
+    # Do not put a plaza on top of a building or fill the pond with water from old photos.
+    plaza=plaza.difference(lobby)
     basin=box(.4,-7.1,27.8,-.22).intersection(plaza)
     surface(m,None,plaza.difference(basin),lambda q:g(*q)+.046,'expo_pave',.75)
     surface(m,None,basin,lambda q:g(*q)+.048,'expo_basin',.64)
@@ -126,6 +133,17 @@ def build():
         z=-7.23;y=g(x,z)
         cube('stone',(x,y+.39,z),(2.94,.18,.40),True)
         for xx in (x-.87,x+.87):cube('stone',(xx,y+.18,z),(.25,.34,.32))
+    # Young trees along the plaza, compact crowns behind the original sidewalk.
+    rng=np.random.default_rng(136)
+    for x,z,h in [(-18,-24.95,4.0),(-12,-24.95,4.5),(-5,-24.87,4.5),(2,-24.83,4.4),(9,-24.80,4.1),(15.8,-24.69,3.9)]:
+        y=g(x,z); tip=(x+.15,y+h*.85,z-.05)
+        m.lathe('expo_bark',(x,y-.04,z),.13,h*.83,[(0,1),(.6,.71),(1,.3)],9)
+        c.lathe('physics',(x,y-.025,z),.112,h*.64,[(0,1),(1,.6)],7)
+        for j in range(7):
+            ang=j*2.399; r=.53+rng.uniform(0,.33); dx,dz=np.cos(ang)*r,np.sin(ang)*r
+            q=(tip[0]+dx,y+h*.69+.23*j,tip[2]+dz)
+            m.beam('expo_bark',(x,y+h*.38,z),q,.066)
+            ell(m,'expo_leaf' if j%2 else 'expo_leaf_light',q,(.53+rng.uniform(0,.26),.69,.56+rng.uniform(0,.25)),n=8,k=6)
     for label,mesh in [('visible',m),('colisión',c)]:
         near=1000.
         for k,vs in mesh.b.items():
