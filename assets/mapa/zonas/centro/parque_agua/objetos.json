@@ -1,0 +1,208 @@
+{
+  "items": [
+    {
+      "id": "parque_agua_conjunto",
+      "asset_id": "parque_agua_conjunto",
+      "pos_xz": [
+        -870.0,
+        241.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "parque_agua_conjunto_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "parque_agua_arbol_1",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -869,
+        226
+      ],
+      "scale": 0.875,
+      "rot_deg": 31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_2",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -868,
+        235
+      ],
+      "scale": 0.9600000000000001,
+      "rot_deg": 62,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_3",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -861,
+        231
+      ],
+      "scale": 1.045,
+      "rot_deg": 93,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_4",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -855,
+        242
+      ],
+      "scale": 0.79,
+      "rot_deg": 124,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_5",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -849,
+        246
+      ],
+      "scale": 0.875,
+      "rot_deg": 155,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_6",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -841,
+        244
+      ],
+      "scale": 0.9600000000000001,
+      "rot_deg": 186,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_8",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -914,
+        258
+      ],
+      "scale": 0.79,
+      "rot_deg": 248,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_10",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -892,
+        271
+      ],
+      "scale": 0.9600000000000001,
+      "rot_deg": 310,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_11",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -882,
+        261
+      ],
+      "scale": 1.045,
+      "rot_deg": 341,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_13",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -834,
+        241
+      ],
+      "scale": 0.875,
+      "rot_deg": 403,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_14",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -822,
+        247
+      ],
+      "scale": 0.9600000000000001,
+      "rot_deg": 434,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_15",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -926,
+        269
+      ],
+      "scale": 1.045,
+      "rot_deg": 465,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_16",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -944,
+        270
+      ],
+      "scale": 0.79,
+      "rot_deg": 496,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_17",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -935,
+        283
+      ],
+      "scale": 0.875,
+      "rot_deg": 527,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_18",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -902,
+        272
+      ],
+      "scale": 0.9600000000000001,
+      "rot_deg": 558,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "parque_agua_arbol_19",
+      "asset_id": "arbol_pereda",
+      "pos_xz": [
+        -886,
+        236
+      ],
+      "scale": 1.045,
+      "rot_deg": 589,
+      "snap_to_ground": true,
+      "is_building": true
+    }
+  ]
+}

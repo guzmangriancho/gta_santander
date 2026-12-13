@@ -560,7 +560,9 @@
    "vaca_skate": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_skate.glb",
    "vaca_skate_colision": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_skate_colision.glb",
    "vaca_fuente": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_fuente.glb",
-   "vaca_fuente_colision": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_fuente_colision.glb"
+   "vaca_fuente_colision": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_fuente_colision.glb",
+   "parque_agua_conjunto": "assets/biblioteca/local/centro/parque_agua/modelos/parque_agua_conjunto.glb",
+   "parque_agua_conjunto_colision": "assets/biblioteca/local/centro/parque_agua/modelos/parque_agua_conjunto_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
