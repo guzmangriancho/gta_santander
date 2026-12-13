@@ -1193,6 +1193,51 @@ func find_current_street(world_pos: Vector3) -> String:
 	return _friendly_highway_label(str(best_seg.get("highway", "")))
 
 
+## Returns the nearest valid ground spawn point to world_pos (XZ):
+## the point itself if it lies on a road/sidewalk, otherwise the closest road point.
+## Falls back to the terrain under world_pos if no roads are loaded nearby.
+func find_spawn_point(world_pos: Vector3) -> Vector3:
+	var pt2 := Vector2(world_pos.x, world_pos.z)
+	var base_cx := int(floor((pt2.x - _grid_origin_world_xz.x) / _chunk_size))
+	var base_cy := int(floor((_grid_origin_world_xz.y - pt2.y) / _chunk_size))
+	var best_d2 := 1e18
+	var best_pt := pt2
+	var found := false
+	for dx in range(-2, 3):
+		for dy in range(-2, 3):
+			var key := Vector2i(base_cx + dx, base_cy + dy)
+			if not _loaded_chunks.has(key):
+				continue
+			var ch: WorldChunk = _loaded_chunks[key]
+			for seg in ch.get_road_segments():
+				var pts: PackedVector3Array = seg["pts"]
+				var hw_r := 0.5 * float(seg["width_m"])
+				for i in range(pts.size() - 1):
+					var a := Vector2(pts[i].x, pts[i].z)
+					var b := Vector2(pts[i + 1].x, pts[i + 1].z)
+					var cp := Geometry2D.get_closest_point_to_segment(pt2, a, b)
+					var d2 := pt2.distance_squared_to(cp)
+					if d2 <= hw_r * hw_r:
+						# Already on the road surface: spawn right here.
+						return _ground_at(pt2)
+					if d2 < best_d2:
+						best_d2 = d2
+						best_pt = cp
+						found = true
+	return _ground_at(best_pt if found else pt2)
+
+
+func _ground_at(p: Vector2) -> Vector3:
+	var ss := _get_space_state()
+	var y := _sample_world_y(p.x, p.y, ss)
+	if ss != null:
+		var q := PhysicsRayQueryParameters3D.create(Vector3(p.x, y + 60.0, p.y), Vector3(p.x, y - 30.0, p.y))
+		var hit := ss.intersect_ray(q)
+		if not hit.is_empty() and (hit["normal"] as Vector3).y > 0.7:
+			y = (hit["position"] as Vector3).y
+	return Vector3(p.x, y, p.y)
+
+
 func _friendly_highway_label(hw: String) -> String:
 	match hw:
 		"motorway", "motorway_link":

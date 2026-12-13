@@ -1,6 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/DebugHUD.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_speed"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.05, 0.07, 0.11, 0.80)
@@ -53,7 +55,7 @@ offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_speed")
 
 [node name="Margin" type="MarginContainer" parent="SpeedPanel"]
 layout_mode = 2
@@ -66,22 +68,34 @@ theme_override_constants/margin_bottom = 10
 [node name="VBox" type="VBoxContainer" parent="SpeedPanel/Margin"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = -4
 
 [node name="SpeedValueLabel" type="Label" parent="SpeedPanel/Margin/VBox"]
 layout_mode = 2
 mouse_filter = 2
 horizontal_alignment = 2
-theme_override_colors/font_color = Color(0.96, 0.98, 1.0, 1)
-theme_override_font_sizes/font_size = 32
-text = "0 km/h"
+theme_override_colors/font_color = Color(1, 1, 1, 0.88)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.45)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26
+text = "0"
+
+[node name="UnitLabel" type="Label" parent="SpeedPanel/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.4)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "KM/H"
 
 [node name="GearStateLabel" type="Label" parent="SpeedPanel/Margin/VBox"]
 layout_mode = 2
 mouse_filter = 2
 horizontal_alignment = 2
-theme_override_colors/font_color = Color(0.55, 0.85, 0.98, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.55, 0.85, 0.98, 0.8)
+theme_override_font_sizes/font_size = 12
 text = "Modo: Coche | M: N"
 
 [node name="Crosshair" type="Label" parent="."]

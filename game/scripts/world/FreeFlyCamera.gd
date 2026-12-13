@@ -64,7 +64,9 @@ func focus_on(target_pos: Vector3, eye_pos: Vector3) -> void:
 
 func set_camera_active(active: bool) -> void:
 	current = active
-	if not active:
+	if active:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
 		_dragging = false
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -79,13 +81,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
-		if mb.button_index == MOUSE_BUTTON_RIGHT or mb.button_index == MOUSE_BUTTON_LEFT:
-			_dragging = mb.pressed
+		if (mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT) and mb.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
 			base_speed = clampf(base_speed * 1.20, 15.0, 2500.0)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
 			base_speed = clampf(base_speed / 1.20, 15.0, 2500.0)
-	elif event is InputEventMouseMotion and _dragging:
+	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var mm := event as InputEventMouseMotion
 		_yaw -= mm.relative.x * mouse_sensitivity
 		_pitch = clampf(_pitch - mm.relative.y * mouse_sensitivity, -1.48, 1.48)
@@ -105,8 +107,9 @@ func _process(delta: float) -> void:
 		near = clampf(h * 0.012, 1.0, 20.0)
 
 	var move := Vector3.ZERO
-	var fwd := -global_transform.basis.z
-	var right := global_transform.basis.x
+	# Minecraft-style: WASD moves only on the horizontal plane (yaw only)
+	var fwd := Vector3(-sin(_yaw), 0.0, -cos(_yaw))
+	var right := Vector3(cos(_yaw), 0.0, -sin(_yaw))
 
 	if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP):
 		move += fwd
@@ -116,9 +119,9 @@ func _process(delta: float) -> void:
 		move += right
 	if Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT):
 		move -= right
-	if Input.is_physical_key_pressed(KEY_E) or Input.is_physical_key_pressed(KEY_SPACE):
+	if Input.is_physical_key_pressed(KEY_SPACE):
 		move += Vector3.UP
-	if Input.is_physical_key_pressed(KEY_Q) or Input.is_physical_key_pressed(KEY_CTRL):
+	if Input.is_physical_key_pressed(KEY_CTRL):
 		move += Vector3.DOWN
 
 	if move.length_squared() > 0.0001:

@@ -10,6 +10,33 @@ extends CanvasLayer
 @onready var crosshair: Label = $Crosshair
 @onready var inspector_panel: PanelContainer = $InspectorPanel
 @onready var inspector_label: Label = $InspectorPanel/Margin/InspectorLabel
+@onready var panel: PanelContainer = $Panel
+
+var debug_visible := false
+var _notice_label: Label
+
+
+func _ready() -> void:
+	_notice_label = Label.new()
+	_notice_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_notice_label.offset_top = 22.0
+	_notice_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_notice_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_notice_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_notice_label.add_theme_font_size_override("font_size", 15)
+	_notice_label.add_theme_color_override("font_color", Color(1, 1, 1, 0.9))
+	_notice_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
+	_notice_label.add_theme_constant_override("outline_size", 5)
+	add_child(_notice_label)
+	set_debug_visible(debug_visible)
+
+
+func set_debug_visible(v: bool) -> void:
+	debug_visible = v
+	if panel != null:
+		panel.visible = v
+	if gear_state_label != null:
+		gear_state_label.visible = v
 
 
 func update_hud(
@@ -89,6 +116,8 @@ func update_hud(
 	if not notice.is_empty():
 		lines.append("> %s" % notice)
 	info_label.text = "\n".join(lines)
+	if _notice_label != null:
+		_notice_label.text = notice if not debug_visible else ""
 
 	var insp_active := bool(tele.get("inspector_active", false))
 	if crosshair != null:
@@ -99,7 +128,7 @@ func update_hud(
 			inspector_label.text = _format_inspector_text(tele.get("inspector_data", {}))
 
 	if speed_value_label != null:
-		speed_value_label.text = "%d km/h" % int(round(speed_kmh))
+		speed_value_label.text = "%d" % int(round(speed_kmh))
 	if gear_state_label != null:
 		var state_tags: Array[String] = []
 		if mode_str == "Coche":

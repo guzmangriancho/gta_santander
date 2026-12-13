@@ -96,6 +96,7 @@ var _notice_text: String = ""
 var _notice_timer: float = 0.0
 var _inspector_active: bool = false
 var _inspected_data: Dictionary = {}
+var _map: GameMap
 
 
 func _ready() -> void:
@@ -128,6 +129,11 @@ func _ready() -> void:
 
 	_apply_mode(ControlMode.MODE_CAR)
 	_apply_quality_preset(0)
+
+	_map = GameMap.new()
+	_map.name = "GameMap"
+	add_child(_map)
+	_map.teleport_requested.connect(_teleport_to_map_point)
 	var vp := get_viewport()
 	if vp != null:
 		vp.use_occlusion_culling = _occlusion_on
@@ -146,6 +152,16 @@ func _process(delta: float) -> void:
 		var f3 := -active_cam.global_transform.basis.z
 		cam_fwd_xz = Vector2(f3.x, f3.z)
 	_world_mgr.update_streaming(focus_pos, false, focus_vel, cam_fwd_xz)
+
+	if _map != null:
+		var cam_f3 := -active_cam.global_transform.basis.z if active_cam != null else Vector3.FORWARD
+		var body_f3 := cam_f3
+		if _mode == ControlMode.MODE_CAR:
+			body_f3 = -_car.global_transform.basis.z
+		var map_street := _cached_street if _mode != ControlMode.MODE_FREEFLY else ""
+		if map_street == "Fuera de calzada":
+			map_street = ""
+		_map.update_player(focus_pos, body_f3, cam_f3, focus_vel.length() * 3.6, map_street)
 
 	if _sun != null:
 		var q_cfg: Dictionary = QUALITY_PRESETS[_quality_idx]
@@ -177,6 +193,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var ek := event as InputEventKey
 		match ek.keycode:
+			KEY_H:
+				hud.set_debug_visible(not hud.debug_visible)
+				_refresh_hud()
 			KEY_1:
 				jump_to_spot(0)
 			KEY_2:
@@ -314,7 +333,7 @@ func jump_to_spot(idx: int) -> void:
 
 func _toggle_enter_exit_car() -> void:
 	if _mode == ControlMode.MODE_FREEFLY:
-		_apply_mode(_prev_ground_mode)
+		_exit_freefly_at_camera()
 		_refresh_hud()
 		return
 
@@ -339,7 +358,7 @@ func _toggle_enter_exit_car() -> void:
 
 func _toggle_freefly() -> void:
 	if _mode == ControlMode.MODE_FREEFLY:
-		_apply_mode(_prev_ground_mode)
+		_exit_freefly_at_camera()
 		_set_notice("Vuelta a control en tierra", 1.6)
 	else:
 		_prev_ground_mode = _mode
@@ -352,6 +371,43 @@ func _toggle_freefly() -> void:
 		if camera != null:
 			camera.focus_on(target_pos, target_pos - horiz_fwd * 65.0 + Vector3(0.0, 42.0, 0.0))
 		_set_notice("Cámara libre aérea ([Tab] para volver)", 2.0)
+	_refresh_hud()
+
+
+func _exit_freefly_at_camera() -> void:
+	var target_mode := _prev_ground_mode
+	if camera != null and _world_mgr != null:
+		var spawn: Vector3 = _world_mgr.find_spawn_point(camera.global_position)
+		var yaw := camera.global_rotation.y
+		_apply_mode(target_mode)
+		if target_mode == ControlMode.MODE_CAR:
+			_car.teleport_to(spawn, yaw)
+			_chase_camera.snap_behind_target()
+		else:
+			_pedestrian.teleport_to(spawn, yaw)
+		return
+	_apply_mode(target_mode)
+
+
+func _teleport_to_map_point(xz: Vector2) -> void:
+	var target := Vector3(xz.x, 0.0, xz.y)
+	_world_mgr.update_streaming(target, true, Vector3.ZERO)
+	var spawn: Vector3 = _world_mgr.find_spawn_point(target)
+	var cam := _get_active_camera()
+	var yaw := cam.global_rotation.y if cam != null else 0.0
+	match _mode:
+		ControlMode.MODE_CAR:
+			_car.teleport_to(spawn, yaw)
+			_chase_camera.snap_behind_target()
+		ControlMode.MODE_PEDESTRIAN:
+			_pedestrian.teleport_to(spawn, yaw)
+		_:
+			if camera != null:
+				var fwd := Vector3(-sin(yaw), 0.0, -cos(yaw))
+				camera.focus_on(spawn, spawn - fwd * 60.0 + Vector3(0.0, 45.0, 0.0))
+	_cached_street = _world_mgr.find_current_street(spawn)
+	var where := _cached_street if _cached_street != "Fuera de calzada" else "punto del mapa"
+	_set_notice("Teletransportado a %s" % where, 2.0)
 	_refresh_hud()
 
 
