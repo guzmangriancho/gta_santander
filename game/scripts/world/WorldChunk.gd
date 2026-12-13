@@ -22,6 +22,7 @@ var collisions_enabled: bool = false
 var _terrain_mi: MeshInstance3D
 const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
 const LANDMARK_EXCLUDED_REFS: Dictionary = {
+	"4929201VP3142H": true,
 	"4922300VP3142D": true,
 	"5025109VP3152E": true,
 	"5542090VP3154D": true,
