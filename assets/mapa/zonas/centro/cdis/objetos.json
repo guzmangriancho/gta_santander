@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "cdis_pabellon",
+      "asset_id": "cdis_pabellon",
+      "pos_xz": [
+        -1155.0,
+        -58.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "cdis_colision",
+      "collision_layer": 4
+    }
+  ]
+}
