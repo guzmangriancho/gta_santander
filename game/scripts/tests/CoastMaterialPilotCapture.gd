@@ -98,6 +98,8 @@ func _run() -> void:
 		camera.rotate_object_local(Vector3.BACK, -0.18)
 	camera.make_current()
 	wm._auto_facade_radius = 0.0
+	if arg.has("grain-close"):
+		shot.size = Vector2i(1140, 700)
 	wm._mid_radius = (640.0 if site == "piq-rock" else (1250.0 if site.ends_with("-top") else (1010.0 if site == "piq" else 930.0)))
 	wm._near_radius = 520.0 if site == "piq-rock" else (990.0 if site == "piq-top" or site == "mag-top" else 710.0)
 	wm._unload_radius = (760.0 if site == "piq-rock" else (1350.0 if site.ends_with("-top") else 950.0))
@@ -121,6 +123,7 @@ func _run() -> void:
 		for mat in materials:
 			mat.set_shader_parameter("magdalena_cliffs", false)
 			mat.set_shader_parameter("magdalena_wet_toe", not arg.has("dry-control"))
+			mat.set_shader_parameter("magdalena_grain", not arg.has("grain-control"))
 	for k in range(2):
 		await process_frame
 		await RenderingServer.frame_post_draw
@@ -157,10 +160,18 @@ func _run() -> void:
 			camera.position = Vector3(2590, 7.5, -1028)
 			camera.look_at(Vector3(2640, 0.8, -989))
 			await _save_view(shot, out_dir.path_join("mag-rock-orilla.png"))
+			if arg.has("grain-close"):
+				camera.position = Vector3(2615, 3.0, -1017)
+				camera.look_at(Vector3(2615, 0.9, -1002))
+				await _save_view(shot, out_dir.path_join("mag-rock-grain.png"))
 		if site == "mag-east":
 			camera.position = Vector3(3076, 19, -672)
 			camera.look_at(Vector3(3006, 4.5, -666))
 			await _save_view(shot, out_dir.path_join("mag-east-detail.png"))
+			if arg.has("grain-close"):
+				camera.position = Vector3(3032, 5.0, -671)
+				camera.look_at(Vector3(3017, 2.7, -664))
+				await _save_view(shot, out_dir.path_join("mag-east-grain.png"))
 		if site == "piq-rock":
 			camera.position = Vector3(1486, 14, -1380)
 			camera.look_at(Vector3(1468.5, 1.5, -1331))

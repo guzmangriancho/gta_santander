@@ -26,6 +26,7 @@ uniform ivec2 grid_size_xy = ivec2(44, 20);
 // neither the rest of Santander nor the accepted Mataleñas look is repainted.
 uniform bool magdalena_cliffs = false;
 uniform bool magdalena_wet_toe = true;
+uniform bool magdalena_grain = true;
 uniform sampler2D magdalena_coast_mask : filter_linear, repeat_disable;
 uniform sampler2D coast_grains : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool pilot_enabled = false;
@@ -83,6 +84,17 @@ vec3 coast_limestone(vec3 p, vec2 grain, float detail) {
 	return rock*vec3(1.038,1.017,.973);
 }
 
+// Metre scale projections keep steep cliff faces from stretching the
+// texture. The terrain grain is deterministic and sampled with mipmaps.
+vec2 limestone_triplanar(vec3 p, vec3 normal) {
+	vec3 w=pow(abs(normal),vec3(4.0));
+	w/=max(dot(w,vec3(1.0)),.0001);
+	vec2 grain=texture(coast_grains,p.yz/1.4+vec2(.18,.61)).rg*w.x;
+	grain+=texture(coast_grains,p.xz/1.4).rg*w.y;
+	grain+=texture(coast_grains,p.xy/1.4+vec2(.55,.12)).rg*w.z;
+	return grain;
+}
+
 void fragment() {
 	if (use_chunk_mask) {
 		int cx = int(floor((v_world_pos.x - grid_origin_world_xz.x) / chunk_size_m));
@@ -106,6 +118,7 @@ void fragment() {
 	vec3 col_cliff = vec3(0.46, 0.45, 0.42);
 
 	float surface_roughness = 0.92;
+	float micro_height = 0.0;
 	vec3 col;
 	if (y < -0.15) {
 		col = col_seabed;
@@ -200,9 +213,28 @@ void fragment() {
 					limestone=mix(limestone,tint,growth*.57);
 					surface_roughness=mix(.92,.46,wet*foot*(1.0-.55*growth));
 				}
+				if (magdalena_grain) {
+					float pixel=length(fwidth(v_world_pos));
+					float near_grain=(1.0-smoothstep(.065,.28,pixel));
+					if (near_grain>.002) {
+						vec2 fine=limestone_triplanar(v_world_pos,v_world_nrm);
+						limestone*=1.0+near_grain*(.21*(fine.r-.5)+.20*(fine.g-.5));
+						micro_height=(fine.r*.37+fine.g*.63-.5)*.012*near_grain*foot;
+					}
+				}
 				col=mix(col,limestone,foot);
 			}
 		}
+	}
+	// Surface gradient, in view space, avoids tangent data or seams between chunks.
+	vec3 px=dFdx(VERTEX), py=dFdy(VERTEX);
+	vec3 cx=cross(py,NORMAL), cy=cross(NORMAL,px);
+	float det=dot(px,cx);
+	float hx=dFdx(micro_height), hy=dFdy(micro_height);
+	if (micro_height!=0.0 && abs(det)>.00000001) {
+		vec3 grad=(hx*cx+hy*cy)/det;
+		grad*=min(1.0,.20/max(length(grad),.0001));
+		NORMAL=normalize(NORMAL-grad);
 	}
 	ALBEDO = col;
 	ROUGHNESS = surface_roughness;

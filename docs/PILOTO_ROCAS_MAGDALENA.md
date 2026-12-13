@@ -179,3 +179,13 @@ requiere otra malla de mar.
 Tras regenerar terreno y lastras, ejecutar `python pipeline/pilots/magdalena_foam.py`.
 `CoastMaterialPilotCapture.gd` admite `foam-control` para comparar con la
 espuma apagada y `foam-second` para congelarla en otro momento.
+
+## Grano triplanar y normales de cerca
+
+La caliza de la plataforma reutiliza el atlas de grano con tres proyecciones
+según la orientación de la superficie. La mezcla evita estirar el grano en
+las caras inclinadas. El relieve fino cambia la normal de iluminación, no
+la geometría ni la colisión. Se atenúa según el tamaño del píxel en el mundo
+y no se aplica a arena, césped ni modelos curados. No añade texturas ni
+afecta al agua. `mag-rock grain-close` guarda el detalle norte; añadir
+`grain-control` para el encuadre sin el efecto.
