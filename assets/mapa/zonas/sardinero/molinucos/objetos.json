@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "molinucos_bajada",
+      "asset_id": "molinucos_bajada",
+      "pos_xz": [
+        1328.0,
+        -2424.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "molinucos_bajada_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "molinucos_cala",
+      "asset_id": "molinucos_cala",
+      "pos_xz": [
+        1328.0,
+        -2424.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "molinucos_cala_col",
+      "collision_layer": 4
+    }
+  ]
+}

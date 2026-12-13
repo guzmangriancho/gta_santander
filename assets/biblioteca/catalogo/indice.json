@@ -605,7 +605,11 @@
    "matalenas_estanque": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_estanque.glb",
    "matalenas_estanque_col": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_estanque_col.glb",
    "matalenas_jardin": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_jardin.glb",
-   "matalenas_jardin_col": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_jardin_col.glb"
+   "matalenas_jardin_col": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_jardin_col.glb",
+   "molinucos_bajada": "assets/biblioteca/local/sardinero/molinucos/modelos/molinucos_bajada.glb",
+   "molinucos_bajada_col": "assets/biblioteca/local/sardinero/molinucos/modelos/molinucos_bajada_col.glb",
+   "molinucos_cala": "assets/biblioteca/local/sardinero/molinucos/modelos/molinucos_cala.glb",
+   "molinucos_cala_col": "assets/biblioteca/local/sardinero/molinucos/modelos/molinucos_cala_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
