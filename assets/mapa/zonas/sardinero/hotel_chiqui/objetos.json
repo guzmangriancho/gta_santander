@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "hotel_chiqui",
+      "asset_id": "hotel_chiqui",
+      "pos_xz": [
+        1078.5,
+        -2121.8
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "hotel_chiqui_col",
+      "collision_layer": 4,
+      "ref_catastro": "6447801VP3164E"
+    },
+    {
+      "id": "chiqui_mirador",
+      "asset_id": "chiqui_mirador",
+      "pos_xz": [
+        1078.5,
+        -2121.8
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "chiqui_mirador_col",
+      "collision_layer": 4
+    }
+  ]
+}

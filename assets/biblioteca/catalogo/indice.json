@@ -593,7 +593,11 @@
    "mesones_banco_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_banco_col.glb",
    "mesones_farola_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_farola_col.glb",
    "palacio_exposiciones": "assets/biblioteca/local/sardinero/palacio_exposiciones/modelos/palacio_exposiciones.glb",
-   "palacio_exposiciones_col": "assets/biblioteca/local/sardinero/palacio_exposiciones/modelos/palacio_exposiciones_col.glb"
+   "palacio_exposiciones_col": "assets/biblioteca/local/sardinero/palacio_exposiciones/modelos/palacio_exposiciones_col.glb",
+   "hotel_chiqui": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/hotel_chiqui.glb",
+   "hotel_chiqui_col": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/hotel_chiqui_col.glb",
+   "chiqui_mirador": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/chiqui_mirador.glb",
+   "chiqui_mirador_col": "assets/biblioteca/local/sardinero/hotel_chiqui/modelos/chiqui_mirador_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
