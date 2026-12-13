@@ -1,0 +1,1797 @@
+{
+ "items": [
+  {
+   "id": "costa_proc_0000",
+   "asset_id": "costa_proc_0000",
+   "pos_xz": [
+    -768.9117268556181,
+    -3634.0013569964626
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0000_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0001",
+   "asset_id": "costa_proc_0001",
+   "pos_xz": [
+    -674.4449222746027,
+    -3593.454160562902
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0001_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0002",
+   "asset_id": "costa_proc_0002",
+   "pos_xz": [
+    -646.2041278938295,
+    -3584.563769305712
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0002_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0003",
+   "asset_id": "costa_proc_0003",
+   "pos_xz": [
+    -591.8754024258376,
+    -3593.507738864858
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0003_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0004",
+   "asset_id": "costa_proc_0004",
+   "pos_xz": [
+    -532.1685152447167,
+    -3590.075233227936
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0004_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0005",
+   "asset_id": "costa_proc_0005",
+   "pos_xz": [
+    -486.15714150168435,
+    -3543.1071120513025
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0005_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0006",
+   "asset_id": "costa_proc_0006",
+   "pos_xz": [
+    -316.4897539416967,
+    -3484.2949793573716
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0006_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0007",
+   "asset_id": "costa_proc_0007",
+   "pos_xz": [
+    -278.784734415994,
+    -3472.270057561253
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0007_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0008",
+   "asset_id": "costa_proc_0008",
+   "pos_xz": [
+    -240.76467728263128,
+    -3460.916638359737
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0008_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0009",
+   "asset_id": "costa_proc_0009",
+   "pos_xz": [
+    -135.24606802518306,
+    -3436.520631976283
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0009_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0010",
+   "asset_id": "costa_proc_0010",
+   "pos_xz": [
+    -110.00249745172681,
+    -3411.1280998943694
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0010_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0011",
+   "asset_id": "costa_proc_0011",
+   "pos_xz": [
+    -81.37793162319068,
+    -3399.7495059443054
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0011_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0012",
+   "asset_id": "costa_proc_0012",
+   "pos_xz": [
+    -86.52532356199598,
+    -3361.385469701874
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0012_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0013",
+   "asset_id": "costa_proc_0013",
+   "pos_xz": [
+    -65.3443528572376,
+    -3339.2638231101946
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0013_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0014",
+   "asset_id": "costa_proc_0014",
+   "pos_xz": [
+    -39.01417418198256,
+    -3364.049280600476
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0014_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0015",
+   "asset_id": "costa_proc_0015",
+   "pos_xz": [
+    -5.91827790030951,
+    -3370.474623756447
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0015_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0016",
+   "asset_id": "costa_proc_0016",
+   "pos_xz": [
+    1112.4352908891879,
+    -3243.6491776899966
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0016_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0017",
+   "asset_id": "costa_proc_0017",
+   "pos_xz": [
+    1144.758181282212,
+    -3255.6883988677164
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0017_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0018",
+   "asset_id": "costa_proc_0018",
+   "pos_xz": [
+    1166.588351610208,
+    -3264.05163928768
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0018_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0019",
+   "asset_id": "costa_proc_0019",
+   "pos_xz": [
+    1239.117292791725,
+    -3251.807152407123
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0019_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0020",
+   "asset_id": "costa_proc_0020",
+   "pos_xz": [
+    1275.82566714437,
+    -3208.0044135468306
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0020_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0021",
+   "asset_id": "costa_proc_0021",
+   "pos_xz": [
+    1271.6749960346547,
+    -3147.6387495227427
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0021_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0022",
+   "asset_id": "costa_proc_0022",
+   "pos_xz": [
+    1253.069576068336,
+    -3123.983140067323
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0022_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0023",
+   "asset_id": "costa_proc_0023",
+   "pos_xz": [
+    1228.3355788948738,
+    -3099.7517735774163
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0023_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0024",
+   "asset_id": "costa_proc_0024",
+   "pos_xz": [
+    1219.4860388771313,
+    -3073.5507726282585
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0024_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0025",
+   "asset_id": "costa_proc_0025",
+   "pos_xz": [
+    1249.2413275457898,
+    -3034.2689445893648
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0025_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0026",
+   "asset_id": "costa_proc_0026",
+   "pos_xz": [
+    1235.0382357557255,
+    -3002.4104205166996
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0026_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0027",
+   "asset_id": "costa_proc_0027",
+   "pos_xz": [
+    1221.366140674298,
+    -2970.88832855443
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0027_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0028",
+   "asset_id": "costa_proc_0028",
+   "pos_xz": [
+    1250.7674556454847,
+    -2965.437824272538
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0028_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0029",
+   "asset_id": "costa_proc_0029",
+   "pos_xz": [
+    1746.7743376965745,
+    -2520.979128584134
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0029_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0030",
+   "asset_id": "costa_proc_0030",
+   "pos_xz": [
+    -12583.760586040145,
+    503.6199872926799
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0030_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0031",
+   "asset_id": "costa_proc_0031",
+   "pos_xz": [
+    -12563.828617948007,
+    474.72743637424537
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0031_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0032",
+   "asset_id": "costa_proc_0032",
+   "pos_xz": [
+    -12510.393273025958,
+    388.85527082147814
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0032_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0033",
+   "asset_id": "costa_proc_0033",
+   "pos_xz": [
+    -12415.175077935666,
+    262.08879426442843
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0033_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0034",
+   "asset_id": "costa_proc_0034",
+   "pos_xz": [
+    -12412.474623919034,
+    234.32910946068063
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0034_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0035",
+   "asset_id": "costa_proc_0035",
+   "pos_xz": [
+    -12351.879072018852,
+    140.50968577454978
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0035_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0036",
+   "asset_id": "costa_proc_0036",
+   "pos_xz": [
+    -12324.401633225792,
+    115.87024156156659
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0036_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0037",
+   "asset_id": "costa_proc_0037",
+   "pos_xz": [
+    -12307.826782497204,
+    87.11144005161928
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0037_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0038",
+   "asset_id": "costa_proc_0038",
+   "pos_xz": [
+    -12246.179722061497,
+    7.94783539760452
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0038_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0039",
+   "asset_id": "costa_proc_0039",
+   "pos_xz": [
+    -12218.478983232617,
+    -46.52737059656425
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0039_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0040",
+   "asset_id": "costa_proc_0040",
+   "pos_xz": [
+    -11962.893126957752,
+    -433.39206478153073
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0040_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0041",
+   "asset_id": "costa_proc_0041",
+   "pos_xz": [
+    -11921.918251249395,
+    -491.98890037192155
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0041_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0042",
+   "asset_id": "costa_proc_0042",
+   "pos_xz": [
+    -11904.936178346457,
+    -515.4636918798924
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0042_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0043",
+   "asset_id": "costa_proc_0043",
+   "pos_xz": [
+    -11811.938819607458,
+    -591.2289623422774
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0043_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0044",
+   "asset_id": "costa_proc_0044",
+   "pos_xz": [
+    -11789.78157908215,
+    -615.3949489889601
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0044_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0045",
+   "asset_id": "costa_proc_0045",
+   "pos_xz": [
+    -11762.391994981255,
+    -661.6516458499083
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0045_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0046",
+   "asset_id": "costa_proc_0046",
+   "pos_xz": [
+    -11744.768005148035,
+    -685.7437965153142
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0046_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0047",
+   "asset_id": "costa_proc_0047",
+   "pos_xz": [
+    -11717.497594261067,
+    -772.8096825411923
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0047_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0048",
+   "asset_id": "costa_proc_0048",
+   "pos_xz": [
+    -11657.31867347088,
+    -841.7857433912623
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0048_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0049",
+   "asset_id": "costa_proc_0049",
+   "pos_xz": [
+    -11641.749325464272,
+    -860.5859176559372
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0049_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0050",
+   "asset_id": "costa_proc_0050",
+   "pos_xz": [
+    -11722.196065904871,
+    -914.9019846995593
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0050_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0051",
+   "asset_id": "costa_proc_0051",
+   "pos_xz": [
+    -11780.753318283954,
+    -883.9077183841339
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0051_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0052",
+   "asset_id": "costa_proc_0052",
+   "pos_xz": [
+    -11810.082411238107,
+    -871.5446761714626
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0052_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0053",
+   "asset_id": "costa_proc_0053",
+   "pos_xz": [
+    -11831.378896491235,
+    -852.3656823846125
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0053_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0054",
+   "asset_id": "costa_proc_0054",
+   "pos_xz": [
+    -11856.400911770506,
+    -854.168751820678
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0054_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0055",
+   "asset_id": "costa_proc_0055",
+   "pos_xz": [
+    -11885.29034761278,
+    -901.6577812878008
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0055_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0056",
+   "asset_id": "costa_proc_0056",
+   "pos_xz": [
+    -11862.473224611389,
+    -944.4921529679118
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0056_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0057",
+   "asset_id": "costa_proc_0057",
+   "pos_xz": [
+    -11841.684407949375,
+    -965.5534631860155
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0057_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0058",
+   "asset_id": "costa_proc_0058",
+   "pos_xz": [
+    -11786.293133923233,
+    -970.2100091620979
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0058_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0059",
+   "asset_id": "costa_proc_0059",
+   "pos_xz": [
+    -11758.589854095713,
+    -1003.1901135813279
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0059_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0060",
+   "asset_id": "costa_proc_0060",
+   "pos_xz": [
+    -11724.282058317476,
+    -1007.4849290074212
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0060_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0061",
+   "asset_id": "costa_proc_0061",
+   "pos_xz": [
+    -11621.20714543156,
+    -1140.4746237564468
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0061_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0062",
+   "asset_id": "costa_proc_0062",
+   "pos_xz": [
+    -11585.775186770123,
+    -1134.6367499205103
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0062_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0063",
+   "asset_id": "costa_proc_0063",
+   "pos_xz": [
+    -11550.084753325184,
+    -1101.799250941684
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0063_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0064",
+   "asset_id": "costa_proc_0064",
+   "pos_xz": [
+    -11515.638364251488,
+    -1082.9734814082015
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0064_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0065",
+   "asset_id": "costa_proc_0065",
+   "pos_xz": [
+    -11502.529804503794,
+    -1000.4086410263301
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0065_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0066",
+   "asset_id": "costa_proc_0066",
+   "pos_xz": [
+    -11460.455823856282,
+    -932.4519347629446
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0066_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0067",
+   "asset_id": "costa_proc_0067",
+   "pos_xz": [
+    -11428.134677853805,
+    -942.0602742343546
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0067_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0068",
+   "asset_id": "costa_proc_0068",
+   "pos_xz": [
+    -11393.787551851801,
+    -942.8167254784566
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0068_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0069",
+   "asset_id": "costa_proc_0069",
+   "pos_xz": [
+    -11362.774770654321,
+    -951.890819513012
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0069_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0070",
+   "asset_id": "costa_proc_0070",
+   "pos_xz": [
+    -11328.411729546811,
+    -952.3390237932804
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0070_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0071",
+   "asset_id": "costa_proc_0071",
+   "pos_xz": [
+    -10533.051974313437,
+    -897.9317285287677
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0071_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0072",
+   "asset_id": "costa_proc_0072",
+   "pos_xz": [
+    -10493.926633974936,
+    -904.8476053425231
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0072_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0073",
+   "asset_id": "costa_proc_0073",
+   "pos_xz": [
+    -10465.9036017057,
+    -920.6294691120625
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0073_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0074",
+   "asset_id": "costa_proc_0074",
+   "pos_xz": [
+    -10526.16034033986,
+    -1143.2702709197654
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0074_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0075",
+   "asset_id": "costa_proc_0075",
+   "pos_xz": [
+    -10433.208334271214,
+    -1127.6147273369806
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0075_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0076",
+   "asset_id": "costa_proc_0076",
+   "pos_xz": [
+    -10370.432879220312,
+    -1103.6391246925796
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0076_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0077",
+   "asset_id": "costa_proc_0077",
+   "pos_xz": [
+    -10343.883743220991,
+    -1110.5635944965575
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0077_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0078",
+   "asset_id": "costa_proc_0078",
+   "pos_xz": [
+    -10072.446247575093,
+    -1256.655907832218
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0078_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0079",
+   "asset_id": "costa_proc_0079",
+   "pos_xz": [
+    -9973.446929519301,
+    -1294.438477847847
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0079_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0080",
+   "asset_id": "costa_proc_0080",
+   "pos_xz": [
+    -9951.814533009909,
+    -1318.2331207580687
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0080_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0081",
+   "asset_id": "costa_proc_0081",
+   "pos_xz": [
+    -9919.344843190438,
+    -1330.4967575952164
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0081_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0082",
+   "asset_id": "costa_proc_0082",
+   "pos_xz": [
+    -9888.891904709491,
+    -1322.050749888795
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0082_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0083",
+   "asset_id": "costa_proc_0083",
+   "pos_xz": [
+    -9855.130748700965,
+    -1342.68609686654
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0083_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0084",
+   "asset_id": "costa_proc_0084",
+   "pos_xz": [
+    -9743.647439677425,
+    -1361.595422415673
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0084_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0085",
+   "asset_id": "costa_proc_0085",
+   "pos_xz": [
+    -9713.665282925023,
+    -1380.4746237564468
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0085_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0086",
+   "asset_id": "costa_proc_0086",
+   "pos_xz": [
+    -9668.62368452337,
+    -1341.8337475708138
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0086_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0087",
+   "asset_id": "costa_proc_0087",
+   "pos_xz": [
+    -9257.165510413994,
+    -1590.4746237564468
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0087_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0088",
+   "asset_id": "costa_proc_0088",
+   "pos_xz": [
+    -9213.224305676762,
+    -1606.0715114972913
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0088_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0089",
+   "asset_id": "costa_proc_0089",
+   "pos_xz": [
+    -9235.85763021525,
+    -1545.6878970566913
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0089_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0090",
+   "asset_id": "costa_proc_0090",
+   "pos_xz": [
+    -8413.959267301463,
+    -1456.322727838482
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0090_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0091",
+   "asset_id": "costa_proc_0091",
+   "pos_xz": [
+    -8304.650528463582,
+    -1453.2860606998509
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0091_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0092",
+   "asset_id": "costa_proc_0092",
+   "pos_xz": [
+    -8269.39891482205,
+    -1463.3893916348961
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0092_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0093",
+   "asset_id": "costa_proc_0093",
+   "pos_xz": [
+    -8245.410772335737,
+    -1477.2404192094991
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0093_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0094",
+   "asset_id": "costa_proc_0094",
+   "pos_xz": [
+    -8140.247369132394,
+    -1533.2542545004053
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0094_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0095",
+   "asset_id": "costa_proc_0095",
+   "pos_xz": [
+    -8038.912141275374,
+    -1582.873817805067
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0095_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0096",
+   "asset_id": "costa_proc_0096",
+   "pos_xz": [
+    -8004.304672212173,
+    -1603.9100390607455
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0096_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0097",
+   "asset_id": "costa_proc_0097",
+   "pos_xz": [
+    -7969.972882776109,
+    -1623.520574527231
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0097_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0098",
+   "asset_id": "costa_proc_0098",
+   "pos_xz": [
+    -7937.621587880474,
+    -1639.5625657380251
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0098_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0099",
+   "asset_id": "costa_proc_0099",
+   "pos_xz": [
+    -7876.583006844157,
+    -1651.9403541658182
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0099_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0100",
+   "asset_id": "costa_proc_0100",
+   "pos_xz": [
+    -7842.789534330724,
+    -1660.2228026161424
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0100_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0101",
+   "asset_id": "costa_proc_0101",
+   "pos_xz": [
+    -7815.941112370465,
+    -1682.2415746815304
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0101_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0102",
+   "asset_id": "costa_proc_0102",
+   "pos_xz": [
+    -7751.554560684046,
+    -1707.7380862591435
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0102_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0103",
+   "asset_id": "costa_proc_0103",
+   "pos_xz": [
+    -7670.158025563004,
+    -1711.0338512477633
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0103_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0104",
+   "asset_id": "costa_proc_0104",
+   "pos_xz": [
+    -7622.438518417761,
+    -1720.474469466239
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0104_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0105",
+   "asset_id": "costa_proc_0105",
+   "pos_xz": [
+    -7595.795495748518,
+    -1712.100570712023
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0105_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0106",
+   "asset_id": "costa_proc_0106",
+   "pos_xz": [
+    -7553.604239863197,
+    -1716.6593369056582
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0106_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0107",
+   "asset_id": "costa_proc_0107",
+   "pos_xz": [
+    -7493.858525119829,
+    -1718.6798252042904
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0107_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0108",
+   "asset_id": "costa_proc_0108",
+   "pos_xz": [
+    -7460.745766818057,
+    -1727.7075635609367
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0108_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0109",
+   "asset_id": "costa_proc_0109",
+   "pos_xz": [
+    -7430.387530699235,
+    -1744.3062858104672
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0109_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0110",
+   "asset_id": "costa_proc_0110",
+   "pos_xz": [
+    -7399.728306980207,
+    -1760.1211533389696
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0110_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0111",
+   "asset_id": "costa_proc_0111",
+   "pos_xz": [
+    -7371.864902811278,
+    -1744.0838423555851
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0111_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0112",
+   "asset_id": "costa_proc_0112",
+   "pos_xz": [
+    -7318.721863068971,
+    -1689.990166588058
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0112_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0113",
+   "asset_id": "costa_proc_0113",
+   "pos_xz": [
+    -7299.14678275105,
+    -1662.0015485115464
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0113_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0114",
+   "asset_id": "costa_proc_0114",
+   "pos_xz": [
+    -7305.564554409392,
+    -1617.321668582494
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0114_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0115",
+   "asset_id": "costa_proc_0115",
+   "pos_xz": [
+    -7256.079430555879,
+    -1194.3068912393815
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0115_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0116",
+   "asset_id": "costa_proc_0116",
+   "pos_xz": [
+    -7241.898112617899,
+    -1247.960783720107
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0116_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0117",
+   "asset_id": "costa_proc_0117",
+   "pos_xz": [
+    -7212.515833738466,
+    -1280.8335066350626
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0117_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0118",
+   "asset_id": "costa_proc_0118",
+   "pos_xz": [
+    -7153.1555190251165,
+    -1337.5008319084181
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0118_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0119",
+   "asset_id": "costa_proc_0119",
+   "pos_xz": [
+    -7133.650762340518,
+    -1358.4945552001366
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0119_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0120",
+   "asset_id": "costa_proc_0120",
+   "pos_xz": [
+    -7102.179631206776,
+    -1399.6762263857606
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0120_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0121",
+   "asset_id": "costa_proc_0121",
+   "pos_xz": [
+    -7030.661718842619,
+    -1427.4820813864367
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0121_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0122",
+   "asset_id": "costa_proc_0122",
+   "pos_xz": [
+    -7001.420436145647,
+    -1453.8259822706482
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0122_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0123",
+   "asset_id": "costa_proc_0123",
+   "pos_xz": [
+    -6976.153825162739,
+    -1484.5652240461745
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0123_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0124",
+   "asset_id": "costa_proc_0124",
+   "pos_xz": [
+    -6950.960023172391,
+    -1515.4886130401328
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0124_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0125",
+   "asset_id": "costa_proc_0125",
+   "pos_xz": [
+    -6920.32697729838,
+    -1539.2311158882112
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0125_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0126",
+   "asset_id": "costa_proc_0126",
+   "pos_xz": [
+    -6829.6733758344,
+    -1600.66111918931
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0126_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0127",
+   "asset_id": "costa_proc_0127",
+   "pos_xz": [
+    -6797.536134261217,
+    -1620.6761489344967
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0127_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0128",
+   "asset_id": "costa_proc_0128",
+   "pos_xz": [
+    -6731.8948923885955,
+    -1651.4075112258458
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0128_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0129",
+   "asset_id": "costa_proc_0129",
+   "pos_xz": [
+    -6652.072112858281,
+    -1592.7801695571252
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0129_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0130",
+   "asset_id": "costa_proc_0130",
+   "pos_xz": [
+    -6624.656512826383,
+    -1591.3550197920113
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0130_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0131",
+   "asset_id": "costa_proc_0131",
+   "pos_xz": [
+    -6628.0526996070075,
+    -1621.175611220932
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0131_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0132",
+   "asset_id": "costa_proc_0132",
+   "pos_xz": [
+    -6605.377414497176,
+    -1643.393329040659
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0132_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0133",
+   "asset_id": "costa_proc_0133",
+   "pos_xz": [
+    -6583.923761264283,
+    -1665.5670608269409
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0133_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0134",
+   "asset_id": "costa_proc_0134",
+   "pos_xz": [
+    -6557.194816411156,
+    -1685.1730303759623
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0134_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0135",
+   "asset_id": "costa_proc_0135",
+   "pos_xz": [
+    -6474.906135160512,
+    -1709.4620285303945
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0135_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0136",
+   "asset_id": "costa_proc_0136",
+   "pos_xz": [
+    -6395.264181034037,
+    -1751.2178339474071
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0136_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0137",
+   "asset_id": "costa_proc_0137",
+   "pos_xz": [
+    -5799.051693908044,
+    -1721.6477755991305
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0137_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0138",
+   "asset_id": "costa_proc_0138",
+   "pos_xz": [
+    -5412.156168041083,
+    -1700.8283220429857
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0138_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0139",
+   "asset_id": "costa_proc_0139",
+   "pos_xz": [
+    -5283.993502898386,
+    -1716.5538878286927
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0139_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0140",
+   "asset_id": "costa_proc_0140",
+   "pos_xz": [
+    -5258.64590165277,
+    -1704.2373513860043
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0140_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0141",
+   "asset_id": "costa_proc_0141",
+   "pos_xz": [
+    -5233.707202706292,
+    -1703.7387043567787
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0141_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0142",
+   "asset_id": "costa_proc_0142",
+   "pos_xz": [
+    -5204.768580366717,
+    -1648.2820537780149
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0142_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0143",
+   "asset_id": "costa_proc_0143",
+   "pos_xz": [
+    -5226.623685130631,
+    -1621.1401087555223
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0143_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0144",
+   "asset_id": "costa_proc_0144",
+   "pos_xz": [
+    -5253.453005571893,
+    -1598.7991866179177
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0144_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0145",
+   "asset_id": "costa_proc_0145",
+   "pos_xz": [
+    -5240.005223049805,
+    -1589.1027251867204
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0145_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0146",
+   "asset_id": "costa_proc_0146",
+   "pos_xz": [
+    -5083.460926296001,
+    -1586.2904768434937
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0146_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0147",
+   "asset_id": "costa_proc_0147",
+   "pos_xz": [
+    -4624.793349196573,
+    -1710.5392661673984
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0147_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0148",
+   "asset_id": "costa_proc_0148",
+   "pos_xz": [
+    -4586.642904170532,
+    -1712.1297709904366
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0148_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0149",
+   "asset_id": "costa_proc_0149",
+   "pos_xz": [
+    -4338.82592427486,
+    -1831.7465467842744
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0149_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0150",
+   "asset_id": "costa_proc_0150",
+   "pos_xz": [
+    -4312.647889984929,
+    -1850.9135968449382
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0150_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0151",
+   "asset_id": "costa_proc_0151",
+   "pos_xz": [
+    -4112.175584050898,
+    -1950.563659911727
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0151_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0152",
+   "asset_id": "costa_proc_0152",
+   "pos_xz": [
+    -3575.526441714271,
+    -2306.126475671677
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0152_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0153",
+   "asset_id": "costa_proc_0153",
+   "pos_xz": [
+    -3415.5568895567267,
+    -2446.2964354249802
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0153_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0154",
+   "asset_id": "costa_proc_0154",
+   "pos_xz": [
+    -3391.0223746543597,
+    -2449.5507952050557
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0154_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0155",
+   "asset_id": "costa_proc_0155",
+   "pos_xz": [
+    -3306.6344604963233,
+    -2448.830438807213
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0155_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0156",
+   "asset_id": "costa_proc_0156",
+   "pos_xz": [
+    -3266.215689935655,
+    -2399.4392859094905
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0156_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0157",
+   "asset_id": "costa_proc_0157",
+   "pos_xz": [
+    -3248.4781890733475,
+    -2370.3175291214548
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0157_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0158",
+   "asset_id": "costa_proc_0158",
+   "pos_xz": [
+    -3234.2460526466657,
+    -2340.2637559606865
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0158_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0159",
+   "asset_id": "costa_proc_0159",
+   "pos_xz": [
+    -3223.180064416529,
+    -2312.695707590189
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0159_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0160",
+   "asset_id": "costa_proc_0160",
+   "pos_xz": [
+    -3132.2199734033684,
+    -2155.6732268511564
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0160_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0161",
+   "asset_id": "costa_proc_0161",
+   "pos_xz": [
+    -1872.8418116138932,
+    -3191.083738897143
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0161_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "costa_proc_0162",
+   "asset_id": "costa_proc_0162",
+   "pos_xz": [
+    -7334.099266347799,
+    -1549.56147185184
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "costa_proc_0162_colision",
+   "collision_layer": 4
+  }
+ ]
+}

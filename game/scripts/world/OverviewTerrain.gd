@@ -127,8 +127,11 @@ vec4 sample_coast_pages(vec2 pos) {
 	vec2 encoded=floor(texture(coast_page_index,(cell+.5)/coast_page_size).rg*255.+.5);
 	float id=encoded.r+256.*encoded.g;
 	if (id<1.) { return vec4(0.); }
-	vec2 uv=(fract(grid)*coast_page_m+6.)/(coast_page_m+12.);
-	return texture(coast_page_masks,vec3(uv,id-1.));
+	float slot=(id-1.)-4.*floor((id-1.)*.25);
+	float packed_side=coast_page_m+12.;
+	vec2 offset=packed_side*vec2(mod(slot,2.),floor(slot*.5));
+	vec2 uv=(offset+fract(grid)*coast_page_m+6.)/(2.*packed_side);
+	return texture(coast_page_masks,vec3(uv,floor((id-1.)*.25)));
 }
 
 void fragment() {
@@ -237,6 +240,14 @@ void fragment() {
 		vec2 cov_uv=(v_world_pos.xz-covachos_coast_bounds.xy)/max(vec2(1.),covachos_coast_bounds.zw);
 		bool cov=covachos_coast_enabled && min(cov_uv.x,cov_uv.y)>0.0 && max(cov_uv.x,cov_uv.y)<1.0;
 		vec4 coast_paged=(mag || rollout || cov) ? vec4(0.) : sample_coast_pages(v_world_pos.xz);
+		// R carries shore distance underwater. A high R on confirmed dry port
+		// terrain means quay fill, leaving its geometry and roads untouched.
+		float quay=smoothstep(.52,.84,coast_paged.r)*smoothstep(.06,.26,y)
+			*(1.-smoothstep(2.2,3.9,y))*(1.-smoothstep(.13,.52,slope));
+		if (quay>.001 && coast_paged.b<.008) {
+			vec3 aggregate=texture(coast_grains,v_world_pos.xz/3.9).rgb;
+			col=mix(col,vec3(.37,.37,.35)*(.93+.14*aggregate.r),quay);
+		}
 		if (mag || rollout || cov || max(coast_paged.g,coast_paged.a)>.002) {
 			vec3 masks;
 			if (mag) {
@@ -383,7 +394,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_sea_mi = MeshInstance3D.new()
 	_sea_mi.name = "SeaSurface"
 	_sea_mi.mesh = plane
-	var coast_pages := _load_terrain_pages("costa-mapa", Image.FORMAT_RGBA8, Vector2(wb[0],wb[1]), Vector2i(_grid_nx,_grid_ny), chunk_size)
+	var coast_pages := _load_coast_pages(Vector2(wb[0],wb[1]), Vector2i(_grid_nx,_grid_ny), chunk_size)
 	var covachos_atlas := load("res://pilot_coastal_materials/atlas-costa-covachos.png") as Texture2D
 	var covachos_bounds := Vector4(-9157.0, -1910.0, 700.0, 700.0)
 	var rollout_atlas := load("res://pilot_coastal_materials/atlas-costa-cabo-mayor-oeste.png") as Texture2D
@@ -533,6 +544,59 @@ static func _load_terrain_pages(name: String, format: Image.Format, origin: Vect
 		return {}
 	return {"index": ImageTexture.create_from_image(index), "atlas": atlas,
 		"origin": origin, "size": size, "cell_m": cell_m}
+
+
+# Keep the same 1 m texels and 6 m halo as the source PNGs. Pack only
+# nonempty 125 m squares into one atlas; the water and both ground LODs
+# share it. Four squares per layer keep the array under 256 layers.
+static func _load_coast_pages(origin: Vector2, size: Vector2i, cell_m: float) -> Dictionary:
+	const PARTS := 4
+	const STEP := 125
+	const PADDED := 137
+	const SQUARE := 274
+	if cell_m != 500.0:
+		return {}
+	var grid := size * PARTS
+	var index := Image.create_empty(grid.x, grid.y, false, Image.FORMAT_RG8)
+	var layers: Array[Image] = []
+	var parts := 0
+	for iz in range(size.y):
+		for ix in range(size.x):
+			var path := "res://pilot_coastal_materials/costa-mapa/%02d_%02d.png" % [ix, iz]
+			if not ResourceLoader.exists(path, "Texture2D"):
+				continue
+			var tex := load(path) as Texture2D
+			if tex == null:
+				continue
+			var source := tex.get_image()
+			if source.get_size() != Vector2i(512, 512):
+				push_warning("Unexpected coast page size: " + path)
+				continue
+			source.convert(Image.FORMAT_RGBA8)
+			for z in range(PARTS):
+				for x in range(PARTS):
+					var region := Rect2i(x * STEP, z * STEP, PADDED, PADDED)
+					var sample := source.get_region(region)
+					# Unlike the usual opacity test, dry quay and rock data can
+					# have zero alpha. Only an entirely zero square is absent.
+					if sample.get_data().count(0) == PADDED * PADDED * 4:
+						continue
+					var slot := parts % 4
+					if slot == 0:
+						layers.append(Image.create_empty(SQUARE, SQUARE, false, Image.FORMAT_RGBA8))
+					var dest := Vector2i(slot % 2, slot / 2) * PADDED
+					layers.back().blit_rect(sample, Rect2i(0, 0, PADDED, PADDED), dest)
+					parts += 1
+					index.set_pixel(ix * PARTS + x, iz * PARTS + z,
+						Color(float(parts & 255) / 255.0, float(parts >> 8) / 255.0, 0.0))
+	if layers.is_empty() or layers.size() > 256:
+		return {}
+	var atlas := Texture2DArray.new()
+	if atlas.create_from_images(layers) != OK:
+		push_warning("Could not build the sparse coast atlas")
+		return {}
+	return {"index": ImageTexture.create_from_image(index), "atlas": atlas,
+		"origin": origin, "size": grid, "cell_m": float(STEP)}
 
 
 static func _set_coast_pages(mat: ShaderMaterial, pages: Dictionary) -> void:

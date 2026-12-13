@@ -40,8 +40,11 @@ vec4 sample_coast_pages(vec2 pos) {
 	vec2 encoded=floor(texture(coast_page_index,(cell+.5)/coast_page_size).rg*255.+.5);
 	float id=encoded.r+256.*encoded.g;
 	if (id<1.) { return vec4(0.); }
-	vec2 uv=(fract(grid)*coast_page_m+6.)/(coast_page_m+12.);
-	return texture(coast_page_masks,vec3(uv,id-1.));
+	float slot=(id-1.)-4.*floor((id-1.)*.25);
+	float packed_side=coast_page_m+12.;
+	vec2 offset=packed_side*vec2(mod(slot,2.),floor(slot*.5));
+	vec2 uv=(offset+fract(grid)*coast_page_m+6.)/(2.*packed_side);
+	return texture(coast_page_masks,vec3(uv,floor((id-1.)*.25)));
 }
 
 void fragment() {

@@ -54,7 +54,7 @@ func _run() -> void:
 		_check(y >= float(row[2]) and y <= float(row[3]), "native terrain at %s,%s: %.2f m" % [row[0],row[1],y])
 	var water := wm._overview._sea_mi.material_override as ShaderMaterial
 	var pages := water.get_shader_parameter("coast_page_masks") as Texture2DArray
-	_check(pages != null and pages.get_layers() == 3, "sparse array has three coastal pages")
+	_check(pages != null and pages.get_layers() >= 3 and pages.get_width() == 274, "sparse atlas retains 1 m Cerrías mask samples")
 	var highest := 0.0
 	var substantial := 0
 	for id: String in bodies:
