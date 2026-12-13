@@ -523,7 +523,9 @@
    "paraninfo_edificio": "assets/biblioteca/local/centro/paraninfo/modelos/paraninfo_edificio.glb",
    "paraninfo_colision": "assets/biblioteca/local/centro/paraninfo/modelos/paraninfo_colision.glb",
    "parlamento_edificio": "assets/biblioteca/local/centro/parlamento/modelos/parlamento_edificio.glb",
-   "parlamento_colision": "assets/biblioteca/local/centro/parlamento/modelos/parlamento_colision.glb"
+   "parlamento_colision": "assets/biblioteca/local/centro/parlamento/modelos/parlamento_colision.glb",
+   "consolacion_edificio": "assets/biblioteca/local/centro/consolacion/modelos/consolacion_edificio.glb",
+   "consolacion_colision": "assets/biblioteca/local/centro/consolacion/modelos/consolacion_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
