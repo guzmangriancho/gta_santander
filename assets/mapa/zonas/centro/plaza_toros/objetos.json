@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "plaza_toros_edificio",
+      "asset_id": "plaza_toros_edificio",
+      "pos_xz": [
+        -2025.0675,
+        541.007
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "plaza_toros_colision",
+      "collision_layer": 4
+    }
+  ]
+}

@@ -539,7 +539,9 @@
    "alameda_banco_colision": "assets/biblioteca/local/centro/alameda/modelos/alameda_banco_colision.glb",
    "cuatro_esfera": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_esfera.glb",
    "cuatro_esfera_colision": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_esfera_colision.glb",
-   "cuatro_jardin": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_jardin.glb"
+   "cuatro_jardin": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_jardin.glb",
+   "plaza_toros_edificio": "assets/biblioteca/local/centro/plaza_toros/modelos/plaza_toros_edificio.glb",
+   "plaza_toros_colision": "assets/biblioteca/local/centro/plaza_toros/modelos/plaza_toros_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
