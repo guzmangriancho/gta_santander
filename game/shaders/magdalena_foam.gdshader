@@ -10,6 +10,13 @@ uniform vec4 coast_rollout_bounds;
 uniform bool covachos_coast_enabled = false;
 uniform sampler2D covachos_coast_atlas : filter_linear, repeat_disable;
 uniform vec4 covachos_coast_bounds;
+uniform bool coast_pages_enabled = false;
+uniform sampler2D coast_page_index : filter_nearest, repeat_disable;
+uniform sampler2DArray coast_page_masks : filter_linear, repeat_disable;
+uniform vec2 coast_page_origin;
+uniform vec2 coast_page_size;
+uniform float coast_page_m = 500.;
+
 uniform float frozen_phase = -1.0;
 varying vec2 world_xz;
 
@@ -25,6 +32,18 @@ float noise2(vec2 p) {
 	return mix(mix(a.x,a.y,f.x),mix(a.z,a.w,f.x),f.y);
 }
 
+vec4 sample_coast_pages(vec2 pos) {
+	if (!coast_pages_enabled) { return vec4(0.); }
+	vec2 grid=(pos-coast_page_origin)/coast_page_m;
+	vec2 cell=floor(grid);
+	if (any(lessThan(cell,vec2(0.))) || any(greaterThanEqual(cell,coast_page_size))) { return vec4(0.); }
+	vec2 encoded=floor(texture(coast_page_index,(cell+.5)/coast_page_size).rg*255.+.5);
+	float id=encoded.r+256.*encoded.g;
+	if (id<1.) { return vec4(0.); }
+	vec2 uv=(fract(grid)*coast_page_m+6.)/(coast_page_m+12.);
+	return texture(coast_page_masks,vec3(uv,id-1.));
+}
+
 void fragment() {
 	float foam=0.0;
 	vec2 uv=(world_xz-vec2(2100.0,-1280.0))/vec2(990.0,950.0);
@@ -33,8 +52,9 @@ void fragment() {
 	bool rollout=coast_rollout_enabled && min(ext.x,ext.y)>0.0 && max(ext.x,ext.y)<1.0;
 	vec2 cov_uv=(world_xz-covachos_coast_bounds.xy)/max(vec2(1.),covachos_coast_bounds.zw);
 	bool cov=covachos_coast_enabled && min(cov_uv.x,cov_uv.y)>0.0 && max(cov_uv.x,cov_uv.y)<1.0;
-	if (foam_enabled && (mag || rollout || cov)) {
-		vec2 shore=mag ? texture(shore_atlas,uv).rg : (rollout ? texture(coast_rollout_atlas,ext).rb : texture(covachos_coast_atlas,cov_uv).rb);
+	vec4 coast_paged=(mag || rollout || cov) ? vec4(0.) : sample_coast_pages(world_xz);
+	if (foam_enabled && (mag || rollout || cov || coast_paged.b>.004)) {
+		vec2 shore=mag ? texture(shore_atlas,uv).rg : (rollout ? texture(coast_rollout_atlas,ext).rb : (cov ? texture(covachos_coast_atlas,cov_uv).rb : coast_paged.rb));
 		if (shore.g>.004) {
 			float phase=frozen_phase>=0.0 ? frozen_phase : TIME;
 			float d=10.0*shore.r;

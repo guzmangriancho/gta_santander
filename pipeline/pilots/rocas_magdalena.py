@@ -34,12 +34,12 @@ SIZES=[('mayor',13.5,8.4,4.7,.16),('reborde',10.7,5.1,2.5,-.25),
 
 @lru_cache(maxsize=32)
 def tile_heights(cx,cy):
-    f=CHUNKS/f'c_{cx}_{cy}'/'terrain_heightmap.bin'
+    f=CHUNKS/f'c_{cx:02d}_{cy:02d}'/'terrain_heightmap.bin'
     return np.frombuffer(f.read_bytes(),'<f4').reshape(101,101) if f.exists() else None
 
 
 def terrain_height(x,z):
-    cx=int((x-1308)//500+32); cy=int(16-(z+2560)//500)
+    cx=int((x-1308)//500+32); cy=16-int((z+2560)//500)
     h=tile_heights(cx,cy)
     if h is None: return math.nan,0.
     i=(x-(1308+500*(cx-32)))/5; j=(z-(-2560+500*(16-cy)))/5

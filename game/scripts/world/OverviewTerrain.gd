@@ -41,6 +41,13 @@ uniform vec4 coast_rollout_bounds;
 uniform bool covachos_coast_enabled = false;
 uniform sampler2D covachos_coast_atlas : filter_linear, repeat_disable;
 uniform vec4 covachos_coast_bounds;
+uniform bool coast_pages_enabled = false;
+uniform sampler2D coast_page_index : filter_nearest, repeat_disable;
+uniform sampler2DArray coast_page_masks : filter_linear, repeat_disable;
+uniform vec2 coast_page_origin;
+uniform vec2 coast_page_size;
+uniform float coast_page_m = 500.;
+
 uniform bool magdalena_cliffs = false;
 uniform bool magdalena_wet_toe = true;
 uniform bool magdalena_grain = true;
@@ -110,6 +117,18 @@ vec2 limestone_triplanar(vec3 p, vec3 normal) {
 	grain+=texture(coast_grains,p.xz/1.4).rg*w.y;
 	grain+=texture(coast_grains,p.xy/1.4+vec2(.55,.12)).rg*w.z;
 	return grain;
+}
+
+vec4 sample_coast_pages(vec2 pos) {
+	if (!coast_pages_enabled) { return vec4(0.); }
+	vec2 grid=(pos-coast_page_origin)/coast_page_m;
+	vec2 cell=floor(grid);
+	if (any(lessThan(cell,vec2(0.))) || any(greaterThanEqual(cell,coast_page_size))) { return vec4(0.); }
+	vec2 encoded=floor(texture(coast_page_index,(cell+.5)/coast_page_size).rg*255.+.5);
+	float id=encoded.r+256.*encoded.g;
+	if (id<1.) { return vec4(0.); }
+	vec2 uv=(fract(grid)*coast_page_m+6.)/(coast_page_m+12.);
+	return texture(coast_page_masks,vec3(uv,id-1.));
 }
 
 void fragment() {
@@ -210,21 +229,22 @@ void fragment() {
 			col = mix(col, rock_p, rock_cover);
 		}
 	}
-	if ((magdalena_cliffs || coast_rollout_enabled || covachos_coast_enabled) && !pilot_enabled && y >= -0.08) {
+	if ((magdalena_cliffs || coast_rollout_enabled || covachos_coast_enabled || coast_pages_enabled) && !pilot_enabled && y >= -0.08) {
 		vec2 uv = (v_world_pos.xz - vec2(2100.0,-1280.0)) / vec2(990.0,950.0);
 		vec2 rollout_uv = (v_world_pos.xz - coast_rollout_bounds.xy) / max(vec2(1.),coast_rollout_bounds.zw);
 		bool mag = magdalena_cliffs && min(uv.x,uv.y) > 0.0 && max(uv.x,uv.y) < 1.0;
 		bool rollout = coast_rollout_enabled && min(rollout_uv.x,rollout_uv.y)>0.0 && max(rollout_uv.x,rollout_uv.y)<1.0;
 		vec2 cov_uv=(v_world_pos.xz-covachos_coast_bounds.xy)/max(vec2(1.),covachos_coast_bounds.zw);
 		bool cov=covachos_coast_enabled && min(cov_uv.x,cov_uv.y)>0.0 && max(cov_uv.x,cov_uv.y)<1.0;
-		if (mag || rollout || cov) {
+		vec4 coast_paged=(mag || rollout || cov) ? vec4(0.) : sample_coast_pages(v_world_pos.xz);
+		if (mag || rollout || cov || max(coast_paged.g,coast_paged.a)>.002) {
 			vec3 masks;
 			if (mag) {
 				masks=texture(magdalena_coast_mask,uv).rgb;
 			} else if (rollout) {
 				masks=vec3(0.,texture(coast_rollout_atlas,rollout_uv).g,0.);
 			} else {
-				vec4 c=texture(covachos_coast_atlas,cov_uv);
+				vec4 c=cov ? texture(covachos_coast_atlas,cov_uv) : coast_paged;
 				masks=vec3(c.a,c.g,0.);
 			}
 			vec2 p=v_world_pos.xz;
@@ -363,6 +383,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_sea_mi = MeshInstance3D.new()
 	_sea_mi.name = "SeaSurface"
 	_sea_mi.mesh = plane
+	var coast_pages := _load_terrain_pages("costa-mapa", Image.FORMAT_RGBA8, Vector2(wb[0],wb[1]), Vector2i(_grid_nx,_grid_ny), chunk_size)
 	var covachos_atlas := load("res://pilot_coastal_materials/atlas-costa-covachos.png") as Texture2D
 	var covachos_bounds := Vector4(-9157.0, -1910.0, 700.0, 700.0)
 	var rollout_atlas := load("res://pilot_coastal_materials/atlas-costa-cabo-mayor-oeste.png") as Texture2D
@@ -379,6 +400,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 			foam_mat.set_shader_parameter("coast_rollout_bounds", rollout_bounds)
 			foam_mat.set_shader_parameter("coast_rollout_enabled", true)
 		_set_covachos_coast(foam_mat, covachos_atlas, covachos_bounds)
+		_set_coast_pages(foam_mat,coast_pages)
 		_sea_mi.material_override = foam_mat
 	else:
 		_sea_mi.material_override = sea_mat
@@ -408,6 +430,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		_set_pereda_grass(ov_mat, grass)
 		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
 		_set_covachos_coast(ov_mat, covachos_atlas, covachos_bounds)
+		_set_coast_pages(ov_mat,coast_pages)
 		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
 		if ov_mesh != null:
 			_overview_mi = MeshInstance3D.new()
@@ -427,6 +450,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_set_pereda_grass(detail, grass)
 	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
+	_set_coast_pages(detail,coast_pages)
 	return detail
 
 
@@ -478,12 +502,16 @@ static func _set_urban_material(mat: ShaderMaterial, tex: Texture2D) -> void:
 # Pages stay sparse, in one GPU texture array. Empty cells need only the index
 # lookup. The same array feeds near, mid and overview, independent of streaming.
 static func _load_urban_pages(origin: Vector2, size: Vector2i, cell_m: float) -> Dictionary:
-	const FOLDER := "res://pilot_coastal_materials/manzanas-mapa/"
+	return _load_terrain_pages("manzanas-mapa", Image.FORMAT_R8, origin, size, cell_m)
+
+
+static func _load_terrain_pages(name: String, format: Image.Format, origin: Vector2, size: Vector2i, cell_m: float) -> Dictionary:
+	var folder := "res://pilot_coastal_materials/%s/" % name
 	var index := Image.create_empty(size.x, size.y, false, Image.FORMAT_RG8)
 	var layers: Array[Image] = []
 	for iz in range(size.y):
 		for ix in range(size.x):
-			var path := FOLDER + "%02d_%02d.png" % [ix, iz]
+			var path := folder + "%02d_%02d.png" % [ix, iz]
 			if not ResourceLoader.exists(path, "Texture2D"):
 				continue
 			var tex := load(path) as Texture2D
@@ -491,9 +519,9 @@ static func _load_urban_pages(origin: Vector2, size: Vector2i, cell_m: float) ->
 				continue
 			var mask := tex.get_image()
 			if mask.get_size() != Vector2i(512, 512):
-				push_warning("Unexpected paving page size: " + path)
+				push_warning("Unexpected terrain page size: " + path)
 				continue
-			mask.convert(Image.FORMAT_R8)
+			mask.convert(format)
 			layers.append(mask)
 			var id := layers.size()
 			index.set_pixel(ix, iz, Color(float(id & 255)/255.0,float(id >> 8)/255.0,0.0))
@@ -501,10 +529,21 @@ static func _load_urban_pages(origin: Vector2, size: Vector2i, cell_m: float) ->
 		return {}
 	var atlas := Texture2DArray.new()
 	if atlas.create_from_images(layers) != OK:
-		push_warning("Could not build terrain paving pages")
+		push_warning("Could not build terrain pages: " + name)
 		return {}
 	return {"index": ImageTexture.create_from_image(index), "atlas": atlas,
 		"origin": origin, "size": size, "cell_m": cell_m}
+
+
+static func _set_coast_pages(mat: ShaderMaterial, pages: Dictionary) -> void:
+	if pages.is_empty():
+		return
+	mat.set_shader_parameter("coast_page_index", pages.index)
+	mat.set_shader_parameter("coast_page_masks", pages.atlas)
+	mat.set_shader_parameter("coast_page_origin", pages.origin)
+	mat.set_shader_parameter("coast_page_size", Vector2(pages.size))
+	mat.set_shader_parameter("coast_page_m", pages.cell_m)
+	mat.set_shader_parameter("coast_pages_enabled", true)
 
 
 static func _set_urban_pages(mat: ShaderMaterial, pages: Dictionary) -> void:

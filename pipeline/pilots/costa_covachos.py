@@ -159,17 +159,19 @@ def patch_mesh():
     print(f'{changed.sum()} terrain vertices, Castro high point {new[changed].max():.2f} m')
 
 
-def details():
+def coast_details(*, bounds, zone, prefix, title, rock, mainland, sand_polys, filename=None, bridge=None, rock_exclusion=None):
     from shapely.geometry import box
-    x0,z0,x1,z1=BOUNDS
+    x0,z0,x1,z1=bounds
     xx=np.arange(x0+.35,x1,.7); zz=np.arange(z0+.35,z1,.7)
     h=surface(xx,zz)
-    allowed=ROCK.difference(LINK.buffer(8).union(POCKET.buffer(9)))
-    keep=keepouts(box(*BOUNDS)).union(LINK.buffer(9)).union(POCKET.buffer(9))
-    model_dir=ROOT/'assets/biblioteca/local'/ZONE; zone_dir=ROOT/'assets/mapa/zonas'/ZONE
+    if rock_exclusion is None:
+        rock_exclusion=sand_polys.buffer(8)
+    allowed=rock.difference(rock_exclusion)
+    keep=keepouts(box(*bounds)).union(sand_polys.buffer(9))
+    model_dir=ROOT/'assets/biblioteca/local'/zone; zone_dir=ROOT/'assets/mapa/zonas'/zone
     model_dir.mkdir(parents=True,exist_ok=True); zone_dir.mkdir(parents=True,exist_ok=True)
     idx=ROOT/'assets/biblioteca/catalogo/indice.json'; catalog=json.loads(idx.read_text()); models=catalog['recursos']['modelos']
-    old={key for key in models if key.startswith(PREFIX)}
+    old={key for key in models if key.startswith(prefix)}
     MATS.update(wet=((.108,.111,.108),.51),fissure=((.155,.158,.148),.77),ash=((.192,.194,.181),.81),high=((.218,.222,.204),.85))
     cuts=contourpy.contour_generator(x=xx,y=zz,z=np.ma.masked_invalid(h)).lines(.025)
     items=[]; all_tri=[]; counts=0
@@ -182,7 +184,7 @@ def details():
             faces=np.concatenate(list(geom.values())); world=faces+origin
             if len(faces)<30 or not np.isfinite(faces).all(): continue
             if sum(y>max(.12,ledge.terrain_height(x,z)[0]+.18) for x,y,z in world.mean(axis=1))<10: continue
-            ident=f'{PREFIX}{len(items):03d}'
+            ident=f'{prefix}{len(items):03d}'
             for name,data in ((ident,geom),(ident+'_colision',{'colision':faces})):
                 path=model_dir/(name+'.glb'); glb(path,data,colors=ledge.damp_colors(geom,origin) if name==ident else None)
                 models[name]=path.relative_to(ROOT).as_posix(); old.discard(name)
@@ -191,29 +193,40 @@ def details():
     assert 4<len(items)<55 and 500<counts<12500, (len(items),counts)
     for name in old: (ROOT/models.pop(name)).unlink(missing_ok=True)
     idx.write_text(json.dumps(catalog,ensure_ascii=False,indent=1)+'\n')
-    (zone_dir/'zona.json').write_text(json.dumps(dict(id=ZONE,nombre='Lastras de Covachos',activa=True,version=1),ensure_ascii=False,indent=2)+'\n')
+    (zone_dir/'zona.json').write_text(json.dumps(dict(id=zone,nombre=title,activa=True,version=1),ensure_ascii=False,indent=2)+'\n')
     (zone_dir/'objetos.json').write_text(json.dumps(dict(items=items),ensure_ascii=False,indent=1)+'\n')
     px,pz=np.meshgrid(xx,zz); pts=points(px,pz)
-    sm=signed(LINK.union(POCKET),px,pz)
-    sand=np.maximum(smooth(-2.2,4.3,sm),(1-smooth(3,8,distance(LINK_CENTER,pts)))*.75)
-    sr=signed(ROCK,px,pz)
+    sm=signed(sand_polys,px,pz)
+    sand=smooth(-2.2,4.3,sm)
+    if bridge is not None:
+        sand=np.maximum(sand,(1-smooth(3,8,distance(bridge,pts)))*.75)
+    sr=signed(rock,px,pz)
     mask=smooth(-2,4,sr)*(1-sand)*smooth(0,6,distance(keep,pts))
     # Suppress the base sand fallback on a narrow rock apron where it touches water.
-    apron=(1-smooth(1,8,distance(MAINLAND_ROCK,pts)))*(1-smooth(1,5,h))
+    apron=(1-smooth(1,8,distance(mainland,pts)))*(1-smooth(1,5,h))
     mask=np.maximum(mask,np.nan_to_num(apron)*(1-sand)*smooth(0,6,distance(keep,pts)))
     # Outside the photographs, preserve existing terrain material exactly.
     apply_shelves(h,xx,zz,all_tri)
     wet=np.isfinite(h)&(h<0)
     d=distance_transform_edt(wet)*.7
     foam=np.zeros_like(h); sel=wet&(d<8.)
-    coast=distance(allowed,pts[sel]); sandy=distance(LINK.union(POCKET),pts[sel]); clear=distance(keep,pts[sel]);
+    coast=distance(allowed,pts[sel]); sandy=distance(sand_polys,pts[sel]); clear=distance(keep,pts[sel]);
     rocky_foam=(1-smooth(6,15,coast))*smooth(5,16,sandy)*smooth(0,6,clear)
     # Quieter swash below the sandy contours, never a rock/shelf mask on sand.
     sandy_swash=.58*(1-smooth(4,11,sandy))
     foam[sel]=np.maximum(rocky_foam,sandy_swash)
     img=np.rint(255*np.stack([np.minimum(1.,d/10),mask,foam,sand],axis=-1)).astype('uint8')
-    Image.fromarray(img).save(MATERIALS/'atlas-costa-covachos.png',optimize=True)
+    if filename is not None:
+        Image.fromarray(img).save(MATERIALS/filename,optimize=True)
     print(f'{len(items)} rock sections, {counts} shelf triangles; {int((foam>.1).sum())} foam cells')
+    return img
+
+
+def details():
+    return coast_details(bounds=BOUNDS, zone=ZONE, prefix=PREFIX, title='Lastras de Covachos',
+                         rock=ROCK, mainland=MAINLAND_ROCK, sand_polys=LINK.union(POCKET),
+                         filename='atlas-costa-covachos.png', bridge=LINK_CENTER,
+                         rock_exclusion=LINK.buffer(8).union(POCKET.buffer(9)))
 
 
 if __name__=='__main__':
