@@ -159,13 +159,13 @@ def gather(cells):
 
 
 
-# Barrio Monte-Somo at El Mazuco, IGN PNOA August 2023. Traces in
+# Barrio Monte-Somo at El Mazuco, IGN PNOA August 2023. Trace in
 # orthophoto pixels (EPSG:25830, bbox 440670,4811472,440749,4811544,
-# 0.1 m/sample). Only the confirmed roadside strip and hedge are edited.
+# 0.1 m/sample). Only the paved roadside strip is restored. The ground
+# layer stays a simple base: vegetation silhouettes in the photo (the
+# hedge) are objects placed on top, never a reason to cut ground material.
 SOMO_VERGE = [(158,380),(193,358),(241,338),(282,318),(311,312),(314,324),
               (291,338),(270,350),(240,363),(215,376),(177,393)]
-SOMO_HEDGE = [(194,386),(210,378),(242,362),(270,348),(287,343),(288,353),
-              (272,369),(246,376),(228,389),(214,397),(200,395)]
 
 
 def somo_pavement(proposed, asphalt, x, z):
@@ -180,8 +180,7 @@ def somo_pavement(proposed, asphalt, x, z):
         return np.where(covers(shape,sample),1.,np.clip(1.-distance(shape,sample)/5.,0.,1.))
 
     add = weight(SOMO_VERGE) * (1.-asphalt[near]/255.)
-    keep = 1.-weight(SOMO_HEDGE)
-    proposed[near] = np.rint(np.maximum(proposed[near],230.*add)*keep).astype(np.uint8)
+    proposed[near] = np.rint(np.maximum(proposed[near],230.*add)).astype(np.uint8)
 
 
 def generate(cells, x0, z0, trees, floor, planters, condes, out, selected_cells):
