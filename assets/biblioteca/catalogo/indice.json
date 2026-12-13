@@ -519,7 +519,9 @@
    "numancia_farola_monumental": "assets/biblioteca/local/centro/numancia/modelos/numancia_farola_monumental.glb",
    "numancia_farola_colision": "assets/biblioteca/local/centro/numancia/modelos/numancia_farola_colision.glb",
    "casyc_edificio": "assets/biblioteca/local/centro/casyc/modelos/casyc_edificio.glb",
-   "casyc_colision": "assets/biblioteca/local/centro/casyc/modelos/casyc_colision.glb"
+   "casyc_colision": "assets/biblioteca/local/centro/casyc/modelos/casyc_colision.glb",
+   "paraninfo_edificio": "assets/biblioteca/local/centro/paraninfo/modelos/paraninfo_edificio.glb",
+   "paraninfo_colision": "assets/biblioteca/local/centro/paraninfo/modelos/paraninfo_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
