@@ -515,7 +515,9 @@
    "mp_jardin": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_jardin.glb",
    "mp_jardin_colision": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_jardin_colision.glb",
    "cdis_pabellon": "assets/biblioteca/local/centro/cdis/modelos/cdis_pabellon.glb",
-   "cdis_colision": "assets/biblioteca/local/centro/cdis/modelos/cdis_colision.glb"
+   "cdis_colision": "assets/biblioteca/local/centro/cdis/modelos/cdis_colision.glb",
+   "numancia_farola_monumental": "assets/biblioteca/local/centro/numancia/modelos/numancia_farola_monumental.glb",
+   "numancia_farola_colision": "assets/biblioteca/local/centro/numancia/modelos/numancia_farola_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

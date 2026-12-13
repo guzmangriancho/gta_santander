@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "numancia_farola_norte",
+      "asset_id": "numancia_farola_monumental",
+      "pos_xz": [
+        -1329.2,
+        91.5
+      ],
+      "snap_to_ground": false,
+      "y_offset": 15.83483,
+      "rot_deg": -17.0,
+      "is_building": false,
+      "collision_asset_id": "numancia_farola_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "numancia_farola_sur",
+      "asset_id": "numancia_farola_monumental",
+      "pos_xz": [
+        -1318.0,
+        124.2
+      ],
+      "snap_to_ground": false,
+      "y_offset": 15.3984,
+      "rot_deg": -17.0,
+      "is_building": false,
+      "collision_asset_id": "numancia_farola_colision",
+      "collision_layer": 4
+    }
+  ]
+}
