@@ -166,3 +166,16 @@ Reproducir con los cinco pasos anteriores. Para aislar solo el cambio del
 terreno en capturas de comparación, añadir `dry-control` a `mag-rock` o
 `mag-east`; para recuperar también el color anterior de las lastras, usar
 el padre del commit (que conserva exactamente los mismos encuadres).
+
+## Espuma local en la orilla rocosa
+
+Una textura de distancia a 0,5 m sigue la orilla de juego, incluidos los
+salientes de las lastras, y se limita al lado del agua junto al trazado rocoso.
+El material del mar dibuja crestas pequeñas, irregulares y animadas; no
+modifica la superficie ni simula olas físicas o mareas. La espuma pierde
+contraste con la distancia, no se aplica al arenal ni a otras zonas y no
+requiere otra malla de mar.
+
+Tras regenerar terreno y lastras, ejecutar `python pipeline/pilots/magdalena_foam.py`.
+`CoastMaterialPilotCapture.gd` admite `foam-control` para comparar con la
+espuma apagada y `foam-second` para congelarla en otro momento.

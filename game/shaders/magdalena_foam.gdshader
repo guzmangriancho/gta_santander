@@ -1,0 +1,42 @@
+shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 sea_color : source_color = vec4(.06,.25,.40,1.0);
+uniform sampler2D shore_atlas : filter_linear, repeat_disable;
+uniform bool foam_enabled = true;
+uniform float frozen_phase = -1.0;
+varying vec2 world_xz;
+
+void vertex() {
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+}
+
+float noise2(vec2 p) {
+	vec2 i=floor(p), f=fract(p);
+	f=f*f*(3.0-2.0*f);
+	vec4 a=fract(sin(vec4(dot(i,vec2(79.3,163.7)),dot(i+vec2(1,0),vec2(79.3,163.7)),
+		dot(i+vec2(0,1),vec2(79.3,163.7)),dot(i+vec2(1),vec2(79.3,163.7))))*43758.5453);
+	return mix(mix(a.x,a.y,f.x),mix(a.z,a.w,f.x),f.y);
+}
+
+void fragment() {
+	float foam=0.0;
+	vec2 uv=(world_xz-vec2(2100.0,-1280.0))/vec2(990.0,950.0);
+	if (foam_enabled && min(uv.x,uv.y)>0.0 && max(uv.x,uv.y)<1.0) {
+		vec2 shore=texture(shore_atlas,uv).rg;
+		if (shore.g>.004) {
+			float phase=frozen_phase>=0.0 ? frozen_phase : TIME;
+			float d=10.0*shore.r;
+			float width=.44+.38*noise2(world_xz*.31);
+			float chop=noise2(world_xz*.63+vec2(.14,-.08)*phase);
+			float crest=.62+.22*sin(phase*1.25+noise2(world_xz*.046)*6.28)+.51*chop;
+			float lace=smoothstep(.38,.72,noise2(world_xz*1.36+vec2(.12,-.09)*phase));
+			float inner=(1.0-smoothstep(.035,width,abs(d-crest)))*smoothstep(.26,.54,chop)*(.24+.60*lace);
+			float spray=(1.0-smoothstep(.02,.48,abs(d-crest-1.22)))*lace*smoothstep(.56,.85,chop)*.68;
+			foam=shore.g*max(inner,spray)*(1.0-smoothstep(.4,1.7,length(fwidth(world_xz))));
+		}
+	}
+	ALBEDO=mix(sea_color.rgb,vec3(.76,.82,.82),foam*.82);
+	ROUGHNESS=mix(.22,.89,foam);
+	METALLIC=.08*(1.0-foam);
+}

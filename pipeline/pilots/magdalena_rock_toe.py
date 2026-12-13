@@ -105,6 +105,17 @@ def damp_colors(geom, origin):
     return result
 
 
+def exposed_sections():
+    for path,left,keep in build():
+        world=path[len(path)//2]; origin=np.array([world[0],0,world[1]])
+        geom,fp=mesh(path,left,keep,origin)
+        if not geom or (count:=sum(map(len,geom.values())))<20: continue
+        centers=(np.concatenate(list(geom.values()))+origin).mean(axis=1)
+        if not any(y>.15 and y-terrain_height(x,z)[0]>.15 for x,y,z in centers):
+            continue
+        yield path,world,origin,geom,fp,count
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True); ZONE.mkdir(parents=True,exist_ok=True)
     MATS.update(wet=((.108,.111,.108),.51),fissure=((.155,.158,.148),.77),
@@ -113,13 +124,7 @@ def main():
     models=catalog['recursos']['modelos']; old={k for k in models if k.startswith('mag_toe_')}
     items=[]; tris=0; all_clear=[]; lengths=[]
     pavement,props,buildings=clearance_features()
-    for path,left,keep in build():
-        world=path[len(path)//2]; origin=np.array([world[0],0,world[1]])
-        geom,fp=mesh(path,left,keep,origin)
-        if not geom or (count:=sum(map(len,geom.values())))<20: continue
-        centers=(np.concatenate(list(geom.values()))+origin).mean(axis=1)
-        if not any(y>.15 and y-terrain_height(x,z)[0]>.15 for x,y,z in centers):
-            continue
+    for path,world,origin,geom,fp,count in exposed_sections():
         name=f'mag_toe_{len(items):02d}'
         hull=union_all(fp); all_clear.append([pavement.distance(hull), buildings.distance(hull),min(p.distance(hull) for p in props)])
         for ident,data in ((name,geom),(name+'_colision',{'colision':np.concatenate(list(geom.values()))})):

@@ -109,6 +109,10 @@ func _run() -> void:
 		await process_frame
 	print("Streamed chunks ",wm._loaded_chunks.size())
 	var materials: Array[ShaderMaterial] = [wm._terrain_mat]
+	var sea := wm._overview._sea_mi.material_override as ShaderMaterial
+	if sea != null:
+		sea.set_shader_parameter("foam_enabled", not arg.has("foam-control"))
+		sea.set_shader_parameter("frozen_phase", 5.1 if arg.has("foam-second") else 2.4)
 	var om := wm._overview._overview_mi
 	if om != null:
 		materials.append(om.mesh.surface_get_material(0) as ShaderMaterial)

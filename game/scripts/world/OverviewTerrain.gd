@@ -254,7 +254,16 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_sea_mi = MeshInstance3D.new()
 	_sea_mi.name = "SeaSurface"
 	_sea_mi.mesh = plane
-	_sea_mi.material_override = sea_mat
+	var foam_atlas := load("res://pilot_coastal_materials/atlas-mag-foam.png") as Texture2D
+	if foam_atlas != null:
+		var foam_mat := ShaderMaterial.new()
+		foam_mat.shader = preload("res://shaders/magdalena_foam.gdshader")
+		foam_mat.set_shader_parameter("shore_atlas", foam_atlas)
+		foam_mat.set_shader_parameter("foam_enabled", true)
+		foam_mat.set_shader_parameter("sea_color", sea_mat.albedo_color)
+		_sea_mi.material_override = foam_mat
+	else:
+		_sea_mi.material_override = sea_mat
 	_sea_mi.position = Vector3(-3000.0, float(world_idx.get("sea_level_m", 0.0)), 1000.0)
 	_sea_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
