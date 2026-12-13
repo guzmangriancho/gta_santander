@@ -125,6 +125,7 @@ void fragment() {
 """
 
 const MAX_ASYNC_CHUNK_IO := 2
+const HARDSCAPE_MID_EXTENSION_M := 250.0
 const MAX_ASYNC_AF_OCC := 1
 
 var world_index: Dictionary = {}
@@ -515,6 +516,7 @@ func _mount_new_chunk(chunk: WorldChunk, key: Vector2i, d_min: float, defer_heav
 	var near_sq := _near_radius * _near_radius
 	var tier := 0 if d_min <= near_sq else 1
 	_apply_pedestrian_material(chunk)
+	chunk.set_hardscape_detail(d_min <= pow(_near_radius + HARDSCAPE_MID_EXTENSION_M, 2.0))
 	chunk.apply_lod(tier, _layer_flags, defer_heavy_pois)
 	add_child(chunk)
 	_loaded_chunks[key] = chunk
@@ -821,7 +823,8 @@ func update_streaming(
 		var d_min := minf(d_cam, d_pred)
 
 		var wanted_tier := 0 if d_min <= near_sq else 1
-		if ch.lod_tier != wanted_tier:
+		var hardscape_changed := ch.set_hardscape_detail(d_min <= pow(_near_radius + HARDSCAPE_MID_EXTENSION_M, 2.0))
+		if ch.lod_tier != wanted_tier or hardscape_changed:
 			ch.apply_lod(wanted_tier, _layer_flags, not force_sync_near)
 
 		if af_enabled and ch.building_count > 0 and d_min > af_unload_sq:
