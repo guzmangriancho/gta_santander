@@ -4,6 +4,9 @@ render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 uniform vec4 sea_color : source_color = vec4(.06,.25,.40,1.0);
 uniform sampler2D shore_atlas : filter_linear, repeat_disable;
 uniform bool foam_enabled = true;
+uniform bool coast_rollout_enabled = false;
+uniform sampler2D coast_rollout_atlas : filter_linear, repeat_disable;
+uniform vec4 coast_rollout_bounds;
 uniform float frozen_phase = -1.0;
 varying vec2 world_xz;
 
@@ -22,8 +25,11 @@ float noise2(vec2 p) {
 void fragment() {
 	float foam=0.0;
 	vec2 uv=(world_xz-vec2(2100.0,-1280.0))/vec2(990.0,950.0);
-	if (foam_enabled && min(uv.x,uv.y)>0.0 && max(uv.x,uv.y)<1.0) {
-		vec2 shore=texture(shore_atlas,uv).rg;
+	vec2 ext=(world_xz-coast_rollout_bounds.xy)/max(vec2(1.),coast_rollout_bounds.zw);
+	bool mag=min(uv.x,uv.y)>0.0 && max(uv.x,uv.y)<1.0;
+	bool rollout=coast_rollout_enabled && min(ext.x,ext.y)>0.0 && max(ext.x,ext.y)<1.0;
+	if (foam_enabled && (mag || rollout)) {
+		vec2 shore=mag ? texture(shore_atlas,uv).rg : texture(coast_rollout_atlas,ext).rb;
 		if (shore.g>.004) {
 			float phase=frozen_phase>=0.0 ? frozen_phase : TIME;
 			float d=10.0*shore.r;

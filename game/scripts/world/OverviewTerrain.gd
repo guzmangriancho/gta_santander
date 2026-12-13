@@ -28,6 +28,9 @@ uniform bool pereda_grass_enabled = false;
 uniform sampler2D pereda_grass : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool centro_paving = false;
 uniform sampler2D centro_paving_mask : filter_linear, repeat_disable;
+uniform bool coast_rollout_enabled = false;
+uniform sampler2D coast_rollout_atlas : filter_linear, repeat_disable;
+uniform vec4 coast_rollout_bounds;
 uniform bool magdalena_cliffs = false;
 uniform bool magdalena_wet_toe = true;
 uniform bool magdalena_grain = true;
@@ -197,15 +200,19 @@ void fragment() {
 			col = mix(col, rock_p, rock_cover);
 		}
 	}
-	if (magdalena_cliffs && !pilot_enabled && y >= -0.08) {
+	if ((magdalena_cliffs || coast_rollout_enabled) && !pilot_enabled && y >= -0.08) {
 		vec2 uv = (v_world_pos.xz - vec2(2100.0,-1280.0)) / vec2(990.0,950.0);
-		if (min(uv.x,uv.y) > 0.0 && max(uv.x,uv.y) < 1.0) {
-			vec3 masks = texture(magdalena_coast_mask,uv).rgb;
+		vec2 rollout_uv = (v_world_pos.xz - coast_rollout_bounds.xy) / max(vec2(1.),coast_rollout_bounds.zw);
+		bool mag = magdalena_cliffs && min(uv.x,uv.y) > 0.0 && max(uv.x,uv.y) < 1.0;
+		bool rollout = coast_rollout_enabled && min(rollout_uv.x,rollout_uv.y)>0.0 && max(rollout_uv.x,rollout_uv.y)<1.0;
+		if (mag || rollout) {
+			vec3 masks = mag ? texture(magdalena_coast_mask,uv).rgb : vec3(0.,texture(coast_rollout_atlas,rollout_uv).g,0.);
 			vec2 p=v_world_pos.xz;
 			vec3 grain=texture(coast_grains,p/8.0).rgb;
 			vec3 broad=texture(coast_grains,p/37.0).rgb;
 			float crisp = (coast_noise(p*.28)-.5)*.40 + (coast_noise(p*.093)-.5)*.28;
 			float rock=smoothstep(.36,.62,masks.g+crisp);
+			if (!mag) { rock *= smoothstep(.10,.45,masks.g); }
 			float sand=smoothstep(.24,.69,masks.r+crisp*.36)
 				*(1.0-smoothstep(5.1,8.0,y))*(1.0-smoothstep(.19,.50,slope));
 			if (masks.b > .002 && y > 2.4) {
@@ -320,6 +327,8 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_sea_mi = MeshInstance3D.new()
 	_sea_mi.name = "SeaSurface"
 	_sea_mi.mesh = plane
+	var rollout_atlas := load("res://pilot_coastal_materials/atlas-costa-cabo-mayor-oeste.png") as Texture2D
+	var rollout_bounds := Vector4(50.0, -3540.0, 1040.0, 480.0)
 	var foam_atlas := load("res://pilot_coastal_materials/atlas-mag-foam.png") as Texture2D
 	if foam_atlas != null:
 		var foam_mat := ShaderMaterial.new()
@@ -327,6 +336,10 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		foam_mat.set_shader_parameter("shore_atlas", foam_atlas)
 		foam_mat.set_shader_parameter("foam_enabled", true)
 		foam_mat.set_shader_parameter("sea_color", sea_mat.albedo_color)
+		if rollout_atlas != null:
+			foam_mat.set_shader_parameter("coast_rollout_atlas", rollout_atlas)
+			foam_mat.set_shader_parameter("coast_rollout_bounds", rollout_bounds)
+			foam_mat.set_shader_parameter("coast_rollout_enabled", true)
 		_sea_mi.material_override = foam_mat
 	else:
 		_sea_mi.material_override = sea_mat
@@ -352,6 +365,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		_set_urban_material(ov_mat, urban)
 		_set_pereda_grass(ov_mat, grass)
+		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
 		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
 		if ov_mesh != null:
 			_overview_mi = MeshInstance3D.new()
@@ -368,7 +382,15 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_set_magdalena_material(detail, magdalena_mask, grains)
 	_set_urban_material(detail, urban)
 	_set_pereda_grass(detail, grass)
+	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
 	return detail
+
+
+static func _set_coast_rollout(mat: ShaderMaterial, atlas: Texture2D, bounds: Vector4) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("coast_rollout_atlas", atlas)
+		mat.set_shader_parameter("coast_rollout_bounds", bounds)
+		mat.set_shader_parameter("coast_rollout_enabled", true)
 
 
 static func _load_pereda_grass() -> ImageTexture:

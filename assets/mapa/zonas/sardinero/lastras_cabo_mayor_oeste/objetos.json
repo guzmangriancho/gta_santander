@@ -1,0 +1,257 @@
+{
+ "items": [
+  {
+   "id": "cabo_mayor_toe_000",
+   "asset_id": "cabo_mayor_toe_000",
+   "pos_xz": [
+    70.37542382047401,
+    -3322.9026746536047
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_000_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_001",
+   "asset_id": "cabo_mayor_toe_001",
+   "pos_xz": [
+    103.45798752263525,
+    -3352.015983569503
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_001_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_002",
+   "asset_id": "cabo_mayor_toe_002",
+   "pos_xz": [
+    142.56850076083964,
+    -3359.885501398384
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_002_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_003",
+   "asset_id": "cabo_mayor_toe_003",
+   "pos_xz": [
+    238.8975478558442,
+    -3357.402883749758
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_003_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_004",
+   "asset_id": "cabo_mayor_toe_004",
+   "pos_xz": [
+    283.1414301290233,
+    -3359.691205928143
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_004_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_005",
+   "asset_id": "cabo_mayor_toe_005",
+   "pos_xz": [
+    329.64511444981986,
+    -3363.24416789979
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_005_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_006",
+   "asset_id": "cabo_mayor_toe_006",
+   "pos_xz": [
+    414.4009249007015,
+    -3372.1008474930727
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_006_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_007",
+   "asset_id": "cabo_mayor_toe_007",
+   "pos_xz": [
+    441.91929316028256,
+    -3390.663584788125
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_007_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_008",
+   "asset_id": "cabo_mayor_toe_008",
+   "pos_xz": [
+    477.1912197148589,
+    -3301.3669039259876
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_008_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_009",
+   "asset_id": "cabo_mayor_toe_009",
+   "pos_xz": [
+    500.49828255330084,
+    -3290.6163429847393
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_009_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_010",
+   "asset_id": "cabo_mayor_toe_010",
+   "pos_xz": [
+    520.4492970727487,
+    -3321.7485421686483
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_010_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_011",
+   "asset_id": "cabo_mayor_toe_011",
+   "pos_xz": [
+    545.0749514965867,
+    -3350.9761304794865
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_011_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_012",
+   "asset_id": "cabo_mayor_toe_012",
+   "pos_xz": [
+    575.7010402141577,
+    -3348.9620018642318
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_012_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_013",
+   "asset_id": "cabo_mayor_toe_013",
+   "pos_xz": [
+    675.4379385688517,
+    -3354.5605679256623
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_013_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_014",
+   "asset_id": "cabo_mayor_toe_014",
+   "pos_xz": [
+    704.1494761005263,
+    -3303.2327862984594
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_014_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_015",
+   "asset_id": "cabo_mayor_toe_015",
+   "pos_xz": [
+    730.7658640155421,
+    -3322.221412656787
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_015_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_016",
+   "asset_id": "cabo_mayor_toe_016",
+   "pos_xz": [
+    789.9492762672793,
+    -3249.6889861386717
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_016_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_017",
+   "asset_id": "cabo_mayor_toe_017",
+   "pos_xz": [
+    823.0547886309519,
+    -3263.6403989285673
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_017_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_018",
+   "asset_id": "cabo_mayor_toe_018",
+   "pos_xz": [
+    931.745734094832,
+    -3193.2992649657854
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_018_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_019",
+   "asset_id": "cabo_mayor_toe_019",
+   "pos_xz": [
+    972.7168185361207,
+    -3202.772536514119
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_019_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_020",
+   "asset_id": "cabo_mayor_toe_020",
+   "pos_xz": [
+    1012.6008025675951,
+    -3223.169165081866
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_020_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_021",
+   "asset_id": "cabo_mayor_toe_021",
+   "pos_xz": [
+    1046.0813776503423,
+    -3242.881021827201
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_021_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cabo_mayor_toe_022",
+   "asset_id": "cabo_mayor_toe_022",
+   "pos_xz": [
+    468.9867246284231,
+    -3283.113584255171
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cabo_mayor_toe_022_colision",
+   "collision_layer": 4
+  }
+ ]
+}
