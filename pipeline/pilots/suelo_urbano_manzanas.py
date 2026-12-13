@@ -37,7 +37,7 @@ def geometry_layer(name,bounds):
         if geom.intersects(bounds): yield geom,item['properties']
 
 
-def compute(bounds=BOUNDS, extra_green=()):
+def compute(bounds=BOUNDS, extra_green=(), *, dense_checks=True, settlement=None):
     domain=box(*bounds)
     work=domain.buffer(130)
     segments=[]; plazas=[]
@@ -66,8 +66,14 @@ def compute(bounds=BOUNDS, extra_green=()):
         if built<160 or built/block.area<.20: continue
         accepted.append(block)
     lawn=union_all(green)
+    # In small settlements the continuous built envelope is confirmed from
+    # orthophotos, not inferred by promoting the surrounding farmland.
+    if settlement is not None:
+        accepted=[b for b in accepted if b.intersection(settlement).area>=.83*b.area]
+        plazas=[plaza.intersection(settlement) for plaza in plazas]
     paving=union_all(accepted+plazas).intersection(domain).difference(lawn)
-    assert len(accepted)>30 and paving.area>85000 and lawn.area>4000
+    if dense_checks:
+        assert len(accepted)>30 and paving.area>85000 and lawn.area>4000
     return paving,lawn,len(accepted)
 
 
