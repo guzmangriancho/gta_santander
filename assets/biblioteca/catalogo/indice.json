@@ -587,7 +587,11 @@
    "san_roque_pinonero": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_pinonero.glb",
    "los_pinares_caseta": "assets/biblioteca/local/sardinero/san_roque/modelos/los_pinares_caseta.glb",
    "los_pinares_caseta_col": "assets/biblioteca/local/sardinero/san_roque/modelos/los_pinares_caseta_col.glb",
-   "san_roque_frondoso": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_frondoso.glb"
+   "san_roque_frondoso": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_frondoso.glb",
+   "mesones_estanque": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_estanque.glb",
+   "mesones_estanque_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_estanque_col.glb",
+   "mesones_banco_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_banco_col.glb",
+   "mesones_farola_col": "assets/biblioteca/local/sardinero/mesones/modelos/mesones_farola_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

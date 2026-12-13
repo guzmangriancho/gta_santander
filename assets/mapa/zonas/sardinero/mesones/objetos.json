@@ -1,0 +1,1108 @@
+{
+  "items": [
+    {
+      "id": "mesones_estanque",
+      "asset_id": "mesones_estanque",
+      "pos_xz": [
+        974.0,
+        -1580.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mesones_estanque_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_00",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        990.7,
+        -1753
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7674,
+      "rot_deg": 230.7,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_01",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        990.4,
+        -1741
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8526,
+      "rot_deg": 205.554,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_02",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        996.3,
+        -1722
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8569,
+      "rot_deg": 189.619,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_03",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        999.2,
+        -1703
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8094,
+      "rot_deg": 131.836,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_04",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1002.3,
+        -1692
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7567,
+      "rot_deg": 81.474,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_06",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        997.2,
+        -1668
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9787,
+      "rot_deg": 70.049,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_07",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        998.7,
+        -1653
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7352,
+      "rot_deg": 164.201,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_08",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        999.9,
+        -1641
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9781,
+      "rot_deg": 321.622,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_09",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1001.8,
+        -1627
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8667,
+      "rot_deg": 309.806,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_10",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1002.9,
+        -1616
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7735,
+      "rot_deg": 82.129,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_11",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1003.4,
+        -1606
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7261,
+      "rot_deg": 331.496,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_12",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1014.3,
+        -1592
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8978,
+      "rot_deg": 31.05,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_13",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1015.2,
+        -1583
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9077,
+      "rot_deg": 104.524,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_14",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1007,
+        -1558
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9216,
+      "rot_deg": 144.886,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_16",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        983,
+        -1738
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8111,
+      "rot_deg": 334.249,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_17",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        988,
+        -1727
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9099,
+      "rot_deg": 50.263,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_18",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        980,
+        -1706
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9505,
+      "rot_deg": 48.61,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_19",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        985,
+        -1687
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7279,
+      "rot_deg": 4.955,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_20",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        990,
+        -1675
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7841,
+      "rot_deg": 338.702,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_21",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        993,
+        -1661
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7489,
+      "rot_deg": 168.996,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_22",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        992,
+        -1649
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.953,
+      "rot_deg": 81.956,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_23",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        995,
+        -1639
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7605,
+      "rot_deg": 17.689,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_24",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        997,
+        -1624
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9292,
+      "rot_deg": 39.399,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_25",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        997,
+        -1611
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8534,
+      "rot_deg": 337.889,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_26",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        995,
+        -1602
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9135,
+      "rot_deg": 69.864,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_29",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        887,
+        -1690
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9745,
+      "rot_deg": 350.458,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_31",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        889,
+        -1669
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9421,
+      "rot_deg": 241.802,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_32",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        891,
+        -1653
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8078,
+      "rot_deg": 179.334,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_33",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        896,
+        -1643
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7461,
+      "rot_deg": 354.247,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_36",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        913,
+        -1604
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8897,
+      "rot_deg": 38.536,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_37",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        926,
+        -1598
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.7509,
+      "rot_deg": 203.135,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_38",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        933,
+        -1608
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9196,
+      "rot_deg": 54.427,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_39",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        940,
+        -1615
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.8728,
+      "rot_deg": 183.464,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_41",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        951,
+        -1555
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.919,
+      "rot_deg": 100.41,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_platano_43",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        985,
+        -1559
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.935,
+      "rot_deg": 182.014,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_00",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        890.0,
+        -1719.0
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0465,
+      "rot_deg": 65.053,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_01",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        890.9,
+        -1713.1
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1941,
+      "rot_deg": 322.411,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_02",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        896.65,
+        -1719.805
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9404,
+      "rot_deg": 234.085,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_03",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        897.55,
+        -1713.905
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.051,
+      "rot_deg": 78.877,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_04",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        903.3,
+        -1720.609
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0677,
+      "rot_deg": 98.897,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_05",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        904.2,
+        -1714.709
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1041,
+      "rot_deg": 98.987,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_06",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        909.95,
+        -1721.414
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1908,
+      "rot_deg": 247.02,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_07",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        910.85,
+        -1715.514
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1809,
+      "rot_deg": 155.055,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_08",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        916.6,
+        -1722.219
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1088,
+      "rot_deg": 68.809,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_09",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        917.5,
+        -1716.319
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.2169,
+      "rot_deg": 32.263,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_10",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        923.25,
+        -1723.023
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.046,
+      "rot_deg": 324.839,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_11",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        924.15,
+        -1717.123
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.059,
+      "rot_deg": 270.407,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_12",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        929.9,
+        -1723.828
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1861,
+      "rot_deg": 295.235,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_13",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        930.8,
+        -1717.928
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0448,
+      "rot_deg": 42.64,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_14",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        936.55,
+        -1724.633
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1634,
+      "rot_deg": 92.47,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_15",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        937.45,
+        -1718.733
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1352,
+      "rot_deg": 192.735,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_16",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        943.2,
+        -1725.437
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9551,
+      "rot_deg": 89.71,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_17",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        944.1,
+        -1719.537
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0527,
+      "rot_deg": 22.945,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_18",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        949.85,
+        -1726.242
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9521,
+      "rot_deg": 334.516,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_19",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        950.75,
+        -1720.342
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9996,
+      "rot_deg": 298.554,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_20",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        956.5,
+        -1727.046
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9944,
+      "rot_deg": 254.631,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_21",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        957.4,
+        -1721.146
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0329,
+      "rot_deg": 50.899,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_22",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        963.15,
+        -1727.851
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.993,
+      "rot_deg": 179.804,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_23",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        964.05,
+        -1721.951
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0367,
+      "rot_deg": 324.563,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_24",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        969.8,
+        -1728.656
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1404,
+      "rot_deg": 302.056,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_25",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        970.7,
+        -1722.756
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.9356,
+      "rot_deg": 40.476,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_26",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        976.45,
+        -1729.46
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0343,
+      "rot_deg": 116.84,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_palmera_27",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        977.35,
+        -1723.56
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.1527,
+      "rot_deg": 86.974,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_banco_00",
+      "asset_id": "banco_azul_jardin",
+      "pos_xz": [
+        953,
+        -1565
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 184,
+      "collision_asset_id": "mesones_banco_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_banco_01",
+      "asset_id": "banco_azul_jardin",
+      "pos_xz": [
+        969,
+        -1566.25
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 184,
+      "collision_asset_id": "mesones_banco_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_banco_02",
+      "asset_id": "banco_azul_jardin",
+      "pos_xz": [
+        982,
+        -1567.6
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 184,
+      "collision_asset_id": "mesones_banco_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_banco_03",
+      "asset_id": "banco_azul_jardin",
+      "pos_xz": [
+        998,
+        -1569
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 184,
+      "collision_asset_id": "mesones_banco_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_banco_04",
+      "asset_id": "banco_azul_jardin",
+      "pos_xz": [
+        981,
+        -1599.4
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 4,
+      "collision_asset_id": "mesones_banco_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_00",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        956,
+        -1565
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_01",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        977,
+        -1568
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_02",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        995,
+        -1565
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_03",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        935,
+        -1580
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_04",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        950,
+        -1594
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_05",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        993,
+        -1601
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_09",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        997,
+        -1692
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_10",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        875,
+        -1706
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_11",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        915,
+        -1710
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "mesones_farola_12",
+      "asset_id": "farola_farol_cuadrado",
+      "pos_xz": [
+        958,
+        -1714
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 1.0,
+      "rot_deg": 0.0,
+      "collision_asset_id": "mesones_farola_col",
+      "collision_layer": 4
+    }
+  ]
+}
