@@ -577,7 +577,9 @@
    "hotel_real": "assets/biblioteca/local/centro/hotel_real/modelos/hotel_real.glb",
    "hotel_real_col": "assets/biblioteca/local/centro/hotel_real/modelos/hotel_real_col.glb",
    "casa_pardo": "assets/biblioteca/local/centro/casa_pardo/modelos/casa_pardo.glb",
-   "casa_pardo_col": "assets/biblioteca/local/centro/casa_pardo/modelos/casa_pardo_col.glb"
+   "casa_pardo_col": "assets/biblioteca/local/centro/casa_pardo/modelos/casa_pardo_col.glb",
+   "quinta_pinares": "assets/biblioteca/local/sardinero/quinta_pinares/modelos/quinta_pinares.glb",
+   "quinta_pinares_col": "assets/biblioteca/local/sardinero/quinta_pinares/modelos/quinta_pinares_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

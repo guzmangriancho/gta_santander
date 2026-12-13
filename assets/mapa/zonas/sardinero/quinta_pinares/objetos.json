@@ -1,0 +1,269 @@
+{
+  "items": [
+    {
+      "id": "quinta_pinares_recinto",
+      "asset_id": "quinta_pinares",
+      "pos_xz": [
+        1560.0,
+        -961.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "quinta_pinares_col",
+      "collision_layer": 4,
+      "ref_catastro": "6835101VP3163F"
+    },
+    {
+      "id": "quinta_pinares_arbol_00",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1546.9660240401367,
+        -987.4891576060415
+      ],
+      "scale": 1.1,
+      "rot_deg": 0.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_01",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1542.4627632457057,
+        -977.4452220119957
+      ],
+      "scale": 0.91,
+      "rot_deg": 71.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_02",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1537.3380940622048,
+        -966.592675501629
+      ],
+      "scale": 0.96,
+      "rot_deg": 142.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_03",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1529.0296818978834,
+        -949.5052448197575
+      ],
+      "scale": 0.94,
+      "rot_deg": 213.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_04",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1531.746718578126,
+        -943.7071665451725
+      ],
+      "scale": 0.9,
+      "rot_deg": 284.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_05",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1534.925261488745,
+        -935.4520551004158
+      ],
+      "scale": 0.86,
+      "rot_deg": 355.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_06",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1558.156575113596,
+        -939.6121112615531
+      ],
+      "scale": 0.96,
+      "rot_deg": 66.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_07",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1573.9751886663205,
+        -941.850741483265
+      ],
+      "scale": 0.96,
+      "rot_deg": 137.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_08",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1577.8635411594335,
+        -949.9680510676841
+      ],
+      "scale": 0.79,
+      "rot_deg": 208.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_09",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1583.4172161345518,
+        -963.9536398744075
+      ],
+      "scale": 0.97,
+      "rot_deg": 279.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_10",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1585.4088430216962,
+        -975.2351921763916
+      ],
+      "scale": 0.94,
+      "rot_deg": 350.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_14",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1545.1277992239343,
+        -980.5912644838559
+      ],
+      "scale": 0.82,
+      "rot_deg": 274.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_15",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1568.004208057538,
+        -938.1040909031408
+      ],
+      "scale": 0.88,
+      "rot_deg": 345.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_16",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1558.4009784130628,
+        -928.3435591350725
+      ],
+      "scale": 0.98,
+      "rot_deg": 56.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_17",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        1567.8001053021324,
+        -927.0565417602206
+      ],
+      "scale": 0.88,
+      "rot_deg": 127.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_arbol_18",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        1528.8385793179812,
+        -936.2216654902262
+      ],
+      "scale": 0.86,
+      "rot_deg": 198.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_palma_0",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1553.727415319535,
+        -993.7448420583517
+      ],
+      "scale": 1.04,
+      "rot_deg": 0.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_palma_1",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1549.9898648622634,
+        -990.4583976910533
+      ],
+      "scale": 0.78,
+      "rot_deg": 71.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_palma_2",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1572.4528681148543,
+        -988.3081686627654
+      ],
+      "scale": 0.93,
+      "rot_deg": 142.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_palma_3",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1575.2297056024136,
+        -952.9938419161363
+      ],
+      "scale": 0.69,
+      "rot_deg": 213.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "quinta_pinares_palma_4",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1529.8564930599096,
+        -945.7533941694319
+      ],
+      "scale": 0.77,
+      "rot_deg": 284.0,
+      "snap_to_ground": true,
+      "is_building": true
+    }
+  ]
+}
