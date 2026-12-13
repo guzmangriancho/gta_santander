@@ -53,6 +53,7 @@
    "centro_botin_colision": "assets/biblioteca/local/centro/pereda/modelos/centro_botin_colision.glb",
    "jardines_colision": "assets/biblioteca/local/centro/pereda/modelos/jardines_colision.glb",
    "centro_botin": "assets/biblioteca/local/centro/pereda/modelos/centro_botin.glb",
+   "pereda_empalme_acera": "assets/biblioteca/local/centro/pereda/modelos/pereda_empalme_acera.glb",
    "jardines_geometria": "assets/biblioteca/local/centro/pereda/modelos/jardines_geometria.glb",
    "pereda_elementos": "assets/biblioteca/local/centro/pereda/modelos/pereda_elementos.glb",
    "banco_azul_voladizo": "assets/biblioteca/comun/modelos/banco/banco_azul_voladizo.glb",

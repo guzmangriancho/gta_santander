@@ -363,6 +363,19 @@ func get_model_mesh(model_id: String, keep_cached: bool = true) -> ArrayMesh:
 		push_warning("AssetCatalog: sin superficies en '%s'" % resolved)
 		return null
 
+	if model_id == "pereda_empalme_acera":
+		var tile := StandardMaterial3D.new()
+		tile.albedo_texture = get_texture_pair("tex_baldosa").get("albedo") as Texture2D
+		tile.albedo_color = Color(0.74, 0.71, 0.67)
+		tile.roughness = 0.88
+		tile.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		tile.uv1_triplanar = true
+		tile.uv1_world_triplanar = true
+		var meters := get_material_tile_m("tex_baldosa")
+		tile.uv1_scale = Vector3(1.0 / meters.x, 1.0 / meters.y, 1.0 / meters.y)
+		for spec: Dictionary in collected:
+			spec["mat"] = tile
+
 	var finalized := _merge_surface_specs(collected)
 	if finalized.is_empty():
 		push_warning("AssetCatalog: sin superficies validas tras merge en '%s'" % resolved)

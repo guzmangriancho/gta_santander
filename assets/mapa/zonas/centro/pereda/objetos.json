@@ -29,6 +29,17 @@
       "collision_layer": 2
     },
     {
+      "id": "pereda_empalme_acera",
+      "asset_id": "pereda_empalme_acera",
+      "pos_xz": [-255, 194],
+      "y_offset": 4.04,
+      "rot_deg": 0,
+      "scale": 1,
+      "snap_to_ground": false,
+      "collision_asset_id": "pereda_empalme_acera",
+      "collision_layer": 2
+    },
+    {
       "id": "pereda_elementos",
       "asset_id": "pereda_elementos",
       "pos_xz": [
