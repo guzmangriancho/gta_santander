@@ -28,6 +28,13 @@ uniform bool pereda_grass_enabled = false;
 uniform sampler2D pereda_grass : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool centro_paving = false;
 uniform sampler2D centro_paving_mask : filter_linear, repeat_disable;
+uniform bool paving_pages_enabled = false;
+uniform sampler2D paving_page_index : filter_nearest, repeat_disable;
+uniform sampler2DArray paving_page_masks : filter_linear, repeat_disable;
+uniform vec2 paving_grid_origin;
+uniform ivec2 paving_grid_size;
+uniform float paving_page_m;
+uniform float paving_gutter_m;
 uniform bool coast_rollout_enabled = false;
 uniform sampler2D coast_rollout_atlas : filter_linear, repeat_disable;
 uniform vec4 coast_rollout_bounds;
@@ -264,10 +271,26 @@ void fragment() {
 		grad*=min(1.0,.20/max(length(grad),.0001));
 		NORMAL=normalize(NORMAL-grad);
 	}
-	if (centro_paving && y > 1.65) {
+	if ((centro_paving || paving_pages_enabled) && y > 1.65) {
 		vec2 uv_city=(v_world_pos.xz-vec2(-900.0,-350.0))/vec2(1530.0,610.0);
-		if (min(uv_city.x,uv_city.y)>0.0 && max(uv_city.x,uv_city.y)<1.0) {
-			float cover=smoothstep(.14,.8,texture(centro_paving_mask,uv_city).r)*smoothstep(1.65,2.2,y);
+		bool in_centre=min(uv_city.x,uv_city.y)>0.0 && max(uv_city.x,uv_city.y)<1.0;
+		float paved=0.0;
+		if (centro_paving && in_centre) {
+			paved=texture(centro_paving_mask,uv_city).r;
+		} else if (paving_pages_enabled) {
+			vec2 page=(v_world_pos.xz-paving_grid_origin)/paving_page_m;
+			ivec2 id=ivec2(floor(page));
+			if (id.x>=0 && id.y>=0 && id.x<paving_grid_size.x && id.y<paving_grid_size.y) {
+				vec2 lut=texelFetch(paving_page_index,id,0).rg;
+				float layer=round(lut.r*255.0)+256.0*round(lut.g*255.0)-1.0;
+				if (layer>=0.0) {
+					vec2 uv=(fract(page)*paving_page_m+paving_gutter_m)/(paving_page_m+2.0*paving_gutter_m);
+					paved=texture(paving_page_masks,vec3(uv,layer)).r;
+				}
+			}
+		}
+		if (paved>0.0) {
+			float cover=smoothstep(.14,.8,paved)*smoothstep(1.65,2.2,y);
 			vec2 grid=v_world_pos.xz/1.14;
 			vec2 cell=abs(fract(grid+.5)-.5);
 			float near_grid=1.0-smoothstep(.07,.28,length(fwidth(grid)));
@@ -352,6 +375,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
 	var grass := _load_pereda_grass()
 	var urban := load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
+	var urban_pages := _load_urban_pages(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), chunk_size)
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
 	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
 	if ov_meta is Dictionary:
@@ -364,6 +388,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		)
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		_set_urban_material(ov_mat, urban)
+		_set_urban_pages(ov_mat, urban_pages)
 		_set_pereda_grass(ov_mat, grass)
 		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
 		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
@@ -381,6 +406,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	)
 	_set_magdalena_material(detail, magdalena_mask, grains)
 	_set_urban_material(detail, urban)
+	_set_urban_pages(detail, urban_pages)
 	_set_pereda_grass(detail, grass)
 	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
 	return detail
@@ -422,6 +448,50 @@ static func _set_urban_material(mat: ShaderMaterial, tex: Texture2D) -> void:
 	if tex != null:
 		mat.set_shader_parameter("centro_paving_mask", tex)
 		mat.set_shader_parameter("centro_paving", true)
+
+
+# Pages stay sparse, in one GPU texture array. Empty cells need only the index
+# lookup. The same array feeds near, mid and overview, independent of streaming.
+static func _load_urban_pages(origin: Vector2, size: Vector2i, cell_m: float) -> Dictionary:
+	const FOLDER := "res://pilot_coastal_materials/manzanas-mapa/"
+	var index := Image.create_empty(size.x, size.y, false, Image.FORMAT_RG8)
+	var layers: Array[Image] = []
+	for iz in range(size.y):
+		for ix in range(size.x):
+			var path := FOLDER + "%02d_%02d.png" % [ix, iz]
+			if not ResourceLoader.exists(path, "Texture2D"):
+				continue
+			var tex := load(path) as Texture2D
+			if tex == null:
+				continue
+			var mask := tex.get_image()
+			if mask.get_size() != Vector2i(512, 512):
+				push_warning("Unexpected paving page size: " + path)
+				continue
+			mask.convert(Image.FORMAT_R8)
+			layers.append(mask)
+			var id := layers.size()
+			index.set_pixel(ix, iz, Color(float(id & 255)/255.0,float(id >> 8)/255.0,0.0))
+	if layers.is_empty():
+		return {}
+	var atlas := Texture2DArray.new()
+	if atlas.create_from_images(layers) != OK:
+		push_warning("Could not build terrain paving pages")
+		return {}
+	return {"index": ImageTexture.create_from_image(index), "atlas": atlas,
+		"origin": origin, "size": size, "cell_m": cell_m}
+
+
+static func _set_urban_pages(mat: ShaderMaterial, pages: Dictionary) -> void:
+	if pages.is_empty():
+		return
+	mat.set_shader_parameter("paving_page_index", pages.index)
+	mat.set_shader_parameter("paving_page_masks", pages.atlas)
+	mat.set_shader_parameter("paving_grid_origin", pages.origin)
+	mat.set_shader_parameter("paving_grid_size", pages.size)
+	mat.set_shader_parameter("paving_page_m", pages.cell_m)
+	mat.set_shader_parameter("paving_gutter_m", 6.0)
+	mat.set_shader_parameter("paving_pages_enabled", true)
 
 
 func set_overview_visible(vis: bool) -> void:

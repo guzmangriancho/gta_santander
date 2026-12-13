@@ -37,8 +37,8 @@ def geometry_layer(name,bounds):
         if geom.intersects(bounds): yield geom,item['properties']
 
 
-def compute():
-    domain=box(*BOUNDS)
+def compute(bounds=BOUNDS, extra_green=()):
+    domain=box(*bounds)
     work=domain.buffer(130)
     segments=[]; plazas=[]
     for g,tags in geometry_layer('calles_osm',work):
@@ -55,6 +55,7 @@ def compute():
         elif tags.get('highway')=='pedestrian' or tags.get('place')=='square':
             plazas.append(g.buffer(0))
     green.extend(Polygon([(-488+x/8,88+z/8) for x,z in ring]).buffer(0) for ring in BANK_GARDEN)
+    green.extend(extra_green)
     blocks=list(get_parts(polygonize(list(get_parts(union_all(segments))))))
     footprints=list(geom.buffer(0) for geom,_ in geometry_layer('edificios_catastro',work))
     index=STRtree(footprints); accepted=[]

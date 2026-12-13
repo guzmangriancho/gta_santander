@@ -1,0 +1,7 @@
+# Pavimento por manzanas: Alameda y Cuatro Caminos
+
+Extiende el pavimento del centro hacia el oeste, con 159 manzanas candidatas y 1,27 km² de máscara nueva (incluye pavimento debajo de mallas propias; no es área visible neta). El mismo método de calles y ocupación catastral conserva parques y plazas propias; se comprobaron en la ortofoto los jardines de Cuatro Caminos, los márgenes arbolados y varios patios, y se añadieron siete exclusiones de suelo verde. La Alameda conserva su paseo pavimentado y los parterres modelados. No cambia geometría, colisiones, carreteras ni el atlas del centro.
+
+`python3 pipeline/pilots/suelo_urbano_oeste.py` genera 16 páginas de 512 × 512 píxeles, con 6 m de solape por lado para suavizar muestras en límites de celda. El atlas se carga de forma compartida entre terreno cercano y lejano, con una sola búsqueda de celda; ninguna zona sin página se altera. El centro publicado mantiene prioridad en su rectángulo original. Esta entrega no cubre todas las áreas urbanas.
+
+Fuentes: © [OpenStreetMap](https://www.openstreetmap.org/copyright) para calles y zonas verdes; Dirección General del Catastro para huellas; [PNOA / IGN](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&FORMAT=image/jpeg&CRS=EPSG:25830&BBOX=432942,4811860,434082,4812510&WIDTH=1140&HEIGHT=650) para verificar céspedes y patios. No se incorpora la foto.
