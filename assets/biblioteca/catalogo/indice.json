@@ -579,7 +579,12 @@
    "casa_pardo": "assets/biblioteca/local/centro/casa_pardo/modelos/casa_pardo.glb",
    "casa_pardo_col": "assets/biblioteca/local/centro/casa_pardo/modelos/casa_pardo_col.glb",
    "quinta_pinares": "assets/biblioteca/local/sardinero/quinta_pinares/modelos/quinta_pinares.glb",
-   "quinta_pinares_col": "assets/biblioteca/local/sardinero/quinta_pinares/modelos/quinta_pinares_col.glb"
+   "quinta_pinares_col": "assets/biblioteca/local/sardinero/quinta_pinares/modelos/quinta_pinares_col.glb",
+   "san_roque_auditorio": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_auditorio.glb",
+   "san_roque_auditorio_col": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_auditorio_col.glb",
+   "los_pinares_bolera": "assets/biblioteca/local/sardinero/san_roque/modelos/los_pinares_bolera.glb",
+   "los_pinares_bolera_col": "assets/biblioteca/local/sardinero/san_roque/modelos/los_pinares_bolera_col.glb",
+   "san_roque_pinonero": "assets/biblioteca/local/sardinero/san_roque/modelos/san_roque_pinonero.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

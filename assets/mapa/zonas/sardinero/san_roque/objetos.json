@@ -1,0 +1,701 @@
+{
+  "items": [
+    {
+      "id": "san_roque_auditorio",
+      "asset_id": "san_roque_auditorio",
+      "pos_xz": [
+        1250.25,
+        -1085.05
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "san_roque_auditorio_col",
+      "collision_layer": 4,
+      "ref_catastro": "6637801VP3163F"
+    },
+    {
+      "id": "los_pinares_bolera",
+      "asset_id": "los_pinares_bolera",
+      "pos_xz": [
+        1165.6,
+        -1046.25
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "los_pinares_bolera_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "san_roque_pino_00",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1095,
+        -1121
+      ],
+      "scale": 0.75,
+      "rot_deg": 0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_01",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1107,
+        -1129
+      ],
+      "scale": 0.802,
+      "rot_deg": 59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_02",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1120,
+        -1124
+      ],
+      "scale": 0.854,
+      "rot_deg": 118,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_03",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1122,
+        -1136
+      ],
+      "scale": 0.906,
+      "rot_deg": 177,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_04",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1125,
+        -1113
+      ],
+      "scale": 0.958,
+      "rot_deg": 236,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_05",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1137,
+        -1125
+      ],
+      "scale": 1.01,
+      "rot_deg": 295,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_06",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1136,
+        -1114
+      ],
+      "scale": 1.062,
+      "rot_deg": 354,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_07",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1153,
+        -1126
+      ],
+      "scale": 1.114,
+      "rot_deg": 53,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_08",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1116,
+        -1105
+      ],
+      "scale": 1.166,
+      "rot_deg": 112,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_09",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1107,
+        -1096
+      ],
+      "scale": 1.218,
+      "rot_deg": 171,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_10",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1107,
+        -1088
+      ],
+      "scale": 0.75,
+      "rot_deg": 230,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_11",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1096,
+        -1082
+      ],
+      "scale": 0.802,
+      "rot_deg": 289,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_12",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1089,
+        -1062
+      ],
+      "scale": 0.854,
+      "rot_deg": 348,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_14",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1111,
+        -1076
+      ],
+      "scale": 0.958,
+      "rot_deg": 106,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_15",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1121,
+        -1086
+      ],
+      "scale": 1.01,
+      "rot_deg": 165,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_16",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1132,
+        -1086
+      ],
+      "scale": 1.062,
+      "rot_deg": 224,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_17",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1144,
+        -1095
+      ],
+      "scale": 1.114,
+      "rot_deg": 283,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_18",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1155,
+        -1094
+      ],
+      "scale": 1.166,
+      "rot_deg": 342,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_19",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1165,
+        -1092
+      ],
+      "scale": 1.218,
+      "rot_deg": 41,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_20",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1168,
+        -1081
+      ],
+      "scale": 0.75,
+      "rot_deg": 100,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_21",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1151,
+        -1078
+      ],
+      "scale": 0.802,
+      "rot_deg": 159,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_22",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1140,
+        -1074
+      ],
+      "scale": 0.854,
+      "rot_deg": 218,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_23",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1136,
+        -1064
+      ],
+      "scale": 0.906,
+      "rot_deg": 277,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_24",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1126,
+        -1069
+      ],
+      "scale": 0.958,
+      "rot_deg": 336,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_25",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1121,
+        -1054
+      ],
+      "scale": 1.01,
+      "rot_deg": 35,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_26",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1113,
+        -1047
+      ],
+      "scale": 1.062,
+      "rot_deg": 94,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_27",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1125,
+        -1044
+      ],
+      "scale": 1.114,
+      "rot_deg": 153,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_28",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1101,
+        -1037
+      ],
+      "scale": 1.166,
+      "rot_deg": 212,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_29",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1103,
+        -1027
+      ],
+      "scale": 1.218,
+      "rot_deg": 271,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_30",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1115,
+        -1023
+      ],
+      "scale": 0.75,
+      "rot_deg": 330,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_31",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1124,
+        -1021
+      ],
+      "scale": 0.802,
+      "rot_deg": 29,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_32",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1131,
+        -1052
+      ],
+      "scale": 0.854,
+      "rot_deg": 88,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_33",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1137,
+        -1054
+      ],
+      "scale": 0.906,
+      "rot_deg": 147,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_34",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1145,
+        -1064
+      ],
+      "scale": 0.958,
+      "rot_deg": 206,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_35",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1150,
+        -1057
+      ],
+      "scale": 1.01,
+      "rot_deg": 265,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_36",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1180,
+        -1058
+      ],
+      "scale": 1.062,
+      "rot_deg": 324,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_37",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1184,
+        -1047
+      ],
+      "scale": 1.114,
+      "rot_deg": 23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_38",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1199,
+        -1057
+      ],
+      "scale": 1.166,
+      "rot_deg": 82,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_39",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1207,
+        -1058
+      ],
+      "scale": 1.218,
+      "rot_deg": 141,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_40",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1205,
+        -1045
+      ],
+      "scale": 0.75,
+      "rot_deg": 200,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_41",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1199,
+        -1033
+      ],
+      "scale": 0.802,
+      "rot_deg": 259,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_42",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1188,
+        -1033
+      ],
+      "scale": 0.854,
+      "rot_deg": 318,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_43",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1196,
+        -1020
+      ],
+      "scale": 0.906,
+      "rot_deg": 17,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_44",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1205,
+        -1021
+      ],
+      "scale": 0.958,
+      "rot_deg": 76,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_45",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1183,
+        -1021
+      ],
+      "scale": 1.01,
+      "rot_deg": 135,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_46",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1169,
+        -1019
+      ],
+      "scale": 1.062,
+      "rot_deg": 194,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_47",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1159,
+        -1019
+      ],
+      "scale": 1.114,
+      "rot_deg": 253,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_51",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1268,
+        -1126
+      ],
+      "scale": 0.802,
+      "rot_deg": 129,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_52",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1282,
+        -1126
+      ],
+      "scale": 0.854,
+      "rot_deg": 188,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_53",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1305,
+        -1124
+      ],
+      "scale": 0.906,
+      "rot_deg": 247,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_54",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1319,
+        -1120
+      ],
+      "scale": 0.958,
+      "rot_deg": 306,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_55",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1362,
+        -1115
+      ],
+      "scale": 1.01,
+      "rot_deg": 5,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_56",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1376,
+        -1115
+      ],
+      "scale": 1.062,
+      "rot_deg": 64,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_57",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1397,
+        -1111
+      ],
+      "scale": 1.114,
+      "rot_deg": 123,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_58",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1409,
+        -1110
+      ],
+      "scale": 1.166,
+      "rot_deg": 182,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "san_roque_pino_60",
+      "asset_id": "san_roque_pinonero",
+      "pos_xz": [
+        1312,
+        -1090
+      ],
+      "scale": 0.75,
+      "rot_deg": 300,
+      "snap_to_ground": true,
+      "is_building": true
+    }
+  ]
+}
