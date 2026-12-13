@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "pronillo_palacio",
+      "asset_id": "pronillo_palacio",
+      "pos_xz": [
+        -2418.2,
+        151.5
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "pronillo_palacio_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "pronillo_torre",
+      "asset_id": "pronillo_torre",
+      "pos_xz": [
+        -2418.2,
+        151.5
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "pronillo_torre_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "pronillo_capilla",
+      "asset_id": "pronillo_capilla",
+      "pos_xz": [
+        -2418.2,
+        151.5
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "pronillo_capilla_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "pronillo_cierre",
+      "asset_id": "pronillo_cierre",
+      "pos_xz": [
+        -2418.2,
+        151.5
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "pronillo_cierre_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "pronillo_patio",
+      "asset_id": "pronillo_patio",
+      "pos_xz": [
+        -2418.2,
+        151.5
+      ],
+      "snap_to_ground": false,
+      "is_building": true
+    }
+  ]
+}

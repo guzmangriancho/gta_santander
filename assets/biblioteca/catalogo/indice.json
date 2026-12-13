@@ -545,7 +545,16 @@
    "mercado_mexico_edificio": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_edificio.glb",
    "mercado_mexico_colision": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_colision.glb",
    "mercado_mexico_plaza": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_plaza.glb",
-   "mercado_mexico_plaza_colision": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_plaza_colision.glb"
+   "mercado_mexico_plaza_colision": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_plaza_colision.glb",
+   "pronillo_palacio": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_palacio.glb",
+   "pronillo_palacio_colision": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_palacio_colision.glb",
+   "pronillo_torre": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_torre.glb",
+   "pronillo_torre_colision": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_torre_colision.glb",
+   "pronillo_capilla": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_capilla.glb",
+   "pronillo_capilla_colision": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_capilla_colision.glb",
+   "pronillo_cierre": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_cierre.glb",
+   "pronillo_cierre_colision": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_cierre_colision.glb",
+   "pronillo_patio": "assets/biblioteca/local/centro/pronillo/modelos/pronillo_patio.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
