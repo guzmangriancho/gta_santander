@@ -521,7 +521,9 @@
    "casyc_edificio": "assets/biblioteca/local/centro/casyc/modelos/casyc_edificio.glb",
    "casyc_colision": "assets/biblioteca/local/centro/casyc/modelos/casyc_colision.glb",
    "paraninfo_edificio": "assets/biblioteca/local/centro/paraninfo/modelos/paraninfo_edificio.glb",
-   "paraninfo_colision": "assets/biblioteca/local/centro/paraninfo/modelos/paraninfo_colision.glb"
+   "paraninfo_colision": "assets/biblioteca/local/centro/paraninfo/modelos/paraninfo_colision.glb",
+   "parlamento_edificio": "assets/biblioteca/local/centro/parlamento/modelos/parlamento_edificio.glb",
+   "parlamento_colision": "assets/biblioteca/local/centro/parlamento/modelos/parlamento_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
