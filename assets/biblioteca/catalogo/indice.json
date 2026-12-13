@@ -562,7 +562,12 @@
    "vaca_fuente": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_fuente.glb",
    "vaca_fuente_colision": "assets/biblioteca/local/centro/parque_vaca/modelos/vaca_fuente_colision.glb",
    "parque_agua_conjunto": "assets/biblioteca/local/centro/parque_agua/modelos/parque_agua_conjunto.glb",
-   "parque_agua_conjunto_colision": "assets/biblioteca/local/centro/parque_agua/modelos/parque_agua_conjunto_colision.glb"
+   "parque_agua_conjunto_colision": "assets/biblioteca/local/centro/parque_agua/modelos/parque_agua_conjunto_colision.glb",
+   "pena_mirador": "assets/biblioteca/local/centro/pena_penacastillo/modelos/pena_mirador.glb",
+   "pena_mirador_collision": "assets/biblioteca/local/centro/pena_penacastillo/modelos/pena_mirador_collision.glb",
+   "pena_eucalipto_0": "assets/biblioteca/local/centro/pena_penacastillo/modelos/pena_eucalipto_0.glb",
+   "pena_eucalipto_1": "assets/biblioteca/local/centro/pena_penacastillo/modelos/pena_eucalipto_1.glb",
+   "pena_eucalipto_2": "assets/biblioteca/local/centro/pena_penacastillo/modelos/pena_eucalipto_2.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

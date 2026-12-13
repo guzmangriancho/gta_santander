@@ -1,0 +1,5962 @@
+{
+  "items": [
+    {
+      "id": "pena_mirador",
+      "asset_id": "pena_mirador",
+      "pos_xz": [
+        -4655.0,
+        1335.6
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "pena_mirador_collision",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_000",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4343.53,
+        1097.38
+      ],
+      "scale": 1.243,
+      "rot_deg": 114.92,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_001",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4321.01,
+        1093.6
+      ],
+      "scale": 1.033,
+      "rot_deg": 15.07,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_002",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4307.34,
+        1097.36
+      ],
+      "scale": 1.377,
+      "rot_deg": 177.02,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_003",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4298.12,
+        1096.17
+      ],
+      "scale": 1.363,
+      "rot_deg": 165.36,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_004",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4280.62,
+        1095.82
+      ],
+      "scale": 1.09,
+      "rot_deg": 248.8,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_005",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4264.35,
+        1090.58
+      ],
+      "scale": 1.251,
+      "rot_deg": 163.44,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_006",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4245.96,
+        1093.77
+      ],
+      "scale": 1.019,
+      "rot_deg": 271.77,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_007",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4230.57,
+        1092.99
+      ],
+      "scale": 1.4,
+      "rot_deg": 311.57,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_008",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4216.51,
+        1098.02
+      ],
+      "scale": 1.037,
+      "rot_deg": 284.5,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_009",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4382.24,
+        1107.23
+      ],
+      "scale": 0.951,
+      "rot_deg": 194.7,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_010",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4372.74,
+        1108.41
+      ],
+      "scale": 1.405,
+      "rot_deg": 146.82,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_011",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4356.17,
+        1110.52
+      ],
+      "scale": 1.019,
+      "rot_deg": 224.19,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_012",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4339.77,
+        1109.18
+      ],
+      "scale": 1.01,
+      "rot_deg": 135.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_013",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4323.5,
+        1109.13
+      ],
+      "scale": 0.991,
+      "rot_deg": 41.2,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_014",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4307.94,
+        1113.57
+      ],
+      "scale": 1.313,
+      "rot_deg": 316.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_015",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4296.13,
+        1111.69
+      ],
+      "scale": 1.168,
+      "rot_deg": 316.56,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_016",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4280.5,
+        1110.87
+      ],
+      "scale": 0.895,
+      "rot_deg": 249.5,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_017",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4254.25,
+        1113.17
+      ],
+      "scale": 1.344,
+      "rot_deg": 192.04,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_018",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4232.62,
+        1107.29
+      ],
+      "scale": 1.046,
+      "rot_deg": 30.52,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_019",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4222.76,
+        1109.79
+      ],
+      "scale": 1.384,
+      "rot_deg": 263.86,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_020",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4205.04,
+        1107.76
+      ],
+      "scale": 1.393,
+      "rot_deg": 264.5,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_021",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4172.53,
+        1107.75
+      ],
+      "scale": 1.418,
+      "rot_deg": 86.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_022",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4160.9,
+        1110.29
+      ],
+      "scale": 1.113,
+      "rot_deg": 34.84,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_023",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4419.36,
+        1124.68
+      ],
+      "scale": 1.002,
+      "rot_deg": 290.26,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_024",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4367.45,
+        1125.64
+      ],
+      "scale": 1.093,
+      "rot_deg": 271.5,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_025",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4307.92,
+        1121.21
+      ],
+      "scale": 1.321,
+      "rot_deg": 285.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_026",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4292.94,
+        1123.48
+      ],
+      "scale": 0.975,
+      "rot_deg": 115.86,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_027",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4278.62,
+        1125.83
+      ],
+      "scale": 1.254,
+      "rot_deg": 348.21,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_028",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4266.35,
+        1124.79
+      ],
+      "scale": 0.887,
+      "rot_deg": 184.29,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_029",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4253.6,
+        1128.17
+      ],
+      "scale": 1.404,
+      "rot_deg": 32.14,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_030",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4237.58,
+        1127.51
+      ],
+      "scale": 0.919,
+      "rot_deg": 279.93,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_031",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4224.44,
+        1126.1
+      ],
+      "scale": 1.004,
+      "rot_deg": 230.1,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_032",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4204.17,
+        1120.21
+      ],
+      "scale": 0.962,
+      "rot_deg": 185.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_033",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4187.39,
+        1127.81
+      ],
+      "scale": 0.889,
+      "rot_deg": 340.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_034",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4170.45,
+        1122.12
+      ],
+      "scale": 1.069,
+      "rot_deg": 351.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_035",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4162.57,
+        1127.27
+      ],
+      "scale": 1.259,
+      "rot_deg": 302.85,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_036",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4142.94,
+        1126.07
+      ],
+      "scale": 1.228,
+      "rot_deg": 212.16,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_037",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4132.11,
+        1127.07
+      ],
+      "scale": 1.007,
+      "rot_deg": 104.27,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_038",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4517.47,
+        1136.23
+      ],
+      "scale": 1.378,
+      "rot_deg": 353.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_039",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4505.12,
+        1140.18
+      ],
+      "scale": 1.397,
+      "rot_deg": 273.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_040",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4494.1,
+        1140.97
+      ],
+      "scale": 0.98,
+      "rot_deg": 183.75,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_041",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4474.78,
+        1138.06
+      ],
+      "scale": 1.044,
+      "rot_deg": 143.29,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_042",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4458.01,
+        1137.61
+      ],
+      "scale": 1.173,
+      "rot_deg": 257.05,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_043",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4447.56,
+        1137.96
+      ],
+      "scale": 1.126,
+      "rot_deg": 265.88,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_044",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4426.15,
+        1134.41
+      ],
+      "scale": 0.95,
+      "rot_deg": 43.27,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_045",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4417.99,
+        1137.5
+      ],
+      "scale": 0.94,
+      "rot_deg": 197.31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_046",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4401.39,
+        1134.45
+      ],
+      "scale": 0.909,
+      "rot_deg": 6.48,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_047",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4385.79,
+        1142.34
+      ],
+      "scale": 1.256,
+      "rot_deg": 176.89,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_048",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4353.93,
+        1141.7
+      ],
+      "scale": 1.189,
+      "rot_deg": 293.94,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_049",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4299.55,
+        1136.26
+      ],
+      "scale": 0.976,
+      "rot_deg": 246.92,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_050",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4190.93,
+        1139.78
+      ],
+      "scale": 1.299,
+      "rot_deg": 116.83,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_051",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4161.28,
+        1135.91
+      ],
+      "scale": 1.26,
+      "rot_deg": 316.67,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_052",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4563.03,
+        1155.78
+      ],
+      "scale": 1.172,
+      "rot_deg": 72.97,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_053",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4550.78,
+        1151.0
+      ],
+      "scale": 1.092,
+      "rot_deg": 44.05,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_054",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4537.74,
+        1153.67
+      ],
+      "scale": 1.089,
+      "rot_deg": 267.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_055",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4518.5,
+        1157.78
+      ],
+      "scale": 0.914,
+      "rot_deg": 73.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_056",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4503.64,
+        1155.93
+      ],
+      "scale": 0.974,
+      "rot_deg": 314.59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_057",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4492.45,
+        1158.47
+      ],
+      "scale": 0.99,
+      "rot_deg": 99.5,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_058",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4477.9,
+        1156.19
+      ],
+      "scale": 0.901,
+      "rot_deg": 151.41,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_059",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4456.29,
+        1156.07
+      ],
+      "scale": 1.045,
+      "rot_deg": 122.34,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_060",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4446.45,
+        1151.73
+      ],
+      "scale": 1.337,
+      "rot_deg": 258.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_061",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4428.77,
+        1151.4
+      ],
+      "scale": 1.354,
+      "rot_deg": 193.31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_062",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4415.68,
+        1150.48
+      ],
+      "scale": 1.319,
+      "rot_deg": 92.45,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_063",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4399.56,
+        1154.36
+      ],
+      "scale": 0.9,
+      "rot_deg": 330.67,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_064",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4351.93,
+        1157.04
+      ],
+      "scale": 1.063,
+      "rot_deg": 316.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_065",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4338.52,
+        1153.92
+      ],
+      "scale": 1.028,
+      "rot_deg": 26.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_066",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4309.62,
+        1156.18
+      ],
+      "scale": 1.393,
+      "rot_deg": 96.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_067",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4297.32,
+        1150.73
+      ],
+      "scale": 1.193,
+      "rot_deg": 12.49,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_068",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4283.95,
+        1151.94
+      ],
+      "scale": 1.339,
+      "rot_deg": 20.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_069",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4261.13,
+        1157.68
+      ],
+      "scale": 1.29,
+      "rot_deg": 196.62,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_070",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4248.84,
+        1156.16
+      ],
+      "scale": 1.051,
+      "rot_deg": 152.36,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_071",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4591.41,
+        1168.95
+      ],
+      "scale": 1.017,
+      "rot_deg": 174.44,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_072",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4579.16,
+        1167.79
+      ],
+      "scale": 1.352,
+      "rot_deg": 147.74,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_073",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4565.3,
+        1171.33
+      ],
+      "scale": 1.011,
+      "rot_deg": 293.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_074",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4545.59,
+        1172.75
+      ],
+      "scale": 1.34,
+      "rot_deg": 65.19,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_075",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4535.69,
+        1165.78
+      ],
+      "scale": 1.19,
+      "rot_deg": 199.66,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_076",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4520.83,
+        1171.34
+      ],
+      "scale": 1.361,
+      "rot_deg": 20.72,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_077",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4501.64,
+        1170.97
+      ],
+      "scale": 1.022,
+      "rot_deg": 46.14,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_078",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4493.67,
+        1167.58
+      ],
+      "scale": 1.42,
+      "rot_deg": 250.07,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_079",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4478.82,
+        1173.56
+      ],
+      "scale": 1.322,
+      "rot_deg": 173.35,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_080",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4442.53,
+        1167.56
+      ],
+      "scale": 1.194,
+      "rot_deg": 131.46,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_081",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4385.86,
+        1170.02
+      ],
+      "scale": 0.871,
+      "rot_deg": 260.78,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_082",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4365.81,
+        1173.33
+      ],
+      "scale": 1.227,
+      "rot_deg": 149.89,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_083",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4350.5,
+        1167.74
+      ],
+      "scale": 1.263,
+      "rot_deg": 355.4,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_084",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4339.18,
+        1165.77
+      ],
+      "scale": 1.299,
+      "rot_deg": 275.35,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_085",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4310.01,
+        1173.31
+      ],
+      "scale": 1.053,
+      "rot_deg": 149.97,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_086",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4277.0,
+        1171.66
+      ],
+      "scale": 1.058,
+      "rot_deg": 44.18,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_087",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4263.9,
+        1166.22
+      ],
+      "scale": 1.104,
+      "rot_deg": 147.99,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_088",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4254.05,
+        1164.54
+      ],
+      "scale": 1.408,
+      "rot_deg": 327.74,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_089",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4235.31,
+        1165.87
+      ],
+      "scale": 1.134,
+      "rot_deg": 204.8,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_090",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4220.62,
+        1170.21
+      ],
+      "scale": 1.429,
+      "rot_deg": 183.27,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_091",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4205.78,
+        1165.41
+      ],
+      "scale": 1.212,
+      "rot_deg": 215.49,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_092",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4186.79,
+        1171.68
+      ],
+      "scale": 1.018,
+      "rot_deg": 338.76,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_093",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4179.41,
+        1168.48
+      ],
+      "scale": 1.007,
+      "rot_deg": 39.78,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_094",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4164.25,
+        1169.74
+      ],
+      "scale": 1.212,
+      "rot_deg": 148.12,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_095",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4129.83,
+        1171.95
+      ],
+      "scale": 1.077,
+      "rot_deg": 143.82,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_096",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4583.34,
+        1182.72
+      ],
+      "scale": 1.294,
+      "rot_deg": 210.94,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_097",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4568.81,
+        1187.41
+      ],
+      "scale": 1.057,
+      "rot_deg": 5.79,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_098",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4531.6,
+        1182.75
+      ],
+      "scale": 1.319,
+      "rot_deg": 228.18,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_099",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4518.29,
+        1184.81
+      ],
+      "scale": 1.238,
+      "rot_deg": 351.28,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_100",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4508.25,
+        1183.09
+      ],
+      "scale": 1.329,
+      "rot_deg": 110.61,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_101",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4489.23,
+        1182.35
+      ],
+      "scale": 1.317,
+      "rot_deg": 143.28,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_102",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4425.89,
+        1180.31
+      ],
+      "scale": 1.35,
+      "rot_deg": 191.21,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_103",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4415.77,
+        1181.95
+      ],
+      "scale": 1.263,
+      "rot_deg": 220.13,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_104",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4400.29,
+        1183.0
+      ],
+      "scale": 0.903,
+      "rot_deg": 5.25,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_105",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4365.43,
+        1187.41
+      ],
+      "scale": 1.039,
+      "rot_deg": 313.56,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_106",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4353.11,
+        1185.29
+      ],
+      "scale": 1.033,
+      "rot_deg": 356.92,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_107",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4338.29,
+        1180.77
+      ],
+      "scale": 1.298,
+      "rot_deg": 346.68,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_108",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4326.24,
+        1182.47
+      ],
+      "scale": 1.173,
+      "rot_deg": 18.65,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_109",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4312.04,
+        1185.7
+      ],
+      "scale": 1.21,
+      "rot_deg": 349.95,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_110",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4291.69,
+        1188.4
+      ],
+      "scale": 1.206,
+      "rot_deg": 108.12,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_111",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4283.4,
+        1184.09
+      ],
+      "scale": 1.335,
+      "rot_deg": 154.05,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_112",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4261.66,
+        1182.18
+      ],
+      "scale": 0.933,
+      "rot_deg": 224.58,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_113",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4253.64,
+        1187.32
+      ],
+      "scale": 0.915,
+      "rot_deg": 40.71,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_114",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4232.11,
+        1182.49
+      ],
+      "scale": 1.073,
+      "rot_deg": 69.45,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_115",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4218.51,
+        1182.22
+      ],
+      "scale": 1.352,
+      "rot_deg": 194.96,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_116",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4206.86,
+        1187.32
+      ],
+      "scale": 1.244,
+      "rot_deg": 351.52,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_117",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4163.56,
+        1182.62
+      ],
+      "scale": 1.012,
+      "rot_deg": 128.62,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_118",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4144.2,
+        1181.71
+      ],
+      "scale": 1.158,
+      "rot_deg": 232.59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_119",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4129.79,
+        1185.8
+      ],
+      "scale": 0.972,
+      "rot_deg": 338.93,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_120",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4636.1,
+        1196.29
+      ],
+      "scale": 1.08,
+      "rot_deg": 169.33,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_121",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4627.65,
+        1198.29
+      ],
+      "scale": 1.065,
+      "rot_deg": 125.72,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_122",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4609.25,
+        1201.16
+      ],
+      "scale": 1.278,
+      "rot_deg": 277.37,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_123",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4591.07,
+        1196.95
+      ],
+      "scale": 1.184,
+      "rot_deg": 327.96,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_124",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4584.48,
+        1197.79
+      ],
+      "scale": 0.991,
+      "rot_deg": 27.14,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_125",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4560.58,
+        1200.61
+      ],
+      "scale": 1.052,
+      "rot_deg": 157.87,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_126",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4553.98,
+        1198.34
+      ],
+      "scale": 0.978,
+      "rot_deg": 182.72,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_127",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4537.34,
+        1198.71
+      ],
+      "scale": 1.244,
+      "rot_deg": 111.86,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_128",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4491.56,
+        1202.2
+      ],
+      "scale": 1.233,
+      "rot_deg": 88.72,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_129",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4479.09,
+        1201.95
+      ],
+      "scale": 1.126,
+      "rot_deg": 19.65,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_130",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4463.0,
+        1196.23
+      ],
+      "scale": 1.42,
+      "rot_deg": 316.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_131",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4418.63,
+        1202.48
+      ],
+      "scale": 1.245,
+      "rot_deg": 90.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_132",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4403.02,
+        1196.52
+      ],
+      "scale": 1.111,
+      "rot_deg": 240.56,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_133",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4383.16,
+        1201.4
+      ],
+      "scale": 1.321,
+      "rot_deg": 271.94,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_134",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4368.21,
+        1197.22
+      ],
+      "scale": 1.114,
+      "rot_deg": 40.66,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_135",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4355.1,
+        1197.5
+      ],
+      "scale": 1.358,
+      "rot_deg": 279.31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_136",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4338.64,
+        1200.4
+      ],
+      "scale": 0.885,
+      "rot_deg": 77.83,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_137",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4324.4,
+        1200.67
+      ],
+      "scale": 1.176,
+      "rot_deg": 356.11,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_138",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4314.1,
+        1199.51
+      ],
+      "scale": 1.28,
+      "rot_deg": 142.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_139",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4295.6,
+        1201.67
+      ],
+      "scale": 0.979,
+      "rot_deg": 53.18,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_140",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4275.73,
+        1199.63
+      ],
+      "scale": 1.034,
+      "rot_deg": 199.24,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_141",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4269.09,
+        1202.76
+      ],
+      "scale": 1.394,
+      "rot_deg": 346.69,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_142",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4249.16,
+        1197.76
+      ],
+      "scale": 1.225,
+      "rot_deg": 20.74,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_143",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4237.34,
+        1203.36
+      ],
+      "scale": 1.283,
+      "rot_deg": 236.31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_144",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4221.4,
+        1197.58
+      ],
+      "scale": 1.127,
+      "rot_deg": 53.91,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_145",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4206.62,
+        1194.68
+      ],
+      "scale": 0.88,
+      "rot_deg": 29.94,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_146",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4171.42,
+        1195.77
+      ],
+      "scale": 0.909,
+      "rot_deg": 129.84,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_147",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4161.19,
+        1195.96
+      ],
+      "scale": 1.37,
+      "rot_deg": 332.19,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_148",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4143.91,
+        1198.22
+      ],
+      "scale": 1.219,
+      "rot_deg": 307.37,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_149",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4666.94,
+        1211.13
+      ],
+      "scale": 1.265,
+      "rot_deg": 94.41,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_150",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4654.27,
+        1214.88
+      ],
+      "scale": 1.382,
+      "rot_deg": 210.15,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_151",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4625.19,
+        1216.06
+      ],
+      "scale": 1.175,
+      "rot_deg": 67.73,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_152",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4611.16,
+        1216.02
+      ],
+      "scale": 1.15,
+      "rot_deg": 266.09,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_153",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4593.31,
+        1209.47
+      ],
+      "scale": 1.017,
+      "rot_deg": 92.26,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_154",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4580.11,
+        1218.42
+      ],
+      "scale": 1.001,
+      "rot_deg": 218.43,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_155",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4532.1,
+        1212.95
+      ],
+      "scale": 1.249,
+      "rot_deg": 246.02,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_156",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4524.26,
+        1212.8
+      ],
+      "scale": 1.251,
+      "rot_deg": 212.15,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_157",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4457.18,
+        1212.22
+      ],
+      "scale": 1.312,
+      "rot_deg": 120.42,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_158",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4441.85,
+        1211.91
+      ],
+      "scale": 1.153,
+      "rot_deg": 149.35,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_159",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4433.14,
+        1213.54
+      ],
+      "scale": 1.419,
+      "rot_deg": 269.05,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_160",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4410.51,
+        1210.67
+      ],
+      "scale": 0.964,
+      "rot_deg": 237.13,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_161",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4396.74,
+        1215.61
+      ],
+      "scale": 1.305,
+      "rot_deg": 352.8,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_162",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4384.87,
+        1210.77
+      ],
+      "scale": 1.306,
+      "rot_deg": 186.31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_163",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4373.07,
+        1216.42
+      ],
+      "scale": 1.155,
+      "rot_deg": 187.39,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_164",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4340.49,
+        1214.5
+      ],
+      "scale": 1.344,
+      "rot_deg": 121.75,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_165",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4322.22,
+        1212.13
+      ],
+      "scale": 1.385,
+      "rot_deg": 104.97,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_166",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4308.76,
+        1209.76
+      ],
+      "scale": 0.916,
+      "rot_deg": 120.78,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_167",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4292.26,
+        1216.77
+      ],
+      "scale": 1.143,
+      "rot_deg": 175.27,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_168",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4261.35,
+        1210.05
+      ],
+      "scale": 1.401,
+      "rot_deg": 277.46,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_169",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4252.42,
+        1210.94
+      ],
+      "scale": 1.054,
+      "rot_deg": 144.35,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_170",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4234.7,
+        1217.26
+      ],
+      "scale": 1.201,
+      "rot_deg": 76.03,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_171",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4219.75,
+        1211.48
+      ],
+      "scale": 1.235,
+      "rot_deg": 24.1,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_172",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4200.96,
+        1211.09
+      ],
+      "scale": 1.151,
+      "rot_deg": 131.91,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_173",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4186.32,
+        1211.99
+      ],
+      "scale": 1.213,
+      "rot_deg": 169.95,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_174",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4177.04,
+        1210.87
+      ],
+      "scale": 1.227,
+      "rot_deg": 303.65,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_175",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4160.51,
+        1215.13
+      ],
+      "scale": 0.912,
+      "rot_deg": 260.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_176",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4145.54,
+        1209.7
+      ],
+      "scale": 1.367,
+      "rot_deg": 238.58,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_177",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4718.13,
+        1226.13
+      ],
+      "scale": 1.122,
+      "rot_deg": 194.16,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_178",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4698.14,
+        1228.05
+      ],
+      "scale": 1.399,
+      "rot_deg": 219.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_179",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4685.64,
+        1230.04
+      ],
+      "scale": 1.244,
+      "rot_deg": 118.75,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_180",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4666.36,
+        1227.23
+      ],
+      "scale": 1.314,
+      "rot_deg": 145.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_181",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4654.49,
+        1227.52
+      ],
+      "scale": 1.211,
+      "rot_deg": 142.15,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_182",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4642.2,
+        1231.83
+      ],
+      "scale": 1.015,
+      "rot_deg": 229.6,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_183",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4626.16,
+        1230.49
+      ],
+      "scale": 0.908,
+      "rot_deg": 124.94,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_184",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4613.05,
+        1229.15
+      ],
+      "scale": 1.312,
+      "rot_deg": 53.16,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_185",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4563.39,
+        1229.54
+      ],
+      "scale": 1.249,
+      "rot_deg": 323.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_186",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4550.98,
+        1231.29
+      ],
+      "scale": 1.31,
+      "rot_deg": 199.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_187",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4533.02,
+        1227.36
+      ],
+      "scale": 1.063,
+      "rot_deg": 87.29,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_188",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4523.87,
+        1224.62
+      ],
+      "scale": 1.22,
+      "rot_deg": 67.02,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_189",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4501.58,
+        1231.77
+      ],
+      "scale": 0.939,
+      "rot_deg": 337.03,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_190",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4474.16,
+        1224.71
+      ],
+      "scale": 1.26,
+      "rot_deg": 147.96,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_191",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4457.79,
+        1231.86
+      ],
+      "scale": 1.196,
+      "rot_deg": 133.24,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_192",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4419.14,
+        1228.31
+      ],
+      "scale": 0.888,
+      "rot_deg": 193.29,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_193",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4400.81,
+        1231.88
+      ],
+      "scale": 1.005,
+      "rot_deg": 56.84,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_194",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4389.29,
+        1227.19
+      ],
+      "scale": 1.328,
+      "rot_deg": 127.56,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_195",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4366.3,
+        1226.6
+      ],
+      "scale": 1.219,
+      "rot_deg": 278.24,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_196",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4351.9,
+        1228.4
+      ],
+      "scale": 1.113,
+      "rot_deg": 239.3,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_197",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4338.79,
+        1232.0
+      ],
+      "scale": 1.27,
+      "rot_deg": 327.71,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_198",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4325.52,
+        1224.56
+      ],
+      "scale": 0.966,
+      "rot_deg": 153.67,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_199",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4309.46,
+        1226.06
+      ],
+      "scale": 1.259,
+      "rot_deg": 231.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_200",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4295.08,
+        1229.66
+      ],
+      "scale": 1.063,
+      "rot_deg": 80.31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_201",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4277.96,
+        1231.59
+      ],
+      "scale": 1.338,
+      "rot_deg": 304.51,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_202",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4265.86,
+        1226.74
+      ],
+      "scale": 1.25,
+      "rot_deg": 300.59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_203",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4155.53,
+        1232.79
+      ],
+      "scale": 0.955,
+      "rot_deg": 328.58,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_204",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4148.41,
+        1228.06
+      ],
+      "scale": 1.073,
+      "rot_deg": 148.75,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_205",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4125.49,
+        1231.16
+      ],
+      "scale": 1.177,
+      "rot_deg": 244.81,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_206",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4732.27,
+        1242.8
+      ],
+      "scale": 1.245,
+      "rot_deg": 87.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_207",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4713.12,
+        1241.62
+      ],
+      "scale": 1.152,
+      "rot_deg": 297.85,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_208",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4699.15,
+        1240.42
+      ],
+      "scale": 1.094,
+      "rot_deg": 312.67,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_209",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4689.31,
+        1240.52
+      ],
+      "scale": 0.95,
+      "rot_deg": 5.13,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_210",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4667.55,
+        1247.19
+      ],
+      "scale": 0.995,
+      "rot_deg": 277.51,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_211",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4651.68,
+        1246.86
+      ],
+      "scale": 1.249,
+      "rot_deg": 109.09,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_212",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4597.01,
+        1240.97
+      ],
+      "scale": 1.401,
+      "rot_deg": 119.84,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_213",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4577.04,
+        1240.86
+      ],
+      "scale": 0.881,
+      "rot_deg": 168.67,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_214",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4564.77,
+        1243.13
+      ],
+      "scale": 0.924,
+      "rot_deg": 282.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_215",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4552.28,
+        1245.56
+      ],
+      "scale": 1.071,
+      "rot_deg": 53.74,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_216",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4534.88,
+        1243.57
+      ],
+      "scale": 1.383,
+      "rot_deg": 289.37,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_217",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4517.12,
+        1247.41
+      ],
+      "scale": 1.155,
+      "rot_deg": 142.46,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_218",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4503.03,
+        1241.64
+      ],
+      "scale": 1.033,
+      "rot_deg": 241.7,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_219",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4485.47,
+        1241.71
+      ],
+      "scale": 1.031,
+      "rot_deg": 118.11,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_220",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4473.37,
+        1244.86
+      ],
+      "scale": 1.383,
+      "rot_deg": 16.94,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_221",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4458.81,
+        1247.54
+      ],
+      "scale": 1.17,
+      "rot_deg": 318.29,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_222",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4446.15,
+        1245.65
+      ],
+      "scale": 1.092,
+      "rot_deg": 304.09,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_223",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4430.3,
+        1243.06
+      ],
+      "scale": 1.005,
+      "rot_deg": 193.51,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_224",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4411.33,
+        1245.77
+      ],
+      "scale": 1.139,
+      "rot_deg": 144.56,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_225",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4368.12,
+        1245.32
+      ],
+      "scale": 1.297,
+      "rot_deg": 305.62,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_226",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4320.78,
+        1242.4
+      ],
+      "scale": 0.932,
+      "rot_deg": 14.52,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_227",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4186.17,
+        1241.99
+      ],
+      "scale": 1.039,
+      "rot_deg": 268.59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_228",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4173.09,
+        1244.58
+      ],
+      "scale": 1.13,
+      "rot_deg": 290.66,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_229",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4160.93,
+        1239.58
+      ],
+      "scale": 1.057,
+      "rot_deg": 89.59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_230",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4142.65,
+        1246.32
+      ],
+      "scale": 1.2,
+      "rot_deg": 270.97,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_231",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4126.79,
+        1243.96
+      ],
+      "scale": 0.997,
+      "rot_deg": 105.79,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_232",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4772.85,
+        1261.95
+      ],
+      "scale": 0.991,
+      "rot_deg": 33.99,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_233",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4760.99,
+        1260.64
+      ],
+      "scale": 1.191,
+      "rot_deg": 136.86,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_234",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4745.88,
+        1259.89
+      ],
+      "scale": 1.292,
+      "rot_deg": 121.48,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_235",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4729.74,
+        1260.02
+      ],
+      "scale": 1.227,
+      "rot_deg": 327.85,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_236",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4714.18,
+        1255.43
+      ],
+      "scale": 1.176,
+      "rot_deg": 190.51,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_237",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4695.49,
+        1261.64
+      ],
+      "scale": 1.278,
+      "rot_deg": 312.51,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_238",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4686.93,
+        1261.95
+      ],
+      "scale": 1.148,
+      "rot_deg": 234.29,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_239",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4625.85,
+        1259.38
+      ],
+      "scale": 1.21,
+      "rot_deg": 259.37,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_240",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4613.26,
+        1262.25
+      ],
+      "scale": 1.386,
+      "rot_deg": 313.98,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_241",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4581.93,
+        1256.88
+      ],
+      "scale": 1.223,
+      "rot_deg": 129.15,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_242",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4568.53,
+        1256.25
+      ],
+      "scale": 0.887,
+      "rot_deg": 341.04,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_243",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4547.63,
+        1255.82
+      ],
+      "scale": 1.044,
+      "rot_deg": 309.3,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_244",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4537.67,
+        1263.29
+      ],
+      "scale": 1.316,
+      "rot_deg": 54.22,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_245",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4515.78,
+        1261.78
+      ],
+      "scale": 1.251,
+      "rot_deg": 136.95,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_246",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4501.91,
+        1254.72
+      ],
+      "scale": 1.376,
+      "rot_deg": 164.44,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_247",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4493.03,
+        1257.52
+      ],
+      "scale": 0.901,
+      "rot_deg": 38.11,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_248",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4470.56,
+        1261.87
+      ],
+      "scale": 0.898,
+      "rot_deg": 307.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_249",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4460.96,
+        1255.39
+      ],
+      "scale": 1.307,
+      "rot_deg": 134.04,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_250",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4442.5,
+        1258.03
+      ],
+      "scale": 1.257,
+      "rot_deg": 217.86,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_251",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4434.59,
+        1261.61
+      ],
+      "scale": 1.191,
+      "rot_deg": 206.64,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_252",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4416.81,
+        1263.25
+      ],
+      "scale": 1.279,
+      "rot_deg": 312.59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_253",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4398.71,
+        1256.27
+      ],
+      "scale": 1.074,
+      "rot_deg": 316.24,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_254",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4386.14,
+        1254.72
+      ],
+      "scale": 1.154,
+      "rot_deg": 226.91,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_255",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4370.97,
+        1261.29
+      ],
+      "scale": 1.106,
+      "rot_deg": 233.85,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_256",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4351.36,
+        1255.96
+      ],
+      "scale": 1.247,
+      "rot_deg": 285.17,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_257",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4216.61,
+        1262.39
+      ],
+      "scale": 1.119,
+      "rot_deg": 6.08,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_258",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4205.16,
+        1255.47
+      ],
+      "scale": 1.043,
+      "rot_deg": 230.34,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_259",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4186.19,
+        1257.54
+      ],
+      "scale": 1.131,
+      "rot_deg": 270.62,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_260",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4145.68,
+        1260.79
+      ],
+      "scale": 1.096,
+      "rot_deg": 304.27,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_261",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4134.08,
+        1260.64
+      ],
+      "scale": 0.745,
+      "rot_deg": 121.65,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_262",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4803.29,
+        1273.88
+      ],
+      "scale": 1.233,
+      "rot_deg": 245.24,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_263",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4787.11,
+        1275.49
+      ],
+      "scale": 1.052,
+      "rot_deg": 26.35,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_264",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4777.44,
+        1278.08
+      ],
+      "scale": 0.904,
+      "rot_deg": 110.72,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_265",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4756.48,
+        1271.0
+      ],
+      "scale": 1.049,
+      "rot_deg": 16.74,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_266",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4748.97,
+        1275.81
+      ],
+      "scale": 1.261,
+      "rot_deg": 286.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_267",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4726.15,
+        1272.07
+      ],
+      "scale": 1.214,
+      "rot_deg": 296.02,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_268",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4651.42,
+        1277.83
+      ],
+      "scale": 1.044,
+      "rot_deg": 248.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_269",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4636.46,
+        1269.57
+      ],
+      "scale": 1.065,
+      "rot_deg": 261.96,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_270",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4623.23,
+        1277.93
+      ],
+      "scale": 1.203,
+      "rot_deg": 202.7,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_271",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4606.71,
+        1273.81
+      ],
+      "scale": 1.125,
+      "rot_deg": 335.85,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_272",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4595.53,
+        1275.72
+      ],
+      "scale": 1.329,
+      "rot_deg": 258.38,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_273",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4575.98,
+        1274.43
+      ],
+      "scale": 0.987,
+      "rot_deg": 153.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_274",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4562.69,
+        1274.64
+      ],
+      "scale": 1.072,
+      "rot_deg": 108.6,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_275",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4551.17,
+        1276.35
+      ],
+      "scale": 1.188,
+      "rot_deg": 248.95,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_276",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4539.25,
+        1277.3
+      ],
+      "scale": 1.106,
+      "rot_deg": 53.06,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_277",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4442.23,
+        1274.69
+      ],
+      "scale": 1.086,
+      "rot_deg": 99.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_278",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4418.59,
+        1277.05
+      ],
+      "scale": 1.281,
+      "rot_deg": 275.34,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_279",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4232.22,
+        1274.44
+      ],
+      "scale": 1.089,
+      "rot_deg": 189.39,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_280",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4217.19,
+        1276.59
+      ],
+      "scale": 0.794,
+      "rot_deg": 185.25,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_281",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4202.76,
+        1273.75
+      ],
+      "scale": 1.097,
+      "rot_deg": 329.61,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_282",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4193.6,
+        1273.75
+      ],
+      "scale": 0.858,
+      "rot_deg": 21.86,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_283",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4170.99,
+        1277.65
+      ],
+      "scale": 0.978,
+      "rot_deg": 87.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_284",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4162.58,
+        1278.29
+      ],
+      "scale": 0.954,
+      "rot_deg": 322.92,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_285",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4148.5,
+        1271.2
+      ],
+      "scale": 0.95,
+      "rot_deg": 114.02,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_286",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4131.89,
+        1270.84
+      ],
+      "scale": 1.112,
+      "rot_deg": 255.49,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_287",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4819.32,
+        1286.08
+      ],
+      "scale": 1.311,
+      "rot_deg": 99.41,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_288",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4800.83,
+        1290.63
+      ],
+      "scale": 1.275,
+      "rot_deg": 116.69,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_289",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4792.58,
+        1289.81
+      ],
+      "scale": 0.971,
+      "rot_deg": 185.76,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_290",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4774.42,
+        1292.96
+      ],
+      "scale": 0.942,
+      "rot_deg": 124.73,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_291",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4718.57,
+        1288.58
+      ],
+      "scale": 1.226,
+      "rot_deg": 112.87,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_292",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4680.95,
+        1285.13
+      ],
+      "scale": 1.041,
+      "rot_deg": 321.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_293",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4665.77,
+        1285.53
+      ],
+      "scale": 1.412,
+      "rot_deg": 262.8,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_294",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4651.01,
+        1290.96
+      ],
+      "scale": 1.35,
+      "rot_deg": 67.39,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_295",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4641.48,
+        1287.73
+      ],
+      "scale": 1.293,
+      "rot_deg": 226.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_296",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4629.06,
+        1290.96
+      ],
+      "scale": 1.161,
+      "rot_deg": 269.61,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_297",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4593.54,
+        1289.63
+      ],
+      "scale": 1.142,
+      "rot_deg": 165.94,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_298",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4578.95,
+        1287.34
+      ],
+      "scale": 1.209,
+      "rot_deg": 53.78,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_299",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4562.43,
+        1290.97
+      ],
+      "scale": 1.082,
+      "rot_deg": 305.08,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_300",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4550.58,
+        1288.57
+      ],
+      "scale": 0.977,
+      "rot_deg": 228.58,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_301",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4531.68,
+        1284.63
+      ],
+      "scale": 1.361,
+      "rot_deg": 147.2,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_302",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4486.1,
+        1291.71
+      ],
+      "scale": 1.039,
+      "rot_deg": 288.79,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_303",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4473.42,
+        1292.66
+      ],
+      "scale": 1.315,
+      "rot_deg": 93.12,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_304",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4457.21,
+        1284.87
+      ],
+      "scale": 1.253,
+      "rot_deg": 333.59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_305",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4446.78,
+        1288.95
+      ],
+      "scale": 1.114,
+      "rot_deg": 191.29,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_306",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4262.5,
+        1291.95
+      ],
+      "scale": 0.98,
+      "rot_deg": 199.95,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_307",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4248.13,
+        1288.82
+      ],
+      "scale": 1.197,
+      "rot_deg": 112.04,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_308",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4231.29,
+        1288.35
+      ],
+      "scale": 0.862,
+      "rot_deg": 65.46,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_309",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4221.21,
+        1289.4
+      ],
+      "scale": 1.159,
+      "rot_deg": 230.22,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_310",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4186.78,
+        1292.56
+      ],
+      "scale": 0.843,
+      "rot_deg": 28.65,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_311",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4179.1,
+        1288.99
+      ],
+      "scale": 1.024,
+      "rot_deg": 354.69,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_312",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4158.42,
+        1286.29
+      ],
+      "scale": 1.071,
+      "rot_deg": 332.19,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_313",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4851.19,
+        1307.97
+      ],
+      "scale": 0.966,
+      "rot_deg": 205.44,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_314",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4833.47,
+        1307.19
+      ],
+      "scale": 1.263,
+      "rot_deg": 277.58,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_315",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4817.2,
+        1308.39
+      ],
+      "scale": 1.069,
+      "rot_deg": 102.79,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_316",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4804.98,
+        1299.65
+      ],
+      "scale": 0.888,
+      "rot_deg": 37.72,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_317",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4760.36,
+        1307.95
+      ],
+      "scale": 1.345,
+      "rot_deg": 195.08,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_318",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4747.38,
+        1302.5
+      ],
+      "scale": 1.266,
+      "rot_deg": 204.03,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_319",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4730.69,
+        1300.7
+      ],
+      "scale": 1.031,
+      "rot_deg": 97.96,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_320",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4697.52,
+        1301.48
+      ],
+      "scale": 0.912,
+      "rot_deg": 217.99,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_321",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4688.67,
+        1302.78
+      ],
+      "scale": 1.111,
+      "rot_deg": 316.11,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_322",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4665.41,
+        1304.94
+      ],
+      "scale": 1.008,
+      "rot_deg": 194.16,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_323",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4635.57,
+        1307.61
+      ],
+      "scale": 1.211,
+      "rot_deg": 305.25,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_324",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4626.55,
+        1300.05
+      ],
+      "scale": 1.202,
+      "rot_deg": 196.17,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_325",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4606.58,
+        1305.29
+      ],
+      "scale": 1.271,
+      "rot_deg": 99.89,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_326",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4591.12,
+        1306.15
+      ],
+      "scale": 1.348,
+      "rot_deg": 77.8,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_327",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4567.21,
+        1307.32
+      ],
+      "scale": 0.933,
+      "rot_deg": 83.43,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_328",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4548.7,
+        1308.23
+      ],
+      "scale": 1.18,
+      "rot_deg": 324.14,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_329",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4524.1,
+        1301.18
+      ],
+      "scale": 0.95,
+      "rot_deg": 271.38,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_330",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4503.65,
+        1303.04
+      ],
+      "scale": 1.203,
+      "rot_deg": 262.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_331",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4292.94,
+        1303.92
+      ],
+      "scale": 0.868,
+      "rot_deg": 357.9,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_332",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4277.77,
+        1304.25
+      ],
+      "scale": 0.768,
+      "rot_deg": 110.25,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_333",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4220.06,
+        1307.58
+      ],
+      "scale": 0.726,
+      "rot_deg": 348.27,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_334",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4204.96,
+        1306.74
+      ],
+      "scale": 0.76,
+      "rot_deg": 324.88,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_335",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4185.75,
+        1307.38
+      ],
+      "scale": 0.74,
+      "rot_deg": 116.2,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_336",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4163.09,
+        1306.96
+      ],
+      "scale": 1.195,
+      "rot_deg": 166.57,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_337",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4146.9,
+        1305.8
+      ],
+      "scale": 0.87,
+      "rot_deg": 20.18,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_338",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4862.95,
+        1317.03
+      ],
+      "scale": 1.053,
+      "rot_deg": 271.76,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_339",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4852.99,
+        1321.94
+      ],
+      "scale": 1.072,
+      "rot_deg": 309.2,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_340",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4820.75,
+        1317.85
+      ],
+      "scale": 1.212,
+      "rot_deg": 143.91,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_341",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4771.23,
+        1315.73
+      ],
+      "scale": 1.165,
+      "rot_deg": 123.13,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_342",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4763.95,
+        1321.58
+      ],
+      "scale": 1.219,
+      "rot_deg": 329.28,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_343",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4748.47,
+        1316.46
+      ],
+      "scale": 1.207,
+      "rot_deg": 348.22,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_344",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4732.4,
+        1320.31
+      ],
+      "scale": 1.376,
+      "rot_deg": 30.12,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_345",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4308.88,
+        1319.02
+      ],
+      "scale": 0.823,
+      "rot_deg": 115.86,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_346",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4215.79,
+        1317.94
+      ],
+      "scale": 0.713,
+      "rot_deg": 301.73,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_347",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4208.68,
+        1317.06
+      ],
+      "scale": 0.915,
+      "rot_deg": 102.93,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_348",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4191.23,
+        1320.81
+      ],
+      "scale": 1.012,
+      "rot_deg": 107.69,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_349",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4161.71,
+        1318.51
+      ],
+      "scale": 0.759,
+      "rot_deg": 181.62,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_350",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4895.6,
+        1335.09
+      ],
+      "scale": 1.08,
+      "rot_deg": 236.17,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_351",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4877.24,
+        1330.02
+      ],
+      "scale": 1.164,
+      "rot_deg": 172.24,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_352",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4866.26,
+        1337.78
+      ],
+      "scale": 0.969,
+      "rot_deg": 291.15,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_353",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4822.28,
+        1338.49
+      ],
+      "scale": 1.413,
+      "rot_deg": 160.64,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_354",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4807.24,
+        1334.47
+      ],
+      "scale": 1.161,
+      "rot_deg": 66.11,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_355",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4788.86,
+        1329.89
+      ],
+      "scale": 0.981,
+      "rot_deg": 242.49,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_356",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4771.05,
+        1336.22
+      ],
+      "scale": 1.285,
+      "rot_deg": 239.46,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_357",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4763.46,
+        1336.84
+      ],
+      "scale": 1.2,
+      "rot_deg": 81.37,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_358",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4742.98,
+        1331.24
+      ],
+      "scale": 0.938,
+      "rot_deg": 199.87,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_359",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4320.74,
+        1330.1
+      ],
+      "scale": 0.853,
+      "rot_deg": 187.17,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_360",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4311.42,
+        1334.61
+      ],
+      "scale": 1.155,
+      "rot_deg": 343.15,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_361",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4291.71,
+        1331.6
+      ],
+      "scale": 0.715,
+      "rot_deg": 35.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_362",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4266.6,
+        1335.87
+      ],
+      "scale": 0.904,
+      "rot_deg": 192.5,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_363",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4246.08,
+        1335.03
+      ],
+      "scale": 0.801,
+      "rot_deg": 320.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_364",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4237.62,
+        1336.72
+      ],
+      "scale": 0.853,
+      "rot_deg": 22.54,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_365",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4222.33,
+        1329.92
+      ],
+      "scale": 1.176,
+      "rot_deg": 267.78,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_366",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4188.26,
+        1331.65
+      ],
+      "scale": 0.925,
+      "rot_deg": 176.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_367",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4928.81,
+        1349.25
+      ],
+      "scale": 1.251,
+      "rot_deg": 272.27,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_368",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4913.85,
+        1349.94
+      ],
+      "scale": 1.234,
+      "rot_deg": 74.81,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_369",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4896.43,
+        1345.12
+      ],
+      "scale": 1.352,
+      "rot_deg": 141.5,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_370",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4837.61,
+        1351.0
+      ],
+      "scale": 1.235,
+      "rot_deg": 87.92,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_371",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4818.55,
+        1346.21
+      ],
+      "scale": 0.973,
+      "rot_deg": 125.02,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_372",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4775.97,
+        1347.36
+      ],
+      "scale": 0.891,
+      "rot_deg": 272.51,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_373",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4367.3,
+        1350.73
+      ],
+      "scale": 0.756,
+      "rot_deg": 89.78,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_374",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4355.79,
+        1345.17
+      ],
+      "scale": 0.762,
+      "rot_deg": 250.91,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_375",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4327.75,
+        1347.09
+      ],
+      "scale": 0.955,
+      "rot_deg": 214.84,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_376",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4313.47,
+        1349.87
+      ],
+      "scale": 0.855,
+      "rot_deg": 208.43,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_377",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4299.43,
+        1346.16
+      ],
+      "scale": 1.118,
+      "rot_deg": 237.51,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_378",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4262.27,
+        1347.69
+      ],
+      "scale": 0.823,
+      "rot_deg": 358.16,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_379",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4254.1,
+        1353.09
+      ],
+      "scale": 1.158,
+      "rot_deg": 290.89,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_380",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4236.81,
+        1349.82
+      ],
+      "scale": 0.928,
+      "rot_deg": 239.85,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_381",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4224.12,
+        1352.15
+      ],
+      "scale": 1.133,
+      "rot_deg": 92.41,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_382",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4209.6,
+        1352.13
+      ],
+      "scale": 0.896,
+      "rot_deg": 228.08,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_383",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4937.47,
+        1368.1
+      ],
+      "scale": 0.881,
+      "rot_deg": 331.57,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_384",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4923.01,
+        1360.67
+      ],
+      "scale": 1.041,
+      "rot_deg": 24.79,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_385",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4909.79,
+        1364.13
+      ],
+      "scale": 1.232,
+      "rot_deg": 143.37,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_386",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4883.91,
+        1367.44
+      ],
+      "scale": 1.106,
+      "rot_deg": 291.13,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_387",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4861.75,
+        1361.61
+      ],
+      "scale": 1.137,
+      "rot_deg": 219.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_388",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4848.05,
+        1363.84
+      ],
+      "scale": 1.368,
+      "rot_deg": 33.28,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_389",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4835.86,
+        1367.59
+      ],
+      "scale": 0.878,
+      "rot_deg": 310.17,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_390",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4340.5,
+        1359.61
+      ],
+      "scale": 0.794,
+      "rot_deg": 297.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_391",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4327.88,
+        1363.21
+      ],
+      "scale": 1.008,
+      "rot_deg": 24.03,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_392",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4312.62,
+        1363.17
+      ],
+      "scale": 1.059,
+      "rot_deg": 270.76,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_393",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4294.06,
+        1362.51
+      ],
+      "scale": 0.745,
+      "rot_deg": 354.12,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_394",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4262.11,
+        1363.03
+      ],
+      "scale": 1.058,
+      "rot_deg": 14.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_395",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4246.83,
+        1363.86
+      ],
+      "scale": 1.076,
+      "rot_deg": 215.87,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_396",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4233.74,
+        1363.63
+      ],
+      "scale": 0.925,
+      "rot_deg": 325.31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_397",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4955.08,
+        1374.83
+      ],
+      "scale": 0.922,
+      "rot_deg": 212.77,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_398",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4907.74,
+        1376.82
+      ],
+      "scale": 0.944,
+      "rot_deg": 92.7,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_399",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4893.81,
+        1377.34
+      ],
+      "scale": 1.234,
+      "rot_deg": 208.42,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_400",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4884.54,
+        1378.48
+      ],
+      "scale": 0.923,
+      "rot_deg": 235.16,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_401",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4860.72,
+        1374.56
+      ],
+      "scale": 0.954,
+      "rot_deg": 76.28,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_402",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4854.32,
+        1375.29
+      ],
+      "scale": 0.995,
+      "rot_deg": 35.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_403",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4280.98,
+        1379.89
+      ],
+      "scale": 1.107,
+      "rot_deg": 103.22,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_404",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4266.05,
+        1380.19
+      ],
+      "scale": 0.795,
+      "rot_deg": 122.89,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_405",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4252.71,
+        1379.44
+      ],
+      "scale": 0.981,
+      "rot_deg": 200.68,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_406",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4971.9,
+        1393.84
+      ],
+      "scale": 1.212,
+      "rot_deg": 254.96,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_407",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4925.29,
+        1398.51
+      ],
+      "scale": 1.321,
+      "rot_deg": 73.46,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_408",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4908.13,
+        1395.71
+      ],
+      "scale": 1.164,
+      "rot_deg": 126.99,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_409",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4896.56,
+        1396.46
+      ],
+      "scale": 1.338,
+      "rot_deg": 30.42,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_410",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4995.92,
+        1410.98
+      ],
+      "scale": 0.96,
+      "rot_deg": 341.09,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_411",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4958.39,
+        1413.26
+      ],
+      "scale": 1.1,
+      "rot_deg": 62.63,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_412",
+      "asset_id": "pena_eucalipto_1",
+      "pos_xz": [
+        -4937.0,
+        1413.33
+      ],
+      "scale": 1.126,
+      "rot_deg": 328.9,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_413",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4907.96,
+        1411.55
+      ],
+      "scale": 0.943,
+      "rot_deg": 19.86,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_414",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4897.43,
+        1408.87
+      ],
+      "scale": 1.371,
+      "rot_deg": 67.74,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_415",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4688.24,
+        1410.08
+      ],
+      "scale": 0.828,
+      "rot_deg": 215.9,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_416",
+      "asset_id": "pena_eucalipto_2",
+      "pos_xz": [
+        -4969.82,
+        1419.95
+      ],
+      "scale": 1.397,
+      "rot_deg": 23.98,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_417",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4954.55,
+        1421.39
+      ],
+      "scale": 1.169,
+      "rot_deg": 187.41,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_418",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4942.75,
+        1420.52
+      ],
+      "scale": 1.181,
+      "rot_deg": 99.92,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_419",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4922.96,
+        1425.47
+      ],
+      "scale": 0.977,
+      "rot_deg": 204.56,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_420",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4719.22,
+        1427.43
+      ],
+      "scale": 0.999,
+      "rot_deg": 58.72,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_421",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4698.27,
+        1422.95
+      ],
+      "scale": 0.899,
+      "rot_deg": 188.13,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_422",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4967.07,
+        1438.97
+      ],
+      "scale": 0.912,
+      "rot_deg": 305.39,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_423",
+      "asset_id": "pena_eucalipto_0",
+      "pos_xz": [
+        -4956.1,
+        1437.95
+      ],
+      "scale": 1.185,
+      "rot_deg": 235.99,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_424",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4726.51,
+        1434.54
+      ],
+      "scale": 0.906,
+      "rot_deg": 226.93,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_425",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4698.25,
+        1443.14
+      ],
+      "scale": 1.151,
+      "rot_deg": 50.74,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_426",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4755.83,
+        1454.71
+      ],
+      "scale": 0.809,
+      "rot_deg": 119.79,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_427",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4746.41,
+        1450.36
+      ],
+      "scale": 0.877,
+      "rot_deg": 87.0,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_428",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4718.78,
+        1455.39
+      ],
+      "scale": 0.986,
+      "rot_deg": 356.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_429",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4786.82,
+        1468.27
+      ],
+      "scale": 1.058,
+      "rot_deg": 222.28,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_430",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4773.59,
+        1467.07
+      ],
+      "scale": 0.957,
+      "rot_deg": 149.11,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_431",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4760.74,
+        1466.97
+      ],
+      "scale": 0.929,
+      "rot_deg": 283.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_432",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4744.4,
+        1469.04
+      ],
+      "scale": 0.729,
+      "rot_deg": 189.91,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_433",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4727.22,
+        1471.17
+      ],
+      "scale": 1.065,
+      "rot_deg": 312.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_434",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -5059.54,
+        1483.66
+      ],
+      "scale": 1.198,
+      "rot_deg": 21.28,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_435",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4823.16,
+        1487.28
+      ],
+      "scale": 1.119,
+      "rot_deg": 105.49,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_436",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4803.53,
+        1480.18
+      ],
+      "scale": 1.147,
+      "rot_deg": 8.21,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_437",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4785.66,
+        1479.44
+      ],
+      "scale": 0.78,
+      "rot_deg": 167.02,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_438",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4777.85,
+        1485.72
+      ],
+      "scale": 1.076,
+      "rot_deg": 131.72,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_439",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4757.68,
+        1482.24
+      ],
+      "scale": 0.775,
+      "rot_deg": 95.31,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_440",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4747.42,
+        1482.8
+      ],
+      "scale": 0.935,
+      "rot_deg": 247.57,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_441",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4726.47,
+        1480.57
+      ],
+      "scale": 0.842,
+      "rot_deg": 265.36,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_442",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4711.07,
+        1480.78
+      ],
+      "scale": 0.999,
+      "rot_deg": 2.03,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_443",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5092.34,
+        1502.71
+      ],
+      "scale": 0.894,
+      "rot_deg": 122.99,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_444",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4986.98,
+        1498.87
+      ],
+      "scale": 0.84,
+      "rot_deg": 342.97,
+      "snap_to_ground": true,
+      "is_building": true,
+      "collision_asset_id": "canadio_arbol_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "pena_arbol_445",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4965.47,
+        1502.72
+      ],
+      "scale": 1.016,
+      "rot_deg": 247.94,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_446",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4924.51,
+        1500.8
+      ],
+      "scale": 0.874,
+      "rot_deg": 24.67,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_447",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4876.78,
+        1502.3
+      ],
+      "scale": 0.899,
+      "rot_deg": 158.96,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_448",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4852.27,
+        1497.2
+      ],
+      "scale": 1.026,
+      "rot_deg": 244.65,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_449",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4834.92,
+        1499.32
+      ],
+      "scale": 0.861,
+      "rot_deg": 133.99,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_450",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4817.06,
+        1500.43
+      ],
+      "scale": 0.97,
+      "rot_deg": 307.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_451",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4802.59,
+        1502.13
+      ],
+      "scale": 0.8,
+      "rot_deg": 214.32,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_452",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4792.69,
+        1494.86
+      ],
+      "scale": 0.973,
+      "rot_deg": 120.68,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_453",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4779.42,
+        1502.91
+      ],
+      "scale": 0.818,
+      "rot_deg": 2.47,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_454",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4761.6,
+        1494.93
+      ],
+      "scale": 1.08,
+      "rot_deg": 136.93,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_455",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4741.68,
+        1494.75
+      ],
+      "scale": 1.02,
+      "rot_deg": 254.5,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_456",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4734.35,
+        1494.47
+      ],
+      "scale": 1.118,
+      "rot_deg": 241.79,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_457",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4713.8,
+        1497.98
+      ],
+      "scale": 1.14,
+      "rot_deg": 36.62,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_458",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -5017.52,
+        1518.6
+      ],
+      "scale": 1.076,
+      "rot_deg": 74.52,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_459",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5003.74,
+        1517.39
+      ],
+      "scale": 1.206,
+      "rot_deg": 115.59,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_460",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4987.97,
+        1515.74
+      ],
+      "scale": 1.196,
+      "rot_deg": 236.41,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_461",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4971.64,
+        1517.34
+      ],
+      "scale": 1.072,
+      "rot_deg": 212.07,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_462",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4957.29,
+        1514.14
+      ],
+      "scale": 0.895,
+      "rot_deg": 157.08,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_463",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4937.76,
+        1517.85
+      ],
+      "scale": 0.736,
+      "rot_deg": 223.81,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_464",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4922.84,
+        1516.36
+      ],
+      "scale": 1.01,
+      "rot_deg": 27.01,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_465",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4891.84,
+        1513.01
+      ],
+      "scale": 0.882,
+      "rot_deg": 236.52,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_466",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4879.39,
+        1515.84
+      ],
+      "scale": 1.033,
+      "rot_deg": 279.79,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_467",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4865.92,
+        1516.64
+      ],
+      "scale": 0.962,
+      "rot_deg": 213.23,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_468",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4853.14,
+        1515.17
+      ],
+      "scale": 0.778,
+      "rot_deg": 268.82,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_469",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4835.5,
+        1515.75
+      ],
+      "scale": 0.849,
+      "rot_deg": 44.63,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_470",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4816.62,
+        1518.23
+      ],
+      "scale": 1.024,
+      "rot_deg": 175.66,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_471",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4801.37,
+        1513.85
+      ],
+      "scale": 0.984,
+      "rot_deg": 358.5,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_472",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4787.08,
+        1513.67
+      ],
+      "scale": 1.071,
+      "rot_deg": 44.76,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_473",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4760.76,
+        1514.22
+      ],
+      "scale": 0.731,
+      "rot_deg": 138.76,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_474",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4748.71,
+        1514.21
+      ],
+      "scale": 0.757,
+      "rot_deg": 4.65,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_475",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5055.63,
+        1525.68
+      ],
+      "scale": 0.885,
+      "rot_deg": 152.89,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_476",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -5041.32,
+        1526.53
+      ],
+      "scale": 0.882,
+      "rot_deg": 319.81,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_477",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5027.31,
+        1529.46
+      ],
+      "scale": 1.159,
+      "rot_deg": 329.44,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_478",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -5016.33,
+        1532.89
+      ],
+      "scale": 0.834,
+      "rot_deg": 258.04,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_479",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -5003.46,
+        1532.78
+      ],
+      "scale": 1.178,
+      "rot_deg": 223.17,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_480",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4985.08,
+        1525.21
+      ],
+      "scale": 1.019,
+      "rot_deg": 137.36,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_481",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4940.54,
+        1528.81
+      ],
+      "scale": 0.93,
+      "rot_deg": 16.76,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_482",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4922.52,
+        1524.46
+      ],
+      "scale": 1.037,
+      "rot_deg": 46.04,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_483",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4907.42,
+        1527.85
+      ],
+      "scale": 1.135,
+      "rot_deg": 219.02,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_484",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4894.94,
+        1532.8
+      ],
+      "scale": 0.766,
+      "rot_deg": 145.83,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_485",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4878.12,
+        1527.31
+      ],
+      "scale": 0.759,
+      "rot_deg": 66.17,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_486",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4862.84,
+        1527.58
+      ],
+      "scale": 1.072,
+      "rot_deg": 218.28,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_487",
+      "asset_id": "castano_copa_extensa",
+      "pos_xz": [
+        -4848.98,
+        1526.08
+      ],
+      "scale": 0.721,
+      "rot_deg": 199.68,
+      "snap_to_ground": true,
+      "is_building": true
+    },
+    {
+      "id": "pena_arbol_488",
+      "asset_id": "roble_prado_abierto",
+      "pos_xz": [
+        -4983.59,
+        1539.89
+      ],
+      "scale": 1.184,
+      "rot_deg": 255.82,
+      "snap_to_ground": true,
+      "is_building": true
+    }
+  ]
+}
