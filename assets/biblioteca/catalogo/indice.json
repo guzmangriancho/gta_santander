@@ -601,7 +601,11 @@
    "escalinata_matalenas": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/escalinata_matalenas.glb",
    "escalinata_matalenas_col": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/escalinata_matalenas_col.glb",
    "concha_matalenas": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/concha_matalenas.glb",
-   "concha_matalenas_col": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/concha_matalenas_col.glb"
+   "concha_matalenas_col": "assets/biblioteca/local/sardinero/playa_matalenas/modelos/concha_matalenas_col.glb",
+   "matalenas_estanque": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_estanque.glb",
+   "matalenas_estanque_col": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_estanque_col.glb",
+   "matalenas_jardin": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_jardin.glb",
+   "matalenas_jardin_col": "assets/biblioteca/local/sardinero/parque_matalenas/modelos/matalenas_jardin_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

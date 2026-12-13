@@ -1,0 +1,1554 @@
+{
+  "items": [
+    {
+      "id": "matalenas_estanque",
+      "asset_id": "matalenas_estanque",
+      "pos_xz": [
+        1220.0,
+        -2420.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "matalenas_estanque_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_jardin",
+      "asset_id": "matalenas_jardin",
+      "pos_xz": [
+        1220.0,
+        -2420.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "matalenas_jardin_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_01",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1144.985,
+        -2444.195
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.892,
+      "rot_deg": 74.281,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_02",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1151.377,
+        -2443.593
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.836,
+      "rot_deg": 243.132,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_03",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1160.613,
+        -2440.977
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.959,
+      "rot_deg": 123.065,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_04",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1167.753,
+        -2439.27
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.697,
+      "rot_deg": 118.053,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_05",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1173.551,
+        -2442.116
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.92,
+      "rot_deg": 242.515,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_06",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1185.482,
+        -2436.729
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.871,
+      "rot_deg": 81.045,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_07",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1194.78,
+        -2439.243
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.777,
+      "rot_deg": 106.684,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_08",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1201.865,
+        -2436.201
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.796,
+      "rot_deg": 126.648,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_09",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1207.1,
+        -2438.952
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.69,
+      "rot_deg": 259.349,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_10",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1211.62,
+        -2438.299
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.851,
+      "rot_deg": 71.95,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_11",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1216.962,
+        -2436.229
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.872,
+      "rot_deg": 219.203,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_12",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1224.466,
+        -2437.49
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.757,
+      "rot_deg": 249.141,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_13",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1232.186,
+        -2438.184
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.731,
+      "rot_deg": 336.106,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_14",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1251.497,
+        -2436.928
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.776,
+      "rot_deg": 135.803,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_15",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1267.028,
+        -2440.908
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.701,
+      "rot_deg": 15.489,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_16",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1276.593,
+        -2445.016
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.741,
+      "rot_deg": 328.159,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_17",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1140.95,
+        -2401.594
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.837,
+      "rot_deg": 109.797,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_18",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1149.532,
+        -2397.542
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.95,
+      "rot_deg": 287.434,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_19",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1157.675,
+        -2397.329
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.749,
+      "rot_deg": 24.45,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_20",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1161.424,
+        -2394.121
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.716,
+      "rot_deg": 103.125,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_21",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1167.396,
+        -2393.828
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.827,
+      "rot_deg": 14.14,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_22",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1175.03,
+        -2396.921
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.823,
+      "rot_deg": 296.712,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_23",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1182.377,
+        -2396.137
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.699,
+      "rot_deg": 165.359,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_24",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1189.292,
+        -2393.369
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.681,
+      "rot_deg": 14.346,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_25",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1194.505,
+        -2396.194
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.752,
+      "rot_deg": 18.347,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_26",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1200.931,
+        -2392.599
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.834,
+      "rot_deg": 199.685,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_27",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1211.924,
+        -2391.119
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.793,
+      "rot_deg": 353.876,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_28",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1218.124,
+        -2392.11
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.717,
+      "rot_deg": 86.771,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_29",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1224.501,
+        -2392.695
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.974,
+      "rot_deg": 186.259,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_30",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1227.228,
+        -2395.239
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.666,
+      "rot_deg": 238.13,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_31",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1235.277,
+        -2392.368
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.851,
+      "rot_deg": 101.892,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_32",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1240.508,
+        -2395.488
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.964,
+      "rot_deg": 202.841,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_33",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1244.472,
+        -2393.349
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.689,
+      "rot_deg": 173.776,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_34",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1250.004,
+        -2394.047
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.664,
+      "rot_deg": 281.221,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_35",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1255.596,
+        -2392.648
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.72,
+      "rot_deg": 5.068,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_36",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1259.391,
+        -2395.209
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.907,
+      "rot_deg": 196.382,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_37",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1274.848,
+        -2391.59
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.838,
+      "rot_deg": 152.008,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_38",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1121.351,
+        -2226.6
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.732,
+      "rot_deg": 34.95,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_39",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1124.032,
+        -2232.778
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.716,
+      "rot_deg": 123.353,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_40",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1126.593,
+        -2237.281
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.755,
+      "rot_deg": 133.92,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_41",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1134.51,
+        -2247.393
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.839,
+      "rot_deg": 112.444,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_42",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1138.177,
+        -2248.79
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.852,
+      "rot_deg": 143.373,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_43",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1143.643,
+        -2259.252
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.811,
+      "rot_deg": 315.528,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_44",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1148.981,
+        -2269.388
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.662,
+      "rot_deg": 6.337,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_45",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1144.066,
+        -2275.006
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.819,
+      "rot_deg": 169.387,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_46",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1146.802,
+        -2282.467
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.937,
+      "rot_deg": 212.967,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_47",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1144.581,
+        -2293.475
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.683,
+      "rot_deg": 210.8,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_48",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1142.155,
+        -2301.273
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.681,
+      "rot_deg": 92.31,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_49",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1145.698,
+        -2305.991
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.751,
+      "rot_deg": 245.122,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_50",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1144.253,
+        -2313.797
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.768,
+      "rot_deg": 22.848,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_51",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1146.932,
+        -2323.549
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.911,
+      "rot_deg": 126.414,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_52",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1151.417,
+        -2324.283
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.691,
+      "rot_deg": 176.755,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_53",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1156.42,
+        -2329.491
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.679,
+      "rot_deg": 59.738,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_54",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1163.638,
+        -2338.161
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.659,
+      "rot_deg": 243.039,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_55",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1168.138,
+        -2344.92
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.719,
+      "rot_deg": 17.465,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_56",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1146.476,
+        -2233.324
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.807,
+      "rot_deg": 40.583,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_57",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1151.701,
+        -2238.245
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.955,
+      "rot_deg": 197.057,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_58",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1155.536,
+        -2244.553
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.776,
+      "rot_deg": 272.634,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_59",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1158.883,
+        -2251.32
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.922,
+      "rot_deg": 248.055,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_60",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1163.877,
+        -2256.98
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.984,
+      "rot_deg": 11.165,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_61",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1164.686,
+        -2265.053
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.948,
+      "rot_deg": 310.421,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_62",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1163.689,
+        -2271.172
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.882,
+      "rot_deg": 146.989,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_63",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1165.525,
+        -2286.155
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.793,
+      "rot_deg": 314.146,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_64",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1163.822,
+        -2296.885
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.779,
+      "rot_deg": 221.581,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_65",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1162.706,
+        -2305.101
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.812,
+      "rot_deg": 56.139,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_66",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1161.774,
+        -2308.941
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.678,
+      "rot_deg": 101.661,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_67",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1177.617,
+        -2339.688
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.873,
+      "rot_deg": 302.109,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_68",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1181.543,
+        -2345.142
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.82,
+      "rot_deg": 99.272,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_69",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        1188.061,
+        -2353.166
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.983,
+      "rot_deg": 132.178,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_70",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1125.861,
+        -2333.171
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.722,
+      "rot_deg": 120.491,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_71",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1130.383,
+        -2342.296
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.702,
+      "rot_deg": 21.77,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_72",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1137.634,
+        -2347.85
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.819,
+      "rot_deg": 230.278,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_73",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1139.868,
+        -2353.73
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.804,
+      "rot_deg": 90.395,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_74",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1146.344,
+        -2357.734
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.772,
+      "rot_deg": 157.582,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_75",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1149.879,
+        -2361.902
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.863,
+      "rot_deg": 119.085,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_76",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1154.481,
+        -2369.343
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.764,
+      "rot_deg": 18.373,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_77",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1164.836,
+        -2370.869
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.744,
+      "rot_deg": 33.972,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_78",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1187.31,
+        -2370.661
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.984,
+      "rot_deg": 212.437,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_79",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1191.253,
+        -2367.596
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.774,
+      "rot_deg": 307.307,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_80",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1200.112,
+        -2368.471
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.913,
+      "rot_deg": 81.969,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_81",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1207.37,
+        -2371.041
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.69,
+      "rot_deg": 88.001,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_82",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1213.862,
+        -2371.68
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.876,
+      "rot_deg": 339.136,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_83",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1225.611,
+        -2368.341
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.666,
+      "rot_deg": 44.413,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_84",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1230.563,
+        -2367.872
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.895,
+      "rot_deg": 203.29,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_85",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1253.631,
+        -2365.237
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.762,
+      "rot_deg": 87.607,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_86",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1257.333,
+        -2361.136
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.795,
+      "rot_deg": 311.471,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_87",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1269.184,
+        -2361.464
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.827,
+      "rot_deg": 72.852,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_88",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1274.949,
+        -2357.794
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.655,
+      "rot_deg": 80.476,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_89",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1280.919,
+        -2355.89
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.745,
+      "rot_deg": 31.928,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_90",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1237.473,
+        -2282.486
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.676,
+      "rot_deg": 50.273,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_91",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1242.913,
+        -2285.564
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.608,
+      "rot_deg": 114.853,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_92",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1251.187,
+        -2287.49
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.558,
+      "rot_deg": 333.397,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_93",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1257.097,
+        -2292.078
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.533,
+      "rot_deg": 333.405,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_94",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1265.512,
+        -2296.173
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.587,
+      "rot_deg": 191.553,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_95",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1269.325,
+        -2301.651
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.73,
+      "rot_deg": 319.494,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_96",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1275.199,
+        -2308.072
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.559,
+      "rot_deg": 73.716,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_97",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1280.715,
+        -2314.581
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.689,
+      "rot_deg": 166.808,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_98",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1283.302,
+        -2317.874
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.68,
+      "rot_deg": 117.043,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_99",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1291.493,
+        -2324.745
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.648,
+      "rot_deg": 351.746,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_100",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1294.492,
+        -2326.945
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.692,
+      "rot_deg": 84.988,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_101",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1298.854,
+        -2333.775
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.657,
+      "rot_deg": 178.067,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_102",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1299.462,
+        -2349.786
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.6,
+      "rot_deg": 31.823,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_103",
+      "asset_id": "alameda_platano_4",
+      "pos_xz": [
+        1298.251,
+        -2357.312
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.594,
+      "rot_deg": 77.008,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_104",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1297.808,
+        -2364.763
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.725,
+      "rot_deg": 333.089,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_105",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1300.809,
+        -2373.302
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.645,
+      "rot_deg": 220.409,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_arbol_106",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1303.781,
+        -2378.173
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.688,
+      "rot_deg": 350.601,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_isleta_arbol_108",
+      "asset_id": "alameda_platano_1",
+      "pos_xz": [
+        1253,
+        -2420
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.72,
+      "rot_deg": 108,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_isleta_arbol_109",
+      "asset_id": "alameda_platano_2",
+      "pos_xz": [
+        1262,
+        -2422
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.72,
+      "rot_deg": 129,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "matalenas_isleta_arbol_110",
+      "asset_id": "alameda_platano_3",
+      "pos_xz": [
+        1270,
+        -2426
+      ],
+      "snap_to_ground": true,
+      "is_building": true,
+      "scale": 0.72,
+      "rot_deg": 150,
+      "collision_asset_id": "alameda_tronco_colision",
+      "collision_layer": 4
+    }
+  ]
+}
