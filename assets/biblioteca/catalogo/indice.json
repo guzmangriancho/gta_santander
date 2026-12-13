@@ -502,7 +502,9 @@
    "correos_edificio": "assets/biblioteca/local/centro/correos/modelos/correos_edificio.glb",
    "correos_edificio_colision": "assets/biblioteca/local/centro/correos/modelos/correos_edificio_colision.glb",
    "correos_plaza": "assets/biblioteca/local/centro/correos/modelos/correos_plaza.glb",
-   "correos_plaza_colision": "assets/biblioteca/local/centro/correos/modelos/correos_plaza_colision.glb"
+   "correos_plaza_colision": "assets/biblioteca/local/centro/correos/modelos/correos_plaza_colision.glb",
+   "banco_espana_edificio": "assets/biblioteca/local/centro/banco_espana/modelos/banco_espana_edificio.glb",
+   "banco_espana_colision": "assets/biblioteca/local/centro/banco_espana/modelos/banco_espana_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
