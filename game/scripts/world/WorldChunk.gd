@@ -770,7 +770,7 @@ static func compute_occluder_arrays(
 					if not (pv is Dictionary):
 						continue
 					var part: Dictionary = pv as Dictionary
-					if bool(part.get("is_ground_or_courtyard", false)):
+					if FacadeBuilder.is_custom_landmark_part(part) or bool(part.get("is_ground_or_courtyard", false)):
 						continue
 					var h_m: float = float(part.get("height_m", 0.0))
 					if h_m < 7.0:

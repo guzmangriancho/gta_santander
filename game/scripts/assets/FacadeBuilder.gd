@@ -51,6 +51,18 @@ static func _dist_pt_to_seg_sq_2d(px: float, pz: float, ax: float, az: float, bx
 	return (px - qx) * (px - qx) + (pz - qz) * (pz - qz)
 
 
+## Complete custom landmarks can replace just a few parts of a shared parcel.
+const CUSTOM_LANDMARK_PART_IDS := {
+	"ES.SDGC.BU.4427024VP3142E_part6": true,
+	"ES.SDGC.BU.4427024VP3142E_part7": true,
+	"ES.SDGC.BU.4427024VP3142E_part8": true,
+}
+
+
+static func is_custom_landmark_part(part: Dictionary) -> bool:
+	return CUSTOM_LANDMARK_PART_IDS.has(str(part.get("part_id", "")))
+
+
 static func extract_chunk_facades(
 	b_data: Dictionary,
 	chunk_center_xz: Vector2,
@@ -151,6 +163,9 @@ static func extract_chunk_facades(
 				"top_y": base_y + height_m,
 				"poly": poly_world,
 			})
+
+			if is_custom_landmark_part(part):
+				continue
 
 			for i in range(n):
 				var a: Vector2 = ring[i]

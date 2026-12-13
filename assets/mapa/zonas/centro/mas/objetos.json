@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "mas_edificio",
+      "asset_id": "mas_edificio",
+      "pos_xz": [
+        -905.0,
+        -48.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mas_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mas_cartel",
+      "asset_id": "mas_cartel_exposiciones",
+      "pos_xz": [
+        -900.3831754972637,
+        -30.87835454201923
+      ],
+      "y_offset": 10.55,
+      "rot_deg": -1.2184061723884145,
+      "snap_to_ground": false,
+      "is_building": true
+    }
+  ]
+}
