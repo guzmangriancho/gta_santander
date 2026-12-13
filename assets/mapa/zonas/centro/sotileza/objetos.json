@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "sotileza_paredon",
+      "asset_id": "sotileza_paredon",
+      "collision_asset_id": "sotileza_paredon_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -751.0,
+        239.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true
+    },
+    {
+      "id": "sotileza_mastil",
+      "asset_id": "sotileza_mastil",
+      "collision_asset_id": "sotileza_mastil_colision",
+      "collision_layer": 4,
+      "pos_xz": [
+        -793.5,
+        242.94
+      ],
+      "snap_to_ground": false,
+      "is_building": true
+    }
+  ]
+}
