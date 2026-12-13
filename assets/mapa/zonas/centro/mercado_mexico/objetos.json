@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "mercado_mexico_edificio",
+      "asset_id": "mercado_mexico_edificio",
+      "pos_xz": [
+        -1955.8,
+        428.3
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mercado_mexico_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mercado_mexico_plaza",
+      "asset_id": "mercado_mexico_plaza",
+      "pos_xz": [
+        -2001.2,
+        434.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mercado_mexico_plaza_colision",
+      "collision_layer": 4
+    }
+  ]
+}

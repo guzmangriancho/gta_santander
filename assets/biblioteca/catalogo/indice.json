@@ -541,7 +541,11 @@
    "cuatro_esfera_colision": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_esfera_colision.glb",
    "cuatro_jardin": "assets/biblioteca/local/centro/cuatro_caminos/modelos/cuatro_jardin.glb",
    "plaza_toros_edificio": "assets/biblioteca/local/centro/plaza_toros/modelos/plaza_toros_edificio.glb",
-   "plaza_toros_colision": "assets/biblioteca/local/centro/plaza_toros/modelos/plaza_toros_colision.glb"
+   "plaza_toros_colision": "assets/biblioteca/local/centro/plaza_toros/modelos/plaza_toros_colision.glb",
+   "mercado_mexico_edificio": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_edificio.glb",
+   "mercado_mexico_colision": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_colision.glb",
+   "mercado_mexico_plaza": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_plaza.glb",
+   "mercado_mexico_plaza_colision": "assets/biblioteca/local/centro/mercado_mexico/modelos/mercado_mexico_plaza_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
