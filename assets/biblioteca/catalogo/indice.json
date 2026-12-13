@@ -569,7 +569,9 @@
    "pena_eucalipto_1": "assets/biblioteca/local/centro/pena_penacastillo/modelos/pena_eucalipto_1.glb",
    "pena_eucalipto_2": "assets/biblioteca/local/centro/pena_penacastillo/modelos/pena_eucalipto_2.glb",
    "san_lorenzo": "assets/biblioteca/local/centro/san_lorenzo/modelos/san_lorenzo.glb",
-   "san_lorenzo_col": "assets/biblioteca/local/centro/san_lorenzo/modelos/san_lorenzo_col.glb"
+   "san_lorenzo_col": "assets/biblioteca/local/centro/san_lorenzo/modelos/san_lorenzo_col.glb",
+   "bolera_mateo": "assets/biblioteca/local/centro/bolera_mateo/modelos/bolera_mateo.glb",
+   "bolera_mateo_col": "assets/biblioteca/local/centro/bolera_mateo/modelos/bolera_mateo_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

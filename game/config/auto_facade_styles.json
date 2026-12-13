@@ -12,6 +12,7 @@
   "auto_discover_catalog_windows": true,
   "occlusion_probe_dist_m": 0.35,
   "exclude_catastro_refs": [
+    "2319001VP3121G",
     "0312613VP3101A",
     "4922300VP3142D",
     "5025109VP3152E",

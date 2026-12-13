@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "bolera_mateo_recinto",
+      "asset_id": "bolera_mateo",
+      "pos_xz": [
+        -3738.0,
+        709.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "bolera_mateo_col",
+      "collision_layer": 4,
+      "ref_catastro": "2319001VP3121G"
+    }
+  ]
+}
