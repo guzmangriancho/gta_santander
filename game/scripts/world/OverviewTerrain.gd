@@ -22,6 +22,11 @@ uniform vec2 grid_origin_world_xz = vec2(-14692.0, 5940.0);
 uniform float chunk_size_m = 500.0;
 uniform ivec2 grid_size_xy = ivec2(44, 20);
 
+// Local production material. Separate from the opt-in capture pilots, so
+// neither the rest of Santander nor the accepted Mataleñas look is repainted.
+uniform bool magdalena_cliffs = false;
+uniform sampler2D magdalena_coast_mask : filter_linear, repeat_disable;
+uniform sampler2D coast_grains : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool pilot_enabled = false;
 uniform bool pilot_coast = false;
 uniform bool pilot_beach = false;
@@ -35,6 +40,46 @@ varying vec3 v_world_nrm;
 void vertex() {
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+float coast_hash(vec2 p) {
+	return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);
+}
+
+float coast_noise(vec2 p) {
+	vec2 i=floor(p), f=fract(p);
+	vec2 s=f*f*(3.0-2.0*f);
+	return mix(mix(coast_hash(i),coast_hash(i+vec2(1,0)),s.x),
+		mix(coast_hash(i+vec2(0,1)),coast_hash(i+vec2(1,1)),s.x),s.y);
+}
+
+// Broad bedding planes with unequal courses and offset transverse joints.
+// Coordinates are world metres: both detail LODs keep the same lithology.
+vec3 coast_limestone(vec3 p, vec2 grain, float detail) {
+	float u=dot(p.xz,vec2(.82,-.57));
+	float v=dot(p.xz,vec2(.57,.82));
+	float layer=(p.y+v*.155+u*.024)/2.2;
+	layer+=(coast_noise(vec2(u*.041,v*.025))-.5)*.70;
+	layer+=(coast_noise(vec2(u*.137,v*.087))-.5)*.20;
+	layer+=(coast_noise(vec2(u*.21,v*.18))-.5)*.15;
+	float row=floor(layer);
+	float first=coast_hash(vec2(row,17.0));
+	float run=u/(9.0+first*16.0)+first*2.8+v*.024;
+	run+=.15*fract(layer)+.35*(coast_noise(vec2(v*.11,u*.14))-.5);
+	float block=coast_hash(vec2(floor(run),row));
+	float fuzz=max(.012,max(fwidth(layer),fwidth(run))*.55);
+	float broken=coast_noise(vec2(u*.064+row*1.71,v*.15));
+	float joint=(1.0-smoothstep(.009,.036+fuzz,min(fract(layer),1.0-fract(layer))))*smoothstep(.28,.65,broken)*.51;
+	joint=max(joint,(1.0-smoothstep(.012,.042+fuzz,min(fract(run),1.0-fract(run))))*(.10+block*.26)*smoothstep(.15,.64,broken));
+	float ledge=1.0-smoothstep(.035,.135+fuzz,abs(fract(layer)-.13));
+	float mid=coast_noise(vec2(u*.026,v*.041));
+	vec2 micro=vec2(u*.32+v*.11,v*.56);
+	float facet=coast_hash(floor(micro)+step(1.,fract(micro.x)+fract(micro.y))*.51)-.5;
+	float base=.465+.074*(mid-.5)+.046*(coast_noise(micro)-.5);
+	float rock=base+detail*((first-.5)*.075+(block-.5)*.071+facet*.038-joint*.16+ledge*.032);
+	rock+=(grain.x-.5)*.034+(grain.y-.5)*.027;
+	rock*=mix(.82,1.0,smoothstep(.20,3.1,p.y));
+	return rock*vec3(1.038,1.017,.973);
 }
 
 void fragment() {
@@ -116,6 +161,34 @@ void fragment() {
 			col = mix(col, rock_p, rock_cover);
 		}
 	}
+	if (magdalena_cliffs && !pilot_enabled && y >= -0.08) {
+		vec2 uv = (v_world_pos.xz - vec2(2100.0,-1280.0)) / vec2(990.0,950.0);
+		if (min(uv.x,uv.y) > 0.0 && max(uv.x,uv.y) < 1.0) {
+			vec3 masks = texture(magdalena_coast_mask,uv).rgb;
+			vec2 p=v_world_pos.xz;
+			vec3 grain=texture(coast_grains,p/8.0).rgb;
+			vec3 broad=texture(coast_grains,p/37.0).rgb;
+			float crisp = (coast_noise(p*.28)-.5)*.40 + (coast_noise(p*.093)-.5)*.28;
+			float rock=smoothstep(.36,.62,masks.g+crisp);
+			float sand=smoothstep(.24,.69,masks.r+crisp*.36)
+				*(1.0-smoothstep(5.1,8.0,y))*(1.0-smoothstep(.19,.50,slope));
+			if (masks.b > .002 && y > 2.4) {
+				float meadow=.73*coast_noise(p*.009+vec2(5.1,.9))+.27*coast_noise(p*.024);
+				float exposure=clamp(.48+.51*(meadow-.5)+.28*(v_world_nrm.x-v_world_nrm.z)+.12*(broad.b-.5),0.,1.);
+				vec3 greens=mix(vec3(.275,.411,.246),vec3(.380,.477,.276),exposure);
+				greens*=.94+grain.b*.10;
+				col=mix(col,greens,masks.b*(1.0-smoothstep(.16,.51,slope))*smoothstep(2.4,5.5,y));
+			}
+			col=mix(col,vec3(.73,.64,.47)*(.91+grain.r*.15),sand);
+			if (rock > .001 || (masks.b > .62 && slope > .25)) {
+				float face=smoothstep(.25,.48,slope)*masks.b*smoothstep(3.5,9.,y);
+				float foot=max(rock,face);
+				float detail=1.0-smoothstep(.24,.98,length(fwidth(p)));
+				vec3 limestone=coast_limestone(v_world_pos,vec2(grain.g,broad.g),.30+.7*detail);
+				col=mix(col,limestone,foot);
+			}
+		}
+	}
 	ALBEDO = col;
 	ROUGHNESS = 0.92;
 	METALLIC = 0.0;
@@ -172,6 +245,8 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_sea_mi)
 
+	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
+	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
 	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
 	if ov_meta is Dictionary:
@@ -182,6 +257,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		var ov_mat := create_terrain_material(
 			true, _chunk_mask_tex, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 		)
+		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
 		if ov_mesh != null:
 			_overview_mi = MeshInstance3D.new()
@@ -192,9 +268,18 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 			add_child(_overview_mi)
 
 	# 3. Return shared detail terrain material (without discard) for high-res chunks
-	return create_terrain_material(
+	var detail := create_terrain_material(
 		false, null, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 	)
+	_set_magdalena_material(detail, magdalena_mask, grains)
+	return detail
+
+
+static func _set_magdalena_material(mat: ShaderMaterial, mask: Texture2D, grains: Texture2D) -> void:
+	if mask != null and grains != null:
+		mat.set_shader_parameter("magdalena_coast_mask", mask)
+		mat.set_shader_parameter("coast_grains", grains)
+		mat.set_shader_parameter("magdalena_cliffs", true)
 
 
 func set_overview_visible(vis: bool) -> void:

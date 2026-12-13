@@ -55,7 +55,25 @@ func _run() -> void:
 	stage.add_child(camera)
 	var site := arg[0]
 	var focus := Vector3(1250, 8, -2600)
-	if site == "piq-top" or site == "mag-top":
+	if site == "piq-rock":
+		shot.size = Vector2i(1200, 760)
+		focus = Vector3(1465, 3, -1332)
+		camera.position = Vector3(1511, 10, -1358)
+		camera.set_perspective(48.0, 0.2, 5000.0)
+		camera.look_at(focus + Vector3(0, 1, 0))
+	elif site == "mag-east":
+		shot.size = Vector2i(1320, 790)
+		focus = Vector3(2945, 6, -703)
+		camera.position = Vector3(3165, 46, -650)
+		camera.set_perspective(56.0, 0.2, 5000.0)
+		camera.look_at(focus)
+	elif site == "mag-rock":
+		shot.size = Vector2i(1320, 790)
+		focus = Vector3(2657, 5, -969)
+		camera.position = Vector3(2560, 17, -1115)
+		camera.set_perspective(55.0, 0.2, 5000.0)
+		camera.look_at(focus + Vector3(0, 4, 0))
+	elif site == "piq-top" or site == "mag-top":
 		shot.size = Vector2i(1330, 1030) if site == "mag-top" else Vector2i(1220, 1130)
 		focus = Vector3(2575, 0, -828) if site == "mag-top" else Vector3(1410, 0, -1485)
 		camera.position = focus + Vector3(0, 820, 0)
@@ -80,9 +98,9 @@ func _run() -> void:
 		camera.rotate_object_local(Vector3.BACK, -0.18)
 	camera.make_current()
 	wm._auto_facade_radius = 0.0
-	wm._mid_radius = (1250.0 if site.ends_with("-top") else (1010.0 if site == "piq" else 930.0))
-	wm._near_radius = 990.0 if site == "piq-top" or site == "mag-top" else 710.0
-	wm._unload_radius = 1350.0 if site.ends_with("-top") else 950.0
+	wm._mid_radius = (640.0 if site == "piq-rock" else (1250.0 if site.ends_with("-top") else (1010.0 if site == "piq" else 930.0)))
+	wm._near_radius = 520.0 if site == "piq-rock" else (990.0 if site == "piq-top" or site == "mag-top" else 710.0)
+	wm._unload_radius = (760.0 if site == "piq-rock" else (1350.0 if site.ends_with("-top") else 950.0))
 	wm._layer_flags["pois"] = false
 	wm.update_streaming(focus, true)
 	await process_frame
@@ -94,29 +112,35 @@ func _run() -> void:
 	var om := wm._overview._overview_mi
 	if om != null:
 		materials.append(om.mesh.surface_get_material(0) as ShaderMaterial)
+	var magdalena := site in ["mag-top", "mag-rock", "mag-east"]
+	if magdalena:
+		for mat in materials:
+			mat.set_shader_parameter("magdalena_cliffs", false)
 	for k in range(2):
 		await process_frame
 		await RenderingServer.frame_post_draw
 	shot.get_texture().get_image().save_png(out_dir.path_join(site + "-antes.png"))
 	if not arg.has("baseline"):
 		var bump := arg.has("coast") and site == "mat"
-		var coast_top := site.ends_with("-top")
-		var atlas_name := (site.trim_suffix("-top") + "-shore") if coast_top else ("mat-coast" if bump else site)
+		var coast_top := site.ends_with("-top") or site == "piq-rock" or site == "mag-rock" or site == "mag-east"
+		var atlas_name := "mag-shore" if site == "mag-rock" or site == "mag-east" else ("piq-shore" if site == "piq-rock" else ((site.trim_suffix("-top") + "-shore") if coast_top else ("mat-coast" if bump else site)))
 		var mask_atlas := ImageTexture.create_from_image(Image.load_from_file("res://pilot_coastal_materials/atlas-"+atlas_name+".png"))
 		var grains := Image.load_from_file("res://pilot_coastal_materials/pilot-grains.png")
 		grains.generate_mipmaps()
 		var tex := ImageTexture.create_from_image(grains)
 		for mat in materials:
-			mat.set_shader_parameter("pilot_enabled", true)
+			mat.set_shader_parameter("pilot_enabled", not magdalena)
+			if magdalena:
+				mat.set_shader_parameter("magdalena_cliffs", true)
 			mat.set_shader_parameter("pilot_atlas", mask_atlas)
 			mat.set_shader_parameter("pilot_coast", bump or coast_top)
 			mat.set_shader_parameter("pilot_beach", bump and not arg.has("beach-control"))
 			mat.set_shader_parameter("pilot_grains", tex)
 			if site == "mat":
 				mat.set_shader_parameter("pilot_bounds", Vector4(563,-3260,1380,1180))
-			elif site == "piq-top":
+			elif site == "piq-top" or site == "piq-rock":
 				mat.set_shader_parameter("pilot_bounds", Vector4(928,-2175,1072,1310))
-			elif site == "mag-top":
+			elif site == "mag-top" or site == "mag-rock" or site == "mag-east":
 				mat.set_shader_parameter("pilot_bounds", Vector4(2100,-1280,990,950))
 			else:
 				mat.set_shader_parameter("pilot_bounds", Vector4(1013,-2075,730,1120))
@@ -124,6 +148,18 @@ func _run() -> void:
 			await process_frame
 			await RenderingServer.frame_post_draw
 		shot.get_texture().get_image().save_png(out_dir.path_join(site + "-despues.png"))
+		if site == "mag-rock":
+			camera.position = Vector3(2590, 7.5, -1028)
+			camera.look_at(Vector3(2640, 0.8, -989))
+			await _save_view(shot, out_dir.path_join("mag-rock-orilla.png"))
+		if site == "mag-east":
+			camera.position = Vector3(3076, 19, -672)
+			camera.look_at(Vector3(3006, 4.5, -666))
+			await _save_view(shot, out_dir.path_join("mag-east-detail.png"))
+		if site == "piq-rock":
+			camera.position = Vector3(1486, 14, -1380)
+			camera.look_at(Vector3(1468.5, 1.5, -1331))
+			await _save_view(shot, out_dir.path_join("piq-rock-cerca.png"))
 		if arg.has("wide") and site == "mat":
 			shot.size = Vector2i(1220, 880)
 			camera.position = Vector3(1435, 900, -2640)

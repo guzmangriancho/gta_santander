@@ -37,7 +37,7 @@ def previous(path):
     return subprocess.check_output(['git','show',f'{BASE}:{path.relative_to(ROOT)}'],cwd=ROOT)
 
 
-def patch_terrain(bounds, chunks, region, keep, base=previous):
+def patch_terrain(bounds, chunks, region, keep, base=previous, *, cliff_rim=False, wet_toe=False):
     x0,z0,x1,z1=bounds; gx0,gy0,gx1,gy1=chunks
     xx,zz=np.meshgrid(np.arange(x0,x1+1.,5),np.arange(z0,z1+1.,5))
     old=np.full(xx.shape,np.nan,np.float32); tiles={}
@@ -71,8 +71,8 @@ def patch_terrain(bounds, chunks, region, keep, base=previous):
         t=np.linspace(0,s[-1],int(s[-1])+1)
         uniform=np.stack([np.interp(t,s,line[:,a]) for a in (0,1)],axis=1)
         cl=np.linalg.norm(line[0]-line[-1])<.01
-        simp=gaussian_filter1d(uniform,13.,axis=0,mode='wrap' if cl else 'nearest')
-        diff=simp-uniform; ratio=np.maximum(1,np.linalg.norm(diff,axis=1)/7.0)
+        simp=gaussian_filter1d(uniform,18. if cliff_rim else 13.,axis=0,mode='wrap' if cl else 'nearest')
+        diff=simp-uniform; ratio=np.maximum(1,np.linalg.norm(diff,axis=1)/(8.0 if cliff_rim else 7.0))
         simp=uniform+diff/ratio[:,None]
         if cl:simp[-1]=simp[0]
         band=(xx>=line[:,0].min()-34)&(xx<=line[:,0].max()+34)&(zz>=line[:,1].min()-34)&(zz<=line[:,1].max()+34)
@@ -99,7 +99,19 @@ def patch_terrain(bounds, chunks, region, keep, base=previous):
     # Keep the MDT05-derived higher backshore. Light profile smoothing only at
     # the low shore and extend the blend inland gently to avoid a new lip.
     profile=.33*(gaussian_filter(old,1.,mode='nearest')-old)*(1-smooth(12,31,exact))*(1-smooth(3.0,6.0,old))
-    delta=np.clip(((goal-old)*wet+profile*(1-wet))*guard,-2.65,2.65)
+    if cliff_rim:
+        # Widen only the toe of the steep cliff. Keep the old heights on the
+        # upper face and every vertex outside the protected, traced rim.
+        wet=(1-smooth(7,22,exact))*(1-smooth(2.0,5.0,np.abs(old)))
+        goal=np.clip(np.where(np.isfinite(signed),signed,0.)*.33,-3.,3.)
+    if wet_toe:
+        # Local NW follow-up: remove square steps at the waterline while
+        # retaining all verts above the lower toe and all hardscape guards.
+        wet=(1-smooth(7,16,exact))*(1-smooth(.48,1.65,old))*(1-smooth(1.5,3.1,-old))
+        goal=np.clip(np.where(np.isfinite(signed),signed,0.)*.29,-2.8,2.8)
+        delta=np.clip((goal-old)*wet*guard,-1.2,1.2)
+    else:
+        delta=np.clip(((goal-old)*wet+profile*(1-wet))*guard,-2.65,2.65)
     delta[np.abs(delta)<.025]=0;delta[~valid]=0
     # Preserve exterior tile edges where data for their neighbor is absent.
     for cx,cy in tiles:

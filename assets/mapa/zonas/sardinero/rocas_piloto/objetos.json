@@ -1,0 +1,113 @@
+{
+ "items": [
+  {
+   "id": "piquio_laja_00",
+   "asset_id": "roca_piloto_losa_a",
+   "pos_xz": [
+    1464.55,
+    -1330.5
+   ],
+   "rot_deg": -39,
+   "scale": 1.0,
+   "snap_to_ground": false,
+   "y_offset": 2.3099,
+   "collision_asset_id": "roca_piloto_losa_a_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "piquio_laja_01",
+   "asset_id": "roca_piloto_losa_b",
+   "pos_xz": [
+    1466.2,
+    -1328.2
+   ],
+   "rot_deg": -61,
+   "scale": 0.98,
+   "snap_to_ground": false,
+   "y_offset": 2.0182,
+   "collision_asset_id": "roca_piloto_losa_b_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "piquio_laja_02",
+   "asset_id": "roca_piloto_losa_c",
+   "pos_xz": [
+    1466.6,
+    -1331.5
+   ],
+   "rot_deg": 19,
+   "scale": 1.0,
+   "snap_to_ground": false,
+   "y_offset": 1.7855,
+   "collision_asset_id": "roca_piloto_losa_c_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "piquio_laja_03",
+   "asset_id": "roca_piloto_losa_c",
+   "pos_xz": [
+    1464.8,
+    -1326.6
+   ],
+   "rot_deg": -8,
+   "scale": 0.9,
+   "snap_to_ground": false,
+   "y_offset": 2.3729,
+   "collision_asset_id": "roca_piloto_losa_c_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "piquio_laja_04",
+   "asset_id": "roca_piloto_losa_b",
+   "pos_xz": [
+    1465.2,
+    -1339.6
+   ],
+   "rot_deg": -29,
+   "scale": 1.06,
+   "snap_to_ground": false,
+   "y_offset": 1.3873,
+   "collision_asset_id": "roca_piloto_losa_b_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "piquio_laja_05",
+   "asset_id": "roca_piloto_losa_c",
+   "pos_xz": [
+    1467.3,
+    -1338.0
+   ],
+   "rot_deg": -17,
+   "scale": 0.92,
+   "snap_to_ground": false,
+   "y_offset": 1.0524,
+   "collision_asset_id": "roca_piloto_losa_c_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "piquio_laja_06",
+   "asset_id": "roca_piloto_losa_c",
+   "pos_xz": [
+    1466.3,
+    -1341.1
+   ],
+   "rot_deg": 39,
+   "scale": 0.8,
+   "snap_to_ground": false,
+   "y_offset": 0.8939,
+   "collision_asset_id": "roca_piloto_losa_c_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "roca_piloto_piquio_estratos",
+   "asset_id": "roca_piloto_piquio_estratos",
+   "pos_xz": [
+    1452.0,
+    -1334.0
+   ],
+   "snap_to_ground": false,
+   "collision_layer": 4,
+   "collision_asset_id": "roca_piloto_piquio_estratos_colision"
+  }
+ ]
+}

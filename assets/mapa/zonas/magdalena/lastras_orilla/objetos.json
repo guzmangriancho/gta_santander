@@ -1,0 +1,301 @@
+{
+ "items": [
+  {
+   "id": "mag_toe_00",
+   "asset_id": "mag_toe_00",
+   "pos_xz": [
+    2283.3790296059533,
+    -867.7935201463797
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_00_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_01",
+   "asset_id": "mag_toe_01",
+   "pos_xz": [
+    2313.765811906507,
+    -898.8878775151582
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_01_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_02",
+   "asset_id": "mag_toe_02",
+   "pos_xz": [
+    2338.82048880049,
+    -933.3653300907943
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_02_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_03",
+   "asset_id": "mag_toe_03",
+   "pos_xz": [
+    2373.872686447449,
+    -958.9272514290253
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_03_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_04",
+   "asset_id": "mag_toe_04",
+   "pos_xz": [
+    2411.2534737851884,
+    -983.8538559003696
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_04_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_05",
+   "asset_id": "mag_toe_05",
+   "pos_xz": [
+    2454.208209159885,
+    -998.995727263638
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_05_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_06",
+   "asset_id": "mag_toe_06",
+   "pos_xz": [
+    2500.0475929910435,
+    -998.6101777183203
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_06_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_07",
+   "asset_id": "mag_toe_07",
+   "pos_xz": [
+    2545.433393318889,
+    -1004.5358699458479
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_07_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_08",
+   "asset_id": "mag_toe_08",
+   "pos_xz": [
+    2591.2116459728327,
+    -1004.9127310962845
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_08_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_09",
+   "asset_id": "mag_toe_09",
+   "pos_xz": [
+    2633.9792757137793,
+    -1020.4644820391529
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_09_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_10",
+   "asset_id": "mag_toe_10",
+   "pos_xz": [
+    2672.7164331396607,
+    -998.5508661549934
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_10_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_11",
+   "asset_id": "mag_toe_11",
+   "pos_xz": [
+    2718.1508301469494,
+    -998.5639784802454
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_11_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_12",
+   "asset_id": "mag_toe_12",
+   "pos_xz": [
+    2762.793113259633,
+    -988.5506682168641
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_12_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_13",
+   "asset_id": "mag_toe_13",
+   "pos_xz": [
+    2805.406932928931,
+    -972.9727943366029
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_13_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_14",
+   "asset_id": "mag_toe_14",
+   "pos_xz": [
+    2819.933342610737,
+    -930.2546341286733
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_14_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_15",
+   "asset_id": "mag_toe_15",
+   "pos_xz": [
+    2837.647941296297,
+    -887.9435629298639
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_15_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_16",
+   "asset_id": "mag_toe_16",
+   "pos_xz": [
+    2874.6296655404153,
+    -864.9120733440363
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_16_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_17",
+   "asset_id": "mag_toe_17",
+   "pos_xz": [
+    2916.3785487711702,
+    -850.2948340510662
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_17_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_18",
+   "asset_id": "mag_toe_18",
+   "pos_xz": [
+    2944.0508223214056,
+    -814.1290306092501
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_18_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_19",
+   "asset_id": "mag_toe_19",
+   "pos_xz": [
+    2967.2761372547884,
+    -774.6692756994718
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_19_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_20",
+   "asset_id": "mag_toe_20",
+   "pos_xz": [
+    2996.779418734504,
+    -739.712314049053
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_20_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_21",
+   "asset_id": "mag_toe_21",
+   "pos_xz": [
+    3029.0660443965935,
+    -659.9021519461587
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_21_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_22",
+   "asset_id": "mag_toe_22",
+   "pos_xz": [
+    3046.379267275818,
+    -619.3354075587662
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_22_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_23",
+   "asset_id": "mag_toe_23",
+   "pos_xz": [
+    3031.1779458564797,
+    -576.2008656670034
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_23_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_24",
+   "asset_id": "mag_toe_24",
+   "pos_xz": [
+    3049.741720123887,
+    -538.0436708566497
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_24_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_25",
+   "asset_id": "mag_toe_25",
+   "pos_xz": [
+    3039.913051924966,
+    -496.9567380656596
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_25_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_toe_26",
+   "asset_id": "mag_toe_26",
+   "pos_xz": [
+    2930.118011924451,
+    -423.54438300014516
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_toe_26_colision",
+   "collision_layer": 4
+  }
+ ]
+}
