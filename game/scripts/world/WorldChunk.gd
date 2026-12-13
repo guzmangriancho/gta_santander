@@ -467,7 +467,7 @@ func update_terrain_canopy(flags: Dictionary) -> void:
 					origin_mid.y = mid[i]
 					transform_at = Transform3D(transform_at.basis,origin_mid)
 				batch.multimesh.set_instance_transform(i,transform_at)
-		batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod_tier==0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod_tier==0 and not bool(batch.get_meta("forest_proxy", false)) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> void:

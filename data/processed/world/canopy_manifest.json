@@ -11,12 +11,13 @@
     "height_covered": 12956439,
     "photo_height_overlap": 12837623,
     "lidar_high": 758525,
-    "supported": 164604,
+    "supported": 169111,
+    "forest_inferred_instances": 9359,
     "playable_tiles": 429,
-    "candidate_tiles": 329,
-    "candidate_instances": 20321,
+    "candidate_tiles": 333,
+    "candidate_instances": 30312,
     "tiles_height_raster_incomplete": 0,
-    "tiles_with_land_no_candidate": 79,
+    "tiles_with_land_no_candidate": 75,
     "tiles_without_high_land": 21
   },
   "input_windows": [
@@ -50,5 +51,11 @@
       ],
       "sha256": "62909c5de13351c6d1044789cfcec286304e50428f3fe36425138f064d67e257"
     }
-  ]
+  ],
+  "forest_source": {
+    "origin": "© OpenStreetMap contributors, ODbL 1.0",
+    "polygon_count": 97,
+    "extract_sha256": "1424e68e3c960b3ecb086bcc17032ef1ac11b00397d98ff5ea645b687c42be1b",
+    "criteria": "Woodland extent, PNOA ortho and local first-cycle height corroboration. Negative density identifies inferred coverage proxies, not measured tree locations."
+  }
 }

@@ -4,6 +4,7 @@ extends RefCounted
 const VERSION_MAGIC := 0x56415447 # GTAV, little-endian
 const ROW_BYTES := 24
 const VARIANTS := 4
+const VARIANT_TOTAL := 8
 const UPPER_SPAN := 4380.0
 static var _meshes: Array[ArrayMesh] = []
 static var _leaf_material: StandardMaterial3D
@@ -61,12 +62,44 @@ static func _lobe(t: SurfaceTool, center: Vector3, span: Vector3, tint: Color, a
 		var q := center+Vector3.UP*span.y
 		_face(t,r2[i],r2[j],q,(r2[i]+r2[j]+q)/3.-center,tint.lightened(.065))
 
+static func _woodland_proxy(t: SurfaceTool, kind: int) -> void:
+	# A low-cost mass canopy with a dark envelope, not an individual surveyed tree.
+	# Four irregular rings with shared profile yield 49 triangles per proxy.
+	const RIM := 7
+	var shade: Color = [Color("314330"),Color("384c32"),Color("3f5235"),Color("324731")][kind]
+	var levels := PackedFloat32Array([.25,.51,.76,.91])
+	var radii := PackedFloat32Array([.38,.94,.69,.37])
+	var rings: Array[PackedVector3Array] = []
+	for row in range(levels.size()):
+		var ring := PackedVector3Array()
+		for i in range(RIM):
+			var a := TAU*float(i)/float(RIM)
+			var r := radii[row]*(.91+.14*sin(a*3.+kind*2.1))
+			ring.append(Vector3(cos(a)*r,levels[row]+.028*sin(a*2.),sin(a)*r))
+		rings.append(ring)
+	for j in range(RIM):
+		var k := (j+1)%RIM
+		for row in range(rings.size()-1):
+			var a := rings[row][j]
+			var b := rings[row][k]
+			var c := rings[row+1][j]
+			var d := rings[row+1][k]
+			var tint := shade.lightened(.019*row+.016*sin(j*3.+kind)) if row>0 else shade.darkened(.1)
+			var n := Vector3(a.x+b.x,.2,a.z+b.z)
+			_face(t,a,b,c,n,tint)
+			_face(t,b,d,c,n,tint)
+		_face(t,rings[3][j],rings[3][k],Vector3(.035,1.0,-.035),Vector3.UP,shade.lightened(.045))
+
 static func _mesh(kind: int) -> ArrayMesh:
 	while _meshes.size() <= kind:
 		_meshes.append(null)
 	if _meshes[kind] != null:
 		return _meshes[kind]
 	var t := _begin()
+	if kind >= VARIANTS:
+		_woodland_proxy(t, kind-VARIANTS)
+		_meshes[kind] = t.commit()
+		return _meshes[kind]
 	var shades := [Color("526d3d"),Color("46613b"),Color("597746"),Color("394f33")]
 	var foliage: Color = shades[kind]
 	var root := Vector3(0.,-.04,0.)
@@ -100,8 +133,11 @@ static func attach(chunk: Node3D, path: String) -> Node3D:
 	var count := f.get_32()
 	if count <= 0 or count > 1200 or 8+ROW_BYTES*count != f.get_length():
 		return null
-	var entries: Array[Array] = [[],[],[],[]]
-	var mid_heights: Array[PackedFloat32Array] = [PackedFloat32Array(),PackedFloat32Array(),PackedFloat32Array(),PackedFloat32Array()]
+	var entries: Array[Array] = [[],[],[],[],[],[],[],[]]
+	var mid_heights: Array[PackedFloat32Array] = []
+	mid_heights.resize(VARIANT_TOTAL)
+	for i in range(VARIANT_TOTAL):
+		mid_heights[i] = PackedFloat32Array()
 	for i in range(count):
 		var x:=f.get_float()
 		var y:=f.get_float()
@@ -112,16 +148,19 @@ static func attach(chunk: Node3D, path: String) -> Node3D:
 		if not is_finite(x+y+z+h+density+y_mid) or absf(x)>250. or absf(z)>250. or y<2.5 or y_mid<2.5 or absf(y_mid-y)>.67 or h<4. or h>27.:
 			continue
 		var seed_value := absi(hash(Vector2i(roundi(chunk.position.x+x),roundi(chunk.position.z+z))))
-		var type := seed_value % VARIANTS
+		var inferred := density < 0.0
+		var type := seed_value % VARIANTS + (VARIANTS if inferred else 0)
 		var angle := TAU*float(seed_value%997)/997.
 		var width := clampf(0.9+h*.25+density*1.15,1.9,5.7) * (0.86+0.29*float(seed_value%347)/347.)
+		if inferred:
+			width = clampf(3.8+h*.14+absf(density)*.55,4.6,6.7)*(0.90+0.20*float(seed_value%347)/347.)
 		var radius_z := width*(0.83+0.28*float(seed_value%113)/113.)
 		var scale := Basis(Vector3.UP,angle).scaled_local(Vector3(width,h,radius_z))
 		entries[type].append(Transform3D(scale,Vector3(x,y,z)))
 		mid_heights[type].append(y_mid)
 	var group := Node3D.new()
 	group.name="CanopyFromTerrainData"
-	for type in range(VARIANTS):
+	for type in range(VARIANT_TOTAL):
 		if entries[type].is_empty():
 			continue
 		var m := MultiMesh.new()
@@ -135,6 +174,7 @@ static func attach(chunk: Node3D, path: String) -> Node3D:
 		child.multimesh=m
 		child.set_meta("near_transforms",entries[type])
 		child.set_meta("mid_heights",mid_heights[type])
+		child.set_meta("forest_proxy",type>=VARIANTS)
 		child.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 		child.visibility_range_end=UPPER_SPAN
 		child.visibility_range_end_margin=250.
