@@ -1,0 +1,12 @@
+# Segunda pasada local: costa de Mataleñas
+
+La primera prueba geométrica (`0d4f34c`) solo cubría los salientes del lado de Cabo Mayor. Esta pasada extiende el perfil y la máscara de roca al borde norte de la cala, a las plataformas al otro lado, a la punta y al frente rocoso hacia Los Molinucos. No se interviene la arena de la cala modelada, la de Los Molinucos, la escalera, los senderos ni el pavimento. Tampoco se modifica el nivel del agua, el resto del litoral de Santander ni Maremondo en la Primera del Sardinero.
+
+La forma en planta se contrasta con [PNOA Máxima Actualidad, IGN / SCNE](https://www.ign.es/wms-inspire/pnoa-ma), CC BY 4.0, EPSG:25830, `435755,4814520,437135,4815700` (1 m por píxel). El contorno es el de la roca expuesta en esa imagen, no representa la pleamar. Para las cotas de ladera se usa `datos_reales/comun/mdt05_continuo.tif`, ya en el proyecto. En la banda del agua se interpola la transición al mar existente, no se añaden cotas batimétricas. No se incluye la ortofoto. El piloto modifica la malla real y su mapa de alturas; la máscara de roca sigue siendo opt-in, como en el piloto anterior, y la activa el capturador.
+
+## Reproducción y comprobaciones
+
+- `python pipeline/pilots/matalenas_continuity.py`, desde esta rama, con el commit padre accesible y NumPy, Rasterio, Pillow, SciPy y Shapely 2. Es idempotente. Ajusta 2.861 vértices únicos en ocho chunks, con un tope de 3,00 m respecto al piloto anterior y al menos 8,94 m de distancia al pavimento nativo. Mallas y mapas de alturas coinciden, también en los bordes compartidos. No se ha aumentado la densidad de la malla.
+- `CAPTURE_DIR=/tmp/mat godot --path game --rendering-method gl_compatibility --script res://scripts/tests/CoastMaterialPilotCapture.gd -- mat coast wide` crea una cenital general, dos tomas oblicuas y un acercamiento. Repite con los datos y la máscara del padre para el control; usa el mismo script, luz, cámara y streaming.
+- `godot --headless --path game --disable-render-loop --fixed-fps 120 --script res://scripts/tests/MatalenasPlayaSmokeTest.gd`: 21 comprobaciones sin fallos, incluidos el recorrido en ambos sentidos, la arena nativa, colisiones y streaming.
+- En la vista cenital se reduce el dentado regular en los tramos rocosos y la punta. En las tomas desde el agua se reducen las franjas verdes que bajaban al agua. El borde de arena no cambia por diseño, quedan angulosidades y motas pequeñas en la malla, y el LOD lejano sigue sin poder mostrar los entrantes finos. No se ha medido el rendimiento en el equipo del usuario.

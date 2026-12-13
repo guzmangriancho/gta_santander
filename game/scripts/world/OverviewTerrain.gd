@@ -22,6 +22,13 @@ uniform vec2 grid_origin_world_xz = vec2(-14692.0, 5940.0);
 uniform float chunk_size_m = 500.0;
 uniform ivec2 grid_size_xy = ivec2(44, 20);
 
+uniform bool pilot_enabled = false;
+uniform bool pilot_coast = false;
+uniform bool pilot_beach = false;
+uniform sampler2D pilot_atlas : filter_linear, repeat_disable;
+uniform sampler2D pilot_grains : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec4 pilot_bounds;
+
 varying vec3 v_world_pos;
 varying vec3 v_world_nrm;
 
@@ -85,6 +92,30 @@ void fragment() {
 		col = mix(col, vec3(0.73, 0.65, 0.48) * mix(0.96, 1.03, grain), sand);
 	}
 
+	if (pilot_enabled && (y > 0.035 || (pilot_coast && y >= 0.0))) {
+		vec2 uv_pilot = (v_world_pos.xz - pilot_bounds.xy) / pilot_bounds.zw;
+		if (min(uv_pilot.x, uv_pilot.y) > 0.0 && max(uv_pilot.x, uv_pilot.y) < 1.0) {
+			vec3 classes = texture(pilot_atlas, uv_pilot).rgb;
+			if (pilot_beach) {
+				// Beach paint must never wash onto the cliff top above the cove.
+				classes.r *= 1.0 - smoothstep(4.2, 7.0, y);
+			}
+			vec3 grain = texture(pilot_grains, v_world_pos.xz / 8.0).rgb;
+			vec3 broad = texture(pilot_grains, v_world_pos.xz / 33.0 + vec2(0.4,0.7)).rgb;
+			float bed = smoothstep(0.16, 0.33, slope);
+			vec3 sand_p = vec3(0.72,0.62,0.44) * (0.88 + grain.r*0.13 + broad.r*0.05);
+			vec3 rock_p = mix(vec3(0.44,0.39,0.32), vec3(0.57,0.53,0.47), clamp(broad.g*0.54 + 0.27+bed*.14,0.,1.)) * (0.82+grain.g*.21);
+			vec3 grass_p = vec3(0.30,0.37,0.20) * (0.78 + grain.b*.21 + broad.b*.10);
+			col = mix(col, grass_p, classes.b * (0.9 - 0.30*bed));
+			col = mix(col, sand_p, classes.r * (1.0 - smoothstep(0.18, 0.42, slope)));
+			float rock_cover = classes.g * (0.88 + 0.12*bed);
+			if (pilot_coast) {
+				rock_cover = mix(rock_cover, classes.g, smoothstep(0.28,0.88,classes.g));
+				rock_p *= mix(0.84, 1.0, smoothstep(0.1, 2.4, y));
+			}
+			col = mix(col, rock_p, rock_cover);
+		}
+	}
 	ALBEDO = col;
 	ROUGHNESS = 0.92;
 	METALLIC = 0.0;

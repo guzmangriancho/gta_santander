@@ -1,0 +1,11 @@
+# Tercera pasada local: arena y orilla de Mataleñas
+
+Se reduce el escalonado del contacto agua-arena en la playa de Mataleñas y en la costa contigua a Los Molinucos. La malla sigue siendo de 5 m. Se conserva el nivel del agua y se suaviza una traza local del contorno de altura cero del juego. Las cotas base vienen del MDT05 del proyecto. La [ortofoto PNOA Máxima Actualidad, IGN / SCNE](https://www.ign.es/wms-inspire/pnoa-ma), CC BY 4.0, se usó para distinguir arena y roca, no para fijar el nivel del mar. La espuma de la foto no se tomó como línea de costa. No se incorpora la ortofoto al repositorio.
+
+Se conserva el pavimento nativo, los senderos, los apoyos de la escalinata y la parte alta transitable de la cala. En el modelo de la concha se ajusta únicamente la altura y las normales de la lámina visual de arena para que coincida con las mismas caras trianguladas del terreno. Los activos de colisión modelados no cambian; el suelo nativo de la banda baja sigue la nueva malla. No se modifica el proyecto independiente de Los Molinucos ni la lista de sitios.
+
+- Reproducción: `python pipeline/pilots/matalenas_beach_edges.py` con el padre `b56e43d` accesible y NumPy, Rasterio, Pillow, SciPy y Shapely 2. Ajusta 1.207 vértices únicos en cuatro chunks, con variaciones de hasta 2,65 m y a 9,90 m o más del pavimento nativo. La lámina de arena se adapta en 2.005 vértices.
+- Capturas: `CAPTURE_DIR=/tmp/mat godot --path game --rendering-method gl_compatibility --script res://scripts/tests/CoastMaterialPilotCapture.gd -- mat coast beach`. Para el control, usar mallas, mapa de alturas, modelo de la concha y máscara del padre, con los mismos parámetros más `beach-control`. Las cámaras, luz y streaming son iguales. La máscara del piloto se activa en las capturas, no en el mundo por defecto.
+- Prueba `MatalenasPlayaSmokeTest.gd`: 21/21, incluidos recorridos en los dos sentidos, colisiones y streaming.
+
+Quedan motas de roca junto a la arena modelada y un pequeño saliente aislado y escalones hacia Sardinero, al sur de Los Molinucos. El verde visible en el flanco derecho de Cabo Mayor y la sombra de la hendidura siguen presentes. No se ha medido el rendimiento en el equipo del usuario.
