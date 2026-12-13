@@ -1,0 +1,7 @@
+# Continuidad de asfalto y aceras
+
+El parking al este de El Sardinero se pintaba como una mancha verde al pasar de la malla vial a la representación de distancia. Además la malla de terreno de 10 m puede pasar por encima de una calle, acera o superficie peatonal que se ajustó al terreno de 5 m. En el entorno del estadio encontramos hasta 0,375 m de diferencia con el asfalto del parking; las muestras equivalentes estaban por encima del terreno fino.
+
+En la franja de transición de 250 m después del nivel cercano (900 a 1.150 m con la configuración actual), se mantienen las superficies viales y peatonales nativas y el terreno subyacente ya disponible a 5 m. No cambia el alcance de los edificios ni de los objetos, y al salir de esa franja se sigue usando la representación lejana. La colisión de terreno usa la malla de 5 m independientemente del momento en que se construya; no se crean duplicados ni se retocan cotas ni vértices. El follaje toma la altura del suelo que se está dibujando, no la de un LOD que no se está mostrando.
+
+Verificado en juego con el parking y las aceras y caminos adyacentes. Las pruebas físicas comprueban aparcamiento, carretera principal, acera y zona peatonal del entorno de El Sardinero, además de aceras de Mortera y del centro. Se comprueba el cambio de nivel al mover la cámara y volver. No se han corregido aquí posibles solapes ya presentes en el terreno fino, ni se afirma que la representación situada más allá de 1.150 m sea exacta. No se midió FPS en el equipo del jugador.

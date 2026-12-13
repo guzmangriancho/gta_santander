@@ -29,6 +29,20 @@
       "collision_layer": 2
     },
     {
+      "id": "pereda_empalme_acera",
+      "asset_id": "pereda_empalme_acera",
+      "pos_xz": [
+        -255,
+        194
+      ],
+      "y_offset": 4.04,
+      "rot_deg": 0,
+      "scale": 1,
+      "snap_to_ground": false,
+      "collision_asset_id": "pereda_empalme_acera",
+      "collision_layer": 2
+    },
+    {
       "id": "pereda_elementos",
       "asset_id": "pereda_elementos",
       "pos_xz": [
@@ -2571,30 +2585,6 @@
       "snap_to_ground": false
     },
     {
-      "id": "pereda_boxwood_170",
-      "asset_id": "boxwood",
-      "pos_xz": [
-        -171.208,
-        90.208
-      ],
-      "y_offset": 4.09,
-      "rot_deg": 95,
-      "scale": 0.6,
-      "snap_to_ground": false
-    },
-    {
-      "id": "pereda_boxwood_171",
-      "asset_id": "boxwood",
-      "pos_xz": [
-        -167.375,
-        86.375
-      ],
-      "y_offset": 4.09,
-      "rot_deg": 101,
-      "scale": 0.7,
-      "snap_to_ground": false
-    },
-    {
       "id": "pereda_boxwood_172",
       "asset_id": "boxwood",
       "pos_xz": [
@@ -3790,18 +3780,6 @@
         97
       ],
       "y_offset": 4.097,
-      "rot_deg": 0,
-      "scale": 1.12,
-      "snap_to_ground": false
-    },
-    {
-      "id": "pereda_poste_luz_sendero_272",
-      "asset_id": "poste_luz_sendero",
-      "pos_xz": [
-        -152,
-        81
-      ],
-      "y_offset": 4.09,
       "rot_deg": 0,
       "scale": 1.12,
       "snap_to_ground": false

@@ -1,0 +1,76 @@
+shader_type spatial;
+render_mode cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 sea_color : source_color = vec4(.06,.25,.40,1.0);
+uniform sampler2D shore_atlas : filter_linear, repeat_disable;
+uniform bool foam_enabled = true;
+uniform bool coast_rollout_enabled = false;
+uniform sampler2D coast_rollout_atlas : filter_linear, repeat_disable;
+uniform vec4 coast_rollout_bounds;
+uniform bool covachos_coast_enabled = false;
+uniform sampler2D covachos_coast_atlas : filter_linear, repeat_disable;
+uniform vec4 covachos_coast_bounds;
+uniform bool coast_pages_enabled = false;
+uniform sampler2D coast_page_index : filter_nearest, repeat_disable;
+uniform sampler2DArray coast_page_masks : filter_linear, repeat_disable;
+uniform vec2 coast_page_origin;
+uniform vec2 coast_page_size;
+uniform float coast_page_m = 500.;
+
+uniform float frozen_phase = -1.0;
+varying vec2 world_xz;
+
+void vertex() {
+	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
+}
+
+float noise2(vec2 p) {
+	vec2 i=floor(p), f=fract(p);
+	f=f*f*(3.0-2.0*f);
+	vec4 a=fract(sin(vec4(dot(i,vec2(79.3,163.7)),dot(i+vec2(1,0),vec2(79.3,163.7)),
+		dot(i+vec2(0,1),vec2(79.3,163.7)),dot(i+vec2(1),vec2(79.3,163.7))))*43758.5453);
+	return mix(mix(a.x,a.y,f.x),mix(a.z,a.w,f.x),f.y);
+}
+
+vec4 sample_coast_pages(vec2 pos) {
+	if (!coast_pages_enabled) { return vec4(0.); }
+	vec2 grid=(pos-coast_page_origin)/coast_page_m;
+	vec2 cell=floor(grid);
+	if (any(lessThan(cell,vec2(0.))) || any(greaterThanEqual(cell,coast_page_size))) { return vec4(0.); }
+	vec2 encoded=floor(texture(coast_page_index,(cell+.5)/coast_page_size).rg*255.+.5);
+	float id=encoded.r+256.*encoded.g;
+	if (id<1.) { return vec4(0.); }
+	float slot=(id-1.)-4.*floor((id-1.)*.25);
+	float packed_side=coast_page_m+12.;
+	vec2 offset=packed_side*vec2(mod(slot,2.),floor(slot*.5));
+	vec2 uv=(offset+fract(grid)*coast_page_m+6.)/(2.*packed_side);
+	return texture(coast_page_masks,vec3(uv,floor((id-1.)*.25)));
+}
+
+void fragment() {
+	float foam=0.0;
+	vec2 uv=(world_xz-vec2(2100.0,-1280.0))/vec2(990.0,950.0);
+	vec2 ext=(world_xz-coast_rollout_bounds.xy)/max(vec2(1.),coast_rollout_bounds.zw);
+	bool mag=min(uv.x,uv.y)>0.0 && max(uv.x,uv.y)<1.0;
+	bool rollout=coast_rollout_enabled && min(ext.x,ext.y)>0.0 && max(ext.x,ext.y)<1.0;
+	vec2 cov_uv=(world_xz-covachos_coast_bounds.xy)/max(vec2(1.),covachos_coast_bounds.zw);
+	bool cov=covachos_coast_enabled && min(cov_uv.x,cov_uv.y)>0.0 && max(cov_uv.x,cov_uv.y)<1.0;
+	vec4 coast_paged=(mag || rollout || cov) ? vec4(0.) : sample_coast_pages(world_xz);
+	if (foam_enabled && (mag || rollout || cov || coast_paged.b>.004)) {
+		vec2 shore=mag ? texture(shore_atlas,uv).rg : (rollout ? texture(coast_rollout_atlas,ext).rb : (cov ? texture(covachos_coast_atlas,cov_uv).rb : coast_paged.rb));
+		if (shore.g>.004) {
+			float phase=frozen_phase>=0.0 ? frozen_phase : TIME;
+			float d=10.0*shore.r;
+			float width=.44+.38*noise2(world_xz*.31);
+			float chop=noise2(world_xz*.63+vec2(.14,-.08)*phase);
+			float crest=.62+.22*sin(phase*1.25+noise2(world_xz*.046)*6.28)+.51*chop;
+			float lace=smoothstep(.38,.72,noise2(world_xz*1.36+vec2(.12,-.09)*phase));
+			float inner=(1.0-smoothstep(.035,width,abs(d-crest)))*smoothstep(.26,.54,chop)*(.24+.60*lace);
+			float spray=(1.0-smoothstep(.02,.48,abs(d-crest-1.22)))*lace*smoothstep(.56,.85,chop)*.68;
+			foam=shore.g*max(inner,spray)*(1.0-smoothstep(.4,1.7,length(fwidth(world_xz))));
+		}
+	}
+	ALBEDO=mix(sea_color.rgb,vec3(.76,.82,.82),foam*.82);
+	ROUGHNESS=mix(.22,.89,foam);
+	METALLIC=.08*(1.0-foam);
+}

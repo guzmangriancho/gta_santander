@@ -125,6 +125,7 @@ void fragment() {
 """
 
 const MAX_ASYNC_CHUNK_IO := 2
+const HARDSCAPE_MID_EXTENSION_M := 250.0
 const MAX_ASYNC_AF_OCC := 1
 
 var world_index: Dictionary = {}
@@ -197,6 +198,7 @@ var _layer_flags: Dictionary = {
 	"pois": true,
 	"auto_facades": true,
 	"overview": true,
+	"canopy": true,
 	"debug_logic": false,
 }
 
@@ -297,7 +299,7 @@ func initialize(world_dir: String) -> Dictionary:
 	_overview = OverviewTerrain.new()
 	_overview.name = "OverviewAndSea"
 	add_child(_overview)
-	_terrain_mat = _overview.build(_world_dir, world_index)
+	_terrain_mat = _overview.build(_world_dir, world_index, _sidewalk_mat, _road_mat)
 
 	_airport = AirportGen.new()
 	_airport.name = "ParayasAirport"
@@ -406,32 +408,14 @@ func _init_building_materials() -> void:
 	_bldg_mats = next_mats
 
 
-func _native_ground_material(id: String, rough: float, tint: Color) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.roughness = rough
-	var pair := asset_catalog.get_texture_pair(id)
-	mat.albedo_texture = pair.get("albedo") as Texture2D
-	if mat.albedo_texture == null:
-		mat.vertex_color_use_as_albedo = true
-		return mat
-	mat.albedo_color = tint
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	mat.uv1_triplanar = true
-	mat.uv1_world_triplanar = true
-	var tile := asset_catalog.get_material_tile_m(id)
-	mat.uv1_scale = Vector3(1.0 / tile.x, 1.0 / tile.y, 1.0 / tile.y)
-	return mat
-
-
 func _init_shared_resources() -> void:
 	_shared_terrain_indices = WorldDataLoader.build_grid_indices(101, 101)
 	_shared_terrain_indices_mid = WorldDataLoader.build_grid_indices(51, 51)
 	_init_building_materials()
 
-	_road_mat = _native_ground_material("tex_asfalto", 0.84, Color.WHITE)
+	_road_mat = asset_catalog.make_ground_material("tex_asfalto", 0.84, Color.WHITE)
 	_road_mat.resource_name = "asfalto_calzada"
-	_sidewalk_mat = _native_ground_material("tex_baldosa", 0.88, Color(0.74, 0.71, 0.67))
-	_sidewalk_mat.resource_name = "baldosa_acera"
+	_sidewalk_mat = asset_catalog.get_sidewalk_material()
 
 	_markings_mat = StandardMaterial3D.new()
 	_markings_mat.vertex_color_use_as_albedo = true
@@ -532,9 +516,11 @@ func _mount_new_chunk(chunk: WorldChunk, key: Vector2i, d_min: float, defer_heav
 	var near_sq := _near_radius * _near_radius
 	var tier := 0 if d_min <= near_sq else 1
 	_apply_pedestrian_material(chunk)
+	chunk.set_hardscape_detail(d_min <= pow(_near_radius + HARDSCAPE_MID_EXTENSION_M, 2.0))
 	chunk.apply_lod(tier, _layer_flags, defer_heavy_pois)
 	add_child(chunk)
 	_loaded_chunks[key] = chunk
+	chunk.mount_terrain_canopy(_layer_flags)
 	if _overview != null:
 		_overview.set_chunk_loaded(key.x, key.y, true)
 	if zone_interpreter != null and zone_interpreter.has_entries_for_chunk(chunk):
@@ -837,7 +823,8 @@ func update_streaming(
 		var d_min := minf(d_cam, d_pred)
 
 		var wanted_tier := 0 if d_min <= near_sq else 1
-		if ch.lod_tier != wanted_tier:
+		var hardscape_changed := ch.set_hardscape_detail(d_min <= pow(_near_radius + HARDSCAPE_MID_EXTENSION_M, 2.0))
+		if ch.lod_tier != wanted_tier or hardscape_changed:
 			ch.apply_lod(wanted_tier, _layer_flags, not force_sync_near)
 
 		if af_enabled and ch.building_count > 0 and d_min > af_unload_sq:

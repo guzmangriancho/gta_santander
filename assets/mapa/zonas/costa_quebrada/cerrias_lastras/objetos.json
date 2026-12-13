@@ -1,0 +1,301 @@
+{
+ "items": [
+  {
+   "id": "cerrias_toe_000",
+   "asset_id": "cerrias_toe_000",
+   "pos_xz": [
+    -11279.779715342273,
+    -950.5080793358034
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_000_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_001",
+   "asset_id": "cerrias_toe_001",
+   "pos_xz": [
+    -11249.081517106195,
+    -953.4953513221949
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_001_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_002",
+   "asset_id": "cerrias_toe_002",
+   "pos_xz": [
+    -11208.173541298951,
+    -963.0081546638249
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_002_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_003",
+   "asset_id": "cerrias_toe_003",
+   "pos_xz": [
+    -11169.775289257232,
+    -972.9907499556698
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_003_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_004",
+   "asset_id": "cerrias_toe_004",
+   "pos_xz": [
+    -11142.943563123757,
+    -988.0485083481137
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_004_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_005",
+   "asset_id": "cerrias_toe_005",
+   "pos_xz": [
+    -11119.072244997176,
+    -1000.6695331000951
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_005_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_006",
+   "asset_id": "cerrias_toe_006",
+   "pos_xz": [
+    -11085.352284266475,
+    -995.4339916237278
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_006_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_007",
+   "asset_id": "cerrias_toe_007",
+   "pos_xz": [
+    -11055.061849024327,
+    -1001.2483320068155
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_007_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_008",
+   "asset_id": "cerrias_toe_008",
+   "pos_xz": [
+    -11019.412401636724,
+    -991.9872049696578
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_008_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_009",
+   "asset_id": "cerrias_toe_009",
+   "pos_xz": [
+    -10983.92317166458,
+    -990.9877615566094
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_009_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_010",
+   "asset_id": "cerrias_toe_010",
+   "pos_xz": [
+    -10944.519050163673,
+    -1000.5051769801175
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_010_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_011",
+   "asset_id": "cerrias_toe_011",
+   "pos_xz": [
+    -10912.698630799905,
+    -983.2852580453948
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_011_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_012",
+   "asset_id": "cerrias_toe_012",
+   "pos_xz": [
+    -10926.102811516197,
+    -953.1262245664266
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_012_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_013",
+   "asset_id": "cerrias_toe_013",
+   "pos_xz": [
+    -10925.585704352197,
+    -907.3152427039641
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_013_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_014",
+   "asset_id": "cerrias_toe_014",
+   "pos_xz": [
+    -10915.007925213667,
+    -874.5270719793901
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_014_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_015",
+   "asset_id": "cerrias_toe_015",
+   "pos_xz": [
+    -10855.050704644054,
+    -815.4022211713295
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_015_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_016",
+   "asset_id": "cerrias_toe_016",
+   "pos_xz": [
+    -10843.384306827858,
+    -808.1956819494123
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_016_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_017",
+   "asset_id": "cerrias_toe_017",
+   "pos_xz": [
+    -10767.162317260409,
+    -795.0819332042995
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_017_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_018",
+   "asset_id": "cerrias_toe_018",
+   "pos_xz": [
+    -10722.723925029251,
+    -802.1485770745089
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_018_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_019",
+   "asset_id": "cerrias_toe_019",
+   "pos_xz": [
+    -10700.66155717671,
+    -783.1038276150925
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_019_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_020",
+   "asset_id": "cerrias_toe_020",
+   "pos_xz": [
+    -10680.653209694505,
+    -760.8418264702407
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_020_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_021",
+   "asset_id": "cerrias_toe_021",
+   "pos_xz": [
+    -10643.275636864551,
+    -773.3908791773872
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_021_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_022",
+   "asset_id": "cerrias_toe_022",
+   "pos_xz": [
+    -10614.506334654026,
+    -796.8111628327063
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_022_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_023",
+   "asset_id": "cerrias_toe_023",
+   "pos_xz": [
+    -10652.459426249712,
+    -807.3135044268397
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_023_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_024",
+   "asset_id": "cerrias_toe_024",
+   "pos_xz": [
+    -10637.637646967092,
+    -842.3806077014983
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_024_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_025",
+   "asset_id": "cerrias_toe_025",
+   "pos_xz": [
+    -10571.022266879516,
+    -885.5480016870586
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_025_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "cerrias_toe_026",
+   "asset_id": "cerrias_toe_026",
+   "pos_xz": [
+    -10831.893136479532,
+    -784.1019832866556
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "cerrias_toe_026_colision",
+   "collision_layer": 4
+  }
+ ]
+}

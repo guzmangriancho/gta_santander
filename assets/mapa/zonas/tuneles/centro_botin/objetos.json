@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "centro_botin",
+      "asset_id": "centro_botin_tunel",
+      "collision_asset_id": "centro_botin_tunel_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -255,
+        157
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    }
+  ]
+}

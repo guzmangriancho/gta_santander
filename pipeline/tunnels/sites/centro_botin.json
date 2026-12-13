@@ -1,0 +1,317 @@
+{
+  "id": "centro_botin",
+  "name": "Paso inferior del Centro Botín",
+  "chunks": [
+    "c_28_11",
+    "c_29_11"
+  ],
+  "origin": [
+    -255,
+    157
+  ],
+  "floor_estimate_m": -1.35,
+  "ceiling_m": 3.65,
+  "covered_axis_length_official_m": 219,
+  "ramp_lengths_m": [
+    87,
+    66
+  ],
+  "lane_width_m": 3.4,
+  "lane_count_each": 2,
+  "shoulder_m": 0.5,
+  "walkway_m": 1.2,
+  "median_width_m": 1.5,
+  "camera_focus": [
+    [
+      -351.8,
+      216.3
+    ],
+    [
+      -166.7,
+      97.3
+    ]
+  ],
+  "carriageways": [
+    {
+      "id": "hacia_palacete",
+      "direction": 1,
+      "outer": "right",
+      "west": [
+        [
+          "c_28_11",
+          "0077"
+        ],
+        [
+          "c_28_11",
+          "0078"
+        ]
+      ],
+      "under": [
+        [
+          "c_28_11",
+          "0033"
+        ],
+        [
+          "c_29_11",
+          "0004"
+        ]
+      ],
+      "east": [
+        [
+          "c_29_11",
+          "0014"
+        ]
+      ]
+    },
+    {
+      "id": "hacia_cachavas",
+      "direction": -1,
+      "outer": "left",
+      "west": [
+        [
+          "c_28_11",
+          "0065"
+        ],
+        [
+          "c_28_11",
+          "0066"
+        ]
+      ],
+      "under": [
+        [
+          "c_29_11",
+          "0015"
+        ],
+        [
+          "c_28_11",
+          "0067"
+        ]
+      ],
+      "east": [
+        [
+          "c_29_11",
+          "0034"
+        ]
+      ]
+    }
+  ],
+  "ortho_frame": {
+    "pixel_width": 1150,
+    "pixel_height": 999,
+    "x_min": -512,
+    "z_min": 0,
+    "width_m": 460,
+    "height_m": 400
+  },
+  "portal_rim_pixels": [
+    {
+      "approach": "west",
+      "left": [
+        [
+          183,
+          603
+        ],
+        [
+          203,
+          580
+        ],
+        [
+          238,
+          561
+        ],
+        [
+          271,
+          547
+        ],
+        [
+          310,
+          536
+        ],
+        [
+          349,
+          529
+        ],
+        [
+          380,
+          525
+        ],
+        [
+          388,
+          526
+        ]
+      ],
+      "cap": [
+        [
+          396,
+          529
+        ],
+        [
+          401,
+          534
+        ],
+        [
+          404,
+          541
+        ],
+        [
+          403,
+          548
+        ],
+        [
+          398,
+          555
+        ],
+        [
+          390,
+          558
+        ]
+      ],
+      "right": [
+        [
+          380,
+          560
+        ],
+        [
+          348,
+          570
+        ],
+        [
+          309,
+          582
+        ],
+        [
+          278,
+          594
+        ],
+        [
+          244,
+          610
+        ],
+        [
+          220,
+          625
+        ],
+        [
+          203,
+          639
+        ]
+      ],
+      "cap_depth_m": 4.2
+    },
+    {
+      "approach": "east",
+      "left": [
+        [
+          974,
+          131
+        ],
+        [
+          948,
+          151
+        ],
+        [
+          917,
+          175
+        ],
+        [
+          890,
+          194
+        ],
+        [
+          872,
+          208
+        ],
+        [
+          861,
+          218
+        ]
+      ],
+      "cap": [
+        [
+          854,
+          226
+        ],
+        [
+          854,
+          235
+        ],
+        [
+          857,
+          242
+        ],
+        [
+          864,
+          247
+        ],
+        [
+          872,
+          248
+        ],
+        [
+          882,
+          246
+        ]
+      ],
+      "right": [
+        [
+          890,
+          241
+        ],
+        [
+          914,
+          222
+        ],
+        [
+          945,
+          200
+        ],
+        [
+          976,
+          177
+        ],
+        [
+          1000,
+          158
+        ],
+        [
+          1020,
+          141
+        ]
+      ],
+      "cap_depth_m": 4.8
+    }
+  ],
+  "surface_trims": [
+    {
+      "file": "assets/biblioteca/local/centro/pereda/modelos/jardines_geometria.glb",
+      "transform": [
+        -255,
+        4.04,
+        194
+      ]
+    },
+    {
+      "file": "assets/biblioteca/local/centro/pereda/modelos/jardines_colision.glb",
+      "transform": [
+        -255,
+        4.04,
+        194
+      ]
+    }
+  ],
+  "object_trims": "assets/mapa/zonas/centro/pereda/objetos.json",
+  "parking": "La bajada hacia Alfonso XIII queda fuera del itinerario de paso. No se usa para conectar las bocas ni se anuncia como transitable.",
+  "sources": {
+    "dimensions": "https://www.puertosantander.es/es/noticias/entra-en-servicio-el-tunel-del-centro-botin",
+    "ortho": "https://www.ign.es/wms-inspire/pnoa-ma",
+    "west_photo": "https://www.eldiariomontanes.es/santander/201406/23/tunel-centro-botin-integra-20140623165618.html",
+    "east_photo": "https://eltomavistasdesantander.com/2014/06/21/el-tunel-del-centro-botin-a-vista-de-pajaro-y-los-nuevos-jardines-de-pereda/"
+  },
+  "axis_heading_xz": [
+    0.86,
+    -0.51
+  ],
+  "replace_existing_deck_below_m": 2.0,
+  "min_exit_y": 3.75,
+  "altimetry_notes": "Cota interior estimada a partir de 5,0 m de gálibo oficial y rasante del jardín en el mapa. No se ha medido la cota real de calzada o dintel."
+}

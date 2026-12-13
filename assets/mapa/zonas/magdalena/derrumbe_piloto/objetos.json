@@ -1,0 +1,3288 @@
+{
+ "items": [
+  {
+   "id": "mag_derrumbe_000",
+   "asset_id": "mag_derrumbe_mayor",
+   "pos_xz": [
+    2600,
+    -966
+   ],
+   "rot_deg": -41.82,
+   "scale": 1.03,
+   "snap_to_ground": false,
+   "y_offset": 8.4182,
+   "collision_asset_id": "mag_derrumbe_mayor_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_001",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2592,
+    -971
+   ],
+   "rot_deg": -18.2,
+   "scale": 1.05,
+   "snap_to_ground": false,
+   "y_offset": 7.319,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_002",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2609,
+    -973
+   ],
+   "rot_deg": -3.81,
+   "scale": 0.94,
+   "snap_to_ground": false,
+   "y_offset": 6.0675,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_003",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2602,
+    -975
+   ],
+   "rot_deg": -37.37,
+   "scale": 0.94,
+   "snap_to_ground": false,
+   "y_offset": 6.0284,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_004",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2589,
+    -976
+   ],
+   "rot_deg": -24.75,
+   "scale": 0.92,
+   "snap_to_ground": false,
+   "y_offset": 5.1874,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_005",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2599,
+    -980
+   ],
+   "rot_deg": -6.97,
+   "scale": 1.1,
+   "snap_to_ground": false,
+   "y_offset": 4.1614,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_006",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2608,
+    -979
+   ],
+   "rot_deg": -32.32,
+   "scale": 0.78,
+   "snap_to_ground": false,
+   "y_offset": 4.4985,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_007",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2612,
+    -977
+   ],
+   "rot_deg": -14.49,
+   "scale": 0.85,
+   "snap_to_ground": false,
+   "y_offset": 4.678,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_008",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2596,
+    -974
+   ],
+   "rot_deg": -3.94,
+   "scale": 0.74,
+   "snap_to_ground": false,
+   "y_offset": 6.368,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_009",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2605,
+    -969
+   ],
+   "rot_deg": -33.63,
+   "scale": 0.8,
+   "snap_to_ground": false,
+   "y_offset": 7.4234,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_010",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2737,
+    -966
+   ],
+   "rot_deg": 1.29,
+   "scale": 1.12,
+   "snap_to_ground": false,
+   "y_offset": 5.9529,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_011",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2729,
+    -970
+   ],
+   "rot_deg": 8.89,
+   "scale": 1.17,
+   "snap_to_ground": false,
+   "y_offset": 6.8408,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_012",
+   "asset_id": "mag_derrumbe_mayor",
+   "pos_xz": [
+    2742,
+    -975
+   ],
+   "rot_deg": 26.73,
+   "scale": 0.82,
+   "snap_to_ground": false,
+   "y_offset": 2.6553,
+   "collision_asset_id": "mag_derrumbe_mayor_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_013",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2737,
+    -979
+   ],
+   "rot_deg": -4.79,
+   "scale": 0.91,
+   "snap_to_ground": false,
+   "y_offset": 2.7377,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_014",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2732,
+    -976
+   ],
+   "rot_deg": 8.91,
+   "scale": 0.88,
+   "snap_to_ground": false,
+   "y_offset": 4.5771,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_015",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2748,
+    -971
+   ],
+   "rot_deg": 31.81,
+   "scale": 0.83,
+   "snap_to_ground": false,
+   "y_offset": 2.4348,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_016",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2747.1,
+    -979
+   ],
+   "rot_deg": -2.35,
+   "scale": 0.73,
+   "snap_to_ground": false,
+   "y_offset": 2.0926,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_017",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2426.74,
+    -979.15
+   ],
+   "rot_deg": 28.58,
+   "scale": 0.794,
+   "snap_to_ground": false,
+   "y_offset": 2.9352,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_018",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2443.55,
+    -982.72
+   ],
+   "rot_deg": 8.44,
+   "scale": 0.845,
+   "snap_to_ground": false,
+   "y_offset": 2.0071,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_019",
+   "asset_id": "mag_derrumbe_mayor",
+   "pos_xz": [
+    2442.19,
+    -988.49
+   ],
+   "rot_deg": 6.52,
+   "scale": 0.677,
+   "snap_to_ground": false,
+   "y_offset": 1.6733,
+   "collision_asset_id": "mag_derrumbe_mayor_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_020",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2425.96,
+    -984.35
+   ],
+   "rot_deg": 31.01,
+   "scale": 0.821,
+   "snap_to_ground": false,
+   "y_offset": 1.455,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_021",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2442.21,
+    -976.09
+   ],
+   "rot_deg": 1.74,
+   "scale": 0.777,
+   "snap_to_ground": false,
+   "y_offset": 3.1722,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_022",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2449.01,
+    -972.14
+   ],
+   "rot_deg": 24.49,
+   "scale": 0.732,
+   "snap_to_ground": false,
+   "y_offset": 4.055,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_023",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2455.23,
+    -981.01
+   ],
+   "rot_deg": -0.8,
+   "scale": 1.076,
+   "snap_to_ground": false,
+   "y_offset": 2.0614,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_024",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2450.82,
+    -977.42
+   ],
+   "rot_deg": 9.62,
+   "scale": 1.094,
+   "snap_to_ground": false,
+   "y_offset": 2.6215,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_025",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2462.54,
+    -979.31
+   ],
+   "rot_deg": -15.67,
+   "scale": 0.713,
+   "snap_to_ground": false,
+   "y_offset": 2.4843,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_026",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2474.71,
+    -987.11
+   ],
+   "rot_deg": 1.21,
+   "scale": 0.845,
+   "snap_to_ground": false,
+   "y_offset": 2.1239,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_027",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2474.75,
+    -972.62
+   ],
+   "rot_deg": -0.17,
+   "scale": 0.933,
+   "snap_to_ground": false,
+   "y_offset": 4.6225,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_028",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2460.76,
+    -975.62
+   ],
+   "rot_deg": 18.91,
+   "scale": 0.723,
+   "snap_to_ground": false,
+   "y_offset": 3.3831,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_029",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2482.66,
+    -980.87
+   ],
+   "rot_deg": -9.89,
+   "scale": 1.075,
+   "snap_to_ground": false,
+   "y_offset": 3.0741,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_030",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2460.14,
+    -987.49
+   ],
+   "rot_deg": -11.45,
+   "scale": 0.944,
+   "snap_to_ground": false,
+   "y_offset": 2.0749,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_031",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2498.57,
+    -971.37
+   ],
+   "rot_deg": 14.68,
+   "scale": 0.832,
+   "snap_to_ground": false,
+   "y_offset": 5.9003,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_032",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2487.82,
+    -991.99
+   ],
+   "rot_deg": -4.68,
+   "scale": 1.071,
+   "snap_to_ground": false,
+   "y_offset": 1.6466,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_033",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2497.7,
+    -982.35
+   ],
+   "rot_deg": -22.12,
+   "scale": 0.992,
+   "snap_to_ground": false,
+   "y_offset": 3.0269,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_034",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2484.24,
+    -973.45
+   ],
+   "rot_deg": -2.6,
+   "scale": 0.886,
+   "snap_to_ground": false,
+   "y_offset": 4.957,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_035",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2490.76,
+    -973.35
+   ],
+   "rot_deg": -11.93,
+   "scale": 0.757,
+   "snap_to_ground": false,
+   "y_offset": 5.3549,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_036",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2508.21,
+    -988.35
+   ],
+   "rot_deg": -4.82,
+   "scale": 0.706,
+   "snap_to_ground": false,
+   "y_offset": 2.1906,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_037",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2510.64,
+    -976.24
+   ],
+   "rot_deg": 16.07,
+   "scale": 0.759,
+   "snap_to_ground": false,
+   "y_offset": 3.663,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_038",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2524.43,
+    -977.56
+   ],
+   "rot_deg": -16.39,
+   "scale": 1.068,
+   "snap_to_ground": false,
+   "y_offset": 3.5294,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_039",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2530.61,
+    -988.83
+   ],
+   "rot_deg": -20.55,
+   "scale": 0.802,
+   "snap_to_ground": false,
+   "y_offset": 2.2738,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_040",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2531.87,
+    -979.46
+   ],
+   "rot_deg": -0.16,
+   "scale": 0.964,
+   "snap_to_ground": false,
+   "y_offset": 4.4697,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_041",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2518.59,
+    -988.46
+   ],
+   "rot_deg": -26.33,
+   "scale": 0.674,
+   "snap_to_ground": false,
+   "y_offset": 2.2769,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_042",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2552.59,
+    -974.48
+   ],
+   "rot_deg": 15.3,
+   "scale": 1.026,
+   "snap_to_ground": false,
+   "y_offset": 6.6883,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_043",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2535.99,
+    -982.59
+   ],
+   "rot_deg": 3.0,
+   "scale": 0.754,
+   "snap_to_ground": false,
+   "y_offset": 3.7081,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_044",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2555.03,
+    -985.53
+   ],
+   "rot_deg": 35.48,
+   "scale": 0.751,
+   "snap_to_ground": false,
+   "y_offset": 2.5662,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_045",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2540.01,
+    -973.38
+   ],
+   "rot_deg": 7.23,
+   "scale": 0.671,
+   "snap_to_ground": false,
+   "y_offset": 6.8485,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_046",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2567.06,
+    -991.5
+   ],
+   "rot_deg": 38.76,
+   "scale": 0.659,
+   "snap_to_ground": false,
+   "y_offset": 1.927,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_047",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2570.03,
+    -998.83
+   ],
+   "rot_deg": 11.94,
+   "scale": 1.046,
+   "snap_to_ground": false,
+   "y_offset": 1.3638,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_048",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2563.84,
+    -978.49
+   ],
+   "rot_deg": 28.17,
+   "scale": 0.91,
+   "snap_to_ground": false,
+   "y_offset": 4.1231,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_049",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2559.63,
+    -991.37
+   ],
+   "rot_deg": 36.94,
+   "scale": 0.74,
+   "snap_to_ground": false,
+   "y_offset": 1.7097,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_050",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2578.76,
+    -999.37
+   ],
+   "rot_deg": -17.75,
+   "scale": 0.686,
+   "snap_to_ground": false,
+   "y_offset": 1.0705,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_051",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2579.76,
+    -985.32
+   ],
+   "rot_deg": -25.74,
+   "scale": 1.019,
+   "snap_to_ground": false,
+   "y_offset": 1.9932,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_052",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2581.66,
+    -993.29
+   ],
+   "rot_deg": 8.15,
+   "scale": 1.028,
+   "snap_to_ground": false,
+   "y_offset": 2.2521,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_053",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2594.27,
+    -999.91
+   ],
+   "rot_deg": -7.53,
+   "scale": 0.758,
+   "snap_to_ground": false,
+   "y_offset": 1.1106,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_054",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2610.73,
+    -992.73
+   ],
+   "rot_deg": 4.0,
+   "scale": 0.996,
+   "snap_to_ground": false,
+   "y_offset": 2.1173,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_055",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2614.59,
+    -988.82
+   ],
+   "rot_deg": -14.32,
+   "scale": 0.971,
+   "snap_to_ground": false,
+   "y_offset": 1.9452,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_056",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2611.03,
+    -997.45
+   ],
+   "rot_deg": 4.12,
+   "scale": 0.687,
+   "snap_to_ground": false,
+   "y_offset": 2.2191,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_057",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2597.61,
+    -988.35
+   ],
+   "rot_deg": 1.95,
+   "scale": 1.008,
+   "snap_to_ground": false,
+   "y_offset": 2.1733,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_058",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2636.63,
+    -1003.59
+   ],
+   "rot_deg": 48.91,
+   "scale": 0.757,
+   "snap_to_ground": false,
+   "y_offset": 1.2429,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_059",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2627.35,
+    -1001.68
+   ],
+   "rot_deg": 38.12,
+   "scale": 0.865,
+   "snap_to_ground": false,
+   "y_offset": 1.5298,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_060",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2616.98,
+    -1002.54
+   ],
+   "rot_deg": 57.41,
+   "scale": 0.698,
+   "snap_to_ground": false,
+   "y_offset": 2.0723,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_061",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2625.18,
+    -1011.84
+   ],
+   "rot_deg": 58.18,
+   "scale": 0.672,
+   "snap_to_ground": false,
+   "y_offset": 1.3044,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_062",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2631.2,
+    -996.56
+   ],
+   "rot_deg": 22.1,
+   "scale": 0.781,
+   "snap_to_ground": false,
+   "y_offset": 0.5479,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_063",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2630.83,
+    -1012.38
+   ],
+   "rot_deg": 56.66,
+   "scale": 0.685,
+   "snap_to_ground": false,
+   "y_offset": 1.3378,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_064",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2641.56,
+    -1005.89
+   ],
+   "rot_deg": -65.87,
+   "scale": 0.653,
+   "snap_to_ground": false,
+   "y_offset": 1.7278,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_065",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2622.98,
+    -1004.33
+   ],
+   "rot_deg": -64.01,
+   "scale": 1.003,
+   "snap_to_ground": false,
+   "y_offset": 2.0644,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_066",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2637.95,
+    -1012.69
+   ],
+   "rot_deg": -46.31,
+   "scale": 0.671,
+   "snap_to_ground": false,
+   "y_offset": 1.5167,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_067",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2619.44,
+    -1009.14
+   ],
+   "rot_deg": -40.03,
+   "scale": 0.781,
+   "snap_to_ground": false,
+   "y_offset": 1.2309,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_068",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2636.42,
+    -1008.99
+   ],
+   "rot_deg": -35.44,
+   "scale": 0.729,
+   "snap_to_ground": false,
+   "y_offset": 1.7109,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_069",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2653.12,
+    -996.22
+   ],
+   "rot_deg": -36.74,
+   "scale": 0.657,
+   "snap_to_ground": false,
+   "y_offset": 2.1656,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_070",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2651.18,
+    -989.22
+   ],
+   "rot_deg": -60.32,
+   "scale": 0.846,
+   "snap_to_ground": false,
+   "y_offset": 1.991,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_071",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2640.09,
+    -997.63
+   ],
+   "rot_deg": -56.15,
+   "scale": 0.731,
+   "snap_to_ground": false,
+   "y_offset": 1.4072,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_072",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2655.7,
+    -1001.55
+   ],
+   "rot_deg": -31.08,
+   "scale": 0.921,
+   "snap_to_ground": false,
+   "y_offset": 1.8305,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_073",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2656.97,
+    -975.26
+   ],
+   "rot_deg": -65.37,
+   "scale": 0.818,
+   "snap_to_ground": false,
+   "y_offset": 1.8732,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_074",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2660.74,
+    -989.31
+   ],
+   "rot_deg": -50.37,
+   "scale": 0.776,
+   "snap_to_ground": false,
+   "y_offset": 2.3066,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_075",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2670.24,
+    -977.4
+   ],
+   "rot_deg": -31.57,
+   "scale": 0.852,
+   "snap_to_ground": false,
+   "y_offset": 2.064,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_076",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2654.77,
+    -988.45
+   ],
+   "rot_deg": -57.43,
+   "scale": 0.802,
+   "snap_to_ground": false,
+   "y_offset": 2.1108,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_077",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2668.25,
+    -984.78
+   ],
+   "rot_deg": -50.67,
+   "scale": 0.711,
+   "snap_to_ground": false,
+   "y_offset": 2.3236,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_078",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2649.75,
+    -980.0
+   ],
+   "rot_deg": -23.95,
+   "scale": 0.928,
+   "snap_to_ground": false,
+   "y_offset": 1.7416,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_079",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2657.78,
+    -980.59
+   ],
+   "rot_deg": -40.25,
+   "scale": 1.066,
+   "snap_to_ground": false,
+   "y_offset": 1.9941,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_080",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2661.02,
+    -967.8
+   ],
+   "rot_deg": -39.27,
+   "scale": 0.886,
+   "snap_to_ground": false,
+   "y_offset": 2.437,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_081",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2693.69,
+    -987.33
+   ],
+   "rot_deg": -0.99,
+   "scale": 0.891,
+   "snap_to_ground": false,
+   "y_offset": 1.8908,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_082",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2684.46,
+    -970.33
+   ],
+   "rot_deg": 36.88,
+   "scale": 1.073,
+   "snap_to_ground": false,
+   "y_offset": 3.4464,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_083",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2682.64,
+    -979.16
+   ],
+   "rot_deg": 8.44,
+   "scale": 0.725,
+   "snap_to_ground": false,
+   "y_offset": 2.143,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_084",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2678.62,
+    -984.03
+   ],
+   "rot_deg": 5.77,
+   "scale": 0.702,
+   "snap_to_ground": false,
+   "y_offset": 2.2939,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_085",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2689.65,
+    -977.54
+   ],
+   "rot_deg": 14.96,
+   "scale": 0.735,
+   "snap_to_ground": false,
+   "y_offset": 2.4755,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_086",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2696.92,
+    -970.81
+   ],
+   "rot_deg": 30.8,
+   "scale": 1.099,
+   "snap_to_ground": false,
+   "y_offset": 4.3724,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_087",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2700.43,
+    -985.41
+   ],
+   "rot_deg": 2.13,
+   "scale": 0.832,
+   "snap_to_ground": false,
+   "y_offset": 2.2742,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_088",
+   "asset_id": "mag_derrumbe_mayor",
+   "pos_xz": [
+    2716.25,
+    -989.93
+   ],
+   "rot_deg": 12.23,
+   "scale": 0.974,
+   "snap_to_ground": false,
+   "y_offset": 2.1578,
+   "collision_asset_id": "mag_derrumbe_mayor_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_089",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2714.71,
+    -978.98
+   ],
+   "rot_deg": -2.1,
+   "scale": 1.038,
+   "snap_to_ground": false,
+   "y_offset": 5.8732,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_090",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2705.26,
+    -992.59
+   ],
+   "rot_deg": -1.48,
+   "scale": 0.973,
+   "snap_to_ground": false,
+   "y_offset": 1.1567,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_091",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2722.64,
+    -981.61
+   ],
+   "rot_deg": 22.66,
+   "scale": 0.83,
+   "snap_to_ground": false,
+   "y_offset": 4.6066,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_092",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2704.92,
+    -979.43
+   ],
+   "rot_deg": 1.05,
+   "scale": 1.041,
+   "snap_to_ground": false,
+   "y_offset": 4.2339,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_093",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2721.83,
+    -977.71
+   ],
+   "rot_deg": -30.03,
+   "scale": 0.967,
+   "snap_to_ground": false,
+   "y_offset": 5.9278,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_094",
+   "asset_id": "mag_derrumbe_mayor",
+   "pos_xz": [
+    2739.19,
+    -986.71
+   ],
+   "rot_deg": -26.01,
+   "scale": 0.835,
+   "snap_to_ground": false,
+   "y_offset": 1.8481,
+   "collision_asset_id": "mag_derrumbe_mayor_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_095",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2728.18,
+    -982.79
+   ],
+   "rot_deg": -3.11,
+   "scale": 0.881,
+   "snap_to_ground": false,
+   "y_offset": 3.2552,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_096",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2730.63,
+    -989.87
+   ],
+   "rot_deg": 1.56,
+   "scale": 0.987,
+   "snap_to_ground": false,
+   "y_offset": 1.6971,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_097",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2748.38,
+    -982.05
+   ],
+   "rot_deg": 0.45,
+   "scale": 0.848,
+   "snap_to_ground": false,
+   "y_offset": 2.0186,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_098",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2761.23,
+    -982.14
+   ],
+   "rot_deg": -19.74,
+   "scale": 0.679,
+   "snap_to_ground": false,
+   "y_offset": 1.5305,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_099",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2766.12,
+    -972.72
+   ],
+   "rot_deg": -17.17,
+   "scale": 0.846,
+   "snap_to_ground": false,
+   "y_offset": 2.0818,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_100",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2769.27,
+    -975.93
+   ],
+   "rot_deg": -23.62,
+   "scale": 0.895,
+   "snap_to_ground": false,
+   "y_offset": 2.1091,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_101",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2755.65,
+    -972.1
+   ],
+   "rot_deg": -1.41,
+   "scale": 0.729,
+   "snap_to_ground": false,
+   "y_offset": 1.9204,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_102",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2768.1,
+    -982.61
+   ],
+   "rot_deg": -26.5,
+   "scale": 0.692,
+   "snap_to_ground": false,
+   "y_offset": 0.7822,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_103",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2758.48,
+    -965.4
+   ],
+   "rot_deg": -19.32,
+   "scale": 0.816,
+   "snap_to_ground": false,
+   "y_offset": 2.026,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_104",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2779.49,
+    -972.18
+   ],
+   "rot_deg": -15.72,
+   "scale": 0.653,
+   "snap_to_ground": false,
+   "y_offset": 2.166,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_105",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2777.3,
+    -963.46
+   ],
+   "rot_deg": -38.92,
+   "scale": 1.047,
+   "snap_to_ground": false,
+   "y_offset": 2.1289,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_106",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2766.26,
+    -964.12
+   ],
+   "rot_deg": -19.69,
+   "scale": 0.916,
+   "snap_to_ground": false,
+   "y_offset": 1.9425,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_107",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2786.42,
+    -968.96
+   ],
+   "rot_deg": -7.95,
+   "scale": 0.815,
+   "snap_to_ground": false,
+   "y_offset": 2.0622,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_108",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2785.63,
+    -972.68
+   ],
+   "rot_deg": -6.08,
+   "scale": 0.671,
+   "snap_to_ground": false,
+   "y_offset": 2.0211,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_109",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2778.95,
+    -974.95
+   ],
+   "rot_deg": -43.76,
+   "scale": 0.766,
+   "snap_to_ground": false,
+   "y_offset": 2.2378,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_110",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2792.52,
+    -955.58
+   ],
+   "rot_deg": -6.17,
+   "scale": 0.743,
+   "snap_to_ground": false,
+   "y_offset": 3.2459,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_111",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2796.39,
+    -958.54
+   ],
+   "rot_deg": -44.03,
+   "scale": 0.941,
+   "snap_to_ground": false,
+   "y_offset": 2.3218,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_112",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2783.89,
+    -963.94
+   ],
+   "rot_deg": -24.06,
+   "scale": 0.759,
+   "snap_to_ground": false,
+   "y_offset": 2.1419,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_113",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2778.61,
+    -967.61
+   ],
+   "rot_deg": -11.73,
+   "scale": 0.745,
+   "snap_to_ground": false,
+   "y_offset": 2.007,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_114",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2794.7,
+    -971.36
+   ],
+   "rot_deg": -33.3,
+   "scale": 0.705,
+   "snap_to_ground": false,
+   "y_offset": 1.6693,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_115",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2799.59,
+    -964.47
+   ],
+   "rot_deg": 0.28,
+   "scale": 0.879,
+   "snap_to_ground": false,
+   "y_offset": 1.8986,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_116",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2803.98,
+    -965.07
+   ],
+   "rot_deg": -62.34,
+   "scale": 0.822,
+   "snap_to_ground": false,
+   "y_offset": 1.4598,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_117",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2799.89,
+    -960.47
+   ],
+   "rot_deg": -34.72,
+   "scale": 0.956,
+   "snap_to_ground": false,
+   "y_offset": 2.0596,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_118",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2805.41,
+    -950.89
+   ],
+   "rot_deg": -60.8,
+   "scale": 0.808,
+   "snap_to_ground": false,
+   "y_offset": 1.9703,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_119",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2796.64,
+    -951.7
+   ],
+   "rot_deg": -83.5,
+   "scale": 0.909,
+   "snap_to_ground": false,
+   "y_offset": 2.6381,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_120",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2783.96,
+    -945.74
+   ],
+   "rot_deg": -103.03,
+   "scale": 0.912,
+   "snap_to_ground": false,
+   "y_offset": 5.8973,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_121",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2790.31,
+    -951.66
+   ],
+   "rot_deg": -108.89,
+   "scale": 0.905,
+   "snap_to_ground": false,
+   "y_offset": 4.0955,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_122",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2794.2,
+    -913.08
+   ],
+   "rot_deg": -72.14,
+   "scale": 0.764,
+   "snap_to_ground": false,
+   "y_offset": 6.4435,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_123",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2787.46,
+    -923.94
+   ],
+   "rot_deg": -65.79,
+   "scale": 0.803,
+   "snap_to_ground": false,
+   "y_offset": 7.4599,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_124",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2808.15,
+    -917.1
+   ],
+   "rot_deg": -63.19,
+   "scale": 0.672,
+   "snap_to_ground": false,
+   "y_offset": 2.1154,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_125",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2795.02,
+    -933.45
+   ],
+   "rot_deg": -67.26,
+   "scale": 0.975,
+   "snap_to_ground": false,
+   "y_offset": 3.5453,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_126",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2805.02,
+    -919.31
+   ],
+   "rot_deg": -49.67,
+   "scale": 0.772,
+   "snap_to_ground": false,
+   "y_offset": 2.1105,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_127",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2786.55,
+    -920.6
+   ],
+   "rot_deg": -32.0,
+   "scale": 0.781,
+   "snap_to_ground": false,
+   "y_offset": 9.1191,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_128",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2793.51,
+    -926.13
+   ],
+   "rot_deg": -34.56,
+   "scale": 0.972,
+   "snap_to_ground": false,
+   "y_offset": 4.5361,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_129",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2798.91,
+    -907.16
+   ],
+   "rot_deg": -54.17,
+   "scale": 0.952,
+   "snap_to_ground": false,
+   "y_offset": 6.1434,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_130",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2802.41,
+    -898.43
+   ],
+   "rot_deg": -63.28,
+   "scale": 0.655,
+   "snap_to_ground": false,
+   "y_offset": 9.1824,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_131",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2802.53,
+    -909.67
+   ],
+   "rot_deg": -69.05,
+   "scale": 0.896,
+   "snap_to_ground": false,
+   "y_offset": 3.995,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_132",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2809.2,
+    -907.36
+   ],
+   "rot_deg": -38.36,
+   "scale": 0.981,
+   "snap_to_ground": false,
+   "y_offset": 3.5352,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_133",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2817.79,
+    -897.16
+   ],
+   "rot_deg": -88.21,
+   "scale": 1.067,
+   "snap_to_ground": false,
+   "y_offset": 3.1425,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_134",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2808.82,
+    -886.64
+   ],
+   "rot_deg": -75.6,
+   "scale": 0.948,
+   "snap_to_ground": false,
+   "y_offset": 10.6283,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_135",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2815.15,
+    -872.74
+   ],
+   "rot_deg": -78.68,
+   "scale": 0.826,
+   "snap_to_ground": false,
+   "y_offset": 11.4926,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_136",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2827.96,
+    -866.69
+   ],
+   "rot_deg": -64.17,
+   "scale": 0.684,
+   "snap_to_ground": false,
+   "y_offset": 3.4321,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_137",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2826.49,
+    -877.75
+   ],
+   "rot_deg": -90.21,
+   "scale": 0.726,
+   "snap_to_ground": false,
+   "y_offset": 2.6589,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_138",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2821.68,
+    -870.86
+   ],
+   "rot_deg": -58.4,
+   "scale": 0.986,
+   "snap_to_ground": false,
+   "y_offset": 6.2254,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_139",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2819.63,
+    -882.35
+   ],
+   "rot_deg": -60.15,
+   "scale": 1.084,
+   "snap_to_ground": false,
+   "y_offset": 4.8411,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_140",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2832.2,
+    -864.63
+   ],
+   "rot_deg": -85.69,
+   "scale": 0.828,
+   "snap_to_ground": false,
+   "y_offset": 2.4222,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_141",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2866.7,
+    -861.3
+   ],
+   "rot_deg": -28.28,
+   "scale": 0.861,
+   "snap_to_ground": false,
+   "y_offset": 0.2501,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_142",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2917.9,
+    -814.24
+   ],
+   "rot_deg": -69.62,
+   "scale": 0.768,
+   "snap_to_ground": false,
+   "y_offset": 2.4911,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_143",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2925.63,
+    -819.22
+   ],
+   "rot_deg": -71.19,
+   "scale": 0.745,
+   "snap_to_ground": false,
+   "y_offset": 1.8861,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_144",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2920.05,
+    -826.14
+   ],
+   "rot_deg": -68.65,
+   "scale": 0.664,
+   "snap_to_ground": false,
+   "y_offset": 1.8345,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_145",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2915.84,
+    -827.97
+   ],
+   "rot_deg": -52.04,
+   "scale": 0.816,
+   "snap_to_ground": false,
+   "y_offset": 1.6975,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_146",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2921.76,
+    -808.73
+   ],
+   "rot_deg": -42.22,
+   "scale": 1.003,
+   "snap_to_ground": false,
+   "y_offset": 2.4756,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_147",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2929.52,
+    -789.12
+   ],
+   "rot_deg": -53.53,
+   "scale": 0.968,
+   "snap_to_ground": false,
+   "y_offset": 6.1671,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_148",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2926.18,
+    -806.95
+   ],
+   "rot_deg": -60.96,
+   "scale": 0.771,
+   "snap_to_ground": false,
+   "y_offset": 2.075,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_149",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2924.34,
+    -800.48
+   ],
+   "rot_deg": -44.16,
+   "scale": 0.961,
+   "snap_to_ground": false,
+   "y_offset": 3.6746,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_150",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2918.09,
+    -795.65
+   ],
+   "rot_deg": -73.8,
+   "scale": 0.726,
+   "snap_to_ground": false,
+   "y_offset": 6.5707,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_151",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2941.44,
+    -793.0
+   ],
+   "rot_deg": -81.29,
+   "scale": 0.967,
+   "snap_to_ground": false,
+   "y_offset": 2.2326,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_152",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2920.65,
+    -803.15
+   ],
+   "rot_deg": -85.5,
+   "scale": 1.082,
+   "snap_to_ground": false,
+   "y_offset": 3.6955,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_153",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2942.88,
+    -762.28
+   ],
+   "rot_deg": -53.49,
+   "scale": 1.017,
+   "snap_to_ground": false,
+   "y_offset": 5.9256,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_154",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2943.28,
+    -777.78
+   ],
+   "rot_deg": -55.49,
+   "scale": 1.064,
+   "snap_to_ground": false,
+   "y_offset": 3.5053,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_155",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2937.64,
+    -759.31
+   ],
+   "rot_deg": -43.48,
+   "scale": 0.677,
+   "snap_to_ground": false,
+   "y_offset": 10.4331,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_156",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2940.15,
+    -782.58
+   ],
+   "rot_deg": -68.03,
+   "scale": 0.957,
+   "snap_to_ground": false,
+   "y_offset": 3.9535,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_157",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2929.23,
+    -773.89
+   ],
+   "rot_deg": -66.24,
+   "scale": 1.004,
+   "snap_to_ground": false,
+   "y_offset": 11.8526,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_158",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2947.01,
+    -772.11
+   ],
+   "rot_deg": -66.36,
+   "scale": 0.978,
+   "snap_to_ground": false,
+   "y_offset": 2.8804,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_159",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2937.84,
+    -763.99
+   ],
+   "rot_deg": -39.97,
+   "scale": 0.718,
+   "snap_to_ground": false,
+   "y_offset": 8.9479,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_160",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2950.95,
+    -773.76
+   ],
+   "rot_deg": -63.95,
+   "scale": 0.675,
+   "snap_to_ground": false,
+   "y_offset": 2.2297,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_161",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2957.12,
+    -764.48
+   ],
+   "rot_deg": -30.0,
+   "scale": 0.895,
+   "snap_to_ground": false,
+   "y_offset": 2.1596,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_162",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2957.17,
+    -747.87
+   ],
+   "rot_deg": -29.85,
+   "scale": 1.085,
+   "snap_to_ground": false,
+   "y_offset": 3.1173,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_163",
+   "asset_id": "mag_derrumbe_mayor",
+   "pos_xz": [
+    2963.28,
+    -756.82
+   ],
+   "rot_deg": -52.36,
+   "scale": 0.766,
+   "snap_to_ground": false,
+   "y_offset": 2.0897,
+   "collision_asset_id": "mag_derrumbe_mayor_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_164",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2950.94,
+    -759.64
+   ],
+   "rot_deg": -62.04,
+   "scale": 0.672,
+   "snap_to_ground": false,
+   "y_offset": 3.2546,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_165",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2962.38,
+    -725.48
+   ],
+   "rot_deg": -68.94,
+   "scale": 0.91,
+   "snap_to_ground": false,
+   "y_offset": 5.6837,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_166",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2969.58,
+    -728.8
+   ],
+   "rot_deg": -91.12,
+   "scale": 0.869,
+   "snap_to_ground": false,
+   "y_offset": 2.4659,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_167",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2963.08,
+    -749.65
+   ],
+   "rot_deg": -56.73,
+   "scale": 0.94,
+   "snap_to_ground": false,
+   "y_offset": 1.9675,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_168",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2964.44,
+    -734.68
+   ],
+   "rot_deg": -65.87,
+   "scale": 1.076,
+   "snap_to_ground": false,
+   "y_offset": 3.3452,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_169",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2968.37,
+    -747.06
+   ],
+   "rot_deg": -60.32,
+   "scale": 0.693,
+   "snap_to_ground": false,
+   "y_offset": 1.7933,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_170",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2972.44,
+    -716.81
+   ],
+   "rot_deg": -104.65,
+   "scale": 0.926,
+   "snap_to_ground": false,
+   "y_offset": 2.6277,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_171",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2956.85,
+    -712.91
+   ],
+   "rot_deg": -87.06,
+   "scale": 1.035,
+   "snap_to_ground": false,
+   "y_offset": 12.4245,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_172",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2957.61,
+    -728.59
+   ],
+   "rot_deg": -96.34,
+   "scale": 1.056,
+   "snap_to_ground": false,
+   "y_offset": 7.371,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_173",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2956.4,
+    -733.93
+   ],
+   "rot_deg": -99.73,
+   "scale": 0.714,
+   "snap_to_ground": false,
+   "y_offset": 6.5118,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_174",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2967.39,
+    -693.13
+   ],
+   "rot_deg": -58.66,
+   "scale": 0.804,
+   "snap_to_ground": false,
+   "y_offset": 7.4352,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_175",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2964.65,
+    -683.1
+   ],
+   "rot_deg": -56.14,
+   "scale": 0.911,
+   "snap_to_ground": false,
+   "y_offset": 9.3789,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_176",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2970.31,
+    -686.46
+   ],
+   "rot_deg": -84.96,
+   "scale": 0.882,
+   "snap_to_ground": false,
+   "y_offset": 5.6834,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_177",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2958.81,
+    -693.45
+   ],
+   "rot_deg": -65.75,
+   "scale": 0.812,
+   "snap_to_ground": false,
+   "y_offset": 14.1604,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_178",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2973.31,
+    -691.41
+   ],
+   "rot_deg": -66.52,
+   "scale": 0.872,
+   "snap_to_ground": false,
+   "y_offset": 3.8725,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_179",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2983.74,
+    -656.41
+   ],
+   "rot_deg": -60.56,
+   "scale": 0.725,
+   "snap_to_ground": false,
+   "y_offset": 3.5392,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_180",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2978.51,
+    -677.18
+   ],
+   "rot_deg": -72.51,
+   "scale": 0.867,
+   "snap_to_ground": false,
+   "y_offset": 2.044,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_181",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2985.49,
+    -660.99
+   ],
+   "rot_deg": -69.01,
+   "scale": 0.983,
+   "snap_to_ground": false,
+   "y_offset": 2.1214,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_182",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2973.99,
+    -657.4
+   ],
+   "rot_deg": -78.01,
+   "scale": 0.953,
+   "snap_to_ground": false,
+   "y_offset": 3.504,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_183",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    3005.46,
+    -649.33
+   ],
+   "rot_deg": -11.94,
+   "scale": 0.915,
+   "snap_to_ground": false,
+   "y_offset": 6.333,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_184",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2995.85,
+    -654.99
+   ],
+   "rot_deg": 10.71,
+   "scale": 0.864,
+   "snap_to_ground": false,
+   "y_offset": 4.5207,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_185",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2998.78,
+    -643.32
+   ],
+   "rot_deg": -17.88,
+   "scale": 0.758,
+   "snap_to_ground": false,
+   "y_offset": 9.1426,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_186",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    3001.06,
+    -659.84
+   ],
+   "rot_deg": -25.65,
+   "scale": 1.002,
+   "snap_to_ground": false,
+   "y_offset": 2.3274,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_187",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    3015.04,
+    -655.79
+   ],
+   "rot_deg": -18.66,
+   "scale": 1.028,
+   "snap_to_ground": false,
+   "y_offset": 3.0103,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_188",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2997.14,
+    -648.56
+   ],
+   "rot_deg": -32.32,
+   "scale": 0.879,
+   "snap_to_ground": false,
+   "y_offset": 7.0855,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_189",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    3008.98,
+    -653.21
+   ],
+   "rot_deg": -34.31,
+   "scale": 0.723,
+   "snap_to_ground": false,
+   "y_offset": 4.698,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_190",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3016.57,
+    -636.02
+   ],
+   "rot_deg": -59.18,
+   "scale": 0.789,
+   "snap_to_ground": false,
+   "y_offset": 8.1763,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_191",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3024.94,
+    -648.63
+   ],
+   "rot_deg": -68.59,
+   "scale": 0.68,
+   "snap_to_ground": false,
+   "y_offset": 2.587,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_192",
+   "asset_id": "mag_derrumbe_mayor",
+   "pos_xz": [
+    3023.08,
+    -638.11
+   ],
+   "rot_deg": -51.82,
+   "scale": 0.952,
+   "snap_to_ground": false,
+   "y_offset": 4.9494,
+   "collision_asset_id": "mag_derrumbe_mayor_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_193",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3012.25,
+    -646.17
+   ],
+   "rot_deg": -56.6,
+   "scale": 0.77,
+   "snap_to_ground": false,
+   "y_offset": 6.6913,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_194",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3026.99,
+    -643.49
+   ],
+   "rot_deg": -40.84,
+   "scale": 0.654,
+   "snap_to_ground": false,
+   "y_offset": 2.797,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_195",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3031.15,
+    -647.76
+   ],
+   "rot_deg": -64.44,
+   "scale": 0.853,
+   "snap_to_ground": false,
+   "y_offset": 1.5393,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_196",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3032.14,
+    -620.97
+   ],
+   "rot_deg": -72.75,
+   "scale": 0.948,
+   "snap_to_ground": false,
+   "y_offset": 1.7323,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_197",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3040.99,
+    -634.54
+   ],
+   "rot_deg": -79.98,
+   "scale": 0.887,
+   "snap_to_ground": false,
+   "y_offset": 0.7323,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_198",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3032.5,
+    -628.35
+   ],
+   "rot_deg": -83.78,
+   "scale": 0.823,
+   "snap_to_ground": false,
+   "y_offset": 1.7658,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_199",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3029.14,
+    -609.21
+   ],
+   "rot_deg": -86.43,
+   "scale": 1.08,
+   "snap_to_ground": false,
+   "y_offset": 2.2174,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_200",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3028.25,
+    -628.24
+   ],
+   "rot_deg": -76.93,
+   "scale": 0.712,
+   "snap_to_ground": false,
+   "y_offset": 2.3457,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_201",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3021.49,
+    -606.59
+   ],
+   "rot_deg": -84.34,
+   "scale": 0.977,
+   "snap_to_ground": false,
+   "y_offset": 4.9639,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_202",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3036.91,
+    -607.27
+   ],
+   "rot_deg": -90.14,
+   "scale": 0.806,
+   "snap_to_ground": false,
+   "y_offset": 1.2256,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_203",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3024.75,
+    -623.96
+   ],
+   "rot_deg": -120.87,
+   "scale": 0.909,
+   "snap_to_ground": false,
+   "y_offset": 3.4731,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_204",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3022.77,
+    -615.93
+   ],
+   "rot_deg": -95.02,
+   "scale": 0.663,
+   "snap_to_ground": false,
+   "y_offset": 3.8559,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_205",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3039.54,
+    -617.26
+   ],
+   "rot_deg": -115.66,
+   "scale": 0.963,
+   "snap_to_ground": false,
+   "y_offset": 1.3813,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_206",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    3015.5,
+    -599.95
+   ],
+   "rot_deg": -127.43,
+   "scale": 0.762,
+   "snap_to_ground": false,
+   "y_offset": 8.3258,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_207",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3018.02,
+    -589.65
+   ],
+   "rot_deg": -85.33,
+   "scale": 0.889,
+   "snap_to_ground": false,
+   "y_offset": 7.4091,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_208",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3033.37,
+    -597.17
+   ],
+   "rot_deg": -103.57,
+   "scale": 1.068,
+   "snap_to_ground": false,
+   "y_offset": 1.1772,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_209",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3028.11,
+    -597.67
+   ],
+   "rot_deg": -85.87,
+   "scale": 0.675,
+   "snap_to_ground": false,
+   "y_offset": 2.2722,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_210",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3024.75,
+    -600.95
+   ],
+   "rot_deg": -88.08,
+   "scale": 0.824,
+   "snap_to_ground": false,
+   "y_offset": 3.9689,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_211",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3021.71,
+    -587.42
+   ],
+   "rot_deg": -98.02,
+   "scale": 0.725,
+   "snap_to_ground": false,
+   "y_offset": 4.7096,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_212",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3028.34,
+    -585.59
+   ],
+   "rot_deg": -127.92,
+   "scale": 0.842,
+   "snap_to_ground": false,
+   "y_offset": 1.2009,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_213",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    3019.37,
+    -570.24
+   ],
+   "rot_deg": -125.14,
+   "scale": 0.842,
+   "snap_to_ground": false,
+   "y_offset": 3.523,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_214",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3026.94,
+    -572.58
+   ],
+   "rot_deg": -133.74,
+   "scale": 0.655,
+   "snap_to_ground": false,
+   "y_offset": 0.4639,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_215",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3020.75,
+    -555.24
+   ],
+   "rot_deg": -94.66,
+   "scale": 0.828,
+   "snap_to_ground": false,
+   "y_offset": 2.2746,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_216",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3015.73,
+    -547.43
+   ],
+   "rot_deg": -95.66,
+   "scale": 0.687,
+   "snap_to_ground": false,
+   "y_offset": 2.2161,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_217",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3013.89,
+    -552.67
+   ],
+   "rot_deg": -115.61,
+   "scale": 0.984,
+   "snap_to_ground": false,
+   "y_offset": 2.2741,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_218",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3026.1,
+    -532.26
+   ],
+   "rot_deg": 10.7,
+   "scale": 0.783,
+   "snap_to_ground": false,
+   "y_offset": 1.9496,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_219",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3018.86,
+    -535.15
+   ],
+   "rot_deg": 15.08,
+   "scale": 0.742,
+   "snap_to_ground": false,
+   "y_offset": 1.9616,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_220",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3036.87,
+    -514.32
+   ],
+   "rot_deg": -14.74,
+   "scale": 0.988,
+   "snap_to_ground": false,
+   "y_offset": 1.9765,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_221",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    3038.51,
+    -517.14
+   ],
+   "rot_deg": 3.15,
+   "scale": 0.68,
+   "snap_to_ground": false,
+   "y_offset": 1.8161,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_222",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3047.3,
+    -518.5
+   ],
+   "rot_deg": -50.0,
+   "scale": 1.061,
+   "snap_to_ground": false,
+   "y_offset": 0.3569,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_223",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3038.43,
+    -533.51
+   ],
+   "rot_deg": -73.9,
+   "scale": 1.063,
+   "snap_to_ground": false,
+   "y_offset": 1.9768,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_224",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3041.46,
+    -523.13
+   ],
+   "rot_deg": -50.87,
+   "scale": 1.094,
+   "snap_to_ground": false,
+   "y_offset": 1.9263,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_225",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3038.15,
+    -502.23
+   ],
+   "rot_deg": -87.32,
+   "scale": 0.755,
+   "snap_to_ground": false,
+   "y_offset": 0.5055,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_226",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3039.53,
+    -511.45
+   ],
+   "rot_deg": -100.16,
+   "scale": 0.861,
+   "snap_to_ground": false,
+   "y_offset": 1.3794,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_227",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    3038.36,
+    -506.44
+   ],
+   "rot_deg": -139.12,
+   "scale": 0.695,
+   "snap_to_ground": false,
+   "y_offset": 1.0135,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_228",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    3042.97,
+    -506.82
+   ],
+   "rot_deg": -119.84,
+   "scale": 0.723,
+   "snap_to_ground": false,
+   "y_offset": 0.2006,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_229",
+   "asset_id": "mag_derrumbe_reborde",
+   "pos_xz": [
+    2915.21,
+    -433.24
+   ],
+   "rot_deg": 197.33,
+   "scale": 0.734,
+   "snap_to_ground": false,
+   "y_offset": 1.6869,
+   "collision_asset_id": "mag_derrumbe_reborde_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_230",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2908.49,
+    -443.54
+   ],
+   "rot_deg": 197.05,
+   "scale": 1.032,
+   "snap_to_ground": false,
+   "y_offset": 5.8648,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_231",
+   "asset_id": "mag_derrumbe_fractura",
+   "pos_xz": [
+    2924.16,
+    -436.17
+   ],
+   "rot_deg": 196.34,
+   "scale": 1.089,
+   "snap_to_ground": false,
+   "y_offset": 4.8499,
+   "collision_asset_id": "mag_derrumbe_fractura_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_232",
+   "asset_id": "mag_derrumbe_fragmento",
+   "pos_xz": [
+    2903.55,
+    -445.81
+   ],
+   "rot_deg": 189.0,
+   "scale": 0.775,
+   "snap_to_ground": false,
+   "y_offset": 7.5888,
+   "collision_asset_id": "mag_derrumbe_fragmento_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_banco_0",
+   "asset_id": "mag_derrumbe_banco_0",
+   "pos_xz": [
+    2600,
+    -966
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_derrumbe_banco_0_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "mag_derrumbe_banco_1",
+   "asset_id": "mag_derrumbe_banco_1",
+   "pos_xz": [
+    2737,
+    -966
+   ],
+   "snap_to_ground": false,
+   "collision_asset_id": "mag_derrumbe_banco_1_colision",
+   "collision_layer": 4
+  }
+ ]
+}

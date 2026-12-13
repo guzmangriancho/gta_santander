@@ -20,6 +20,7 @@ var pois: Array[Dictionary] = []
 var collisions_enabled: bool = false
 
 var _terrain_mi: MeshInstance3D
+var _terrain_canopy: Node3D
 const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
 const LANDMARK_EXCLUDED_REFS: Dictionary = {
 	"4929201VP3142H": true,
@@ -98,6 +99,7 @@ var zone_overlay_pending_physics_snap: bool = false
 
 var _terrain_mesh_near: ArrayMesh
 var _terrain_mesh_mid: ArrayMesh
+var _keep_hardscape_at_mid: bool = true
 var _occluder_inst: OccluderInstance3D
 var _occluder_built: bool = false
 var occluder_enabled: bool = false
@@ -182,7 +184,7 @@ func _attach_built_meshes(
 			_roads_minor_mi.mesh = r_meshes["minor"] as ArrayMesh
 			_roads_minor_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			_roads_minor_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-			_roads_minor_mi.visibility_range_end = 980.0
+			_roads_minor_mi.visibility_range_end = 0.0
 			add_child(_roads_minor_mi)
 		if r_meshes.get("sidewalks") != null:
 			_sidewalks_mi = MeshInstance3D.new()
@@ -190,7 +192,7 @@ func _attach_built_meshes(
 			_sidewalks_mi.mesh = r_meshes["sidewalks"] as ArrayMesh
 			_sidewalks_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			_sidewalks_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-			_sidewalks_mi.visibility_range_end = 980.0
+			_sidewalks_mi.visibility_range_end = 0.0
 			add_child(_sidewalks_mi)
 		if r_meshes.get("markings") != null:
 			_markings_mi = MeshInstance3D.new()
@@ -208,7 +210,7 @@ func _attach_built_meshes(
 		_pedestrian_mi.mesh = p_mesh
 		_pedestrian_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_pedestrian_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		_pedestrian_mi.visibility_range_end = 980.0
+		_pedestrian_mi.visibility_range_end = 0.0
 		add_child(_pedestrian_mi)
 
 
@@ -414,7 +416,7 @@ func set_collisions_enabled(enabled: bool) -> void:
 func _attach_mesh_collider(mi: MeshInstance3D, layer_bits: int, col_name: String) -> void:
 	if mi == null or mi.mesh == null or mi.mesh.get_surface_count() == 0:
 		return
-	var collision_mesh: Mesh = _pedestrian_base_mesh if mi == _pedestrian_mi else mi.mesh
+	var collision_mesh: Mesh = _pedestrian_base_mesh if mi == _pedestrian_mi else (_terrain_mesh_near if mi == _terrain_mi else mi.mesh)
 	var shape := collision_mesh.create_trimesh_shape()
 	if shape == null:
 		return
@@ -443,6 +445,40 @@ func _load_debug_logic_lazy() -> void:
 		add_child(_debug_logic_mi)
 
 
+func mount_terrain_canopy(flags: Dictionary) -> void:
+	if _terrain_canopy != null:
+		return
+	_terrain_canopy = TerrainCanopy.attach(self,_chunk_dir.path_join("terrain_canopy.bin"))
+	update_terrain_canopy(flags)
+
+
+func update_terrain_canopy(flags: Dictionary) -> void:
+	if _terrain_canopy == null:
+		return
+	_terrain_canopy.visible = bool(flags.get("canopy",true))
+	for batch: MultiMeshInstance3D in _terrain_canopy.get_children():
+		var ground_tier := 0 if _terrain_mi != null and _terrain_mi.mesh == _terrain_mesh_near else lod_tier
+		if int(batch.get_meta("lod",-1)) != ground_tier:
+			batch.set_meta("lod",ground_tier)
+			var near: Array = batch.get_meta("near_transforms")
+			var mid: PackedFloat32Array = batch.get_meta("mid_heights")
+			for i in range(near.size()):
+				var transform_at: Transform3D = near[i]
+				if ground_tier!=0:
+					var origin_mid := transform_at.origin
+					origin_mid.y = mid[i]
+					transform_at = Transform3D(transform_at.basis,origin_mid)
+				batch.multimesh.set_instance_transform(i,transform_at)
+		batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod_tier==0 and not bool(batch.get_meta("forest_proxy", false)) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func set_hardscape_detail(retain: bool) -> bool:
+	if _keep_hardscape_at_mid == retain:
+		return false
+	_keep_hardscape_at_mid = retain
+	return true
+
+
 func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> void:
 	lod_tier = tier
 	var near := (tier == 0)
@@ -451,6 +487,8 @@ func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> 
 	var d_on := bool(flags.get("pedestrian", true))
 	var p_on := bool(flags.get("pois", true))
 	var dbg_on := bool(flags.get("debug_logic", false))
+	var street_detail := near or _keep_hardscape_at_mid
+	var native_grade := near or (street_detail and ((r_on and (_roads_major_mi != null or _roads_minor_mi != null or _sidewalks_mi != null)) or (d_on and (_pedestrian_mi != null or _sidewalks_mi != null))))
 
 	if near and p_on and poi_count > 0 and not _pois_loaded and not (defer_heavy_pois and building_count > 0):
 		_load_pois_lazy()
@@ -458,11 +496,12 @@ func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> 
 		_load_debug_logic_lazy()
 
 	if _terrain_mi != null:
-		var wanted_t_mesh: ArrayMesh = _terrain_mesh_near if (near or _terrain_mesh_mid == null) else _terrain_mesh_mid
+		var wanted_t_mesh: ArrayMesh = _terrain_mesh_near if (native_grade or _terrain_mesh_mid == null) else _terrain_mesh_mid
 		if _terrain_mi.mesh != wanted_t_mesh and wanted_t_mesh != null:
 			_terrain_mi.mesh = wanted_t_mesh
 		_terrain_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+	update_terrain_canopy(flags)
 	_buildings_layer_visible = b_on
 	if _occluder_inst != null:
 		_occluder_inst.visible = occluder_enabled and b_on
@@ -475,13 +514,13 @@ func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> 
 	if _roads_major_mi != null:
 		_roads_major_mi.visible = r_on
 	if _roads_minor_mi != null:
-		_roads_minor_mi.visible = r_on and near
+		_roads_minor_mi.visible = r_on and street_detail
 	if _sidewalks_mi != null:
-		_sidewalks_mi.visible = (r_on or d_on) and near
+		_sidewalks_mi.visible = (r_on or d_on) and street_detail
 	if _markings_mi != null:
 		_markings_mi.visible = r_on and near
 	if _pedestrian_mi != null:
-		_pedestrian_mi.visible = d_on and near
+		_pedestrian_mi.visible = d_on and street_detail
 	if _poi_mmi != null:
 		_poi_mmi.visible = p_on and near
 	if _debug_logic_mi != null:

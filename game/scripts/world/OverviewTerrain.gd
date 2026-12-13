@@ -22,12 +22,145 @@ uniform vec2 grid_origin_world_xz = vec2(-14692.0, 5940.0);
 uniform float chunk_size_m = 500.0;
 uniform ivec2 grid_size_xy = ivec2(44, 20);
 
+// Local production material. Separate from the opt-in capture pilots, so
+// neither the rest of Santander nor the accepted Mataleñas look is repainted.
+uniform bool pereda_grass_enabled = false;
+uniform sampler2D pereda_grass : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool centro_paving = false;
+uniform sampler2D centro_paving_mask : filter_linear, repeat_disable;
+uniform bool paving_pages_enabled = false;
+uniform sampler2D paving_page_index : filter_nearest, repeat_disable;
+uniform sampler2DArray paving_page_masks : filter_linear, repeat_disable;
+uniform vec2 paving_grid_origin;
+uniform ivec2 paving_grid_size;
+uniform float paving_page_m;
+uniform float paving_gutter_m;
+uniform bool paving_rollout_enabled = false;
+uniform sampler2D paving_rollout_index : filter_nearest, repeat_disable;
+uniform sampler2DArray paving_rollout_atlas : filter_linear, repeat_disable;
+uniform vec2 paving_rollout_origin;
+uniform ivec2 paving_rollout_size;
+uniform sampler2D paving_road_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 paving_road_tile_m = vec2(2.);
+uniform bool paving_road_texture_enabled = false;
+uniform bool paving_tiles_enabled = false;
+uniform sampler2D paving_tiles : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 paving_tile_size_m = vec2(2.);
+uniform vec4 paving_tint : source_color = vec4(.74,.71,.67,1.);
+uniform bool coast_rollout_enabled = false;
+uniform sampler2D coast_rollout_atlas : filter_linear, repeat_disable;
+uniform vec4 coast_rollout_bounds;
+uniform bool covachos_coast_enabled = false;
+uniform sampler2D covachos_coast_atlas : filter_linear, repeat_disable;
+uniform vec4 covachos_coast_bounds;
+uniform bool coast_pages_enabled = false;
+uniform sampler2D coast_page_index : filter_nearest, repeat_disable;
+uniform sampler2DArray coast_page_masks : filter_linear, repeat_disable;
+uniform vec2 coast_page_origin;
+uniform vec2 coast_page_size;
+uniform float coast_page_m = 500.;
+
+uniform bool magdalena_cliffs = false;
+uniform bool magdalena_wet_toe = true;
+uniform bool magdalena_grain = true;
+uniform sampler2D magdalena_coast_mask : filter_linear, repeat_disable;
+uniform sampler2D coast_grains : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool sardinero_sand_enabled = false;
+uniform sampler2D sardinero_sand : filter_linear, repeat_disable;
+uniform bool pilot_enabled = false;
+uniform bool pilot_coast = false;
+uniform bool pilot_beach = false;
+uniform sampler2D pilot_atlas : filter_linear, repeat_disable;
+uniform sampler2D pilot_grains : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec4 pilot_bounds;
+
 varying vec3 v_world_pos;
 varying vec3 v_world_nrm;
 
 void vertex() {
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+float coast_hash(vec2 p) {
+	return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);
+}
+
+float coast_noise(vec2 p) {
+	vec2 i=floor(p), f=fract(p);
+	vec2 s=f*f*(3.0-2.0*f);
+	return mix(mix(coast_hash(i),coast_hash(i+vec2(1,0)),s.x),
+		mix(coast_hash(i+vec2(0,1)),coast_hash(i+vec2(1,1)),s.x),s.y);
+}
+
+// Broad bedding planes with unequal courses and offset transverse joints.
+// Coordinates are world metres: both detail LODs keep the same lithology.
+vec3 coast_limestone(vec3 p, vec2 grain, float detail) {
+	float u=dot(p.xz,vec2(.82,-.57));
+	float v=dot(p.xz,vec2(.57,.82));
+	float layer=(p.y+v*.155+u*.024)/2.2;
+	layer+=(coast_noise(vec2(u*.041,v*.025))-.5)*.70;
+	layer+=(coast_noise(vec2(u*.137,v*.087))-.5)*.20;
+	layer+=(coast_noise(vec2(u*.21,v*.18))-.5)*.15;
+	float row=floor(layer);
+	float first=coast_hash(vec2(row,17.0));
+	float run=u/(9.0+first*16.0)+first*2.8+v*.024;
+	run+=.15*fract(layer)+.35*(coast_noise(vec2(v*.11,u*.14))-.5);
+	float block=coast_hash(vec2(floor(run),row));
+	float fuzz=max(.012,max(fwidth(layer),fwidth(run))*.55);
+	float broken=coast_noise(vec2(u*.064+row*1.71,v*.15));
+	float joint=(1.0-smoothstep(.009,.036+fuzz,min(fract(layer),1.0-fract(layer))))*smoothstep(.28,.65,broken)*.51;
+	joint=max(joint,(1.0-smoothstep(.012,.042+fuzz,min(fract(run),1.0-fract(run))))*(.10+block*.26)*smoothstep(.15,.64,broken));
+	float ledge=1.0-smoothstep(.035,.135+fuzz,abs(fract(layer)-.13));
+	float mid=coast_noise(vec2(u*.026,v*.041));
+	vec2 micro=vec2(u*.32+v*.11,v*.56);
+	float facet=coast_hash(floor(micro)+step(1.,fract(micro.x)+fract(micro.y))*.51)-.5;
+	float base=.465+.074*(mid-.5)+.046*(coast_noise(micro)-.5);
+	float rock=base+detail*((first-.5)*.075+(block-.5)*.071+facet*.038-joint*.16+ledge*.032);
+	rock+=(grain.x-.5)*.034+(grain.y-.5)*.027;
+	rock*=mix(.82,1.0,smoothstep(.20,3.1,p.y));
+	return rock*vec3(1.038,1.017,.973);
+}
+
+// Metre scale projections keep steep cliff faces from stretching the
+// texture. The terrain grain is deterministic and sampled with mipmaps.
+vec2 limestone_triplanar(vec3 p, vec3 normal) {
+	vec3 w=pow(abs(normal),vec3(4.0));
+	w/=max(dot(w,vec3(1.0)),.0001);
+	vec2 grain=texture(coast_grains,p.yz/1.4+vec2(.18,.61)).rg*w.x;
+	grain+=texture(coast_grains,p.xz/1.4).rg*w.y;
+	grain+=texture(coast_grains,p.xy/1.4+vec2(.55,.12)).rg*w.z;
+	return grain;
+}
+
+vec4 sample_coast_pages(vec2 pos) {
+	if (!coast_pages_enabled) { return vec4(0.); }
+	vec2 grid=(pos-coast_page_origin)/coast_page_m;
+	vec2 cell=floor(grid);
+	if (any(lessThan(cell,vec2(0.))) || any(greaterThanEqual(cell,coast_page_size))) { return vec4(0.); }
+	vec2 encoded=floor(texture(coast_page_index,(cell+.5)/coast_page_size).rg*255.+.5);
+	float id=encoded.r+256.*encoded.g;
+	if (id<1.) { return vec4(0.); }
+	float slot=(id-1.)-4.*floor((id-1.)*.25);
+	float packed_side=coast_page_m+12.;
+	vec2 offset=packed_side*vec2(mod(slot,2.),floor(slot*.5));
+	vec2 uv=(offset+fract(grid)*coast_page_m+6.)/(2.*packed_side);
+	return texture(coast_page_masks,vec3(uv,floor((id-1.)*.25)));
+}
+
+// Each 125 m core includes a six-metre halo. Sixteen cores per array layer
+// fit the world rollout on GPUs with the OpenGL minimum of 256 layers.
+vec2 sample_paving_rollout(vec2 pos) {
+	vec2 page=(pos-paving_rollout_origin)/125.;
+	ivec2 cell=ivec2(floor(page));
+	if (any(lessThan(cell,ivec2(0))) || any(greaterThanEqual(cell,paving_rollout_size))) { return vec2(0.); }
+	vec2 encoded=texelFetch(paving_rollout_index,cell,0).rg;
+	float id=round(255.*encoded.r)+256.*round(255.*encoded.g)-1.;
+	if (id<0.) { return vec2(0.); }
+	float slot=mod(id,16.);
+	vec2 base=137.*vec2(mod(slot,4.),floor(slot/4.));
+	vec2 uv=(base+125.*fract(page)+6.)/548.;
+	return texture(paving_rollout_atlas,vec3(uv,floor(id/16.))).rg;
 }
 
 void fragment() {
@@ -52,6 +185,8 @@ void fragment() {
 	vec3 col_hill_top = vec3(0.42, 0.44, 0.30);
 	vec3 col_cliff = vec3(0.46, 0.45, 0.42);
 
+	float surface_roughness = 0.92;
+	float micro_height = 0.0;
 	vec3 col;
 	if (y < -0.15) {
 		col = col_seabed;
@@ -62,6 +197,23 @@ void fragment() {
 		col = mix(col_grass_low, col_grass_high, clamp((y - 2.2) / 88.0, 0.0, 1.0));
 	} else {
 		col = mix(col_grass_high, col_hill_top, clamp((y - 90.0) / 130.0, 0.0, 1.0));
+	}
+
+	// Reuse the Pereda lawns' original albedo and 3.8 m UV scale. Larger
+	// continuous patches wash between two hues without tiled mowing bands.
+	if (pereda_grass_enabled && y > 2.2 && slope < .44) {
+		vec2 p=v_world_pos.xz;
+		vec2 uv_grass=p*vec2(1.,-1.)/3.8;
+		// Fade the repeating micro pattern from aerial/oblique views while
+		// retaining the park's measured mean and non-repeating macro colour.
+		float detail=1.-smoothstep(.018,.100,max(length(dFdx(uv_grass)),length(dFdy(uv_grass))));
+		vec3 turf=texture(pereda_grass,uv_grass,5.0*(1.-detail)).rgb;
+		float patch=.69*coast_noise(p*.027+vec2(8.,3.))+.31*coast_noise(p*.081);
+		vec3 variation=mix(vec3(.85,.91,.91),vec3(1.17,1.10,1.03),patch);
+		float h=clamp((y-45.)/155.,0.,1.);
+		turf*=variation*mix(vec3(1.),vec3(1.16,1.045,1.11),h);
+		float grass_cover=smoothstep(2.2,3.5,y);
+		col=mix(col,turf,grass_cover);
 	}
 
 	// Cliffs & synthetic channel banks shaded with Cantabrian limestone rock
@@ -85,8 +237,166 @@ void fragment() {
 		col = mix(col, vec3(0.73, 0.65, 0.48) * mix(0.96, 1.03, grain), sand);
 	}
 
+	if (pilot_enabled && (y > 0.035 || (pilot_coast && y >= 0.0))) {
+		vec2 uv_pilot = (v_world_pos.xz - pilot_bounds.xy) / pilot_bounds.zw;
+		if (min(uv_pilot.x, uv_pilot.y) > 0.0 && max(uv_pilot.x, uv_pilot.y) < 1.0) {
+			vec3 classes = texture(pilot_atlas, uv_pilot).rgb;
+			if (pilot_beach) {
+				// Beach paint must never wash onto the cliff top above the cove.
+				classes.r *= 1.0 - smoothstep(4.2, 7.0, y);
+			}
+			vec3 grain = texture(pilot_grains, v_world_pos.xz / 8.0).rgb;
+			vec3 broad = texture(pilot_grains, v_world_pos.xz / 33.0 + vec2(0.4,0.7)).rgb;
+			float bed = smoothstep(0.16, 0.33, slope);
+			vec3 sand_p = vec3(0.72,0.62,0.44) * (0.88 + grain.r*0.13 + broad.r*0.05);
+			vec3 rock_p = mix(vec3(0.44,0.39,0.32), vec3(0.57,0.53,0.47), clamp(broad.g*0.54 + 0.27+bed*.14,0.,1.)) * (0.82+grain.g*.21);
+			vec3 grass_p = vec3(0.30,0.37,0.20) * (0.78 + grain.b*.21 + broad.b*.10);
+			col = mix(col, grass_p, classes.b * (0.9 - 0.30*bed));
+			col = mix(col, sand_p, classes.r * (1.0 - smoothstep(0.18, 0.42, slope)));
+			float rock_cover = classes.g * (0.88 + 0.12*bed);
+			if (pilot_coast) {
+				rock_cover = mix(rock_cover, classes.g, smoothstep(0.28,0.88,classes.g));
+				rock_p *= mix(0.84, 1.0, smoothstep(0.1, 2.4, y));
+			}
+			col = mix(col, rock_p, rock_cover);
+		}
+	}
+	if ((magdalena_cliffs || coast_rollout_enabled || covachos_coast_enabled || coast_pages_enabled) && !pilot_enabled && y >= -0.08) {
+		vec2 uv = (v_world_pos.xz - vec2(2100.0,-1280.0)) / vec2(990.0,950.0);
+		vec2 rollout_uv = (v_world_pos.xz - coast_rollout_bounds.xy) / max(vec2(1.),coast_rollout_bounds.zw);
+		bool mag = magdalena_cliffs && min(uv.x,uv.y) > 0.0 && max(uv.x,uv.y) < 1.0;
+		bool rollout = coast_rollout_enabled && min(rollout_uv.x,rollout_uv.y)>0.0 && max(rollout_uv.x,rollout_uv.y)<1.0;
+		vec2 cov_uv=(v_world_pos.xz-covachos_coast_bounds.xy)/max(vec2(1.),covachos_coast_bounds.zw);
+		bool cov=covachos_coast_enabled && min(cov_uv.x,cov_uv.y)>0.0 && max(cov_uv.x,cov_uv.y)<1.0;
+		vec4 coast_paged=(mag || rollout || cov) ? vec4(0.) : sample_coast_pages(v_world_pos.xz);
+		// R carries shore distance underwater. A high R on confirmed dry port
+		// terrain means quay fill, leaving its geometry and roads untouched.
+		float quay=smoothstep(.52,.84,coast_paged.r)*smoothstep(.06,.26,y)
+			*(1.-smoothstep(2.2,3.9,y))*(1.-smoothstep(.13,.52,slope));
+		if (quay>.001 && coast_paged.b<.008) {
+			vec3 aggregate=texture(coast_grains,v_world_pos.xz/3.9).rgb;
+			col=mix(col,vec3(.37,.37,.35)*(.93+.14*aggregate.r),quay);
+		}
+		if (mag || rollout || cov || max(coast_paged.g,coast_paged.a)>.002) {
+			vec3 masks;
+			if (mag) {
+				masks=texture(magdalena_coast_mask,uv).rgb;
+			} else if (rollout) {
+				masks=vec3(0.,texture(coast_rollout_atlas,rollout_uv).g,0.);
+			} else {
+				vec4 c=cov ? texture(covachos_coast_atlas,cov_uv) : coast_paged;
+				masks=vec3(c.a,c.g,0.);
+			}
+			vec2 p=v_world_pos.xz;
+			vec3 grain=texture(coast_grains,p/8.0).rgb;
+			vec3 broad=texture(coast_grains,p/37.0).rgb;
+			float crisp = (coast_noise(p*.28)-.5)*.40 + (coast_noise(p*.093)-.5)*.28;
+			float rock=smoothstep(.36,.62,masks.g+crisp);
+			if (!mag) { rock *= smoothstep(.10,.45,masks.g); }
+			float sand=smoothstep(.24,.69,masks.r+crisp*.36)
+				*(1.0-smoothstep(5.1,8.0,y))*(1.0-smoothstep(.19,.50,slope));
+			if (masks.b > .002 && y > 2.4) {
+				float meadow=.73*coast_noise(p*.009+vec2(5.1,.9))+.27*coast_noise(p*.024);
+				float exposure=clamp(.48+.51*(meadow-.5)+.28*(v_world_nrm.x-v_world_nrm.z)+.12*(broad.b-.5),0.,1.);
+				vec3 greens=mix(vec3(.275,.411,.246),vec3(.380,.477,.276),exposure);
+				greens*=.94+grain.b*.10;
+				col=mix(col,greens,masks.b*(1.0-smoothstep(.16,.51,slope))*smoothstep(2.4,5.5,y));
+			}
+			col=mix(col,vec3(.73,.64,.47)*(.91+grain.r*.15),sand);
+			if (rock > .001 || (masks.b > .62 && slope > .25)) {
+				float face=smoothstep(.25,.48,slope)*masks.b*smoothstep(3.5,9.,y);
+				float foot=max(rock,face);
+				float detail=1.0-smoothstep(.24,.98,length(fwidth(p)));
+				vec3 limestone=coast_limestone(v_world_pos,vec2(grain.g,broad.g),.30+.7*detail);
+				if (magdalena_wet_toe && y < 2.9 && masks.g > .39 && masks.r < .23) {
+					// World-space patches hug the splash zone, not the sand or the upper cliff.
+					float fringe=1.0-smoothstep(.24,2.9,y);
+					float shelter=.66*coast_noise(p*.40)+.34*coast_noise(p*1.31+vec2(8.13,2.17));
+					float wet=fringe*(.45+.55*smoothstep(.18,.7,shelter));
+					limestone*=mix(vec3(1.0),vec3(.71,.73,.72),wet);
+					// Dark algae at the lowest exposed foot, olive growth in sheltered pockets above it.
+					float growth=smoothstep(.51,.69,shelter)*(1.0-smoothstep(1.15,2.4,y));
+					growth*=smoothstep(.43,.68,masks.g)*(1.0-smoothstep(.12,.46,slope));
+					vec3 tint=mix(vec3(.175,.194,.142),vec3(.309,.338,.238),smoothstep(.24,.98,y));
+					limestone=mix(limestone,tint,growth*.57);
+					surface_roughness=mix(.92,.46,wet*foot*(1.0-.55*growth));
+				}
+				if (magdalena_grain) {
+					float pixel=length(fwidth(v_world_pos));
+					float near_grain=(1.0-smoothstep(.065,.28,pixel));
+					if (near_grain>.002) {
+						vec2 fine=limestone_triplanar(v_world_pos,v_world_nrm);
+						limestone*=1.0+near_grain*(.21*(fine.r-.5)+.20*(fine.g-.5));
+						micro_height=(fine.r*.37+fine.g*.63-.5)*.012*near_grain*foot;
+					}
+				}
+				col=mix(col,limestone,foot);
+			}
+		}
+	}
+	// Photo-checked Piquío atlas on the existing dry beach at every terrain tier.
+	// Paved surfaces apply afterwards. This never edits terrain or the sea shader.
+	if (sardinero_sand_enabled && y > .15 && !pilot_enabled) {
+		vec2 uv_sard = (v_world_pos.xz - vec2(928.,-2175.))/vec2(1072.,1310.);
+		if (min(uv_sard.x,uv_sard.y)>0. && max(uv_sard.x,uv_sard.y)<1.) {
+			float sand_cover = texture(sardinero_sand,uv_sard).r;
+			sand_cover *= smoothstep(.15,.42,y)*(1.-smoothstep(7.,9.,y))*(1.-smoothstep(.19,.42,slope));
+			vec3 grain = texture(coast_grains,v_world_pos.xz/8.).rgb;
+			vec3 broad = texture(coast_grains,v_world_pos.xz/33.+vec2(.4,.7)).rgb;
+			col = mix(col,vec3(.73,.64,.47)*(.87+grain.r*.13+broad.r*.06),sand_cover);
+		}
+	}
+	// Surface gradient, in view space, avoids tangent data or seams between chunks.
+	vec3 px=dFdx(VERTEX), py=dFdy(VERTEX);
+	vec3 cx=cross(py,NORMAL), cy=cross(NORMAL,px);
+	float det=dot(px,cx);
+	float hx=dFdx(micro_height), hy=dFdy(micro_height);
+	if (micro_height!=0.0 && abs(det)>.00000001) {
+		vec3 grad=(hx*cx+hy*cy)/det;
+		grad*=min(1.0,.20/max(length(grad),.0001));
+		NORMAL=normalize(NORMAL-grad);
+	}
+	if ((centro_paving || paving_pages_enabled || paving_rollout_enabled) && y > 1.15) {
+		vec2 uv_city=(v_world_pos.xz-vec2(-900.0,-350.0))/vec2(1530.0,610.0);
+		bool in_centre=min(uv_city.x,uv_city.y)>0.0 && max(uv_city.x,uv_city.y)<1.0;
+		float paved=0.0;
+		if (centro_paving && in_centre) {
+			paved=texture(centro_paving_mask,uv_city).r;
+		} else if (paving_pages_enabled) {
+			vec2 page=(v_world_pos.xz-paving_grid_origin)/paving_page_m;
+			ivec2 id=ivec2(floor(page));
+			if (id.x>=0 && id.y>=0 && id.x<paving_grid_size.x && id.y<paving_grid_size.y) {
+				vec2 lut=texelFetch(paving_page_index,id,0).rg;
+				float layer=round(lut.r*255.0)+256.0*round(lut.g*255.0)-1.0;
+				if (layer>=0.0) {
+					vec2 uv=(fract(page)*paving_page_m+paving_gutter_m)/(paving_page_m+2.0*paving_gutter_m);
+					paved=texture(paving_page_masks,vec3(uv,layer)).r;
+				}
+			}
+		}
+		vec2 rollout=paving_rollout_enabled ? sample_paving_rollout(v_world_pos.xz) : vec2(0.);
+		paved=max(paved,rollout.r);
+
+		if (paved>0.0) {
+			float cover=smoothstep(.14,.8,paved)*smoothstep(1.65,2.2,y);
+			// Same shared albedo, world-space repeat and tint as the road sidewalk.
+			// Hardware mip levels blend tile joints into their mean colour, so
+			// there is no arbitrary distance that swaps the pavement pattern.
+			vec2 tile_uv = v_world_pos.xz / paving_tile_size_m;
+			vec3 slabs = paving_tiles_enabled ? texture(paving_tiles,tile_uv).rgb*paving_tint.rgb : vec3(.59,.565,.523);
+			surface_roughness = mix(surface_roughness,.88,cover);
+			col=mix(col,slabs,cover);
+		}
+		if (rollout.g>.0) {
+			float finish=smoothstep(.22,.79,rollout.g)*smoothstep(1.15,2.,y);
+			vec3 asphalt=paving_road_texture_enabled ? texture(paving_road_tex,v_world_pos.xz/paving_road_tile_m).rgb : vec3(.23,.24,.27);
+			col=mix(col,asphalt,finish);
+			surface_roughness=mix(surface_roughness,.84,finish);
+		}
+
+	}
 	ALBEDO = col;
-	ROUGHNESS = 0.92;
+	ROUGHNESS = surface_roughness;
 	METALLIC = 0.0;
 }
 """
@@ -112,7 +422,27 @@ static func create_terrain_material(
 	return mat
 
 
-func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
+func _load_tunnel_sea_mesh(path: String) -> ArrayMesh:
+	if not FileAccess.file_exists(path):
+		return null
+	var bytes := FileAccess.get_file_as_bytes(path)
+	if bytes.size() < 36 or bytes.size() % 36 != 0:
+		push_error("Invalid cut sea mesh: " + path)
+		return null
+	var vertices := bytes.to_vector3_array()
+	var normals := PackedVector3Array()
+	normals.resize(vertices.size())
+	normals.fill(Vector3.UP)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+
+func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3D, road: StandardMaterial3D) -> ShaderMaterial:
 	var gxy: Array = world_idx["grid_size_x_y"]
 	_grid_nx = int(gxy[0])
 	_grid_ny = int(gxy[1])
@@ -135,12 +465,42 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	_sea_mi = MeshInstance3D.new()
 	_sea_mi.name = "SeaSurface"
 	_sea_mi.mesh = plane
-	_sea_mi.material_override = sea_mat
+	var sea_cut := _load_tunnel_sea_mesh(world_dir.path_join("tunnel_sea_mesh.bin"))
+	if sea_cut != null:
+		_sea_mi.mesh = sea_cut
+	var coast_pages := _load_coast_pages(Vector2(wb[0],wb[1]), Vector2i(_grid_nx,_grid_ny), chunk_size)
+	var covachos_atlas := load("res://pilot_coastal_materials/atlas-costa-covachos.png") as Texture2D
+	var covachos_bounds := Vector4(-9157.0, -1910.0, 700.0, 700.0)
+	var rollout_atlas := load("res://pilot_coastal_materials/atlas-costa-cabo-mayor-oeste.png") as Texture2D
+	var rollout_bounds := Vector4(50.0, -3540.0, 1040.0, 480.0)
+	var foam_atlas := load("res://pilot_coastal_materials/atlas-mag-foam.png") as Texture2D
+	if foam_atlas != null:
+		var foam_mat := ShaderMaterial.new()
+		foam_mat.shader = preload("res://shaders/magdalena_foam.gdshader")
+		foam_mat.set_shader_parameter("shore_atlas", foam_atlas)
+		foam_mat.set_shader_parameter("foam_enabled", true)
+		foam_mat.set_shader_parameter("sea_color", sea_mat.albedo_color)
+		if rollout_atlas != null:
+			foam_mat.set_shader_parameter("coast_rollout_atlas", rollout_atlas)
+			foam_mat.set_shader_parameter("coast_rollout_bounds", rollout_bounds)
+			foam_mat.set_shader_parameter("coast_rollout_enabled", true)
+		_set_covachos_coast(foam_mat, covachos_atlas, covachos_bounds)
+		_set_coast_pages(foam_mat,coast_pages)
+		_sea_mi.material_override = foam_mat
+	else:
+		_sea_mi.material_override = sea_mat
 	_sea_mi.position = Vector3(-3000.0, float(world_idx.get("sea_level_m", 0.0)), 1000.0)
 	_sea_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_sea_mi)
 
+	var sardinero_mask := load("res://pilot_coastal_materials/atlas-sardinero-arena-seca.png") as Texture2D
+	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
+	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
+	var grass := _load_pereda_grass()
+	var urban := load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
+	var general := _load_paving_rollout(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny))
+	var urban_pages := _load_urban_pages(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), chunk_size)
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
 	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
 	if ov_meta is Dictionary:
@@ -151,6 +511,16 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		var ov_mat := create_terrain_material(
 			true, _chunk_mask_tex, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 		)
+		_set_sardinero_sand(ov_mat, sardinero_mask)
+		_set_magdalena_material(ov_mat, magdalena_mask, grains)
+		_set_urban_material(ov_mat, urban)
+		_set_urban_pages(ov_mat, urban_pages)
+		_set_paving_tiles(ov_mat, sidewalk)
+		_set_paving_rollout(ov_mat, general, road)
+		_set_pereda_grass(ov_mat, grass)
+		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
+		_set_covachos_coast(ov_mat, covachos_atlas, covachos_bounds)
+		_set_coast_pages(ov_mat,coast_pages)
 		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
 		if ov_mesh != null:
 			_overview_mi = MeshInstance3D.new()
@@ -161,9 +531,248 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 			add_child(_overview_mi)
 
 	# 3. Return shared detail terrain material (without discard) for high-res chunks
-	return create_terrain_material(
+	var detail := create_terrain_material(
 		false, null, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 	)
+	_set_sardinero_sand(detail, sardinero_mask)
+	_set_magdalena_material(detail, magdalena_mask, grains)
+	_set_urban_material(detail, urban)
+	_set_urban_pages(detail, urban_pages)
+	_set_paving_tiles(detail, sidewalk)
+	_set_paving_rollout(detail, general, road)
+	_set_pereda_grass(detail, grass)
+	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
+	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
+	_set_coast_pages(detail,coast_pages)
+	return detail
+
+
+static func _set_sardinero_sand(mat: ShaderMaterial, atlas: Texture2D) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("sardinero_sand", atlas)
+		mat.set_shader_parameter("sardinero_sand_enabled", true)
+
+
+static func _set_coast_rollout(mat: ShaderMaterial, atlas: Texture2D, bounds: Vector4) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("coast_rollout_atlas", atlas)
+		mat.set_shader_parameter("coast_rollout_bounds", bounds)
+		mat.set_shader_parameter("coast_rollout_enabled", true)
+
+
+static func _set_covachos_coast(mat: ShaderMaterial, atlas: Texture2D, bounds: Vector4) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("covachos_coast_atlas", atlas)
+		mat.set_shader_parameter("covachos_coast_bounds", bounds)
+		mat.set_shader_parameter("covachos_coast_enabled", true)
+
+
+static func _load_pereda_grass() -> ImageTexture:
+	const SOURCE := "assets/biblioteca/local/centro/pereda/texturas/jardines_geometria/cesped/cesped_albedo.png"
+	var path := AssetCatalog.resolve_asset_path(SOURCE)
+	var data := FileAccess.get_file_as_bytes(path)
+	var img := Image.new()
+	if data.is_empty() or img.load_png_from_buffer(data) != OK:
+		push_warning("OverviewTerrain: no se pudo cargar la textura de césped de Pereda; usando el color base.")
+		return null
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
+static func _set_pereda_grass(mat: ShaderMaterial, grass: Texture2D) -> void:
+	if grass != null:
+		mat.set_shader_parameter("pereda_grass", grass)
+		mat.set_shader_parameter("pereda_grass_enabled", true)
+
+
+static func _set_magdalena_material(mat: ShaderMaterial, mask: Texture2D, grains: Texture2D) -> void:
+	if mask != null and grains != null:
+		mat.set_shader_parameter("magdalena_coast_mask", mask)
+		mat.set_shader_parameter("coast_grains", grains)
+		mat.set_shader_parameter("magdalena_cliffs", true)
+
+
+static func _set_urban_material(mat: ShaderMaterial, tex: Texture2D) -> void:
+	if tex != null:
+		mat.set_shader_parameter("centro_paving_mask", tex)
+		mat.set_shader_parameter("centro_paving", true)
+
+
+# Pages stay sparse, in one GPU texture array. Empty cells need only the index
+# lookup. The same array feeds near, mid and overview, independent of streaming.
+static func _load_urban_pages(origin: Vector2, size: Vector2i, cell_m: float) -> Dictionary:
+	return _load_terrain_pages("manzanas-mapa", Image.FORMAT_R8, origin, size, cell_m)
+
+
+static func _load_terrain_pages(name: String, format: Image.Format, origin: Vector2, size: Vector2i, cell_m: float) -> Dictionary:
+	var folder := "res://pilot_coastal_materials/%s/" % name
+	var index := Image.create_empty(size.x, size.y, false, Image.FORMAT_RG8)
+	var layers: Array[Image] = []
+	for iz in range(size.y):
+		for ix in range(size.x):
+			var path := folder + "%02d_%02d.png" % [ix, iz]
+			if not ResourceLoader.exists(path, "Texture2D"):
+				continue
+			var tex := load(path) as Texture2D
+			if tex == null:
+				continue
+			var mask := tex.get_image()
+			if mask.get_size() != Vector2i(512, 512):
+				push_warning("Unexpected terrain page size: " + path)
+				continue
+			mask.convert(format)
+			layers.append(mask)
+			var id := layers.size()
+			index.set_pixel(ix, iz, Color(float(id & 255)/255.0,float(id >> 8)/255.0,0.0))
+	if layers.is_empty():
+		return {}
+	var atlas := Texture2DArray.new()
+	if atlas.create_from_images(layers) != OK:
+		push_warning("Could not build terrain pages: " + name)
+		return {}
+	return {"index": ImageTexture.create_from_image(index), "atlas": atlas,
+		"origin": origin, "size": size, "cell_m": cell_m}
+
+
+# Keep the same 1 m texels and 6 m halo as the source PNGs. Pack only
+# nonempty 125 m squares into one atlas; the water and both ground LODs
+# share it. Four squares per layer keep the array under 256 layers.
+static func _load_coast_pages(origin: Vector2, size: Vector2i, cell_m: float) -> Dictionary:
+	const PARTS := 4
+	const STEP := 125
+	const PADDED := 137
+	const SQUARE := 274
+	if cell_m != 500.0:
+		return {}
+	var grid := size * PARTS
+	var index := Image.create_empty(grid.x, grid.y, false, Image.FORMAT_RG8)
+	var layers: Array[Image] = []
+	var parts := 0
+	for iz in range(size.y):
+		for ix in range(size.x):
+			var path := "res://pilot_coastal_materials/costa-mapa/%02d_%02d.png" % [ix, iz]
+			if not ResourceLoader.exists(path, "Texture2D"):
+				continue
+			var tex := load(path) as Texture2D
+			if tex == null:
+				continue
+			var source := tex.get_image()
+			if source.get_size() != Vector2i(512, 512):
+				push_warning("Unexpected coast page size: " + path)
+				continue
+			source.convert(Image.FORMAT_RGBA8)
+			for z in range(PARTS):
+				for x in range(PARTS):
+					var region := Rect2i(x * STEP, z * STEP, PADDED, PADDED)
+					var sample := source.get_region(region)
+					# Unlike the usual opacity test, dry quay and rock data can
+					# have zero alpha. Only an entirely zero square is absent.
+					if sample.get_data().count(0) == PADDED * PADDED * 4:
+						continue
+					var slot := parts % 4
+					if slot == 0:
+						layers.append(Image.create_empty(SQUARE, SQUARE, false, Image.FORMAT_RGBA8))
+					var dest := Vector2i(slot % 2, slot / 2) * PADDED
+					layers.back().blit_rect(sample, Rect2i(0, 0, PADDED, PADDED), dest)
+					parts += 1
+					index.set_pixel(ix * PARTS + x, iz * PARTS + z,
+						Color(float(parts & 255) / 255.0, float(parts >> 8) / 255.0, 0.0))
+	if layers.is_empty() or layers.size() > 256:
+		return {}
+	var atlas := Texture2DArray.new()
+	if atlas.create_from_images(layers) != OK:
+		push_warning("Could not build the sparse coast atlas")
+		return {}
+	return {"index": ImageTexture.create_from_image(index), "atlas": atlas,
+		"origin": origin, "size": grid, "cell_m": float(STEP)}
+
+
+static func _set_coast_pages(mat: ShaderMaterial, pages: Dictionary) -> void:
+	if pages.is_empty():
+		return
+	mat.set_shader_parameter("coast_page_index", pages.index)
+	mat.set_shader_parameter("coast_page_masks", pages.atlas)
+	mat.set_shader_parameter("coast_page_origin", pages.origin)
+	mat.set_shader_parameter("coast_page_size", Vector2(pages.size))
+	mat.set_shader_parameter("coast_page_m", pages.cell_m)
+	mat.set_shader_parameter("coast_pages_enabled", true)
+
+
+static func _load_paving_rollout(origin: Vector2, size: Vector2i) -> Dictionary:
+	const SIDE := 4
+	const CORE := 125
+	const PADDED := 137
+	const SLOT_COUNT := SIDE * SIDE
+	var folder := "res://pilot_coastal_materials/pavimento-mapa/"
+	var index := Image.create_empty(size.x * SIDE, size.y * SIDE, false, Image.FORMAT_RG8)
+	var layers: Array[Image] = []
+	var parts := 0
+	for iz in range(size.y):
+		for ix in range(size.x):
+			var path := folder + "%02d_%02d.png" % [ix,iz]
+			if not ResourceLoader.exists(path, "Texture2D"):
+				continue
+			var tex := load(path) as Texture2D
+			if tex == null:
+				continue
+			var source := tex.get_image()
+			if source.get_size() != Vector2i(512,512):
+				push_warning("Invalid urban rollout page: " + path)
+				continue
+			source.convert(Image.FORMAT_RG8)
+			for z in range(SIDE):
+				for x in range(SIDE):
+					var crop := source.get_region(Rect2i(x * CORE,z * CORE,PADDED,PADDED))
+					if crop.get_data().count(0) == PADDED * PADDED * 2:
+						continue
+					var slot := parts % SLOT_COUNT
+					if slot == 0:
+						layers.append(Image.create_empty(SIDE * PADDED,SIDE * PADDED,false,Image.FORMAT_RG8))
+					layers.back().blit_rect(crop,Rect2i(0,0,PADDED,PADDED),Vector2i(slot % SIDE,slot / SIDE) * PADDED)
+					parts += 1
+					index.set_pixel(ix * SIDE + x,iz * SIDE + z,Color(float(parts & 255)/255.,float(parts >> 8)/255.,0.))
+	if layers.is_empty() or layers.size() > 256:
+		return {}
+	var atlas := Texture2DArray.new()
+	if atlas.create_from_images(layers) != OK:
+		push_warning("Could not build the sparse urban atlas")
+		return {}
+	return {"index":ImageTexture.create_from_image(index),"atlas":atlas,"origin":origin,"size":size * SIDE}
+
+
+static func _set_paving_rollout(mat: ShaderMaterial, pages: Dictionary, road: StandardMaterial3D) -> void:
+	if pages.is_empty():
+		return
+	mat.set_shader_parameter("paving_rollout_index",pages.index)
+	mat.set_shader_parameter("paving_rollout_atlas",pages.atlas)
+	mat.set_shader_parameter("paving_rollout_origin",pages.origin)
+	mat.set_shader_parameter("paving_rollout_size",pages.size)
+	mat.set_shader_parameter("paving_rollout_enabled",true)
+	if road != null and road.albedo_texture != null:
+		mat.set_shader_parameter("paving_road_tex",road.albedo_texture)
+		mat.set_shader_parameter("paving_road_tile_m",Vector2(1./road.uv1_scale.x,1./road.uv1_scale.z))
+		mat.set_shader_parameter("paving_road_texture_enabled",true)
+
+
+static func _set_paving_tiles(mat: ShaderMaterial, sidewalk: StandardMaterial3D) -> void:
+	if sidewalk == null or sidewalk.albedo_texture == null:
+		return
+	mat.set_shader_parameter("paving_tiles", sidewalk.albedo_texture)
+	mat.set_shader_parameter("paving_tile_size_m", Vector2(1. / sidewalk.uv1_scale.x, 1. / sidewalk.uv1_scale.y))
+	mat.set_shader_parameter("paving_tint", sidewalk.albedo_color)
+	mat.set_shader_parameter("paving_tiles_enabled", true)
+
+
+static func _set_urban_pages(mat: ShaderMaterial, pages: Dictionary) -> void:
+	if pages.is_empty():
+		return
+	mat.set_shader_parameter("paving_page_index", pages.index)
+	mat.set_shader_parameter("paving_page_masks", pages.atlas)
+	mat.set_shader_parameter("paving_grid_origin", pages.origin)
+	mat.set_shader_parameter("paving_grid_size", pages.size)
+	mat.set_shader_parameter("paving_page_m", pages.cell_m)
+	mat.set_shader_parameter("paving_gutter_m", 6.0)
+	mat.set_shader_parameter("paving_pages_enabled", true)
 
 
 func set_overview_visible(vis: bool) -> void:
