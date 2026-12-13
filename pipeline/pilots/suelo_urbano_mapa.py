@@ -167,10 +167,14 @@ def gather(cells):
 SOMO_VERGE = [(158,380),(193,358),(241,338),(282,318),(311,312),(314,324),
               (291,338),(270,350),(240,363),(215,376),(177,393)]
 
+# Overlap the native sidewalk edge with the paved access on the parcel side.
+# This is the narrow gap between both surfaces, not a change to the parcel.
+SOMO_SIDEWALK_JOIN = Polygon([(177,351),(324,272),(347,265),(346,293),(181,372)])
+
 
 def somo_pavement(proposed, asphalt, x, z):
     u, v = (x-5478.)*10., (z-896.)*10.
-    near = (u>=153)&(u<=319)&(v>=307)&(v<=402)
+    near = (u>=153)&(u<=352)&(v>=260)&(v<=402)
     if not near.any():
         return
     sample = points(u[near], v[near])
@@ -180,7 +184,8 @@ def somo_pavement(proposed, asphalt, x, z):
         return np.where(covers(shape,sample),1.,np.clip(1.-distance(shape,sample)/5.,0.,1.))
 
     add = weight(SOMO_VERGE) * (1.-asphalt[near]/255.)
-    proposed[near] = np.rint(np.maximum(proposed[near],230.*add)).astype(np.uint8)
+    join = np.clip(1.-distance(SOMO_SIDEWALK_JOIN,sample)/5.,0.,1.)
+    proposed[near] = np.rint(np.maximum.reduce([proposed[near],230.*add,255.*join])).astype(np.uint8)
 
 
 def generate(cells, x0, z0, trees, floor, planters, condes, out, selected_cells):
