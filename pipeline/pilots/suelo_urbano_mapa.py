@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 from rasterio.features import rasterize
 from scipy import ndimage as ndi
-from shapely import STRtree, box, get_parts, polygonize, polygons, union_all
+from shapely import STRtree, box, covers, distance, get_parts, points, polygonize, polygons, union_all
 from shapely.geometry import LineString, Polygon
 
 from costa_procedural import Raster, layer
@@ -158,6 +158,32 @@ def gather(cells):
     return tuple(STRtree(g) for g in (roads,buildings,blocks,plazas,preserves)), floor, planters, condes_native_deck(floor, planters)
 
 
+
+# Barrio Monte-Somo at El Mazuco, IGN PNOA August 2023. Traces in
+# orthophoto pixels (EPSG:25830, bbox 440670,4811472,440749,4811544,
+# 0.1 m/sample). Only the confirmed roadside strip and hedge are edited.
+SOMO_VERGE = [(158,380),(193,358),(241,338),(282,318),(311,312),(314,324),
+              (291,338),(270,350),(240,363),(215,376),(177,393)]
+SOMO_HEDGE = [(194,386),(210,378),(242,362),(270,348),(287,343),(288,353),
+              (272,369),(246,376),(228,389),(214,397),(200,395)]
+
+
+def somo_pavement(proposed, asphalt, x, z):
+    u, v = (x-5478.)*10., (z-896.)*10.
+    near = (u>=153)&(u<=319)&(v>=307)&(v<=402)
+    if not near.any():
+        return
+    sample = points(u[near], v[near])
+
+    def weight(trace):
+        shape = Polygon(trace)
+        return np.where(covers(shape,sample),1.,np.clip(1.-distance(shape,sample)/5.,0.,1.))
+
+    add = weight(SOMO_VERGE) * (1.-asphalt[near]/255.)
+    keep = 1.-weight(SOMO_HEDGE)
+    proposed[near] = np.rint(np.maximum(proposed[near],230.*add)*keep).astype(np.uint8)
+
+
 def generate(cells, x0, z0, trees, floor, planters, condes, out, selected_cells):
     pnoa = Raster('ortofoto_ref_continuo.tif')
     height = Raster('mdt05_continuo.tif')
@@ -240,6 +266,10 @@ def generate(cells, x0, z0, trees, floor, planters, condes, out, selected_cells)
         mask=slice(p-HALO,p+SIZE+HALO)
         proposed=np.rint(cover[mask,mask]*255).astype(np.uint8)
         yy,xx=z[mask,mask],x[mask,mask]
+        # Evaluate shared world samples in both pages so the halo stays seamless.
+        if ix == 40 and iz in (9, 10):
+            asphalt = np.rint(road_alpha[mask,mask]*255).astype(np.uint8)
+            somo_pavement(proposed, asphalt, xx, yy)
         old_area=(prior>127)
         u0,v0,u1,v1=CENTRO
         center=(xx>=u0)&(xx<u1)&(yy>=v0)&(yy<v1)
