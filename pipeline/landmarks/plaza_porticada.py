@@ -246,6 +246,9 @@ def build():
   A.beam('white',(pts[0][0],LEVEL+6.0,pts[0][1]),(pts[-1][0],LEVEL+6.0,pts[-1][1]),.62,.3)
  return A,C
 
+WEST_FLANK_REF = "4827308VP3142F"
+
+
 @lru_cache(maxsize=1)
 def non_ensemble_parts():
  """Later infill (post-1950 or undated) that native facades still draw."""
@@ -253,7 +256,7 @@ def non_ensemble_parts():
  out=[]
  for b in d['buildings']:
   year=str(b.get('year_built') or '')
-  if year.isdigit() and 1940<=int(year)<=1950: continue
+  if b['ref_catastro']==WEST_FLANK_REF or (year.isdigit() and 1940<=int(year)<=1950): continue
   for pt in b['parts']:
    if pt['is_ground_or_courtyard']: continue
    poly=Polygon([(x+cx-ANCHOR[0],z+cz-ANCHOR[1]) for x,z in pt['outer_ring_local']]).buffer(0)
@@ -262,12 +265,12 @@ def non_ensemble_parts():
 
 @lru_cache(maxsize=1)
 def ensemble_parts():
- """Parts of the post-fire plaza ensemble (1940-1950), not later infill."""
+ """Post-fire ensemble parts plus the explicitly rebuilt west flank parcel."""
  d=json.loads((CH/'buildings_and_pois.json').read_text()); cx,cz=d['chunk_center_world_xz']
  out=[]
  for b in d['buildings']:
   year=str(b.get('year_built') or '')
-  if not year.isdigit() or not 1940<=int(year)<=1950: continue
+  if b['ref_catastro']!=WEST_FLANK_REF and (not year.isdigit() or not 1940<=int(year)<=1950): continue
   for pt in b['parts']:
    if pt['is_ground_or_courtyard']: continue
    poly=Polygon([(x+cx-ANCHOR[0],z+cz-ANCHOR[1]) for x,z in pt['outer_ring_local']]).buffer(0)
@@ -361,15 +364,18 @@ def build_blocks(A,C):
      gallery=length>=1.0 and np.dot(n[[0,2]], -(a+b)/2)>0 and gallery_buffer.covers(Point(q)) and y1-y0>6.5
      if gallery:
       wall(0,length,y0+5.2,y1)
-      wall(0,length,y0,y0+5.2,-3.06)
+      # The taller base of this parcel would leave a gap at the rear of the arcade.
+      back_base=min(y0,LEVEL-.4) if ref==WEST_FLANK_REF else y0
+      wall(0,length,back_base,y0+5.2,-3.06)
       A.face('liso',[vert(0,y0+5.2,-.06),vert(length,y0+5.2,-.06),vert(length,y0+5.2,-3.06),vert(0,y0+5.2,-3.06)],normal=(0,-1,0))
       for u in ((np.arange(max(1,round(length/3.1)))+.5)*length/max(1,round(length/3.1))):
+       if ref==WEST_FLANK_REF and length<1.5: continue
        half=min(.95,u-.08,length-u-.08)
        A.face('glass',[vert(u-half,y0+.15,-3.03),vert(u+half,y0+.15,-3.03),vert(u+half,y0+3.4,-3.03),vert(u-half,y0+3.4,-3.03)],normal=n)
        A.beam('liso',vert(u-half,y0+3.45,-3.05),vert(u+half,y0+3.45,-3.05),.12)
      else:
       wall(0,length,y0,y1)
-     if length>=2.35 and np.dot(n[[0,2]], -(a+b)/2)>0 and gallery_buffer.covers(Point(q)):
+     if length>=(2.0 if ref==WEST_FLANK_REF else 2.35) and np.dot(n[[0,2]], -(a+b)/2)>0 and gallery_buffer.covers(Point(q)):
       for height in (y0+6.45,y0+9.65,y0+12.85,y0+16.05):
        if height+1.1>y1: break
        for u in ((np.arange(max(1,round(length/3.1)))+.5)*length/max(1,round(length/3.1))):
@@ -448,7 +454,7 @@ def trim_replaced_buildings():
    (owned if replaced else other)[ids[dwithin(boundary,xz[ids],eps).all(axis=1)]]=True
   cut=owned&~other; clean=tris[~cut]; removed+=int(cut.sum())
   out+=struct.pack('<II',nv,clean.size)+attrs+clean.tobytes()
- assert at==len(src) and removed in (0,2589),removed
+ assert at==len(src) and removed in (0,275,2864),removed
  if removed: path.write_bytes(out)
  print('Native Porticada triangles removed:',removed)
 

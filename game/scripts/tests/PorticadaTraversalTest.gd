@@ -94,6 +94,16 @@ func _test() -> void:
 	var gallery_north := Vector2(-440.1, -18.0)
 	await _walk(gallery_south, gallery_north, "west gallery northbound")
 	await _walk(gallery_north, gallery_south, "west gallery southbound")
+	# Each right-flank opening admits a head-height ray to a recessed rear wall,
+	# but the wall stops that ray before it can cross the building.
+	for mouth: Vector2 in [Vector2(-438.328, -28.732), Vector2(-438.763, -33.228), Vector2(-439.198, -37.724)]:
+		var direction := Vector3(-0.995, 0, 0.096)
+		var start := Vector3(mouth.x, 6.8, mouth.y) - direction * 0.4
+		var query := PhysicsRayQueryParameters3D.create(start, start + direction * 7.0, 4)
+		query.hit_back_faces = true
+		var hit := root.world_3d.direct_space_state.intersect_ray(query)
+		var depth := start.distance_to(hit.position) - 0.4 if not hit.is_empty() else 0.0
+		_check(depth >= 4.4 and depth <= 4.8, "right-flank bay at z=%.1f ends at %.2f m" % [mouth.y, depth])
 	var overlay: Node = wm._loaded_chunks[Vector2i(28,11)].get_node("ZoneOverlay")
 	wm.toggle_layer("buildings")
 	_check(not overlay._building_root.visible,"F1 hides the architectural meshes")

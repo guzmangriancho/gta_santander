@@ -41,6 +41,7 @@ const DEFAULT_EXCLUDED_REFS: PackedStringArray = [
 	"4827315VP3142F",
 	"4827317VP3142F",
 	"4827314VP3142F",
+	"4827308VP3142F",
 ]
 
 var enabled: bool = true
