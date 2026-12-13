@@ -571,7 +571,9 @@
    "san_lorenzo": "assets/biblioteca/local/centro/san_lorenzo/modelos/san_lorenzo.glb",
    "san_lorenzo_col": "assets/biblioteca/local/centro/san_lorenzo/modelos/san_lorenzo_col.glb",
    "bolera_mateo": "assets/biblioteca/local/centro/bolera_mateo/modelos/bolera_mateo.glb",
-   "bolera_mateo_col": "assets/biblioteca/local/centro/bolera_mateo/modelos/bolera_mateo_col.glb"
+   "bolera_mateo_col": "assets/biblioteca/local/centro/bolera_mateo/modelos/bolera_mateo_col.glb",
+   "bolera_cueto": "assets/biblioteca/local/centro/bolera_cueto/modelos/bolera_cueto.glb",
+   "bolera_cueto_col": "assets/biblioteca/local/centro/bolera_cueto/modelos/bolera_cueto_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

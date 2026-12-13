@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "bolera_cueto_recinto",
+      "asset_id": "bolera_cueto",
+      "pos_xz": [
+        357.14,
+        -2397.58
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "bolera_cueto_col",
+      "collision_layer": 4,
+      "ref_catastro": "5751019VP3155B"
+    }
+  ]
+}
