@@ -275,10 +275,20 @@ def portal(m, c):
     q=[xyz(W(u,v),43.0) for u,v in [(u0,v_street),(u1,v_street),(22.36,.54),(8.95,.54)]]
     m.face('mx_roof',q,normal=(0,1,0));m.face('mx_conc',q,normal=(0,-1,0))
     c.face('physics',q,normal=(0,1,0));c.face('physics',q,normal=(0,-1,0))
-    # Recessed masonry return ties the east portal pier to the actual hall shell.
-    # It sits behind the front plane and outside the doorway and stair.
-    q=[xyz(W(u,.63),y) for u,y in [(19.05,36.0),(24.5,36.0),(24.5,TOP+.09),(19.05,TOP+.09)]]
-    m.face('mx_stone',q,normal=xyz(-V,0)); c.face('physics',q,normal=xyz(-V,0))
+    # The real north elevation has a continuous brick-and-glass bridge from
+    # each portal pier to the pale bay. This return has depth and a cap.
+    for u0_join,u1_join in [(7.45,11.06),(20.49,24.37)]:
+        vj=-1.30
+        je=Elev(W(u0_join,vj),W(u1_join,vj))
+        lo=min(je.y0,je.y1)-.33
+        for mesh,mat in [(m,'mx_brick'),(c,'physics')]:
+            je.slab(mesh,mat,0,je.w,lo,TOP+.07,-.23,.11)
+        je.quad(m,'mx_glass',.12,je.w-.12,38.68,41.95,.14)
+        for x in np.linspace(.2,je.w-.2,5):
+            je.slab(m,'mx_black',x-.025,x+.025,38.68,41.96,.15,.18)
+        for y in (39.25,40.16,41.02):
+            je.slab(m,'mx_black',.12,je.w-.12,y-.022,y+.022,.15,.18)
+        je.slab(m,'mx_trim',0,je.w,TOP-.05,TOP+.15,-.25,.17)
     # The stone cap is sculpted into a simple crest, rather than a flat decal.
     for side in (-1,1):
         m.beam('mx_plaque',xyz(clock_at+U*.33*side,44.67),xyz(clock_at+U*.45*side,44.94),.10)
