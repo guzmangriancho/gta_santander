@@ -42,6 +42,8 @@ static func inspect_from_camera(
 	var col_name := str((col_obj as Node).name) if (col_obj is Node) else ""
 
 	var info := world_manager.identify_world_hit(hit_pos, hit_nrm, col_name)
+	if col_obj is Node and col_obj.has_meta("placed_item"):
+		info["placed_item"] = col_obj.get_meta("placed_item")
 	info["hit_pos"] = hit_pos
 	info["hit_normal"] = hit_nrm
 	info["collider_name"] = col_name

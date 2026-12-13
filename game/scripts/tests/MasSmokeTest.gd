@@ -90,7 +90,7 @@ func _test() -> void:
 	for face: Dictionary in faces["faces_list"]:
 		if face["building_key"] == FacadeBuilder.clean_key("4427024VP3142E"):
 			face_parts[int(face["part_index"])] = true
-	_check(face_parts.has(0) and face_parts.has(2) and face_parts.has(4), "municipal library, Menendez Pelayo library and retained link still provide facade faces")
+	_check(face_parts.has(0) and face_parts.has(4), "municipal library and retained link still provide facade faces")
 	_check(not face_parts.has(5) and not face_parts.has(6) and not face_parts.has(7), "native MAS auto and manual facades are suppressed by exact part ID")
 	ch.rebuild_auto_facades(wm.auto_facade_system, wm.asset_catalog, {}, wm.get_layer_flags())
 	_check(ch.has_auto_facades(), "auto facades enabled on the surrounding buildings")
@@ -99,7 +99,7 @@ func _test() -> void:
 	_check(not rubio.is_empty() and absf(rubio.position.z + 31.07) < .06, "Rubio portal is solid at the building line")
 	var garden := state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(-916, 15.6, -38), Vector3(-910, 15.6, -38), 4))
 	_check(not garden.is_empty() and garden.position.x > -914.2 and garden.position.x < -912.8, "garden portal glazing collision follows the portico setback")
-	for sample: Array in [[Vector2(-907.15,-51),24.21],[Vector2(-926.4,-64.4),19.965],[Vector2(-914.5,-75.8),30.925],[Vector2(-935.9,-98.55),25.795],[Vector2(-918.6,-97.9),29.554]]:
+	for sample: Array in [[Vector2(-907.15,-51),24.21],[Vector2(-926.4,-64.4),21.03],[Vector2(-914.5,-75.8),30.925],[Vector2(-935.9,-98.55),26.272],[Vector2(-918.6,-97.9),29.554]]:
 		var v: Vector2 = sample[0]
 		var hit := state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(v.x,34,v.y),Vector3(v.x,16,v.y),4))
 		_check(not hit.is_empty() and absf(hit.position.y - float(sample[1])) < .07, "roof/retained native volume at %s: %s" % [v, hit.get("position")])

@@ -210,7 +210,7 @@ func apply_build_result(
 					continue
 				var xf: Transform3D = item["transform_world"] as Transform3D
 				xf.origin -= chunk_origin
-				_collision_specs.append({"shape": shape, "transform": xf, "layer": int(item["collision_layer"])})
+				_collision_specs.append({"shape": shape, "transform": xf, "layer": int(item["collision_layer"]), "placed_item": item})
 	_refresh_colliders()
 	_apply_lod_visibility()
 
@@ -388,6 +388,7 @@ func _refresh_colliders() -> void:
 		var body := StaticBody3D.new()
 		body.collision_layer = int(spec["layer"])
 		body.collision_mask = 0
+		body.set_meta("placed_item", spec["placed_item"])
 		body.transform = spec["transform"] as Transform3D
 		var slot := CollisionShape3D.new()
 		slot.shape = spec["shape"] as Shape3D

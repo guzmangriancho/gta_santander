@@ -507,7 +507,13 @@
    "banco_espana_colision": "assets/biblioteca/local/centro/banco_espana/modelos/banco_espana_colision.glb",
    "mas_edificio": "assets/biblioteca/local/centro/mas/modelos/mas_edificio.glb",
    "mas_colision": "assets/biblioteca/local/centro/mas/modelos/mas_colision.glb",
-   "mas_cartel_exposiciones": "assets/biblioteca/local/centro/mas/modelos/mas_cartel_exposiciones.glb"
+   "mas_cartel_exposiciones": "assets/biblioteca/local/centro/mas/modelos/mas_cartel_exposiciones.glb",
+   "mp_biblioteca": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_biblioteca.glb",
+   "mp_biblioteca_colision": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_biblioteca_colision.glb",
+   "mp_casa": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_casa.glb",
+   "mp_casa_colision": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_casa_colision.glb",
+   "mp_jardin": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_jardin.glb",
+   "mp_jardin_colision": "assets/biblioteca/local/centro/menendez_pelayo/modelos/mp_jardin_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

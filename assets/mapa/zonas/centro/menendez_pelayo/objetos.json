@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "mp_biblioteca",
+      "asset_id": "mp_biblioteca",
+      "pos_xz": [
+        -930.0,
+        -79.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mp_biblioteca_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mp_casa",
+      "asset_id": "mp_casa",
+      "pos_xz": [
+        -930.0,
+        -79.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mp_casa_colision",
+      "collision_layer": 4
+    },
+    {
+      "id": "mp_jardin",
+      "asset_id": "mp_jardin",
+      "pos_xz": [
+        -930.0,
+        -79.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mp_jardin_colision",
+      "collision_layer": 4
+    }
+  ]
+}
