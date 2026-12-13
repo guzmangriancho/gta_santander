@@ -24,6 +24,8 @@ uniform ivec2 grid_size_xy = ivec2(44, 20);
 
 // Local production material. Separate from the opt-in capture pilots, so
 // neither the rest of Santander nor the accepted Mataleñas look is repainted.
+uniform bool pereda_grass_enabled = false;
+uniform sampler2D pereda_grass : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool centro_paving = false;
 uniform sampler2D centro_paving_mask : filter_linear, repeat_disable;
 uniform bool magdalena_cliffs = false;
@@ -131,6 +133,23 @@ void fragment() {
 		col = mix(col_grass_low, col_grass_high, clamp((y - 2.2) / 88.0, 0.0, 1.0));
 	} else {
 		col = mix(col_grass_high, col_hill_top, clamp((y - 90.0) / 130.0, 0.0, 1.0));
+	}
+
+	// Reuse the Pereda lawns' original albedo and 3.8 m UV scale. Larger
+	// continuous patches wash between two hues without tiled mowing bands.
+	if (pereda_grass_enabled && y > 2.2 && slope < .44) {
+		vec2 p=v_world_pos.xz;
+		vec2 uv_grass=p*vec2(1.,-1.)/3.8;
+		// Fade the repeating micro pattern from aerial/oblique views while
+		// retaining the park's measured mean and non-repeating macro colour.
+		float detail=1.-smoothstep(.018,.100,max(length(dFdx(uv_grass)),length(dFdy(uv_grass))));
+		vec3 turf=texture(pereda_grass,uv_grass,5.0*(1.-detail)).rgb;
+		float patch=.69*coast_noise(p*.027+vec2(8.,3.))+.31*coast_noise(p*.081);
+		vec3 variation=mix(vec3(.85,.91,.91),vec3(1.17,1.10,1.03),patch);
+		float h=clamp((y-45.)/155.,0.,1.);
+		turf*=variation*mix(vec3(1.),vec3(1.16,1.045,1.11),h);
+		float grass_cover=smoothstep(2.2,3.5,y);
+		col=mix(col,turf,grass_cover);
 	}
 
 	// Cliffs & synthetic channel banks shaded with Cantabrian limestone rock
@@ -318,6 +337,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
+	var grass := _load_pereda_grass()
 	var urban := load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
 	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
@@ -331,6 +351,7 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 		)
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		_set_urban_material(ov_mat, urban)
+		_set_pereda_grass(ov_mat, grass)
 		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
 		if ov_mesh != null:
 			_overview_mi = MeshInstance3D.new()
@@ -346,7 +367,26 @@ func build(world_dir: String, world_idx: Dictionary) -> ShaderMaterial:
 	)
 	_set_magdalena_material(detail, magdalena_mask, grains)
 	_set_urban_material(detail, urban)
+	_set_pereda_grass(detail, grass)
 	return detail
+
+
+static func _load_pereda_grass() -> ImageTexture:
+	const SOURCE := "assets/biblioteca/local/centro/pereda/texturas/jardines_geometria/cesped/cesped_albedo.png"
+	var path := AssetCatalog.resolve_asset_path(SOURCE)
+	var data := FileAccess.get_file_as_bytes(path)
+	var img := Image.new()
+	if data.is_empty() or img.load_png_from_buffer(data) != OK:
+		push_warning("OverviewTerrain: no se pudo cargar la textura de césped de Pereda; usando el color base.")
+		return null
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
+static func _set_pereda_grass(mat: ShaderMaterial, grass: Texture2D) -> void:
+	if grass != null:
+		mat.set_shader_parameter("pereda_grass", grass)
+		mat.set_shader_parameter("pereda_grass_enabled", true)
 
 
 static func _set_magdalena_material(mat: ShaderMaterial, mask: Texture2D, grains: Texture2D) -> void:
