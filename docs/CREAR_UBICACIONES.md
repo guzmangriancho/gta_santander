@@ -11,6 +11,12 @@ Estas reglas se aplican a todas las ubicaciones, tanto al crearlas como al revis
 
 Consulta [Materiales de Santander](MATERIALES_SANTANDER.md) para reutilizar los acabados, distinguir imágenes de autoría y exportaciones, y ejecutar la comprobación de GLB.
 
+## Cierres: muros, setos, verjas y puertas
+
+- **Haz a mano los cierres que definen el lugar.** Si el cierre hace reconocible una terraza, un jardín o un recinto, o marca su entrada y lo que se ve desde la calle, inclúyelo al recrear el sitio. Contrasta cada tramo y cada hueco con la ortofoto y con fotos a pie de calle. Catastro ayuda a delimitar la finca, pero su línea no prueba que haya un cierre. Si un tramo no se distingue, anota la duda; no dibujes un perímetro completo por defecto.
+- **Revisa los lugares hechos a mano con el mismo criterio.** Empieza por La Frontera y La Huerta de Soto. Conserva los cierres manuales que ya estén bien y corrige solo las omisiones o errores contrastados. Comprueba la cota de apoyo, las vistas desde ambos lados y la colisión donde hay una barrera real. Recorre todas las entradas afectadas en ambos sentidos y comprueba que la acera queda libre. Guarda el arreglo separado de la ampliación de otros sitios.
+- **Deja los cierres residenciales corrientes para la pasada general.** Usa entonces unos pocos tipos reutilizables, solo donde haya evidencia de un cierre y sin duplicar ni sustituir lo hecho a mano. En Reina Victoria 127, recrea el edificio y encaja la entrada con la acera; no añadas ahora su muro perimetral. La zona de enfrente es una ficha distinta y se revisa por separado.
+
 ## Reglas tras la revisión de Santa Lucía, Jesuitas y Hernán Cortés
 
 - **Fachadas: solo al recrear el edificio entero, sin excepciones.** Vincula toda la recreación al edificio, incluida la planta baja. No añadas frente, ventanas, puertas ni rótulos como zona decorativa sobre un edificio existente. Haz una pasada a pie con edificios visibles y otra con F1; al desactivarlos no deben quedar paredes, escaparates o ventanas flotando. Repite tras cruzar el límite de un chunk y tras F5. Si el trabajo anterior dejó un frente superpuesto, quita esa instancia sin alterar el original. Filmoteca conserva su diseño dentro de una sustitución completa.
