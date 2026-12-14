@@ -351,7 +351,7 @@ void fragment() {
 	// Photo-checked Piquío atlas on the existing dry beach at every terrain tier.
 	// Paved surfaces apply afterwards. This never edits terrain or the sea shader.
 	if (sardinero_sand_enabled && y > .15 && !pilot_enabled) {
-		vec2 uv_sard = (v_world_pos.xz - vec2(928.,-2175.))/vec2(1272.,1475.);
+		vec2 uv_sard = (v_world_pos.xz - vec2(928.,-2175.))/vec2(1272.,2025.);
 		if (min(uv_sard.x,uv_sard.y)>0. && max(uv_sard.x,uv_sard.y)<1.) {
 			float sand_cover = texture(sardinero_sand,uv_sard).r;
 			sand_cover *= smoothstep(.15,.42,y)*(1.-smoothstep(7.,9.,y))*(1.-smoothstep(.19,.42,slope));

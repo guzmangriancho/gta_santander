@@ -105,5 +105,12 @@ func _run() -> void:
 		Vector3(2140.5,6.0,-748.1)])
 	await _load(Vector3(2083,6,-826))
 	await pair(camello,"arena El Camello")
+	var peligros := PackedVector3Array([
+		Vector3(2077.0,4.2,-535.5),Vector3(1927.2,4.8,-486.6),Vector3(1852.3,5.1,-449.3),
+		Vector3(1835.0,4.9,-400.0),Vector3(1815.0,4.5,-375.0),Vector3(1779.2,5.0,-354.0),
+		Vector3(1751.1,4.0,-298.6),Vector3(1721.2,3.7,-262.6),
+		Vector3(1700.0,5.1,-310.0),Vector3(1660.0,5.3,-310.0)])
+	await _load(Vector3(1916,6,-370))
+	await pair(peligros,"arena Los Peligros")
 	print("SARDINERO_PLAYA_RESULT failures=",fails)
 	quit(1 if fails else 0)
