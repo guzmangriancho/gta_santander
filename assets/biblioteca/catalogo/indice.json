@@ -1180,7 +1180,9 @@
    "virgen_del_mar_capilla": "assets/biblioteca/local/costa_quebrada/virgen_del_mar_capilla/modelos/virgen_del_mar_capilla.glb",
    "virgen_del_mar_capilla_colision": "assets/biblioteca/local/costa_quebrada/virgen_del_mar_capilla/modelos/virgen_del_mar_capilla_colision.glb",
    "puntal_tricio": "assets/biblioteca/local/puntal/tricio/modelos/puntal_tricio.glb",
-   "puntal_tricio_colision": "assets/biblioteca/local/puntal/tricio/modelos/puntal_tricio_colision.glb"
+   "puntal_tricio_colision": "assets/biblioteca/local/puntal/tricio/modelos/puntal_tricio_colision.glb",
+   "puntal_capricho": "assets/biblioteca/local/puntal/capricho/modelos/puntal_capricho.glb",
+   "puntal_capricho_colision": "assets/biblioteca/local/puntal/capricho/modelos/puntal_capricho_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
