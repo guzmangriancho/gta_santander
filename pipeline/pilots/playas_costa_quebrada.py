@@ -231,6 +231,19 @@ def rosamunda(base):
     paint(base,o,w,masks)
 
 
+def bocal(base):
+    """Draw rock flanks around the gravel pocket without raising the surf zone."""
+    o=(-2180.,-3140.); w=450.
+    north=[(221,148),(248,150),(251,182),(270,213),(292,251),(309,281),(293,299),(269,282),(248,264),(226,239),(218,209)]
+    south=[(211,413),(233,409),(272,421),(291,438),(270,464),(240,466),(210,490),(155,507),(128,504),(151,471),(176,442)]
+    gravel=[(261,306),(280,280),(304,296),(298,340),(317,348),(337,349),(346,369),(317,389),(285,414),(240,422),(256,386),(274,352),(280,331)]
+    def masks(u,v):
+        flanks=np.maximum(signed(north,u,v),signed(south,u,v))
+        g=signed(gravel,u,v)
+        return np.maximum(smooth(-6,9,flanks),smooth(-2,11,g)*.76),np.zeros_like(u),np.zeros_like(u)
+    paint(base,o,w,masks)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca','carabineros','banaperros','rosamunda']);p.add_argument('--base',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca','carabineros','banaperros','rosamunda','bocal']);p.add_argument('--base',required=True);a=p.parse_args()
     globals()[a.site](a.base)
