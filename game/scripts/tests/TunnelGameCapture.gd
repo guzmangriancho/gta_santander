@@ -17,8 +17,8 @@ func run() -> void:
 	var w:=WorldManager.new()
 	root.add_child(w)
 	w.initialize(WorldDataLoader.resolve_repo_path("data/processed/world"))
-	w._near_radius=230.
-	w._mid_radius=390.
+	w._near_radius=650.
+	w._mid_radius=675.
 	w._occlusion_enabled=false
 	w._auto_facade_radius=0.
 	w._layer_flags["canopy"]=false

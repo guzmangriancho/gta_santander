@@ -9,7 +9,7 @@ from pathlib import Path
 from functools import lru_cache
 import numpy as np
 from scipy.interpolate import PchipInterpolator
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
 from .build import Model, clip_new, deck_triangles, read, save
 from .geometry import footprint, lateral, span, strip
@@ -57,14 +57,18 @@ def build(p,base,root):
     native_tree=STRtree([Polygon(f[:,[0,2]]) for f in native_road])
     @lru_cache(maxsize=None)
     def pts(off,rise=0):
-        out=xyz+n*off+np.asarray((0,rise,0))
+        # At the northern at-grade junction the existing asphalt is the
+        # receiving surface. Reduce raised path edges to flush over 5 m.
+        fcurb=np.clip((b-q)/5.,0.,1.); fcurb=fcurb*fcurb*(3.-2.*fcurb)
+        local_rise=rise*fcurb if 0.12<=rise<=0.14 else np.full_like(q,rise)
+        out=xyz+n*off+np.c_[np.zeros_like(q),local_rise,np.zeros_like(q)]
         for i in np.flatnonzero(q>b-6.0):
             xz=out[i,[0,2]]; ys=[]
             for j in native_tree.query(Point(*xz),predicate='intersects'):
                 f=native_road[j]; v=f[:,[0,2]]; ys.append(f[0,1]+(xz-v[0])@np.linalg.solve(v[1:]-v[0],f[1:,1]-f[0,1]))
             if ys:
                 f=(q[i]-(b-6.0))/6.0; f=f*f*(3-2*f)
-                out[i,1]=(1-f)*out[i,1]+f*(max(ys)+rise)
+                out[i,1]=(1-f)*out[i,1]+f*(max(ys)+local_rise[i])
         return out
 
     def make_strip(off1,off2,height,color):return list(deck_triangles(pts(off1,height),pts(off2,height),color))
@@ -102,7 +106,20 @@ def build(p,base,root):
                 surface=ground(v[[0,2]])
                 if ck != "c_30_13" and (d<south+7 or d>north-7): return replaced
                 return replaced if abs(v[1]-y)<1.15 and v[1]<surface-1.75 else None
-            z=clip_triangles(group,mask,replaced); extra=np.asarray(list(clip_new(add,reg))).reshape(-1,3,10); out.append(np.concatenate([z,extra]))
+            if ck=="c_30_14" and i==2:
+                sidewalk_trim=replaced.union(north_cut)
+                # Two original vertical skirt quads straddle the west retaining
+                # wall. Remove only those identified by the north portal review;
+                # preserve their horizontal sidewalk surfaces and other skirts.
+                artifact=box(621.7,-1073.02,624.05,-1071.83)
+                stray=np.array([bool(np.max(np.abs(f[:,4]))<.05 and
+                    np.allclose(f[:,6:9],(.5,.5,.48),atol=.025) and
+                    np.ptp(f[:,1])>.59 and artifact.covers(MultiPoint(f[:,[0,2]])))
+                    for f in group])
+                z=clip_triangles(group[~stray],lambda f:sidewalk_trim if projection(f[:,:3].mean(0)[[0,2]])>north-7 else mask(f),sidewalk_trim)
+            else:
+                z=clip_triangles(group,mask,replaced)
+            extra=np.asarray(list(clip_new(add,reg))).reshape(-1,3,10); out.append(np.concatenate([z,extra]))
         dst=root/d/'roads_mesh.bin'; encode_chunks(dst,out,b'GTAR',3,c); published.append(dst)
         if not hole.is_empty:
             ped=read_chunks(base/d/'pedestrian_mesh.bin',b'GTAP')[0]; ped[:,:,:3]+=c; out_ped=clip_triangles(ped,lambda f:hole,hole)
@@ -118,10 +135,11 @@ def build(p,base,root):
             for sign, outer in ((1,left),(-1,right)):
                 nside=-sign*n[i]
                 F,G=pts(sign*half)[i:i+2]
-                m.quad('bordillo',F,G,G+[0,.13,0],F+[0,.13,0],nside,concrete)
+                H,I=pts(sign*half,.13)[i:i+2]
+                m.quad('bordillo',F,G,I,H,nside,concrete)
                 P,Q=pts(sign*outer,.13)[i:i+2]
-                U,V=sidepoints[0 if sign<0 else 1][i:i+2]
-                m.quad('remate_acera',P,Q,V+[0,.13,0],U+[0,.13,0],UP,concrete)
+                U,V=pts(-right-.22 if sign<0 else left+.22,.13)[i:i+2]
+                m.quad('remate_acera',P,Q,V,U,UP,concrete)
             if i==lo or i==hi-1:
                 end=lo if i==lo else hi
                 if end in (0,len(q)-1):
@@ -129,7 +147,7 @@ def build(p,base,root):
                         p0=pts(sign*half,.13)[end]; p1=pts(sign*outer,.13)[end]
                         facing=xyz[min(end+1,len(q)-1)]-xyz[max(end-1,0)]; facing[1]=0
                         if not end: facing=-facing
-                        m.quad('remate_terminal',p0,p1,p1-[0,.32,0],p0-[0,.32,0],facing,concrete)
+                        if not end: m.quad('remate_terminal',p0,p1,p1-[0,.32,0],p0-[0,.32,0],facing,concrete)
             for k,rows in enumerate(sidepoints):
                 inward=n[i]*(1 if k==0 else -1); P,Q=rows[i],rows[i+1]; in_bore=q[i]>=south and q[i+1]<=north
                 rail=P+inward*(p['east_cycle_m']+.12 if k==0 else p['west_walk_m']+.12); rail2=Q+inward*(p['east_cycle_m']+.12 if k==0 else p['west_walk_m']+.12)
