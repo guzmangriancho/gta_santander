@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "rcms_sede",
+      "asset_id": "rcms_sede",
+      "pos_xz": [
+        314.7,
+        39.1
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "rcms_sede_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "rcms_pasarela",
+      "asset_id": "rcms_pasarela",
+      "pos_xz": [
+        314.7,
+        39.1
+      ],
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "rcms_pasarela_col",
+      "collision_layer": 2
+    }
+  ]
+}

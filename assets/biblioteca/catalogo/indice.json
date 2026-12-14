@@ -1221,7 +1221,11 @@
    "tenis_magdalena_juvenil": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_juvenil.glb",
    "tenis_magdalena_juvenil_colision": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_juvenil_colision.glb",
    "tenis_magdalena_exterior": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_exterior.glb",
-   "tenis_magdalena_exterior_colision": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_exterior_colision.glb"
+   "tenis_magdalena_exterior_colision": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_exterior_colision.glb",
+   "rcms_sede": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_sede.glb",
+   "rcms_sede_col": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_sede_col.glb",
+   "rcms_pasarela": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_pasarela.glb",
+   "rcms_pasarela_col": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_pasarela_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
