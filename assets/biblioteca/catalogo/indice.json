@@ -1385,7 +1385,9 @@
    "torre_estaciones": "assets/biblioteca/local/centro/torre_estaciones/modelos/torre_estaciones.glb",
    "torre_estaciones_col": "assets/biblioteca/local/centro/torre_estaciones/modelos/torre_estaciones_col.glb",
    "pabellon_renfe_santander": "assets/biblioteca/local/centro/pabellon_renfe_santander/modelos/pabellon_renfe_santander.glb",
-   "pabellon_renfe_santander_col": "assets/biblioteca/local/centro/pabellon_renfe_santander/modelos/pabellon_renfe_santander_col.glb"
+   "pabellon_renfe_santander_col": "assets/biblioteca/local/centro/pabellon_renfe_santander/modelos/pabellon_renfe_santander_col.glb",
+   "pabellon_feve_santander": "assets/biblioteca/local/centro/pabellon_feve_santander/modelos/pabellon_feve_santander.glb",
+   "pabellon_feve_santander_col": "assets/biblioteca/local/centro/pabellon_feve_santander/modelos/pabellon_feve_santander_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
