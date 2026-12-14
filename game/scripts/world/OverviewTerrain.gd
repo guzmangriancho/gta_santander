@@ -71,6 +71,8 @@ uniform bool liencres_canallave_enabled = false;
 uniform sampler2D liencres_canallave : filter_linear, repeat_disable;
 uniform bool puntal_sand_enabled = false;
 uniform sampler2D puntal_sand : filter_linear, repeat_disable;
+uniform bool madero_enabled = false;
+uniform sampler2D madero_atlas : filter_linear, repeat_disable;
 uniform bool virgen_rock_enabled = false;
 uniform sampler2D virgen_rock : filter_linear, repeat_disable;
 uniform bool sardinero_sand_enabled = false;
@@ -420,6 +422,28 @@ void fragment() {
 			}
 		}
 	}
+	if (madero_enabled && y > -.02) {
+		vec2 p=v_world_pos.xz;
+		vec2 uv=(p-vec2(-12288.,-630.))/560.;
+		if (min(uv.x,uv.y)>0. && max(uv.x,uv.y)<1.) {
+			vec3 edge=texture(madero_atlas,uv).rgb;
+			if (max(edge.r,edge.b)>.002) {
+				vec3 grain=texture(coast_grains,p/8.).rgb;
+				vec3 sand=mix(vec3(.49,.405,.295),vec3(.735,.62,.445),smoothstep(.04,1.35,y));
+				float ribs=coast_noise(vec2(dot(p,vec2(.44,.95))*.23,y*.62));
+				vec2 bed=vec2(dot(p,vec2(.84,.54)),dot(p,vec2(-.54,.84)));
+				vec2 q=bed*vec2(.56,1.25);
+				float pebble=1.-smoothstep(.13,.32,length(fract(q)-.5));
+				pebble*=smoothstep(.38,.63,coast_hash(floor(q)))*smoothstep(0.,.59,edge.g);
+				vec3 pebbles=mix(vec3(.61,.50,.364),vec3(.26,.225,.190),pebble*.85)*(.91+.13*grain.r+.12*ribs);
+				micro_height+=pebble*.046;
+				vec3 warm_cliff=coast_limestone(v_world_pos,grain.rg,1.)*vec3(1.04,.936,.839);
+				col=mix(col,sand*(.93+.12*ribs+.08*grain.r),edge.r);
+				col=mix(col,pebbles,edge.g*.87);
+				col=mix(col,warm_cliff,edge.b);
+			}
+		}
+	}
 	// Surface gradient, in view space, avoids tangent data or seams between chunks.
 	vec3 px=dFdx(VERTEX), py=dFdy(VERTEX);
 	vec3 cx=cross(py,NORMAL), cy=cross(NORMAL,px);
@@ -574,6 +598,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		if ResourceLoader.exists(mask, "Texture2D"):
 			liencres[site] = load(mask) as Texture2D
 	var puntal_mask := load("res://pilot_coastal_materials/atlas-puntal.png") as Texture2D
+	var madero_mask := load("res://pilot_coastal_materials/atlas-madero.png") as Texture2D
 	var virgen_mask := load("res://pilot_coastal_materials/atlas-virgen-del-mar.png") as Texture2D
 	var sardinero_mask := load("res://pilot_coastal_materials/atlas-sardinero-arena-seca.png") as Texture2D
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
@@ -595,6 +620,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		_set_sardinero_sand(ov_mat, sardinero_mask)
 		_set_puntal(ov_mat, puntal_mask)
 		_set_liencres(ov_mat, liencres)
+		_set_madero(ov_mat, madero_mask)
 		_set_virgen_rock(ov_mat, virgen_mask)
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		_set_urban_material(ov_mat, urban)
@@ -621,6 +647,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_set_sardinero_sand(detail, sardinero_mask)
 	_set_puntal(detail, puntal_mask)
 	_set_liencres(detail, liencres)
+	_set_madero(detail, madero_mask)
 	_set_virgen_rock(detail, virgen_mask)
 	_set_magdalena_material(detail, magdalena_mask, grains)
 	_set_urban_material(detail, urban)
@@ -645,6 +672,12 @@ static func _set_puntal(mat: ShaderMaterial, atlas: Texture2D) -> void:
 	if atlas != null:
 		mat.set_shader_parameter("puntal_sand", atlas)
 		mat.set_shader_parameter("puntal_sand_enabled", true)
+
+
+static func _set_madero(mat: ShaderMaterial, atlas: Texture2D) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("madero_atlas", atlas)
+		mat.set_shader_parameter("madero_enabled", true)
 
 
 static func _set_virgen_rock(mat: ShaderMaterial, atlas: Texture2D) -> void:
