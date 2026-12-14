@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "la_sardinera",
+      "asset_id": "la_sardinera",
+      "pos_xz": [
+        352.7355,
+        -357.9626
+      ],
+      "rot_deg": 0,
+      "snap_to_ground": false,
+      "collision_asset_id": "la_sardinera_col",
+      "collision_layer": 4
+    }
+  ]
+}
