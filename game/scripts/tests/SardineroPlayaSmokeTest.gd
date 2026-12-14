@@ -94,5 +94,10 @@ func _run() -> void:
 	await pair(primera,"arena Primera")
 	await _load(Vector3(1185,5,-1630))
 	await pair(segunda,"arena Segunda")
+	var concha := PackedVector3Array([
+		Vector3(1721.4,3.7,-1095.2),Vector3(1758.4,4.9,-1052.5),Vector3(1784.3,3.6,-1062.2),
+		Vector3(1802.4,5.1,-1029.2),Vector3(1830.0,4.2,-1031.6),Vector3(1876.3,5.7,-1055.7)])
+	await _load(Vector3(1806,5,-1064))
+	await pair(concha,"arena La Concha")
 	print("SARDINERO_PLAYA_RESULT failures=",fails)
 	quit(1 if fails else 0)
