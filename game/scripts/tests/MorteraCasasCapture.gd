@@ -88,6 +88,14 @@ func _run() -> void:
 			["lateral", Vector3(-10649,81.9,1766.4), Vector3(-10665,84.8,1752)],
 		]
 
+	if arg[0].begins_with("4-"):
+		focus = Vector3(-10428,93,1516)
+		views = [
+			["aerea", Vector3(-10428,160,1516), Vector3(-10428,93,1516)],
+			["frente", Vector3(-10443,95.6,1505), Vector3(-10428,94.8,1516)],
+			["lateral", Vector3(-10415,96.2,1506), Vector3(-10428,94.9,1516)],
+		]
+
 
 	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	wm.update_streaming(focus, true)

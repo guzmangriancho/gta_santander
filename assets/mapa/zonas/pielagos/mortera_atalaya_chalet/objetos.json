@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "mortera_atalaya_chalet",
+      "asset_id": "mortera_atalaya_chalet",
+      "pos_xz": [
+        -10428.374327646607,
+        1516.4152199744026
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_atalaya_chalet_col",
+      "collision_layer": 4,
+      "ref_catastro": "4910804VP2141S"
+    }
+  ]
+}
