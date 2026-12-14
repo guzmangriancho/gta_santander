@@ -1,0 +1,8 @@
+{
+  "source": "https://www.ign.es/wms-inspire/pnoa-ma",
+  "bbox_epsg25830": [428980, 4811051.5, 429020, 4811091.5],
+  "image_size": [440, 440],
+  "chunk": "c_16_09",
+  "paved_pixels": [[140,203],[209,202],[208,281],[146,256]],
+  "top_m": 0.235
+}
