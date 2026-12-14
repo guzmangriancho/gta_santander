@@ -1389,7 +1389,13 @@
    "pabellon_feve_santander": "assets/biblioteca/local/centro/pabellon_feve_santander/modelos/pabellon_feve_santander.glb",
    "pabellon_feve_santander_col": "assets/biblioteca/local/centro/pabellon_feve_santander/modelos/pabellon_feve_santander_col.glb",
    "estacion_autobuses_santander": "assets/biblioteca/local/centro/estacion_autobuses_santander/modelos/estacion_autobuses_santander.glb",
-   "estacion_autobuses_santander_col": "assets/biblioteca/local/centro/estacion_autobuses_santander/modelos/estacion_autobuses_santander_col.glb"
+   "estacion_autobuses_santander_col": "assets/biblioteca/local/centro/estacion_autobuses_santander/modelos/estacion_autobuses_santander_col.glb",
+   "pantalanes_molnedo_sur": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_sur.glb",
+   "pantalanes_molnedo_sur_col": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_sur_col.glb",
+   "pantalanes_molnedo_norte": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_norte.glb",
+   "pantalanes_molnedo_norte_col": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_norte_col.glb",
+   "pantalanes_molnedo_noreste": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_noreste.glb",
+   "pantalanes_molnedo_noreste_col": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_noreste_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

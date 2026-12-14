@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "pantalanes_molnedo_sur",
+      "asset_id": "pantalanes_molnedo_sur",
+      "pos_xz": [
+        558,
+        190
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "pantalanes_molnedo_sur_col",
+      "collision_layer": 2
+    },
+    {
+      "id": "pantalanes_molnedo_norte",
+      "asset_id": "pantalanes_molnedo_norte",
+      "pos_xz": [
+        558,
+        -310
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "pantalanes_molnedo_norte_col",
+      "collision_layer": 2
+    },
+    {
+      "id": "pantalanes_molnedo_noreste",
+      "asset_id": "pantalanes_molnedo_noreste",
+      "pos_xz": [
+        558,
+        190
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "pantalanes_molnedo_noreste_col",
+      "collision_layer": 2
+    }
+  ]
+}
