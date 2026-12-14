@@ -1281,7 +1281,9 @@
    "mortera_mirasol_16": "assets/biblioteca/local/pielagos/mortera_mirasol/modelos/mortera_mirasol_16.glb",
    "mortera_mirasol_16_col": "assets/biblioteca/local/pielagos/mortera_mirasol/modelos/mortera_mirasol_16_col.glb",
    "mortera_mirasol_17": "assets/biblioteca/local/pielagos/mortera_mirasol/modelos/mortera_mirasol_17.glb",
-   "mortera_mirasol_17_col": "assets/biblioteca/local/pielagos/mortera_mirasol/modelos/mortera_mirasol_17_col.glb"
+   "mortera_mirasol_17_col": "assets/biblioteca/local/pielagos/mortera_mirasol/modelos/mortera_mirasol_17_col.glb",
+   "reina_victoria_129": "assets/biblioteca/local/sardinero/reina_victoria_129/modelos/reina_victoria_129.glb",
+   "reina_victoria_129_col": "assets/biblioteca/local/sardinero/reina_victoria_129/modelos/reina_victoria_129_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

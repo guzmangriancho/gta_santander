@@ -56,7 +56,11 @@ def textures():
         d.line((0,y+7,255,y+7),fill=(161,160,154))
     a=np.full((256,256),222.)+rng.normal(0,8,(256,256));roof=Image.fromarray(np.uint8(np.clip(a,0,255))).convert('RGB');d=ImageDraw.Draw(roof)
     for x in range(0,256,32):d.line((x,0,x,255),fill=(153,156,161),width=2)
-    return {'brick127':im,'roof127':roof}
+    stone=Image.fromarray(np.uint8(np.clip(208+rng.normal(0,12,(256,256)),0,255))).convert('RGB'); d=ImageDraw.Draw(stone)
+    for y in range(0,256,16):
+        d.line((0,y,255,y),fill=(145,137,124),width=1)
+        for x in range(-40,256,38):d.line((x+(y//16%2)*19,y,x+(y//16%2)*19,y+16),fill=(146,139,129),width=1)
+    return {'brick127':im,'roof127':roof,'stone127':stone}
 
 
 def framed(m,a,b,n,y0,y1,count):
@@ -105,43 +109,54 @@ def roof(m,c):
 
 
 def build():
-    m,c=Mesh(),Mesh(); k='r127_column';floors=[20.54,23.63,26.72,29.81]
-    # Low building slab sits over native terrain. The forward half remains open under the apartment floors.
-    surface(m,None,box(-10.08,-9.03,9.9,6.49),lambda q:grade(*q)+.028,'r127_floor',.42)
-    for x in [-9.75,-6.85,-3.68,-.35,2.9,6.12,9.58]:
-        for z in [-8.25,-3.65,3.05]:
-            lo=grade(x,z)-.19;w=.46 if z==-8.25 else .55
-            for mesh,mat in ((m,k),(c,'physics')):box3(mesh,mat,x-w/2,x+w/2,z-.27,z+.27,lo,20.56)
-    for z in [-8.25,-3.65,3.05]:
-        box3(m,k,-10.32,10.13,z-.27,z+.27,20.13,20.52)
-    for mesh,mat in ((m,'r127_entry'),(c,'physics')):
-        box3(mesh,mat,-1.46,1.36,2.47,8.81,18.10,21.04)
-        box3(mesh,mat,-8.68,8.47,6.61,8.70,18.63,20.60)
-    framed(m,(-.96,8.84),(.92,8.84),(0,1),19.12,20.65,3)
-    for j,y in enumerate(floors):
-        for mesh,mat in ((m,'r127_concrete'),(c,'physics')):
-            box3(mesh,mat,-10.17,9.99,-9.98 if j<3 else -9.74,8.81,y-.25,y)
-            box3(mesh,mat,-10.02,9.84,-8.15,8.51,y,y+2.85 if j<3 else 33.46)
-        # Overlay the rendered core by material, with orange-brick end walls and grey balcony recesses.
-        # Exposed brick returns are narrow fins at each end, not full-width balcony partitions.
-        for x in (-10.02,9.84):
-            box3(m,'r127_brick',x-.10,x+.10,-8.82,-8.16,y+.015,y+2.83 if j<3 else 33.42)
-        for x,n in [(-10.035,(-1,0)),(9.855,(1,0))]:
-            panel(m,'r127_brick',(x,-8.20),(x,8.53),y-.03,y+2.98 if j<3 else 33.42,n)
-            for z in [-4.31,3.19]:
-                framed(m,(x,z-.49),(x,z+.49),n,y+.80,y+2.06,1)
-        z=-8.186
-        panel(m,'r127_plaster',(-10.02,z),(9.84,z),y,y+2.95 if j<3 else 33.50,(0,-1))
-        panel(m,'r127_plaster',(-10.02,8.55),(9.84,8.55),y,y+2.95 if j<3 else 33.47,(0,1))
-        for i,x in enumerate([-8.72,-6.57,-4.61,-2.54,-.13,2.22,4.21,6.29,8.38]):
-            half=.84 if i!=4 else .94
-            framed(m,(x-half,z),(x+half,z),(0,-1),y+.36 if i in (1,7) else y+.19,y+2.20,3 if i%2==0 else 2)
-            if i!=4:framed(m,(x-.70,8.55),(x+.70,8.55),(0,1),y+.86,y+2.15,2)
-        for x in [-7.61,-4.52,-1.47,1.59,4.65,7.71]:
-            m.beam('r127_frame',(x,y+.97,-9.77),(x,y+3.09,-9.77),.042)
-        rail(m,c,-9.86 if j<3 else -9.62,y)
-        box3(m,'r127_edge',-10.17,9.99,-9.996 if j<3 else -9.756,-9.90 if j<3 else -9.66,y-.245,y-.145)
-    roof(m,c);return world_mesh(m),world_mesh(c)
+    """The photo at no. 127 shows deep stone bands and an occupied slate attic."""
+    m,c=Mesh(),Mesh()
+    MATS.update({f'r127_{k}':(rgb,r,0,tex) for k,rgb,r,tex in (
+        ('stone','5c5751',.97,'stone127'),('stone_dark','4c4540',.95,'stone127'),
+        ('wood','40332c',.93,None),('blind','d3cabc',.94,None))})
+    wall='r127_stone'; band='r127_stone_dark'; wood='r127_wood'
+    for mesh,k in ((m,wall),(c,'physics')):
+        box3(mesh,k,-10.18,10.06,-8.65,8.57,17.45,20.74)
+    # Recessed ground-level glazing and columns. No added parcel edges or hedge.
+    for x in (-9.13,-4.07,.81,6.69,9.22):
+        box3(m,wall,x-.32,x+.32,-9.15,-8.61,18.34,20.84)
+        box3(c,'physics',x-.32,x+.32,-9.15,-8.61,18.34,20.84)
+    for x in (-7.3,-2.17,3.29,8.28):
+        framed(m,(x-1.22,-8.68),(x+1.22,-8.68),(0,-1),18.68,20.43,3)
+    for j,y in enumerate((20.75,23.58,26.41)):
+        for mesh,k in ((m,wall),(c,'physics')):
+            box3(mesh,k,-10.12,10.04,-8.65,8.54,y,y+2.83)
+            box3(mesh,band if mesh==m else 'physics',-10.50,10.39,-9.43,-8.58,y-.19,y+.64)
+        for x in (-10.35,10.25):
+            box3(m,band,x-.13,x+.13,-8.57,8.68,y-.19,y+.52)
+            for z in (-5.90,-.1,5.35):
+                framed(m,(x,z-.71),(x,z+.71),(-1 if x<0 else 1,0),y+.54,y+2.30,2)
+        for i,x in enumerate((-8.50,-6.00,-3.60,-1.12,1.35,3.80,6.26,8.68)):
+            if (j,i) in ((0,0),(1,0),(1,1),(1,2),(1,3),(2,0),(2,6),(2,7)):
+                panel(m,'r127_blind',(x-1.02,-8.692),(x+1.02,-8.692),y+.68,y+2.40,(0,-1))
+            framed(m,(x-1.12,-8.711),(x+1.12,-8.711),(0,-1),y+.64,y+2.46,2 if i not in (3,4) else 3)
+            framed(m,(x-.81,8.59),(x+.81,8.59),(0,1),y+.82,y+2.40,2)
+        segment(m,wood,(-10.54,-9.44),(10.46,-9.44),y+.63,.082)
+    e=29.23; t=32.38
+    # Mansard-like hip, front inset containing the visible long ribbon of attic glazing.
+    for mesh,k in ((m,wood),(c,'physics')):box3(mesh,k,-10.57,10.45,-9.55,8.86,e-.16,e+.09)
+    a=(-11.04,e,-9.74);b=(10.91,e,-9.74);d=(10.91,e,9.10);f=(-11.04,e,9.10)
+    u=(-7.72,t,-4.70);v=(7.65,t,-4.70);w=(7.65,t,5.46);q=(-7.72,t,5.46)
+    al=(-7.60,e,-9.74); ar=(7.38,e,-9.74); ul=(-7.55,t,-4.70); ur=(7.30,t,-4.70)
+    for face in [(a,al,ul,u),(ar,b,v,ur),(b,d,w,v),(d,f,q,w),(f,a,u,q),(u,v,w,q)]:
+        m.face('r127_roof',face,[(p[0]*.51,(p[1]+p[2])*.51) for p in face],normal=(0,1,0));c.face('physics',face,normal=(0,1,0))
+    attic_z=-7.50
+    for mesh,k in ((m,wood),(c,'physics')):
+        box3(mesh,k,-7.51,7.28,attic_z,-4.60,e+.06,31.80)
+    framed(m,(-7.31,attic_z-.033),(7.06,attic_z-.033),(0,-1),e+.54,31.61,12)
+    for mesh,k in ((m,'r127_roof'),(c,'physics')):
+        box3(mesh,k,-7.62,7.38,attic_z-.20,-4.5,31.77,31.96)
+        box3(mesh,k,-7.62,7.38,-9.78,attic_z+.01,e-.05,e+.08)
+        mesh.face(k,[(ul[0],31.95,attic_z-.2),(ur[0],31.95,attic_z-.2),ur,ul],normal=(0,1,0))
+    box3(m,wall,-.58,.53,-1.43,-.81,32.33,33.42)
+    box3(m,band,-.68,.63,-1.55,-.68,33.36,33.52)
+    for P,Q in ((a,b),(b,d),(d,f),(f,a)):m.beam(wood,P,Q,.12)
+    return world_mesh(m),world_mesh(c)
 
 
 def trim_native():
@@ -167,7 +182,7 @@ def trim_native():
 def main():
     trim_native()
     m,c=build();d=ROOT/ASSET;d.mkdir(parents=True,exist_ok=True)
-    glb(d/f'{NAME}.glb',m,textures(),NAME);transparent_balcony(d/f'{NAME}.glb')
+    glb(d/f'{NAME}.glb',m,textures(),NAME)
     glb(d/f'{NAME}_col.glb',c,{},NAME+'_col')
     d=ROOT/'assets/mapa/zonas'/ZONE;d.mkdir(parents=True,exist_ok=True)
     save(d/'zona.json',dict(id=ZONE,nombre='Avenida de la Reina Victoria 127',activa=True,version=1))
