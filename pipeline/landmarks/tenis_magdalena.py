@@ -94,6 +94,38 @@ def fence(m, c, a,b,y,height=2.25,with_mesh=True):
             m.beam('ten_mesh',xyz(p,y+.16),xyz(p,y+height-.04),.009)
 
 
+def bound_strip(m,c,a,b,floor,top,width,face,cap):
+    outline=LineString([a,b]).buffer(width/2,cap_style='flat')
+    prism(m,outline,floor,top,face,cap)
+    prism(c,outline,floor,top,'physics')
+
+
+def court_separator(m,c,protected):
+    # The green windscreen in the club photos divides the two banks of clay courts.
+    a,b=np.array([2203.98,-664.00]),np.array([2236.60,-668.22])
+    assert protected.distance(LineString([a,b]))>.17
+    fence(m,c,a,b,9.42,2.10,False)
+    # Fabric screen, double-sided; the existing fences on the north/east remain.
+    wall(m,'ten_turf',a,b,9.55,9.55,11.34,11.34)
+    wall(m,'ten_turf',b,a,9.55,9.55,11.34,11.34)
+
+
+def sea_pool_wall(m,c,f,y,protected):
+    # White seawall, green base/pilasters and dark cap, documented in the club album.
+    a,b=f(-.063,-.116),f(1.063,-.116)
+    assert protected.distance(LineString([a,b]))>.28
+    base=min(y-.19,ground(*a)-.09,ground(*b)-.09)
+    bound_strip(m,c,a,b,base,y+1.72,.33,'ten_plaster','ten_dark')
+    n=np.array([-(b-a)[1],(b-a)[0]])/np.linalg.norm(b-a)
+    for sign in (-1.,1.):
+        d=n*.168*sign
+        wall(m,'ten_dark',a+d,b+d,y-.02,y-.02,y+.27,y+.27,normal=(n[0]*sign,0,n[1]*sign))
+    m.beam('ten_dark',xyz(a,y+1.72),xyz(b,y+1.72),.12,.43)
+    for t in np.linspace(0,1,8):
+        q=a+(b-a)*t
+        m.box_outward('ten_turf',xyz(q,y+.79),(.38,1.61,.41))
+
+
 def mapped_parts():
     d=json.loads((WORLD/CH/'buildings_and_pois.json').read_text())
     off=np.array(d['chunk_center_world_xz'])
@@ -253,7 +285,8 @@ def pool(m,c,key,y,protected,lanes):
     for a,b in zip(QUADS[key],QUADS[key][1:]+QUADS[key][:1]):stroke(m,'ten_line',a,b,y+.025,.13)
     # Boundary on the exposed sea side, without inventing a public entrance through the pool.
     q1,q2=(f(.0,-.09),f(1.,-.09)) if key!='piscina_s' else (f(1.19,.04),f(1.19,.96))
-    if protected.distance(LineString([q1,q2]))>.09:fence(m,c,q1,q2,y,1.14)
+    if key=='piscina_n':sea_pool_wall(m,c,f,y,protected)
+    elif protected.distance(LineString([q1,q2]))>.09:fence(m,c,q1,q2,y,1.14)
 
 
 def roof_court(m,c,key,protected):
@@ -346,6 +379,7 @@ def main():
     social(main,maincol,parts['8034008VP3183C'],forbidden)
     juvenile(young,youngcol,parts['8034003VP3183C'],forbidden)
     courts(out,outcol,forbidden)
+    court_separator(out,outcol,forbidden)
     entrance_link(out,outcol,[(2196.6,-690.7),(2201.3,-690.7)],1.65,9.49,forbidden)
     entrance_link(out,outcol,[(2227.8,-729.7),(2225.1,-733.7),(2224.5,-744.8),(2230.2,-748.2)],2.1,8.43,forbidden)
     for k,y,lanes in [('piscina_s',7.69,4),('piscina_n',6.95,5),('piscina_infantil',6.71,0)]:pool(out,outcol,k,y,forbidden,lanes)

@@ -108,6 +108,9 @@ func _run() -> void:
 		_check(actual == "tenis_magdalena_"+str(c[2]), "collider " + str(c[0]) + " " + actual)
 	var fence := item_at(Vector3(2240,10.3,-704.6),Vector3(2240,10.3,-712.0),4)
 	_check(not fence.is_empty() and fence.collider.has_meta("placed_item"),"la valla norte frena un rayo lateral")
+	for rays: Array in [[Vector3(2220,10.7,-663),Vector3(2220,10.7,-669)], [Vector3(2217,8.15,-796),Vector3(2217,8.15,-801)]]:
+		var hit := item_at(rays[0],rays[1],4)
+		_check(not hit.is_empty() and hit.collider.get_meta("placed_item",{}).get("id","")=="tenis_magdalena_exterior","cierre nuevo bloquea: "+str(rays[0]))
 	await pair(PackedVector3Array([Vector3(2198.0,9.49,-690.7),Vector3(2201.4,9.49,-690.7),Vector3(2206.8,9.49,-690.7),Vector3(2212,9.49,-690.7)]),"acceso al exterior de las pistas de tierra")
 	await pair(PackedVector3Array([Vector3(2226.4,8.30,-731.9),Vector3(2225.1,8.31,-733.7),Vector3(2224.5,8.39,-744.8),Vector3(2230.2,8.43,-748.2),Vector3(2231.0,8.43,-750.4)]),"acceso desde el borde de la acera a la primera cubierta juvenil")
 	wm.toggle_layer("buildings")

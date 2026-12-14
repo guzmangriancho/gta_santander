@@ -68,6 +68,8 @@ func _run() -> void:
 		["aerea", Vector3(2233,360,-665), Vector3(2233,8,-665)],
 		["avenida", Vector3(2148,15.4,-705), Vector3(2178,15.0,-683)],
 		["pistas", Vector3(2234,11.0,-674), Vector3(2175,14.2,-666)],
+		["separacion", Vector3(2223,11.07,-655.0), Vector3(2222.2,11.0,-671.7)],
+		["murojuvenil", Vector3(2213,9.15,-779.0), Vector3(2218.5,7.9,-798.3)],
 		["juvenil", Vector3(2227,10.4,-720), Vector3(2251,11.6,-772)],
 		["costa", Vector3(2175,8.7,-767), Vector3(2217,11.6,-776)],
 	]
