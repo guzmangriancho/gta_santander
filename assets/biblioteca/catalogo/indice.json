@@ -1365,7 +1365,9 @@
    "el_botas": "assets/biblioteca/local/sardinero/el_botas/modelos/el_botas.glb",
    "el_botas_col": "assets/biblioteca/local/sardinero/el_botas/modelos/el_botas_col.glb",
    "plaza_culturas": "assets/biblioteca/local/penacastillo/plaza_culturas/modelos/plaza_culturas.glb",
-   "plaza_culturas_col": "assets/biblioteca/local/penacastillo/plaza_culturas/modelos/plaza_culturas_col.glb"
+   "plaza_culturas_col": "assets/biblioteca/local/penacastillo/plaza_culturas/modelos/plaza_culturas_col.glb",
+   "universidad_europea_atlantico": "assets/biblioteca/local/penacastillo/universidad_europea_atlantico/modelos/universidad_europea_atlantico.glb",
+   "universidad_europea_atlantico_col": "assets/biblioteca/local/penacastillo/universidad_europea_atlantico/modelos/universidad_europea_atlantico_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

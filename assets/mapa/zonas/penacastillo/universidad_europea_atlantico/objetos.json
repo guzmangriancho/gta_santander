@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "universidad_europea_atlantico",
+      "asset_id": "universidad_europea_atlantico",
+      "pos_xz": [
+        -6048.0,
+        1111.0
+      ],
+      "rot_deg": 32.84287205275331,
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "universidad_europea_atlantico_col",
+      "collision_layer": 4
+    }
+  ]
+}
