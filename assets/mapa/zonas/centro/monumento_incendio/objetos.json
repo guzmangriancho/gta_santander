@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "monumento_incendio",
+      "asset_id": "monumento_incendio",
+      "pos_xz": [
+        -369.35,
+        198.45
+      ],
+      "rot_deg": 0,
+      "snap_to_ground": false,
+      "collision_asset_id": "monumento_incendio_col",
+      "collision_layer": 4
+    }
+  ]
+}

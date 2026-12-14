@@ -1349,7 +1349,9 @@
    "caseta_bombas": "assets/biblioteca/local/centro/caseta_bombas/modelos/caseta_bombas.glb",
    "caseta_bombas_col": "assets/biblioteca/local/centro/caseta_bombas/modelos/caseta_bombas_col.glb",
    "machichaco": "assets/biblioteca/local/centro/machichaco/modelos/machichaco.glb",
-   "machichaco_col": "assets/biblioteca/local/centro/machichaco/modelos/machichaco_col.glb"
+   "machichaco_col": "assets/biblioteca/local/centro/machichaco/modelos/machichaco_col.glb",
+   "monumento_incendio": "assets/biblioteca/local/centro/monumento_incendio/modelos/monumento_incendio.glb",
+   "monumento_incendio_col": "assets/biblioteca/local/centro/monumento_incendio/modelos/monumento_incendio_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
