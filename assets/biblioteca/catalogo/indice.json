@@ -1363,7 +1363,9 @@
    "balneario_concha": "assets/biblioteca/local/sardinero/balneario_concha/modelos/balneario_concha.glb",
    "balneario_concha_col": "assets/biblioteca/local/sardinero/balneario_concha/modelos/balneario_concha_col.glb",
    "el_botas": "assets/biblioteca/local/sardinero/el_botas/modelos/el_botas.glb",
-   "el_botas_col": "assets/biblioteca/local/sardinero/el_botas/modelos/el_botas_col.glb"
+   "el_botas_col": "assets/biblioteca/local/sardinero/el_botas/modelos/el_botas_col.glb",
+   "plaza_culturas": "assets/biblioteca/local/penacastillo/plaza_culturas/modelos/plaza_culturas.glb",
+   "plaza_culturas_col": "assets/biblioteca/local/penacastillo/plaza_culturas/modelos/plaza_culturas_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

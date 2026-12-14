@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "plaza_culturas",
+      "asset_id": "plaza_culturas",
+      "pos_xz": [
+        -4581.0,
+        1992.0
+      ],
+      "rot_deg": -34.48490803608933,
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "plaza_culturas_col",
+      "collision_layer": 4
+    }
+  ]
+}
