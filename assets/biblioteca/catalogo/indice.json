@@ -1329,7 +1329,9 @@
    "nautica_planetario": "assets/biblioteca/local/centro/nautica_planetario/modelos/nautica_planetario.glb",
    "nautica_planetario_col": "assets/biblioteca/local/centro/nautica_planetario/modelos/nautica_planetario_col.glb",
    "cear_vela": "assets/biblioteca/local/centro/cear_vela/modelos/cear_vela.glb",
-   "cear_vela_col": "assets/biblioteca/local/centro/cear_vela/modelos/cear_vela_col.glb"
+   "cear_vela_col": "assets/biblioteca/local/centro/cear_vela/modelos/cear_vela_col.glb",
+   "naves_gamazo": "assets/biblioteca/local/centro/naves_gamazo/modelos/naves_gamazo.glb",
+   "naves_gamazo_col": "assets/biblioteca/local/centro/naves_gamazo/modelos/naves_gamazo_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

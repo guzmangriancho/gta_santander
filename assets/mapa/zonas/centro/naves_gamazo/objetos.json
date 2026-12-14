@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "naves_gamazo",
+      "asset_id": "naves_gamazo",
+      "pos_xz": [
+        1057.14,
+        -39.8
+      ],
+      "rot_deg": -10.52,
+      "snap_to_ground": false,
+      "collision_asset_id": "naves_gamazo_col",
+      "collision_layer": 4
+    }
+  ]
+}
