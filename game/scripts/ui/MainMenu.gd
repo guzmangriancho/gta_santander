@@ -13,8 +13,8 @@ const TIPS: Array[String] = [
 	"Pulsa M para abrir el mapa. Clic derecho para teletransportarte.",
 	"Tab activa el modo espectador: Espacio sube, Ctrl baja.",
 	"F para subir o bajar del coche.",
-	"H muestra u oculta la informaciÃ³n de depuraciÃ³n.",
-	"Teclas 1-0: viaja a los lugares mÃ¡s emblemÃ¡ticos de Santander.",
+	"H muestra u oculta la información de depuración.",
+	"Teclas 1-0: viaja a los lugares más emblemáticos de Santander.",
 	"R trae el coche hasta ti si lo has perdido.",
 ]
 
@@ -95,7 +95,7 @@ void fragment() {
 	_loading.visible = false
 	root.add_child(_loading)
 
-	var credits := _label("Datos: Â© OpenStreetMap Â· Catastro Â· IGN", 12, Color(1, 1, 1, 0.35))
+	var credits := _label("Datos: © OpenStreetMap · Catastro · IGN", 12, Color(1, 1, 1, 0.35))
 	credits.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	credits.offset_left = -400
 	credits.offset_top = -36
@@ -151,7 +151,7 @@ func _build_menu() -> Control:
 	col.add_theme_constant_override("separation", 10)
 	m.add_child(col)
 	col.add_child(_title_block(1.0))
-	var sub := _label("CANTABRIA  Â·  ESCALA 1:1", 16, Color(1, 1, 1, 0.6))
+	var sub := _label("CANTABRIA  ·  ESCALA 1:1", 16, Color(1, 1, 1, 0.6))
 	col.add_child(sub)
 	var spacer := Control.new()
 	spacer.custom_minimum_size = Vector2(0, 48)
@@ -295,7 +295,7 @@ func _spawn_world() -> void:
 func _finish() -> void:
 	_phase = 3
 	_set_progress(1.0)
-	_status.text = "Â¡Listo!"
+	_status.text = "¡Listo!"
 	_set_input_enabled(_world, true)
 	get_tree().current_scene = _world
 	var tw := create_tween()
