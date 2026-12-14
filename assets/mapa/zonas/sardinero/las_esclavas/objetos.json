@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "las_esclavas_colegio",
+      "asset_id": "esclavas_colegio",
+      "pos_xz": [
+        1764.0,
+        -679.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "esclavas_colegio_col",
+      "collision_layer": 4,
+      "ref_catastro": "7134610VP3173C"
+    },
+    {
+      "id": "las_esclavas_pistas",
+      "asset_id": "esclavas_pistas",
+      "pos_xz": [
+        1764.0,
+        -679.0
+      ],
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "esclavas_pistas_col",
+      "collision_layer": 2
+    }
+  ]
+}

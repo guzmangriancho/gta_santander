@@ -1233,7 +1233,11 @@
    "la_huerta_soto_pub": "assets/biblioteca/local/oeste/la_huerta_soto/modelos/la_huerta_soto_pub.glb",
    "la_huerta_soto_pub_col": "assets/biblioteca/local/oeste/la_huerta_soto/modelos/la_huerta_soto_pub_col.glb",
    "la_huerta_soto_jardin": "assets/biblioteca/local/oeste/la_huerta_soto/modelos/la_huerta_soto_jardin.glb",
-   "la_huerta_soto_jardin_col": "assets/biblioteca/local/oeste/la_huerta_soto/modelos/la_huerta_soto_jardin_col.glb"
+   "la_huerta_soto_jardin_col": "assets/biblioteca/local/oeste/la_huerta_soto/modelos/la_huerta_soto_jardin_col.glb",
+   "esclavas_colegio": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_colegio.glb",
+   "esclavas_colegio_col": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_colegio_col.glb",
+   "esclavas_pistas": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_pistas.glb",
+   "esclavas_pistas_col": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_pistas_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
