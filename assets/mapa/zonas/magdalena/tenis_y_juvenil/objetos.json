@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "tenis_magdalena_sede",
+      "asset_id": "tenis_magdalena_sede",
+      "collision_asset_id": "tenis_magdalena_sede_colision",
+      "collision_layer": 4,
+      "snap_to_ground": false,
+      "pos_xz": [
+        2228.0,
+        -703.0
+      ],
+      "is_building": true
+    },
+    {
+      "id": "tenis_magdalena_juvenil",
+      "asset_id": "tenis_magdalena_juvenil",
+      "collision_asset_id": "tenis_magdalena_juvenil_colision",
+      "collision_layer": 4,
+      "snap_to_ground": false,
+      "pos_xz": [
+        2228.0,
+        -703.0
+      ],
+      "is_building": true
+    },
+    {
+      "id": "tenis_magdalena_exterior",
+      "asset_id": "tenis_magdalena_exterior",
+      "collision_asset_id": "tenis_magdalena_exterior_colision",
+      "collision_layer": 4,
+      "snap_to_ground": false,
+      "pos_xz": [
+        2228.0,
+        -703.0
+      ],
+      "is_building": false
+    }
+  ]
+}

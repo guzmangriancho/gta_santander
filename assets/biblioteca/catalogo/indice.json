@@ -1215,7 +1215,13 @@
    "tetuan_pombo_c_31_13": "assets/biblioteca/local/tuneles/tetuan_pombo_c_31_13/estructura.glb",
    "tetuan_pombo_c_31_13_colision": "assets/biblioteca/local/tuneles/tetuan_pombo_c_31_13/colision.glb",
    "tetuan_pombo_c_32_13": "assets/biblioteca/local/tuneles/tetuan_pombo_c_32_13/estructura.glb",
-   "tetuan_pombo_c_32_13_colision": "assets/biblioteca/local/tuneles/tetuan_pombo_c_32_13/colision.glb"
+   "tetuan_pombo_c_32_13_colision": "assets/biblioteca/local/tuneles/tetuan_pombo_c_32_13/colision.glb",
+   "tenis_magdalena_sede": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_sede.glb",
+   "tenis_magdalena_sede_colision": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_sede_colision.glb",
+   "tenis_magdalena_juvenil": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_juvenil.glb",
+   "tenis_magdalena_juvenil_colision": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_juvenil_colision.glb",
+   "tenis_magdalena_exterior": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_exterior.glb",
+   "tenis_magdalena_exterior_colision": "assets/biblioteca/local/magdalena/tenis_y_juvenil/modelos/tenis_magdalena_exterior_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
