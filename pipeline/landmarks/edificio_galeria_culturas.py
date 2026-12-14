@@ -25,7 +25,7 @@ O=np.array(B['parts'][1]['outer_ring_local'][1]); U=np.array(B['parts'][1]['oute
 AX=np.array([U,V]); P=orient(Polygon((np.array(FOOT.exterior.coords)-O)@AX.T),1)
 RNG=np.random.default_rng(53102)
 MATS.update({'gc_'+k:(rgb,.92,0.,'gc_'+k if tex else None) for k,rgb,tex in [
- ('stone','ffffff',1),('corner','aba293',0),('tile','ffffff',1),('ridge','a45c42',0),('wood','423e34',0),('door','303b35',0),('frame','434844',0),('glass','313934',0),('metal','7d7b70',0),('brick','ffffff',1),('mortar','aca191',0),('plate','ffffff',1),('awning','b9ad91',0),('ivy_a','465329',0),('ivy_b','676c38',0),('ivy_c','535731',0),('awning','c6b491',0),('table','c8c0ac',0),('chair','8d7659',0),('apron','b9b2a1',0),('physics','ffffff',0)]})
+ ('stone','ffffff',1),('corner','aba293',0),('tile','ffffff',1),('ridge','a45c42',0),('wood','423e34',0),('door','303b35',0),('frame','434844',0),('glass','313934',0),('metal','7d7b70',0),('brick','ffffff',1),('mortar','aca191',0),('plate','ffffff',1),('ivy_a','465329',0),('ivy_b','676c38',0),('ivy_c','535731',0),('awning','fffdfa',0),('table','c8c0ac',0),('chair','8d7659',0),('apron','b9b2a1',0),('physics','ffffff',0)]})
 
 def geom(p):
  for q in constrained_delaunay_triangles(p).geoms:
@@ -117,7 +117,12 @@ def model(img):
    for X,Y,w,hh,k in ((6.8,14.29,1.06,2.13,'door'),(11.4,15.05,.85,1.02,'glass'),(19.30,14.93,2.24,2.27,'door')):
     features((X-aa[0])/along[0],Y,w,hh,k)
   if west: features((5.1-aa[1])/along[1],14.06,.80,2.05,'door')
-  if rear and L>10:
+  terrace=rear and L>10
+  # Door and furniture follow the owner reference, not a measured survey.
+  level=lambda s: 14.23+.044*(aa[0]+along[0]*s)
+  if terrace:
+   entry=L-2.35
+   features(entry,level(entry),1.02,2.10,'door')
    for x in (L*.19,L*.39,L*.67,L*.87): features(x,16.95,.98,1.40,'glass')
   wall=outline.difference(union_all(holes));poly(m,'stone',wall)
   if rear and L>7:
@@ -151,50 +156,38 @@ def model(img):
      poly(m,'metal',box(x-.32,18.0,x+.32,18.49),.21)
      m.beam('gc_metal',xyz(x-.29,18.02,0),xyz(x-.29,18.02,.31),.034)
      m.beam('gc_metal',xyz(x+.29,18.02,0),xyz(x+.29,18.02,.31),.034)
+  if terrace:
+   # Keep the existing public walk clear. The shallow terrace follows its grade.
+   start,end=.73,L-1.48
+   depth=1.43
+   def surface(x,y,t):return xyz(x,level(x)+y,t)
+   def panel(k,points,normal=None,collision=False):
+    for obj,mat in [(m,k)]+([(c,'physics')] if collision else []):
+     obj.face('gc_'+mat,points,normal=normal)
+   panel('apron',[surface(start,0,.002),surface(end,0,.002),surface(end,0,1.33),surface(start,0,1.33)],(0,1,0),True)
+   front=[surface(x,2.24,depth) for x in (start,end)]
+   back=[surface(x,2.49,.028) for x in (start,end)]
+   panel('awning',[*back,*reversed(front)],(n[0]*.17,1,n[1]*.17),True)
+   panel('awning',[*front,surface(end,2.10,depth),surface(start,2.10,depth)],(n[0],0,n[1]))
+   for x in (start,(start+end)/2,end):
+    m.beam('gc_metal',surface(x,2.43,.02),surface(x,2.20,depth),.043)
+    m.beam('gc_metal',surface(x,1.97,.02),surface(x,2.20,depth),.026)
+   for tx in (L-4.8,L-7.1,L-9.4,L-11.7):
+    tz=.72
+    for obj,k in ((m,'table'),(c,'physics')):
+     obj.disc('gc_'+k,surface(tx,.76,tz),.30,(0,1,0),18)
+     obj.cylinder('gc_physics' if obj is c else 'gc_metal',surface(tx,0,tz),.10 if obj is c else .035,.76,10)
+    m.disc('gc_metal',surface(tx,.035,tz),.18,(0,1,0),14)
+    for side in (-1,1):
+     bx=tx+side*.54
+     panel('chair',[surface(bx+dx,.45,tz+dz) for dx,dz in ((-.16,-.16),(.16,-.16),(.16,.16),(-.16,.16))],(0,1,0))
+     for dx in (-.13,.13):
+      for dz in (-.13,.13):m.beam('gc_metal',surface(bx+dx,0,tz+dz),surface(bx+dx,.45,tz+dz),.024)
+     xr=bx+side*.15
+     for dz in (-.15,.15):m.beam('gc_chair',surface(xr,.45,tz+dz),surface(xr,.84,tz+dz),.032)
+     m.beam('gc_chair',surface(xr,.77,tz-.15),surface(xr,.77,tz+.15),.06)
   if west:
    sign(['Galería','Culturas'],L*.76,16.77,2.56,1.54)
-   # User-verified: on the park side there is a door and a small terrace.
-   features(L*.18,14.0,.88,2.12,'door')
-   cx=L*.18
-   # Level paved apron for the terrace, kept within the parcel edge.
-   apron=box(cx-1.75,1.3,cx+1.9,4.35).intersection(P)
-   for obj,k in ((m,'apron'),(c,'physics')):
-    for q in geom(apron):
-     t=list(q)
-     obj.face('gc_'+k,[xyz(x[0],14.05,x[1]) for x in t],normal=(0,1,0))
-   for q in geom(apron.difference(box(cx-1.75,3.8,cx+1.9,4.35))):
-    pass
-   # Short flat canopy over the doorway, sloping down to the court.
-   aw=[(cx-1.35,16.42),(cx+1.35,16.42),(cx+1.35,15.92),(cx-1.35,15.92)]
-   for obj,k in ((m,'awning'),(c,'physics')):
-    obj.face('gc_'+k,[xyz(x,y) for x,y in aw]+[xyz(x,y) for x,y in []],normal=(0,1,0)) if False else None
-   # Awning spans out from the wall: back edge at 16.42 m, front edge at 15.92 m,
-   # one metre out from the facade.
-   aw_back=xyz(cx-1.35,16.42);aw_back2=xyz(cx+1.35,16.42)
-   aw_front=xyz(cx-1.35,15.92,1.0);aw_front2=xyz(cx+1.35,15.92,1.0)
-   m.face('gc_awning',[aw_back,aw_back2,aw_front2,aw_front],normal=(0,1,.12))
-   c.face('physics',[aw_back,aw_back2,aw_front2,aw_front],normal=(0,1,.12))
-   m.face('gc_awning',[aw_front,aw_front2,(aw_front2[0],aw_front2[1]-.12,aw_front2[2]),(aw_front[0],aw_front[1]-.12,aw_front[2])],normal=(0,1,0))
-   for dx in (-1.25,1.25):
-    m.beam('gc_metal',xyz(cx+dx,14.03,1.0),xyz(cx+dx,15.92,1.0),.032)
-    c.face('physics',[xyz(cx+dx,14.03,1.0),xyz(cx+dx+.03,14.03,1.0),xyz(cx+dx+.03,15.9,1.0),xyz(cx+dx,15.9,1.0)])
-   # Two small tables and chairs, kept inside the parcel/court margin.
-   for tx,tz in ((cx-.72,2.55),(cx+.92,3.12)):
-    m.disc('gc_table',xyz(tx,14.82,tz),.27,(0,1,0),14)
-    m.cylinder('gc_metal',xyz(tx,14.05,tz),.035,.76,10)
-    c.face('physics',[xyz(tx-.25,14.05,tz-.25),xyz(tx+.25,14.05,tz-.25),xyz(tx+.25,14.82,tz-.25),xyz(tx-.25,14.82,tz-.25)])
-    c.face('physics',[xyz(tx-.25,14.05,tz+.25),xyz(tx+.25,14.05,tz+.25),xyz(tx+.25,14.82,tz+.25),xyz(tx-.25,14.82,tz+.25)])
-    c.face('physics',[xyz(tx-.25,14.05,tz-.25),xyz(tx-.25,14.05,tz+.25),xyz(tx-.25,14.82,tz+.25),xyz(tx-.25,14.82,tz-.25)])
-    c.face('physics',[xyz(tx+.25,14.05,tz-.25),xyz(tx+.25,14.05,tz+.25),xyz(tx+.25,14.82,tz+.25),xyz(tx+.25,14.82,tz-.25)])
-    for az in (0,math.pi):
-     bx=tx+.48*math.sin(az); bz=tz+.48*math.cos(az)
-     m.face('gc_chair',[xyz(bx-.16,14.48,bz-.16),xyz(bx+.16,14.48,bz-.16),xyz(bx+.16,14.48,bz+.16),xyz(bx-.16,14.48,bz+.16)],normal=(0,1,0))
-     for dx,dz in ((-.13,-.13),(.13,-.13),(-.13,.13),(.13,.13)):m.beam('gc_metal',xyz(bx+dx,14.05,bz+dz),xyz(bx+dx,14.48,bz+dz),.024)
-     # Backrest on the far side from the table.
-     back=bz+.16
-     m.beam('gc_chair',xyz(bx-.16,14.48,back),xyz(bx-.16,15.20,back),.035)
-     m.beam('gc_chair',xyz(bx+.16,14.48,back),xyz(bx+.16,15.20,back),.035)
-     m.beam('gc_chair',xyz(bx-.16,15.08,back),xyz(bx+.16,15.08,back),.035)
    for i in range(2100):
     s=RNG.uniform(.13,L*.56);y=RNG.uniform(13.65,h(*(aa+along*s))-.11)
     if s>L*(.37+.08*math.sin(y*1.83)) and RNG.random()<.92:continue

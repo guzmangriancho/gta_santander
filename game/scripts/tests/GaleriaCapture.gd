@@ -81,8 +81,8 @@ func _run() -> void:
 	var views := [
 		["aerea", focus+Vector3.UP*110, focus],
 		["entrada",Vector3(-4598,17.0,1964),Vector3(-4583,17.8,1975)],
-		["oeste",Vector3(-4601,17.25,1979),Vector3(-4585,17.6,1975)],
-		["patio",Vector3(-4587,18.4,1991),Vector3(-4584,18.1,1974)]
+		["oeste",Vector3(-4594.6,16.3,1985.8),Vector3(-4584,15.7,1979.2)],
+		["patio",Vector3(-4583.0,16.75,1989.1),Vector3(-4585.0,15.95,1980.7)]
 	]
 	print("Streamed chunks ",wm._loaded_chunks.size())
 	var sea := wm._overview._sea_mi.material_override as ShaderMaterial
