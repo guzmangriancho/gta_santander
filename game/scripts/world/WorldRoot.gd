@@ -390,6 +390,14 @@ func _exit_freefly_at_camera() -> void:
 	_apply_mode(target_mode)
 
 
+## Loading-screen helper: outstanding streaming jobs (+1 while the map data loads).
+func get_pending_work() -> int:
+	var n := _world_mgr.get_pending_work() if _world_mgr != null else 1
+	if _map == null or not _map.is_loaded():
+		n += 1
+	return n
+
+
 func _teleport_to_map_point(xz: Vector2) -> void:
 	var target := Vector3(xz.x, 0.0, xz.y)
 	_world_mgr.update_streaming(target, true, Vector3.ZERO)
