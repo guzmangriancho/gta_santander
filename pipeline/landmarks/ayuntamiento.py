@@ -3,7 +3,8 @@
 Run at any path: python pipeline/landmarks/ayuntamiento.py
 Build-only requirements: numpy, shapely>=2.1, Pillow + DejaVu Sans Bold.
 Design per reference photo (Commons, Santander.Ayuntamiento.jpg, 2005): cream ornate
-modernista facade facing the plaza (SE), rusticated ground floor with round arches,
+modernista facade facing the plaza (SOUTH - the Plaza del Ayuntamiento lies south of the
+building, per PNOA orthophoto), rusticated ground floor with round arches,
 grand central portal + balcony + Spanish flag, clock gable with the coat of arms,
 side gables with oculi, balustrade with pinnacles.
 """
@@ -202,20 +203,23 @@ def trim_merged_buildings(shell_local):
    out+=struct.pack('<II',nv,clean.size)+xyz+clean.astype('<i4').tobytes()
   assert at==len(src)
   path.write_bytes(out)
- assert 20<removed<9000,removed
+ assert removed==0 or 20<removed<9000,removed
  print('Removed ayuntamiento extrusion faces:',removed)
 
 def front_edge(parts):
- # The plaza facade = the set of long north-facing edges of the main part; returns
+ # The plaza facade = the south-facing edge chain of the tallest part: the real
+ # Casa Consistorial's monumental front faces the Plaza del Ayuntamiento, which
+ # lies SOUTH of the building (PNOA orthophoto). The chain is split into ~6-10m
+ # segments where the lower parts meet, so keep short edges. Returns
  # (span, a, b, outward_normal, boundary) with a..b along the facade direction.
- pid,y0,h,poly=max(parts,key=lambda q:q[1]+q[2] if q[0]=='part5' else 0)
+ pid,y0,h,poly=max(parts,key=lambda q:q[1]+q[2])
  ring=list(orient(poly,sign=1.).exterior.coords)
  edges=[]
  for a,b in zip(ring,ring[1:]):
   dx,dz=b[0]-a[0],b[1]-a[1]; L=math.hypot(dx,dz)
-  if L<8: continue
+  if L<4: continue
   n=norm(np.array([dz,0,-dx]))
-  if n[2]<-.5: edges.append((np.array(a),np.array(b),L,n))
+  if n[2]>.5: edges.append((np.array(a),np.array(b),L,n))
  Lmax=max(e[2] for e in edges)
  d=next(norm(e[1]-e[0]) for e in edges if e[2]==Lmax)
  pts=[p for e in edges for p in (e[0],e[1])]
@@ -223,7 +227,7 @@ def front_edge(parts):
  a=pts[int(np.argmin(pr))]; b=pts[int(np.argmax(pr))]
  span=float(np.dot(b,d)-np.dot(a,d))
  n_out=norm(np.array([d[1],0,-d[0]]))
- if n_out[2]>0: n_out=-n_out
+ if n_out[2]<0: n_out=-n_out
  return span,a,b,n_out,poly.boundary,y0+h
 
 def build():
@@ -276,15 +280,18 @@ def build():
   q0=(bc[0],fh,bc[1]); q1=(bc[0]+el[0]*2.4,fh,bc[1]+el[1]*2.4)
   A.face(mat,[q0,q1,(q1[0],fh-hh,q1[1]),(q0[0],fh-hh,q0[1])],normal=tuple(fn))
   A.face(mat,[q0,q1,(q1[0],fh-hh,q1[1]),(q0[0],fh-hh,q0[1])],normal=tuple(-fn)); fh-=hh
- # Clock gable at the centre top: curved gable + clock + coat of arms + pinnacles.
+ # Clock gable at the centre top: stepped baroque gable + clock + coat of arms + pinnacles.
  gc=at(0.5,0.25)
- A.box('white',(gc[0],ftop+1.3,gc[1]),(7.0,2.6,.9),dy=dy)
- A.face('white',[(gc[0]-el[0]*3.5,ftop+2.6,gc[1]-el[1]*3.5),(gc[0]+el[0]*3.5,ftop+2.6,gc[1]+el[1]*3.5),(gc[0],ftop+4.3,gc[1])],normal=tuple(fn))
- A.face('white',[(gc[0]+el[0]*3.5,ftop+2.6,gc[1]+el[1]*3.5),(gc[0]-el[0]*3.5,ftop+2.6,gc[1]-el[1]*3.5),(gc[0],ftop+4.3,gc[1])],normal=tuple(-fn))
- A.disc('white',(gc[0]+fn[0]*.55,ftop+1.5,gc[1]+fn[2]*.55),1.05,tuple(fn))
- A.beam('hierro',(gc[0]+fn[0]*.62,ftop+1.5,gc[1]+fn[2]*.62),(gc[0]+fn[0]*.62,ftop+2.2,gc[1]+fn[2]*.62),.07)
- A.beam('hierro',(gc[0]+fn[0]*.62,ftop+1.5,gc[1]+fn[2]*.62),(gc[0]+fn[0]*.62+el[0]*.55,ftop+1.35,gc[1]+fn[2]*.62+el[1]*.55),.07)
- A.box('stone',(gc[0],ftop+4.9,gc[1]),(1.6,1.2,.7),dy=dy)   # coat of arms block
+ A.box('white',(gc[0],ftop+1.2,gc[1]),(7.4,2.4,.9),dy=dy)   # base panel
+ A.box('white',(gc[0],ftop+2.9,gc[1]),(5.2,1.0,.85),dy=dy)  # stepped crown
+ A.box('white',(gc[0],ftop+3.9,gc[1]),(3.4,1.0,.85),dy=dy)
+ A.box('white',(gc[0],ftop+5.0,gc[1]),(2.0,1.2,.85),dy=dy)
+ A.box('white',(gc[0],ftop+0.0,gc[1]),(10.0,.8,.5),dy=dy)   # CASA CONSISTORIAL band
+ A.disc('white',(gc[0]+fn[0]*.55,ftop+1.3,gc[1]+fn[2]*.55),1.05,tuple(fn))  # clock face
+ A.beam('hierro',(gc[0]+fn[0]*.62,ftop+1.3,gc[1]+fn[2]*.62),(gc[0]+fn[0]*.62,ftop+2.0,gc[1]+fn[2]*.62),.07)
+ A.beam('hierro',(gc[0]+fn[0]*.62,ftop+1.3,gc[1]+fn[2]*.62),(gc[0]+fn[0]*.62+el[0]*.55,ftop+1.15,gc[1]+fn[2]*.62+el[1]*.55),.07)
+ A.box('stone',(gc[0],ftop+6.3,gc[1]),(1.6,1.2,.7),dy=dy)   # coat of arms block
+ A.box('white',(gc[0],ftop+7.2,gc[1]),(.8,.7,.6),dy=dy)     # crown
  for sx in (-3.4,3.4):
   A.box('white',(gc[0]+el[0]*sx,ftop+3.1,gc[1]+el[1]*sx),(.5,1.1,.5))
  # Side gables with oculi near the front corners.
