@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "centro_madrazo",
+      "asset_id": "centro_madrazo",
+      "pos_xz": [
+        368.012,
+        -314.673
+      ],
+      "rot_deg": 6.280648218877855,
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "centro_madrazo_col",
+      "collision_layer": 4
+    }
+  ]
+}

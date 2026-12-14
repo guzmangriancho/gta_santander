@@ -1355,7 +1355,9 @@
    "mercado_miranda": "assets/biblioteca/local/centro/mercado_miranda/modelos/mercado_miranda.glb",
    "mercado_miranda_col": "assets/biblioteca/local/centro/mercado_miranda/modelos/mercado_miranda_col.glb",
    "la_sardinera": "assets/biblioteca/local/centro/la_sardinera/modelos/la_sardinera.glb",
-   "la_sardinera_col": "assets/biblioteca/local/centro/la_sardinera/modelos/la_sardinera_col.glb"
+   "la_sardinera_col": "assets/biblioteca/local/centro/la_sardinera/modelos/la_sardinera_col.glb",
+   "centro_madrazo": "assets/biblioteca/local/centro/centro_madrazo/modelos/centro_madrazo.glb",
+   "centro_madrazo_col": "assets/biblioteca/local/centro/centro_madrazo/modelos/centro_madrazo_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
