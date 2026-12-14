@@ -77,6 +77,14 @@ func _run() -> void:
 			["lateral", Vector3(-10824,83.7,1751), Vector3(-10805,84.8,1733)],
 		]
 
+	if arg[0].begins_with("3-"):
+		focus = Vector3(-10654,85,1742)
+		views = [
+			["aerea", Vector3(-10654,220,1742), Vector3(-10654,85,1742)],
+			["frente", Vector3(-10653,88.1,1724.8), Vector3(-10674,88.9,1738)],
+			["lateral", Vector3(-10649,81.9,1766.4), Vector3(-10665,84.8,1752)],
+		]
+
 
 	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	wm.update_streaming(focus, true)
@@ -102,13 +110,15 @@ func _run() -> void:
 		camera.position = view[1]
 		if name == "aerea":
 			camera.keep_aspect = Camera3D.KEEP_HEIGHT
-			camera.set_orthogonal(78.0, 25.0, 650.0)
+			camera.set_orthogonal(171.0 if arg[0].begins_with("3-") else 78.0, 25.0, 650.0)
 			camera.look_at(view[2], Vector3.FORWARD)
 			sun.shadow_enabled = false
 		else:
 			camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 			camera.fov = 68.0
 			camera.near = 0.3
+			if arg[0].begins_with("3-"):
+				camera.far = 270.0
 			camera.look_at(view[2])
 			sun.shadow_enabled = false
 		camera.reset_physics_interpolation()

@@ -1,0 +1,238 @@
+{
+  "items": [
+    {
+      "id": "mortera_mirasol_00",
+      "asset_id": "mortera_mirasol_00",
+      "pos_xz": [
+        -10580.029606660119,
+        1692.340825466657
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_00_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_01",
+      "asset_id": "mortera_mirasol_01",
+      "pos_xz": [
+        -10591.310056174269,
+        1703.4868713929234
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_01_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_02",
+      "asset_id": "mortera_mirasol_02",
+      "pos_xz": [
+        -10721.157136928048,
+        1706.8332361829366
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_02_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_03",
+      "asset_id": "mortera_mirasol_03",
+      "pos_xz": [
+        -10686.822576456083,
+        1708.4908828249752
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_03_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_04",
+      "asset_id": "mortera_mirasol_04",
+      "pos_xz": [
+        -10654.488500480413,
+        1711.7424097311991
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_04_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_05",
+      "asset_id": "mortera_mirasol_05",
+      "pos_xz": [
+        -10621.42134900162,
+        1712.8530867873783
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_05_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_06",
+      "asset_id": "mortera_mirasol_06",
+      "pos_xz": [
+        -10590.507360283877,
+        1734.230560570691
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_06_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_07",
+      "asset_id": "mortera_mirasol_07",
+      "pos_xz": [
+        -10717.671118379069,
+        1735.2361419856632
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_07_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_08",
+      "asset_id": "mortera_mirasol_08",
+      "pos_xz": [
+        -10674.702930856603,
+        1737.4768591742366
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_08_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_09",
+      "asset_id": "mortera_mirasol_09",
+      "pos_xz": [
+        -10631.865894370905,
+        1740.5085377982143
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_09_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_10",
+      "asset_id": "mortera_mirasol_10",
+      "pos_xz": [
+        -10585.984894046951,
+        1747.4749351821956
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_10_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_11",
+      "asset_id": "mortera_mirasol_11",
+      "pos_xz": [
+        -10718.301668545264,
+        1749.3622165496126
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_11_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_12",
+      "asset_id": "mortera_mirasol_12",
+      "pos_xz": [
+        -10674.318386364264,
+        1751.910353977257
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_12_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_13",
+      "asset_id": "mortera_mirasol_13",
+      "pos_xz": [
+        -10630.366358352167,
+        1754.6960774693428
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_13_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_14",
+      "asset_id": "mortera_mirasol_14",
+      "pos_xz": [
+        -10707.769019689738,
+        1774.0628698331134
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_14_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_15",
+      "asset_id": "mortera_mirasol_15",
+      "pos_xz": [
+        -10656.63424139812,
+        1776.9187198016905
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_15_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_16",
+      "asset_id": "mortera_mirasol_16",
+      "pos_xz": [
+        -10703.571326579011,
+        1787.1639442865082
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_16_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    },
+    {
+      "id": "mortera_mirasol_17",
+      "asset_id": "mortera_mirasol_17",
+      "pos_xz": [
+        -10655.188537639395,
+        1789.499696655923
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_mirasol_17_col",
+      "collision_layer": 4,
+      "ref_catastro": "4609102VP2140N"
+    }
+  ]
+}

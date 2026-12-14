@@ -1,0 +1,5 @@
+# Urbanización Mirasol, Mortera
+
+Tercer pin de la lista, integrado en la referencia catastral `4609102VP2140N` (172 partes). La [ortofoto PNOA](https://www.ign.es/wms-inspire/pnoa-ma?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A25830&BBOX=424444%2C4810627%2C424644%2C4810769&WIDTH=1400&HEIGHT=994&FORMAT=image%2Fpng) confirma las 17 parejas en cuatro filas y una pequeña construcción auxiliar. El generador conserva la orientación, las huellas y el relieve de cada pareja. Repite el tipo de cubiertas de teja y los enlaces más bajos entre viviendas. Fachadas y huecos aproximados, sin fotos frontales verificadas. No se modifican calles, piscinas, cierres ni edificios de otras referencias.
+
+Sustituye 3786 triángulos de extrusión genérica. Dos tramos de calle interior caminados en ambos sentidos (3/3 puntos en cada sentido), colisiones de fachada y cubierta en cuatro filas, F1, F5 y streaming. Las capturas se generan con `MorteraCasasCapture.gd` usando el prefijo `3-`.
