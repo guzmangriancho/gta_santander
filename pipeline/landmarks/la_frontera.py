@@ -88,26 +88,34 @@ def ground_finish(m,c,poly,mat):
     surface(m,c,poly.difference(union_all(faces)),lambda q:g(q)+.038,mat,.70)
 
 
-def closure(m,c,vertices,height,width,ground_y,hedge=False):
+def closure(m,c,vertices,height,width,ground_y,hedge=False,smooth=False):
     rng=np.random.default_rng(531)
-    for a,b in zip(vertices,vertices[1:]):
+    edges=np.diff(vertices,axis=0)
+    normals=edges[:,[1,0]]*np.array([1.,-1.])/np.linalg.norm(edges,axis=1)[:,None]
+    joints=[normals[0],*((n+k)/max(.55,1+float(n@k)) for n,k in zip(normals,normals[1:])),normals[-1]]
+    for seg,(a,b) in enumerate(zip(vertices,vertices[1:])):
         edge=b-a; length=np.linalg.norm(edge);t=edge/length;n=np.array([t[1],-t[0]])
         samples=max(1,math.ceil(length/(.48 if hedge else .76)))
         for i in range(samples):
             q,r=a+edge*i/samples,a+edge*(i+1)/samples
+            nq,nr=n,n
+            if smooth:
+                if i==0:nq=joints[seg]
+                if i==samples-1:nr=joints[seg+1]
             y,k=ground_y(q),ground_y(r)
             h,j=height,height
             if hedge:
                 h+=.073*math.sin(9*i+7*a[0]);j+=.073*math.sin(9*(i+1)+7*a[0])
+            if smooth:h,j=height+.06*math.sin(7*q[0]+4*q[1]),height+.06*math.sin(7*r[0]+4*r[1])
             for mesh,mat in ((m,('lf_hedge','lf_hedge2')[i%2] if hedge else 'lf_wall'),(c,'physics')):
                 for sign in (-1,1):
-                    v,w=q+n*width/2*sign,r+n*width/2*sign
+                    v,w=q+nq*width/2*sign,r+nr*width/2*sign
                     # Shape of clipped mass in the photos; the wall and hedge have no passable holes.
                     u=width*.12 if hedge else 0.
-                    mesh.face(mat,[xyz(v,y-.10),xyz(w,k-.10),xyz(w-n*u*sign,k+j),xyz(v-n*u*sign,y+h)],normal=(n[0]*sign,0,n[1]*sign))
+                    mesh.face(mat,[xyz(v,y-.10),xyz(w,k-.10),xyz(w-nr*u*sign,k+j),xyz(v-nq*u*sign,y+h)],normal=(n[0]*sign,0,n[1]*sign))
                 d=width*(.38 if hedge else .5)
-                mesh.face(mat if hedge or mesh is c else 'lf_cap',[xyz(q-n*d,y+h),xyz(r-n*d,k+j),xyz(r+n*d,k+j),xyz(q+n*d,y+h)],normal=(0,1,0))
-                if i in (0,samples-1):
+                mesh.face(mat if hedge or mesh is c else 'lf_cap',[xyz(q-nq*d,y+h),xyz(r-nr*d,k+j),xyz(r+nr*d,k+j),xyz(q+nq*d,y+h)],normal=(0,1,0))
+                if (i in (0,samples-1) and not smooth) or (smooth and ((i==0 and seg==0) or (i==samples-1 and seg==len(edges)-1))):
                     at,yy,hh,sgn=(q,y,h,-1) if i==0 else (r,k,j,1)
                     mesh.face(mat,[xyz(at-n*width/2,yy-.10),xyz(at+n*width/2,yy-.10),xyz(at+n*d,yy+hh),xyz(at-n*d,yy+hh)],normal=(t[0]*sgn,0,t[1]*sgn))
             if hedge:
@@ -203,6 +211,11 @@ def build():
         nodes=[p(*v) for v in chain]
         assert not LineString(nodes).buffer(w*.52).intersects(no_hard),chain
         closure(garden,cg,nodes,h,w,paved_y,is_hedge)
+    # PNOA: the dense northern return screens the tables from Jorge Sepulveda.
+    # Stop on the west side of the walked entrance, not at the parcel line.
+    screen=[p(-838.28,-1355.95),p(-838.61,-1356.87),p(-838.53,-1357.44),p(-837.96,-1357.91),p(-836.65,-1358.10)]
+    assert not LineString(screen).buffer(.52).intersects(no_hard)
+    closure(garden,cg,screen,2.06,1.01,paved_y,True,smooth=True)
     closure(garden,cg,[at(7.83,.51),at(8.51,1.26),at(8.94,1.28)],1.64,1.10,paved_y,True)
     # Set back the photographed garden gate within the wall break, without changing the north entrance.
     a,b=p(-831.18,-1337.82),p(-829.59,-1338.29);d=(b-a)/np.linalg.norm(b-a)

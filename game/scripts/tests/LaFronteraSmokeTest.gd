@@ -106,6 +106,7 @@ func _run() -> void:
 	for q:Vector3 in [Vector3(-813.8,38.9,-1353.0),Vector3(-815.2,38.7,-1349.0),Vector3(-826,39.8,-1368.0)]:
 		var street:=item_at(q+Vector3.UP,q-Vector3.UP,7)
 		_check(not street.is_empty() and site_id(street)=="", "calzada nativa despejada "+str(q))
+	_check(site_id(item_at(Vector3(-837.3,41.2,-1360.1),Vector3(-837.3,41.2,-1356.5),2))=="cueto_frontera_jardin","seto norte intercepta la vista a altura de peatón")
 	await pair(PackedVector3Array([Vector3(-835.6,39.8,-1361.1),Vector3(-835.1,39.8,-1357.6),Vector3(-833.5,39.4,-1353.0),Vector3(-832.25,39.4,-1348.28),Vector3(-830.65,39.6,-1348.72)]),"acera norte, patio y escalera exterior")
 	await pair(PackedVector3Array([Vector3(-832.25,39.4,-1348.28),Vector3(-832.75,39.3,-1345.65),Vector3(-832.16,39.12,-1343.24),Vector3(-830.71,39.0,-1342.0),Vector3(-827.47,38.9,-1340.50)]),"paso exterior entre las zonas de jardín")
 	wm.toggle_layer("buildings")
