@@ -166,6 +166,21 @@ vec2 sample_paving_rollout(vec2 pos) {
 	return texture(paving_rollout_atlas,vec3(uv,floor(id/16.))).rg;
 }
 
+// Reuse the Pereda lawns' original albedo and 3.8 m UV scale. Larger
+// continuous patches wash between two hues without tiled mowing bands.
+vec3 sample_pereda_turf(vec2 p, float y) {
+	vec2 uv_grass=p*vec2(1.,-1.)/3.8;
+	// Fade the repeating micro pattern from aerial/oblique views while
+	// retaining the park's measured mean and non-repeating macro colour.
+	float detail=1.-smoothstep(.018,.100,max(length(dFdx(uv_grass)),length(dFdy(uv_grass))));
+	vec3 turf=texture(pereda_grass,uv_grass,5.0*(1.-detail)).rgb;
+	float patch=.69*coast_noise(p*.027+vec2(8.,3.))+.31*coast_noise(p*.081);
+	vec3 variation=mix(vec3(.85,.91,.91),vec3(1.17,1.10,1.03),patch);
+	float h=clamp((y-45.)/155.,0.,1.);
+	turf*=variation*mix(vec3(1.),vec3(1.16,1.045,1.11),h);
+	return turf;
+}
+
 void fragment() {
 	if (use_chunk_mask) {
 		int cx = int(floor((v_world_pos.x - grid_origin_world_xz.x) / chunk_size_m));
@@ -202,21 +217,12 @@ void fragment() {
 		col = mix(col_grass_high, col_hill_top, clamp((y - 90.0) / 130.0, 0.0, 1.0));
 	}
 
-	// Reuse the Pereda lawns' original albedo and 3.8 m UV scale. Larger
-	// continuous patches wash between two hues without tiled mowing bands.
-	if (pereda_grass_enabled && y > 2.2 && slope < .44) {
-		vec2 p=v_world_pos.xz;
-		vec2 uv_grass=p*vec2(1.,-1.)/3.8;
-		// Fade the repeating micro pattern from aerial/oblique views while
-		// retaining the park's measured mean and non-repeating macro colour.
-		float detail=1.-smoothstep(.018,.100,max(length(dFdx(uv_grass)),length(dFdy(uv_grass))));
-		vec3 turf=texture(pereda_grass,uv_grass,5.0*(1.-detail)).rgb;
-		float patch=.69*coast_noise(p*.027+vec2(8.,3.))+.31*coast_noise(p*.081);
-		vec3 variation=mix(vec3(.85,.91,.91),vec3(1.17,1.10,1.03),patch);
-		float h=clamp((y-45.)/155.,0.,1.);
-		turf*=variation*mix(vec3(1.),vec3(1.16,1.045,1.11),h);
+	vec3 pereda_turf = vec3(0.0);
+	bool base_has_turf = pereda_grass_enabled && y > 2.2 && slope < .44;
+	if (base_has_turf) {
+		pereda_turf=sample_pereda_turf(v_world_pos.xz,y);
 		float grass_cover=smoothstep(2.2,3.5,y);
-		col=mix(col,turf,grass_cover);
+		col=mix(col,pereda_turf,grass_cover);
 	}
 
 	// Cliffs & synthetic channel banks shaded with Cantabrian limestone rock
@@ -298,11 +304,17 @@ void fragment() {
 			if (!mag) { rock *= smoothstep(.10,.45,masks.g); }
 			float sand=smoothstep(.24,.69,masks.r+crisp*.36)
 				*(1.0-smoothstep(5.1,8.0,y))*(1.0-smoothstep(.19,.50,slope));
-			if (masks.b > .002 && y > 2.4) {
-				float meadow=.73*coast_noise(p*.009+vec2(5.1,.9))+.27*coast_noise(p*.024);
-				float exposure=clamp(.48+.51*(meadow-.5)+.28*(v_world_nrm.x-v_world_nrm.z)+.12*(broad.b-.5),0.,1.);
-				vec3 greens=mix(vec3(.275,.411,.246),vec3(.380,.477,.276),exposure);
-				greens*=.94+grain.b*.10;
+			if (masks.b > .002 && y > 2.4 && slope < .51) {
+				// Keep the coastal meadow mask, but use the same lawn as the base terrain.
+				vec3 greens;
+				if (pereda_grass_enabled) {
+					greens=base_has_turf ? pereda_turf : sample_pereda_turf(p,y);
+				} else {
+					float meadow=.73*coast_noise(p*.009+vec2(5.1,.9))+.27*coast_noise(p*.024);
+					float exposure=clamp(.48+.51*(meadow-.5)+.28*(v_world_nrm.x-v_world_nrm.z)+.12*(broad.b-.5),0.,1.);
+					greens=mix(vec3(.275,.411,.246),vec3(.380,.477,.276),exposure);
+					greens*=.94+grain.b*.10;
+				}
 				col=mix(col,greens,masks.b*(1.0-smoothstep(.16,.51,slope))*smoothstep(2.4,5.5,y));
 			}
 			col=mix(col,vec3(.73,.64,.47)*(.91+grain.r*.15),sand);
