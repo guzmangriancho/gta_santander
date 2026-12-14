@@ -196,7 +196,7 @@ def trim_merged_buildings(shell_local, extra_world=None):
    out+=struct.pack('<II',nv,clean.size)+xyz+clean.astype('<i4').tobytes()
   assert at==len(src)
   path.write_bytes(out)
- assert 20<removed<9000,removed
+ assert removed==0 or 20<removed<9000,removed  # 0 = chunk already trimmed (idempotent rebuild)
  print('Removed catedral extrusion faces:',removed)
 
 def arch_ring(A,C,cx,half_w,ybase,nrm,depth=.9,mat='stone'):
@@ -250,19 +250,25 @@ def build():
  # West gable end walls (triangle caps) for part2 roofline.
  for xx,sgn in ((x0,-1),(x1,1)):
   A.face('liso',[(xx,top,z0),(xx,top,z1),(xx,ry,zr)],normal=(sgn,0,0))
- # Lancet windows on the nave south flank (z = z1) and north flank.
+ # Lancet windows on the nave south flank (z = z1) and north flank. The south
+ # flank hosts the monumental porch, so its lancets skip the porch bay.
+ PORCH_X0,PORCH_X1=-23.0,15.0
  for zz,nz in ((z1+.08,1),(z0-.08,-1)):
   x=x0+5
   while x<x1-4:
+   if zz>0 and PORCH_X0-1.0<x<PORCH_X1+1.0:
+    x+=6.0; continue
    A.box('glass',(x,top-2.6,zz),(1.0,3.6,.18))
    A.beam('white',(x-.7,top-4.4,zz),(x-.7,top-.9,zz),.22)
    A.beam('white',(x+.7,top-4.4,zz),(x+.7,top-.9,zz),.22)
    A.beam('white',(x-.7,top-.9,zz),(x,top-.35,zz),.22)
    A.beam('white',(x+.7,top-.9,zz),(x,top-.35,zz),.22)
    x+=6.0
- # Buttresses on the south flank.
+ # Buttresses on the south flank, flanking the monumental porch.
  x=x0+2.5
  while x<x1-2:
+  if PORCH_X0-1.5<x<PORCH_X1+1.5:
+   x+=6.0; continue
   A.box('liso',(x,(9.7+top)/2,z1+.8),(1.1,top-9.7,1.7))
   A.box('liso',(x,top+.3,z1+.55),(1.1,.7,1.2))
   C.box('physics',(x,(9.7+top)/2,z1+.8),(1.1,top-9.7,1.7))
@@ -292,30 +298,30 @@ def build():
   A.box('glass',(dcx+dx*4.15,dby+2.2,dcz+dz*4.15),(.2 if dx else 1.1,2.2,1.1 if dx else .2))
  A.lathe('slate',(dcx,dby+4.4,dcz),4.5,2.8,[(0,1.),(.6,.72),(1.,.04)],n=8)
  A.beam('hierro',(dcx,dby+7.2,dcz),(dcx,dby+8.8,dcz),.08)
- # East front (x = xmax of the 12m band): monumental podium + stairs up to the church
- # floor, porch with three round arches (per ref photo).
- band=[(y0,h,p) for pid,y0,h,p in parts if h>=TALL_H]
- bs=union_all([p for _,_,p in band]); eb=bs.bounds
- fx=eb[2]; fz0,fz1=eb[1],eb[3]; fzc=(fz0+fz1)/2
- ybase=min(y0 for y0,_,_ in band); ftop=max(y0+h for y0,h,_ in band)
+ # South front (z = z1 of the nave, facing Somorrostro and the atrio): monumental
+ # podium + stairs up to the church floor, porch with three round arches, per the
+ # reference photos (the earlier build misplaced this front on the east end).
  py=y0p2  # church floor level = nave part base
- POD_H=py-ybase
- A.box('stone',(fx+3.5,ybase+POD_H/2-.05,fzc),(7.0,POD_H,(fz1-fz0)+4.0))
- C.box('physics',(fx+3.5,ybase+POD_H/2-.05,fzc),(7.0,POD_H,(fz1-fz0)+4.0))
+ ybase=4.2; POD_H=py-ybase
+ fz=z1; fxc=(PORCH_X0+PORCH_X1)/2; fw=PORCH_X1-PORCH_X0
+ A.box('stone',(fxc,ybase+POD_H/2-.05,fz+3.5),(fw+4.0,POD_H,7.0))
+ C.box('physics',(fxc,ybase+POD_H/2-.05,fz+3.5),(fw+4.0,POD_H,7.0))
  for i in range(8):
-  sx=fx+7.0+i*.9; sh=POD_H-i*POD_H/8
-  A.box('stone',(sx,ybase+sh/2-.05,fzc),(0.9,sh,12.0))
-  C.box('physics',(sx,ybase+sh/2-.05,fzc),(0.9,max(.1,sh),12.0))
+  sz=fz+7.0+i*.9; sh=POD_H-i*POD_H/8
+  A.box('stone',(fxc,ybase+sh/2-.05,sz),(12.0,sh,0.9))
+  C.box('physics',(fxc,ybase+sh/2-.05,sz),(12.0,max(.1,sh),0.9))
  # Porch: 4 piers, 3 round arches, flat porch roof, recessed doors.
- for dz in (-13.5,-4.5,4.5,13.5):
-  A.box('liso',(fx+1.6,py+3.25,fzc+dz),(1.4,6.5,1.4)); C.box('physics',(fx+1.6,py+3.25,fzc+dz),(1.4,6.5,1.4))
- for dz in (-9.,0.,9.):
-  arch_ring(A,C,(fx+1.6,py+2.6,fzc+dz),4.2,py+2.6,(1,0,0))
-  A.box('door',(fx+.15,py+2.75,fzc+dz),(.3,5.5,3.4))
- A.box('stone',(fx+1.4,py+6.8,fzc),(4.6,.5,30.0))
- C.box('physics',(fx+1.4,py+6.8,fzc),(4.6,.5,30.0))
+ for dx in (-13.5,-4.5,4.5,13.5):
+  A.box('liso',(fxc+dx,py+3.0,fz+1.6),(1.4,6.0,1.4)); C.box('physics',(fxc+dx,py+3.0,fz+1.6),(1.4,6.0,1.4))
+ for dx in (-9.,0.,9.):
+  arch_ring(A,C,(fxc+dx,py+2.6,fz+1.6),3.4,py+2.6,(0,0,1))
+  A.box('door',(fxc+dx,py+2.5,fz+.15),(3.4,5.0,.3))
+ A.box('liso',(fxc,py+5.35,fz+1.0),(30.0,1.75,0.8))
+ A.box('stone',(fxc,py+0.12,fz+1.4),(30.0,.3,4.6))
+ A.box('stone',(fxc,py+6.35,fz+1.4),(30.0,.5,4.6))
+ C.box('physics',(fxc,py+6.35,fz+1.4),(30.0,.5,4.6))
  shell=union_all([p for _,_,_,p in parts]).buffer(1.2)
- podium=rect(fx-1.0,fz0-2.0,fx+15.5,fz1+2.0)
+ podium=rect(PORCH_X0-2.0,fz-1.0,PORCH_X1+2.0,fz+15.5)
  shell=union_all([shell,podium]).buffer(0)
  return A,C,shell
 
