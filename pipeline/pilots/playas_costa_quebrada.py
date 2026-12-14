@@ -193,6 +193,20 @@ def maruca(base):
     paint(base,o,w,masks)
 
 
+def carabineros(base):
+    """Recover the exposed ledge on the seaward side without filling the inlet."""
+    o=(-2935.,-2400.); w=320.
+    ledge=[(341,291),(356,279),(373,281),(381,301),(386,328),(379,348),(363,343),(355,327),(348,315)]
+    def changes(x,z,h):
+        restore_outcrop(x,z,h,signed(ledge,(x-o[0])*700/w,(z-o[1])*700/w))
+        return h
+    def masks(u,v):
+        sd=signed(ledge,u,v)
+        return smooth(-3,6,sd),np.zeros_like(u),smooth(-8,-2,sd)*(1-smooth(0,5,sd))*.48
+    terrain(base,o,w,changes)
+    paint(base,o,w,masks)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca']);p.add_argument('--base',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca','carabineros']);p.add_argument('--base',required=True);a=p.parse_args()
     globals()[a.site](a.base)
