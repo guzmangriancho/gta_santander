@@ -1215,7 +1215,15 @@
    "tetuan_pombo_c_31_13": "assets/biblioteca/local/tuneles/tetuan_pombo_c_31_13/estructura.glb",
    "tetuan_pombo_c_31_13_colision": "assets/biblioteca/local/tuneles/tetuan_pombo_c_31_13/colision.glb",
    "tetuan_pombo_c_32_13": "assets/biblioteca/local/tuneles/tetuan_pombo_c_32_13/estructura.glb",
-   "tetuan_pombo_c_32_13_colision": "assets/biblioteca/local/tuneles/tetuan_pombo_c_32_13/colision.glb"
+   "tetuan_pombo_c_32_13_colision": "assets/biblioteca/local/tuneles/tetuan_pombo_c_32_13/colision.glb",
+   "s20_hacia_santander_c_22_12": "assets/biblioteca/local/tuneles/s20_hacia_santander_c_22_12/estructura.glb",
+   "s20_hacia_santander_c_22_12_colision": "assets/biblioteca/local/tuneles/s20_hacia_santander_c_22_12/colision.glb",
+   "s20_hacia_santander_c_23_12": "assets/biblioteca/local/tuneles/s20_hacia_santander_c_23_12/estructura.glb",
+   "s20_hacia_santander_c_23_12_colision": "assets/biblioteca/local/tuneles/s20_hacia_santander_c_23_12/colision.glb",
+   "s20_hacia_autovia_c_22_12": "assets/biblioteca/local/tuneles/s20_hacia_autovia_c_22_12/estructura.glb",
+   "s20_hacia_autovia_c_22_12_colision": "assets/biblioteca/local/tuneles/s20_hacia_autovia_c_22_12/colision.glb",
+   "s20_hacia_autovia_c_23_12": "assets/biblioteca/local/tuneles/s20_hacia_autovia_c_23_12/estructura.glb",
+   "s20_hacia_autovia_c_23_12_colision": "assets/biblioteca/local/tuneles/s20_hacia_autovia_c_23_12/colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "id": "s20_hacia_santander_c_22_12",
+      "asset_id": "s20_hacia_santander_c_22_12",
+      "collision_asset_id": "s20_hacia_santander_c_22_12_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -3442.0,
+        -310.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "s20_hacia_santander_c_23_12",
+      "asset_id": "s20_hacia_santander_c_23_12",
+      "collision_asset_id": "s20_hacia_santander_c_23_12_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -2942.0,
+        -310.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "s20_hacia_autovia_c_22_12",
+      "asset_id": "s20_hacia_autovia_c_22_12",
+      "collision_asset_id": "s20_hacia_autovia_c_22_12_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -3442.0,
+        -310.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "s20_hacia_autovia_c_23_12",
+      "asset_id": "s20_hacia_autovia_c_23_12",
+      "collision_asset_id": "s20_hacia_autovia_c_23_12_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -2942.0,
+        -310.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    }
+  ]
+}
