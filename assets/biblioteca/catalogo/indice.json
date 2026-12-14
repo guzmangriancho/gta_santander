@@ -1176,7 +1176,9 @@
    "costa_proc_0162": "assets/biblioteca/local/costa_quebrada/costa_procedural/costa_proc_0162.glb",
    "costa_proc_0162_colision": "assets/biblioteca/local/costa_quebrada/costa_procedural/costa_proc_0162_colision.glb",
    "centro_botin_tunel": "assets/biblioteca/local/tuneles/centro_botin/estructura.glb",
-   "centro_botin_tunel_colision": "assets/biblioteca/local/tuneles/centro_botin/colision.glb"
+   "centro_botin_tunel_colision": "assets/biblioteca/local/tuneles/centro_botin/colision.glb",
+   "virgen_del_mar_capilla": "assets/biblioteca/local/costa_quebrada/virgen_del_mar_capilla/modelos/virgen_del_mar_capilla.glb",
+   "virgen_del_mar_capilla_colision": "assets/biblioteca/local/costa_quebrada/virgen_del_mar_capilla/modelos/virgen_del_mar_capilla_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
