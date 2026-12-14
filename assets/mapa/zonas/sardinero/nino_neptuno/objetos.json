@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "nino_neptuno",
+      "asset_id": "nino_neptuno",
+      "pos_xz": [
+        2040.0,
+        -941.0
+      ],
+      "rot_deg": 0,
+      "snap_to_ground": false,
+      "collision_asset_id": "nino_neptuno_col",
+      "collision_layer": 4
+    }
+  ]
+}
