@@ -1296,6 +1296,12 @@ func find_nearest_poi(world_pos: Vector3, max_dist_m: float = 20.0) -> Dictionar
 	return best_poi
 
 
+## Number of outstanding streaming jobs (chunk loads, IO, auto-facades). 0 = settled.
+func get_pending_work() -> int:
+	return _pending_loads_count + _chunk_io_tasks.size() + _chunk_io_ready.size() \
+		+ _auto_facade_queue.size() + _af_occ_tasks.size() + _af_occ_ready.size()
+
+
 func get_stats() -> Dictionary:
 	var near_cnt := 0
 	var mid_cnt := 0

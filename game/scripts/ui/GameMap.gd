@@ -109,6 +109,10 @@ func _ready() -> void:
 	_load_task = WorkerThreadPool.add_task(_load_data.bind(dir), false, "map_load")
 
 
+func is_loaded() -> bool:
+	return _ready_data
+
+
 func is_open() -> bool:
 	return _open
 
