@@ -455,6 +455,10 @@ def export_chunked_pedestrian(
                         ground_walkways_world.append(
                             {
                                 "kind": kind,
+                                "surface": props.get("surface"),
+                                "grade_separated": str(props.get("layer") or "0") not in ("0", "0.0")
+                                    or props.get("covered") == "yes"
+                                    or props.get("indoor") in ("yes", "corridor"),
                                 "width_m": width_m,
                                 "pts_w2d": list(pts_w2d),
                             }

@@ -30,6 +30,7 @@ from .coords import (
 )
 from .island_mask import IslandMask
 from .pedestrian import _write_ped_bin
+from .pavement import connector_candidates, is_paved_surface_path, partition_pavement
 from .roads import _asphalt_rgba, _emit_dashed_centerline, _emit_flat_ribbon, _write_roads_bin_v3
 from .terrain import TerrainData
 
@@ -1169,6 +1170,8 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
     double_divider_lines = task["double_divider_lines"]
     osm_sw_polys = task["osm_sw_polys"]
     osm_wk_polys = task["osm_wk_polys"]
+    mapped_paths = task["mapped_paths"]
+    mapped_decks = task["mapped_decks"]
     plaza_list = task["plaza_list"]
     park_list = task["park_list"]
     hub_discs = task["hub_discs"]
@@ -1316,6 +1319,25 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
 
     plazas_clean = _safe_diff(plazas_raw, asp_union_c, min_area=0.35)
     sidewalks_clean = _safe_diff(sidewalks_raw, asp_union_c, min_area=0.35)
+    # Mapped paved paths own one finished surface. Do not render the same area
+    # as both an untextured plaza path and a road-sidewalk strip.
+    if mapped_decks:
+        mapped = _safe_inter(_clean_union(mapped_decks), chunk_box)
+        protected = _clean_union([parks_raw, bldg_union]
+                                 + ([jardines_excl_poly] if jardines_excl_poly is not None else []))
+        walk_edges = _extract_polygons(sidewalks_raw, .1) + _extract_polygons(plazas_raw, .1)
+        road_edges = _extract_polygons(_clean_union(urban_asp_polys), .1)
+        # A short gap may close to a neighboring filled curb or plaza. Don't
+        # use limited-access or unclassified track edges as destinations.
+        allowed = _clean_union([mapped.buffer(.38), sidewalks_raw.buffer(.38), plazas_raw.buffer(.38),
+                                *[edge.buffer(.38) for edge in road_edges]])
+        connectors = connector_candidates(mapped_paths, [*road_edges, *walk_edges], allowed, protected,
+                                          max_gap=2.5)
+        connectors = _safe_inter(connectors, chunk_box)
+        # A curated ground pattern or a structural deck still owns its footprint.
+        mapped_deck, remaining_walk = partition_pavement(mapped, connectors, asp_union_c, sidewalks_clean, protected)
+        plazas_clean = _safe_diff(plazas_clean, mapped_deck, min_area=0.01)
+        sidewalks_clean = _clean_union([remaining_walk, mapped_deck], min_area=0.01)
     if not sidewalks_clean.is_empty and not plazas_clean.is_empty:
         sidewalks_clean = _safe_diff(sidewalks_clean, plazas_clean, min_area=0.35)
 
@@ -1747,7 +1769,7 @@ def bake_boolean_urban_meshes(
     road_joint_min_tree = STRtree(road_joint_min_polys) if road_joint_min_polys else None
 
     # Merge contiguous ground walkways by (kind, width_m) before buffering with flat/square caps
-    wk_grouped_lines: dict[tuple[str, float], list[LineString]] = defaultdict(list)
+    wk_grouped_lines: dict[tuple[str, float, bool], list[LineString]] = defaultdict(list)
     osm_sw_line_records: list[LineString] = []
     for wk in ground_walkways:
         pts2 = wk["pts_w2d"]
@@ -1758,11 +1780,12 @@ def bake_boolean_urban_meshes(
             continue
         if wk["kind"] == "sidewalk":
             osm_sw_line_records.append(ls)
-        wk_grouped_lines[(str(wk["kind"]), round(float(wk["width_m"]), 2))].append(ls)
+        paved = is_paved_surface_path(str(wk["kind"]), wk.get("surface"), bool(wk.get("grade_separated")))
+        wk_grouped_lines[(str(wk["kind"]), round(float(wk["width_m"]), 2), paved)].append(ls)
 
     wk_records: list[dict[str, Any]] = []
     wk_geoms: list[BaseGeometry] = []
-    for (wk_kind, wk_w), seg_list in wk_grouped_lines.items():
+    for (wk_kind, wk_w, paved), seg_list in wk_grouped_lines.items():
         merged_wk = linemerge(seg_list) if len(seg_list) > 1 else seg_list[0]
         merged_ls_list = (
             [merged_wk] if isinstance(merged_wk, LineString)
@@ -1775,7 +1798,7 @@ def bake_boolean_urban_meshes(
             if not buf.is_valid:
                 buf = shapely.make_valid(buf)
             wk_geoms.append(buf)
-            wk_records.append({"kind": wk_kind, "poly": buf, "ls": mls})
+            wk_records.append({"kind": wk_kind, "poly": buf, "ls": mls, "mapped_paved": paved, "width": wk_w})
     wk_tree = STRtree(wk_geoms) if wk_geoms else None
     osm_sw_line_tree = STRtree(osm_sw_line_records) if osm_sw_line_records else None
 
@@ -1790,6 +1813,14 @@ def bake_boolean_urban_meshes(
         plaza_geoms.append(poly)
         plaza_records.append({"zone_type": pz["zone_type"], "poly": poly})
     plaza_tree = STRtree(plaza_geoms) if plaza_geoms else None
+
+    # Rules that intentionally texture an existing pedestrian surface keep its
+    # existing GTAP geometry and material id, rather than creating a second deck.
+    authored_mat_chunks = set()
+    for manifest in (repo_root / "assets/mapa/zonas").rglob("superficies.json"):
+        for rule in json.loads(manifest.read_text(encoding="utf-8")).get("items", []):
+            if rule.get("aplicacion") == "malla_peatonal" and rule.get("chunk"):
+                authored_mat_chunks.add(rule["chunk"])
 
     hub_discs = [Point(vx, vz).buffer(hub_r + 1.5, quad_segs=3) for vx, vz, hub_r in hubs_world]
     hub_tree = STRtree(hub_discs) if hub_discs else None
@@ -1918,12 +1949,18 @@ def bake_boolean_urban_meshes(
         osm_sw_polys: list[BaseGeometry] = []
         osm_sw_lines: list[LineString] = []
         osm_wk_polys: list[BaseGeometry] = []
+        mapped_paths: list[tuple[LineString, float]] = []
+        mapped_decks: list[BaseGeometry] = []
+        authored_chunk = chunk_dir.name in authored_mat_chunks
         if wk_tree is not None:
             for widx in wk_tree.query(chunk_box):
                 wrec = wk_records[int(widx)]
                 if not wrec["poly"].intersects(chunk_box):
                     continue
-                if wrec["kind"] == "sidewalk":
+                if wrec["mapped_paved"] and not authored_chunk:
+                    mapped_decks.append(wrec["poly"])
+                    mapped_paths.append((wrec["ls"], wrec["width"]))
+                elif wrec["kind"] == "sidewalk":
                     osm_sw_polys.append(wrec["poly"])
                 else:
                     osm_wk_polys.append(wrec["poly"])
@@ -1961,6 +1998,7 @@ def bake_boolean_urban_meshes(
             or proc_sw_polys
             or osm_sw_polys
             or osm_wk_polys
+            or mapped_decks
             or plaza_list
             or park_list
             or bt_edges
@@ -2034,6 +2072,8 @@ def bake_boolean_urban_meshes(
                 "osm_sw_polys": osm_sw_polys,
                 "osm_sw_lines": osm_sw_lines,
                 "osm_wk_polys": osm_wk_polys,
+                "mapped_paths": mapped_paths,
+                "mapped_decks": mapped_decks,
                 "plaza_list": plaza_list,
                 "park_list": park_list,
                 "bldg_polys": bldg_polys_c,
