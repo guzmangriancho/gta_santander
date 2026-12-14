@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "id": "nautica_planetario",
+      "asset_id": "nautica_planetario",
+      "pos_xz": [
+        817.56,
+        -92.0
+      ],
+      "rot_deg": -9.8958769,
+      "snap_to_ground": false,
+      "collision_asset_id": "nautica_planetario_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "nautica_planetario_palmera_1",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        856.1980258459052,
+        -66.99774692690362
+      ],
+      "y_offset": 5.595537581937587,
+      "rot_deg": 43,
+      "snap_to_ground": false,
+      "scale": 0.92,
+      "is_building": false,
+      "collision_layer": 0
+    },
+    {
+      "id": "nautica_planetario_palmera_2",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        873.0020231204063,
+        -63.99516876829424
+      ],
+      "y_offset": 5.665515007592203,
+      "rot_deg": 86,
+      "snap_to_ground": false,
+      "scale": 0.99,
+      "is_building": false,
+      "collision_layer": 0
+    },
+    {
+      "id": "nautica_planetario_palmera_3",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        856.4611609286553,
+        -60.708958496035066
+      ],
+      "y_offset": 5.111773241321574,
+      "rot_deg": 129,
+      "snap_to_ground": false,
+      "scale": 0.72,
+      "is_building": false,
+      "collision_layer": 0
+    },
+    {
+      "id": "nautica_planetario_palmera_4",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        893.9973605527931,
+        -59.99746866695853
+      ],
+      "y_offset": 5.4647535505733025,
+      "rot_deg": 172,
+      "snap_to_ground": false,
+      "scale": 0.69,
+      "is_building": false,
+      "collision_layer": 0
+    }
+  ]
+}
