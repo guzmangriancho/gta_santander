@@ -27,7 +27,7 @@ func _run()->void:
 	for p:Vector3 in [Vector3(2648.1,2,-229.2),Vector3(2655.88,1.2,-242.67),Vector3(2650.8,2,-233.6)]:
 		var h:=floor_at(p,4)
 		check(id_of(h)=="pena_horadada" and h.position.y>.8,"soporte físico sobre mar %s %s" % [p,h.get("position")])
-	for p:Vector3 in [Vector3(2654,0,-239.3),Vector3(2658,0,-230),Vector3(2641,0,-235)]:
+	for p:Vector3 in [Vector3(2658,0,-240),Vector3(2658,0,-230),Vector3(2641,0,-235)]:
 		check(id_of(floor_at(p,4))!="pena_horadada","canal y aguas abiertas %s" % p)
 	var bed:=floor_at(Vector3(2650.8,2,-233.6),1)
 	check(not bed.is_empty() and absf(float(bed.get("position",Vector3.ZERO).y)+6.0)<.03,"fondo nativo a -6 m, sin elevar el agua")

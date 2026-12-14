@@ -113,13 +113,17 @@ def beacon(m,c):
     c.cylinder('physics',(x,1.76,z),1.43,.38,14)
 
 
+def rock_texture():
+    y,x=np.indices((384,384));Y=y+3*np.sin(x*tau/384)+2*np.sin(x*tau/96)
+    rock=223+11*np.cos(Y*tau/48)+5*np.sin(x*tau/64+y*tau/96)-26*(Y%48<3)+np.random.default_rng(1170).normal(0,8,x.shape)
+    return {'ph_grain':Image.fromarray(np.uint8(np.clip(rock,0,255))).convert('RGB')}
+
+
 def install():
     assert MAIN.covers(Point(*BEACON)) and MAIN.distance(NORTH) > 1.6
     assert ground(*BEACON) < -5.9
     vis,col=Mesh(),Mesh(); cliff(vis,col,MAIN,2.04); cliff(vis,col,NORTH,1.18,True);beacon(vis,col)
-    y,x=np.indices((384,384));Y=y+3*np.sin(x*tau/384)+2*np.sin(x*tau/96)
-    rock=223+11*np.cos(Y*tau/48)+5*np.sin(x*tau/64+y*tau/96)-26*(Y%48<3)+np.random.default_rng(1170).normal(0,8,x.shape)
-    tx={'ph_grain':Image.fromarray(np.uint8(np.clip(rock,0,255))).convert('RGB')}
+    tx=rock_texture()
     asset=f'assets/biblioteca/local/{ZONE}/modelos'; out=ROOT/asset; out.mkdir(parents=True,exist_ok=True)
     models={MODEL:vis,MODEL+'_col':col}
     for k,m in models.items(): glb(out/f'{k}.glb',m,tx,k)
