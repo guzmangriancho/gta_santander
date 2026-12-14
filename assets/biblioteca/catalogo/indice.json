@@ -1371,7 +1371,9 @@
    "nino_neptuno": "assets/biblioteca/local/sardinero/nino_neptuno/modelos/nino_neptuno.glb",
    "nino_neptuno_col": "assets/biblioteca/local/sardinero/nino_neptuno/modelos/nino_neptuno_col.glb",
    "plaza_italia_jardineras": "assets/biblioteca/local/sardinero/plaza_italia/modelos/plaza_italia_jardineras.glb",
-   "plaza_italia_jardineras_col": "assets/biblioteca/local/sardinero/plaza_italia/modelos/plaza_italia_jardineras_col.glb"
+   "plaza_italia_jardineras_col": "assets/biblioteca/local/sardinero/plaza_italia/modelos/plaza_italia_jardineras_col.glb",
+   "gran_hotel_sardinero": "assets/biblioteca/local/sardinero/gran_hotel_sardinero/modelos/gran_hotel_sardinero.glb",
+   "gran_hotel_sardinero_col": "assets/biblioteca/local/sardinero/gran_hotel_sardinero/modelos/gran_hotel_sardinero_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

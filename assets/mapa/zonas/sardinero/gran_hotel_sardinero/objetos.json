@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "gran_hotel_sardinero",
+      "asset_id": "gran_hotel_sardinero",
+      "pos_xz": [
+        1463.319,
+        -1146.373
+      ],
+      "rot_deg": 75.77962913484843,
+      "snap_to_ground": false,
+      "collision_asset_id": "gran_hotel_sardinero_col",
+      "collision_layer": 4
+    }
+  ]
+}
