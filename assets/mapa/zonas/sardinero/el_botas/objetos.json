@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": "el_botas",
+      "asset_id": "el_botas",
+      "pos_xz": [
+        2039.2,
+        -708.5
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "el_botas_col",
+      "collision_layer": 4
+    }
+  ]
+}

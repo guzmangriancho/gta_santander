@@ -1361,7 +1361,9 @@
    "molino_aldama": "assets/biblioteca/local/costa/molino_aldama/modelos/molino_aldama.glb",
    "molino_aldama_col": "assets/biblioteca/local/costa/molino_aldama/modelos/molino_aldama_col.glb",
    "balneario_concha": "assets/biblioteca/local/sardinero/balneario_concha/modelos/balneario_concha.glb",
-   "balneario_concha_col": "assets/biblioteca/local/sardinero/balneario_concha/modelos/balneario_concha_col.glb"
+   "balneario_concha_col": "assets/biblioteca/local/sardinero/balneario_concha/modelos/balneario_concha_col.glb",
+   "el_botas": "assets/biblioteca/local/sardinero/el_botas/modelos/el_botas.glb",
+   "el_botas_col": "assets/biblioteca/local/sardinero/el_botas/modelos/el_botas_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
