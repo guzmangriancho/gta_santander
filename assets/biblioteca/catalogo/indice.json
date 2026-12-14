@@ -1197,7 +1197,13 @@
    "darsena_molnedo_c_30_12": "assets/biblioteca/local/centro/darsena_molnedo/modelos/darsena_molnedo_c_30_12.glb",
    "darsena_molnedo_c_30_12_col": "assets/biblioteca/local/centro/darsena_molnedo/modelos/darsena_molnedo_c_30_12_col.glb",
    "darsena_molnedo_c_31_11": "assets/biblioteca/local/centro/darsena_molnedo/modelos/darsena_molnedo_c_31_11.glb",
-   "darsena_molnedo_c_31_11_col": "assets/biblioteca/local/centro/darsena_molnedo/modelos/darsena_molnedo_c_31_11_col.glb"
+   "darsena_molnedo_c_31_11_col": "assets/biblioteca/local/centro/darsena_molnedo/modelos/darsena_molnedo_c_31_11_col.glb",
+   "pantalanes_molnedo_sur": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_sur.glb",
+   "pantalanes_molnedo_sur_col": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_sur_col.glb",
+   "pantalanes_molnedo_norte": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_norte.glb",
+   "pantalanes_molnedo_norte_col": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_norte_col.glb",
+   "pantalanes_molnedo_noreste": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_noreste.glb",
+   "pantalanes_molnedo_noreste_col": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_noreste_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
