@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "plaza_italia_jardineras",
+      "asset_id": "plaza_italia_jardineras",
+      "pos_xz": [
+        1494.0,
+        -1095.0
+      ],
+      "rot_deg": 0,
+      "snap_to_ground": false,
+      "collision_asset_id": "plaza_italia_jardineras_col",
+      "collision_layer": 4
+    }
+  ]
+}

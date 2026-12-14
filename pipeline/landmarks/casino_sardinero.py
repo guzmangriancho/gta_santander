@@ -350,15 +350,7 @@ def zone_files(ring):
  (zdir/'zona.json').write_text(json.dumps({"id":"sardinero/casino","nombre":"Gran Casino del Sardinero y Plaza de Italia","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
  items=[{"id":"casino_plaza","asset_id":"casino_plaza","pos_xz":[1494.0,-1058.0],"snap_to_ground":False},
         {"id":"casino_sardinero","asset_id":"casino_sardinero","pos_xz":[1494.0,-1058.0],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"casino_colision","collision_layer":4}]
- rng=random.Random(210); pid=0
- # Pollarded plane trees framing the plaza, along its northern edge
- for x in np.arange(1468,1556,11.0):
-  items.append({"id":f"casino_platano_{pid:02d}","asset_id":"pollard","pos_xz":[round(float(x),2),-1089.5],"rot_deg":round(rng.uniform(0,360),1),"scale":round(rng.uniform(.9,1.1),2),"snap_to_ground":True}); pid+=1
- # Benches and lamps around the plaza
- for i,x in enumerate(np.arange(1472,1552,16.0)):
-  items.append({"id":f"casino_banco_{i:02d}","asset_id":"banco_piedra","pos_xz":[round(float(x),2),-1094.0],"rot_deg":0.0,"snap_to_ground":True})
- for i,x in enumerate(np.arange(1466,1558,23.0)):
-  items.append({"id":f"casino_farola_{i:02d}","asset_id":"farola_globo","pos_xz":[round(float(x),2),-1091.8],"rot_deg":0.0,"snap_to_ground":True})
+ # Plaza furniture and planting are authored in plaza_italia.py.
  (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
  m=idx['recursos']['modelos']
