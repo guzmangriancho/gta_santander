@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "estacion_autobuses_santander",
+      "asset_id": "estacion_autobuses_santander",
+      "pos_xz": [
+        -692.956664785749,
+        276.3101168877772
+      ],
+      "rot_deg": 19.91240641738601,
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "estacion_autobuses_santander_col",
+      "collision_layer": 4
+    }
+  ]
+}
