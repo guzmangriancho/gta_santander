@@ -19,7 +19,10 @@ func _run() -> void:
 		[Vector2i(30,15),Vector2(792.62,-1746.12),"ColRoadsMinor"],
 		[Vector2i(31,15),Vector2(874.32,-1564.56),"ColSidewalks"],
 		[Vector2i(31,14),Vector2(854.55,-1552.96),"ColRoadsMajor"],
-		[Vector2i(30,15),Vector2(643.56,-1664.87),"ColPedestrian"]]
+		# Ordinary GTAP paving migrated to sidewalk ownership at the old probe.
+		[Vector2i(30,15),Vector2(643.56,-1664.87),"ColSidewalks"],
+		# Keep an independent point on a retained native GTAP walking face.
+		[Vector2i(30,15),Vector2(787.2022,-1717.712),"ColPedestrian"]]
 	await physics_frame
 	await physics_frame
 	var space:=w.get_world_3d().direct_space_state
