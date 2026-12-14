@@ -1359,7 +1359,9 @@
    "centro_madrazo": "assets/biblioteca/local/centro/centro_madrazo/modelos/centro_madrazo.glb",
    "centro_madrazo_col": "assets/biblioteca/local/centro/centro_madrazo/modelos/centro_madrazo_col.glb",
    "molino_aldama": "assets/biblioteca/local/costa/molino_aldama/modelos/molino_aldama.glb",
-   "molino_aldama_col": "assets/biblioteca/local/costa/molino_aldama/modelos/molino_aldama_col.glb"
+   "molino_aldama_col": "assets/biblioteca/local/costa/molino_aldama/modelos/molino_aldama_col.glb",
+   "balneario_concha": "assets/biblioteca/local/sardinero/balneario_concha/modelos/balneario_concha.glb",
+   "balneario_concha_col": "assets/biblioteca/local/sardinero/balneario_concha/modelos/balneario_concha_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
