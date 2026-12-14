@@ -1357,7 +1357,9 @@
    "la_sardinera": "assets/biblioteca/local/centro/la_sardinera/modelos/la_sardinera.glb",
    "la_sardinera_col": "assets/biblioteca/local/centro/la_sardinera/modelos/la_sardinera_col.glb",
    "centro_madrazo": "assets/biblioteca/local/centro/centro_madrazo/modelos/centro_madrazo.glb",
-   "centro_madrazo_col": "assets/biblioteca/local/centro/centro_madrazo/modelos/centro_madrazo_col.glb"
+   "centro_madrazo_col": "assets/biblioteca/local/centro/centro_madrazo/modelos/centro_madrazo_col.glb",
+   "molino_aldama": "assets/biblioteca/local/costa/molino_aldama/modelos/molino_aldama.glb",
+   "molino_aldama_col": "assets/biblioteca/local/costa/molino_aldama/modelos/molino_aldama_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
