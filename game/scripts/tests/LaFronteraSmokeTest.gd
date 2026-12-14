@@ -101,6 +101,8 @@ func _run() -> void:
 	var step:=Vector3(-831.29,39.88,-1348.65)
 	var hit:=item_at(step+Vector3.UP*.35,step-Vector3.UP*.38,2)
 	_check(site_id(hit)=="cueto_frontera_jardin","peldaño con colisión")
+	for line: Array in [[Vector3(-839.8,40.18,-1351.3),Vector3(-836.7,40.18,-1351.3)], [Vector3(-827.8,39.3,-1337.8),Vector3(-828.2,39.3,-1340.1)]]:
+		_check(site_id(item_at(line[0],line[1],2))=="cueto_frontera_jardin","seto o murete bloquea fuera del paso "+str(line[0]))
 	for q:Vector3 in [Vector3(-813.8,38.9,-1353.0),Vector3(-815.2,38.7,-1349.0),Vector3(-826,39.8,-1368.0)]:
 		var street:=item_at(q+Vector3.UP,q-Vector3.UP,7)
 		_check(not street.is_empty() and site_id(street)=="", "calzada nativa despejada "+str(q))

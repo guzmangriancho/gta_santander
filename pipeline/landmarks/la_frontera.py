@@ -26,12 +26,12 @@ MATS.update({f'lf_{k}':(v,.93,.0,t) for k,v,t in (
  ('patio','aaa092','slabs'),('sett','757171','sett'),('lawn','617a40','plaster'),('board','53443d',None),
  ('cream','c9c0a0',None),('grape','57516b',None),('cyan','38b7c0',None),('green','9ab839',None),
  ('red','a73531',None),('orange','dd742e',None),('gray','6a686b',None),('leaf','506438','plaster'),
- ('leaf2','647841','plaster'),('silver','a2a49a',None))})
+ ('leaf2','647841','plaster'),('hedge','4b6334','foliage'),('hedge2','526a3b','foliage'),('wall','857c69','plaster'),('cap','a1947e','plaster'),('silver','a2a49a',None))})
 
 
 def textures():
     rng=np.random.default_rng(4439); ims={}
-    for mat,base,jitter in [('plaster',224,3),('tar',213,6),('slabs',238,4),('sett',213,5),('tile',226,4),('roofpane',204,3)]:
+    for mat,base,jitter in [('plaster',224,3),('tar',213,6),('slabs',238,4),('sett',213,5),('tile',226,4),('roofpane',204,3),('foliage',199,26)]:
         im=Image.fromarray(np.uint8(np.clip(base+rng.normal(0,jitter,(256,256)),0,255))).convert('RGB');d=ImageDraw.Draw(im)
         if mat=='slabs':
             for px in range(0,256,64):d.line((px,0,px,255),fill=(130,141,114),width=2);d.line((0,px,255,px),fill=(130,141,114),width=2)
@@ -86,6 +86,36 @@ def ground_finish(m,c,poly,mat):
         surface(m,None,patch,lambda q:float(y@[*q,1])+.025,mat,.85)
         faces.append(outline)
     surface(m,c,poly.difference(union_all(faces)),lambda q:g(q)+.038,mat,.70)
+
+
+def closure(m,c,vertices,height,width,ground_y,hedge=False):
+    rng=np.random.default_rng(531)
+    for a,b in zip(vertices,vertices[1:]):
+        edge=b-a; length=np.linalg.norm(edge);t=edge/length;n=np.array([t[1],-t[0]])
+        samples=max(1,math.ceil(length/(.48 if hedge else .76)))
+        for i in range(samples):
+            q,r=a+edge*i/samples,a+edge*(i+1)/samples
+            y,k=ground_y(q),ground_y(r)
+            h,j=height,height
+            if hedge:
+                h+=.073*math.sin(9*i+7*a[0]);j+=.073*math.sin(9*(i+1)+7*a[0])
+            for mesh,mat in ((m,('lf_hedge','lf_hedge2')[i%2] if hedge else 'lf_wall'),(c,'physics')):
+                for sign in (-1,1):
+                    v,w=q+n*width/2*sign,r+n*width/2*sign
+                    # Shape of clipped mass in the photos; the wall and hedge have no passable holes.
+                    u=width*.12 if hedge else 0.
+                    mesh.face(mat,[xyz(v,y-.10),xyz(w,k-.10),xyz(w-n*u*sign,k+j),xyz(v-n*u*sign,y+h)],normal=(n[0]*sign,0,n[1]*sign))
+                d=width*(.38 if hedge else .5)
+                mesh.face(mat if hedge or mesh is c else 'lf_cap',[xyz(q-n*d,y+h),xyz(r-n*d,k+j),xyz(r+n*d,k+j),xyz(q+n*d,y+h)],normal=(0,1,0))
+                if i in (0,samples-1):
+                    at,yy,hh,sgn=(q,y,h,-1) if i==0 else (r,k,j,1)
+                    mesh.face(mat,[xyz(at-n*width/2,yy-.10),xyz(at+n*width/2,yy-.10),xyz(at+n*d,yy+hh),xyz(at-n*d,yy+hh)],normal=(t[0]*sgn,0,t[1]*sgn))
+            if hedge:
+                for jx in range(3):
+                    xx=q+(r-q)*rng.uniform(.05,.95)+n*rng.uniform(-.20,.20)*width
+                    yy=ground_y(xx)+height-rng.uniform(0.,.23)
+                    ell(m,'lf_hedge2',xyz(xx,yy),(width*.31,.16,.22),n=6,k=4)
+            else:m.beam('lf_cap',xyz(q,y+h),xyz(r,k+j),.09,width+.085)
 
 
 def build():
@@ -164,14 +194,24 @@ def build():
     slabs=area([(-835.18,-1357.6),(-831.4,-1358.38),(-828.79,-1346.1),(-826.77,-1340.4),(-831.51,-1339.57),(-833.55,-1346.47)])
     ground_finish(garden,cg,plot.intersection(slabs),'lf_patio')
     ground_finish(garden,cg,plot.difference(slabs),'lf_lawn')
-    for x,z in [(-838.0,-1354.25),(-837.85,-1352.8),(-837.6,-1351.35),(-837.45,-1349.9),(-837.2,-1348.6),(-836.85,-1346.8),(-836.63,-1345.4),(-836.3,-1343.8),(-835.8,-1342.25),(-835.4,-1340.9),(-834.7,-1339.7),(-833.4,-1339.3),(-831.8,-1338.96),(-830.4,-1338.6)]:
-        q=p(x,z); y=paved_y(q)
-        if not plot.buffer(.02).covers(Point(q).buffer(.45)):continue
-        ell(garden,'lf_leaf',(q[0],y+.71,q[1]),(.55,.83,.83),n=8,k=4)
-        ell(garden,'lf_leaf2',(q[0]-.09,y+1.06,q[1]),(.49,.56,.65),n=7,k=4)
-    for s in (7.31,7.72,8.12):
-        q=at(s,.86);y=paved_y(q)
-        ell(garden,'lf_leaf',(q[0],y+.78,q[1]),(.58,.96,.67),n=10,k=5)
+    # Continuous clipped hedge along the long west edge and beside the stair return.
+    # The opening toward the street stays clear; the south wall stops at the garden gate.
+    for chain,h,w,is_hedge in [([(-838.16,-1356.0),(-838.05,-1352.35),(-837.57,-1347.4),(-837.10,-1343.70),(-836.76,-1340.44)],1.43,.69,True),
+        ([(-835.92,-1336.75),(-832.65,-1337.46),(-831.18,-1337.82)],.87,.28,False),
+        ([(-829.59,-1338.29),(-827.19,-1338.91),(-823.80,-1340.00)],.87,.28,False),
+        ([(-835.63,-1337.13),(-833.69,-1337.59)],1.25,.61,True)]:
+        nodes=[p(*v) for v in chain]
+        assert not LineString(nodes).buffer(w*.52).intersects(no_hard),chain
+        closure(garden,cg,nodes,h,w,paved_y,is_hedge)
+    closure(garden,cg,[at(7.83,.51),at(8.51,1.26),at(8.94,1.28)],1.64,1.10,paved_y,True)
+    # Set back the photographed garden gate within the wall break, without changing the north entrance.
+    a,b=p(-831.18,-1337.82),p(-829.59,-1338.29);d=(b-a)/np.linalg.norm(b-a)
+    for q in (a,b):
+        y=paved_y(q)
+        for mesh,mat in ((garden,'lf_board'),(cg,'physics')):mesh.beam(mat,xyz(q,y-.02),xyz(q,y+1.21),.135)
+    closure(garden,cg,[a+d*.09,b-d*.09],.96,.105,paved_y)
+    for f in np.linspace(.08,.92,13):
+        q=a+f*(b-a);y=paved_y(q);garden.beam('lf_board',xyz(q,y+.04),xyz(q,y+1.14),.075)
     # Octagonal parasols, small café tables and bright moulded seats, not copied imagery.
     for i,(x,z,shade) in enumerate([(-834.66,-1355.37,'cream'),(-837,-1352.28,'grape'),(-834.01,-1351.13,'cream'),(-831.48,-1342.33,'cream'),(-834.25,-1339.9,'red'),(-828.29,-1341.57,'grape'),(-826.7,-1343.25,'red'),(-824.75,-1341.31,'gray'),(-830.65,-1338.6,'cream')]):
         q=p(x,z);y=paved_y(q)
