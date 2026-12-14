@@ -15,6 +15,38 @@
       "y_offset": 16.0938,
       "snap_to_ground": false,
       "is_building": false
+    },
+    {
+      "id": "marquesina_plaza_brisas",
+      "asset_id": "marquesina_tus_plaza_brisas",
+      "collision_asset_id": "marquesina_tus_col",
+      "collision_layer": 2,
+      "stop_id": 40,
+      "stop_num": 66,
+      "pos_xz": [
+        1283.17,
+        -1297.19
+      ],
+      "rot_deg": 15.573,
+      "y_offset": 17.731,
+      "snap_to_ground": false,
+      "is_building": false
+    },
+    {
+      "id": "marquesina_reina_victoria_117",
+      "asset_id": "marquesina_tus_reina_victoria_117",
+      "collision_asset_id": "marquesina_tus_col",
+      "collision_layer": 2,
+      "stop_id": 252,
+      "stop_num": 130,
+      "pos_xz": [
+        1920.48,
+        -852.73
+      ],
+      "rot_deg": 94.611,
+      "y_offset": 20.5441,
+      "snap_to_ground": false,
+      "is_building": false
     }
   ]
 }

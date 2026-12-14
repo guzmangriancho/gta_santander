@@ -76,6 +76,17 @@ func _run() -> void:
 		["pareja_alta", Vector3(1823,50,-1013), Vector3(1822,25,-954)],
 	]
 
+	if arg[0].begins_with("tus-extension"):
+		views.clear()
+		var path := WorldDataLoader.resolve_repo_path("assets/mapa/zonas/sardinero/marquesinas_tus/objetos.json")
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+		for d: Dictionary in data.items:
+			if int(d.stop_num) not in [66,130]: continue
+			var rad := deg_to_rad(float(d.rot_deg))
+			var q := Vector3(d.pos_xz[0],d.y_offset,d.pos_xz[1])
+			var forward := Vector3(sin(rad),0,cos(rad))
+			var along := Vector3(cos(rad),0,-sin(rad))
+			views.append([str(int(d.stop_num)),q+forward*7.4+along*1.15+Vector3.UP*1.75,q+Vector3.UP*1.44,q])
 	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	wm.update_streaming(focus, true)
 	await process_frame
@@ -97,6 +108,11 @@ func _run() -> void:
 		var name := str(view[0])
 		if only != "" and not ("," + only + ",").contains("," + name + ","):
 			continue
+		if view.size()==4:
+			wm.update_streaming(view[3], true)
+			for _i in range(4): await process_frame
+			var front: Vector3=(view[1]-view[3]).normalized()
+			sun.rotation_degrees = Vector3(-46.0,rad_to_deg(atan2(front.x,front.z))-20.0,0)
 		camera.position = view[1]
 		if name == "aerea":
 			camera.keep_aspect = Camera3D.KEEP_HEIGHT

@@ -111,6 +111,21 @@ func _run() -> void:
 	_check(site_id(item_at(here+front*.4+along*.05,here-front*.9+along*.05,2))=="marquesina_reina_victoria_129","colisión postes parada 32")
 	await pair(PackedVector3Array([here-along*3.8+front*.65,here-along*2.0+front*.65,here+front*.35,here+along*2.0+front*.65,here+along*3.8+front*.65]),"acera parada 32 y paso por la marquesina")
 
+	var path := WorldDataLoader.resolve_repo_path("assets/mapa/zonas/sardinero/marquesinas_tus/objetos.json")
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for d: Dictionary in data.items:
+		if int(d.stop_num) not in [66,130]: continue
+		var rad := deg_to_rad(float(d.rot_deg))
+		var q := Vector3(d.pos_xz[0],d.y_offset,d.pos_xz[1])
+		var forward := Vector3(sin(rad),0,cos(rad))
+		var tangent := Vector3(cos(rad),0,-sin(rad))
+		var hit_point := q+Vector3.UP*.85+tangent*.05
+		await _load(q)
+		_check(site_id(item_at(hit_point+forward*.25,hit_point-forward*.70,2))==str(d.id),str(d.id)+" colisión del poste")
+		await pair(PackedVector3Array([q-tangent*3.7+forward*.67,q-tangent*2.+forward*.67,q+forward*.67,q+tangent*2.+forward*.67,q+tangent*3.7+forward*.67]),str(d.id)+" paso longitudinal")
+	await _load(FOCUS)
+	ch=wm._loaded_chunks[HOME]
+	ov=ch.get_node("ZoneOverlay")
 	wm.toggle_layer("buildings")
 	_check(not ov.get_node("CustomBuildings").visible and site_id(item_at(bus+Vector3.BACK*.7,bus+Vector3.FORWARD*.7,2))=="marquesina_luis_martinez","F1 conserva el mobiliario público")
 	wm.toggle_layer("buildings")
