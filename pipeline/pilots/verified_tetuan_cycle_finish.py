@@ -11,7 +11,7 @@ import json
 import numpy as np
 from shapely import union_all
 from shapely.affinity import translate
-from shapely.geometry import Polygon,box
+from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 from pipeline.pilots.cycle_finish import load_corridors, deck_footprint, whole_parts, partition, replace_group
 from pipeline.tunnels.geometry import triangles
@@ -34,7 +34,7 @@ for path, digest in expected.items():
 roads = read_chunks(road_path, b'GTAR')
 ped = read_chunks(ped_path, b'GTAP')[0]
 areas,ids,_=load_corridors(root,idx['origin_e_n_m']); tree=STRtree(areas)
-world_window=box(717.5,-445.6,728.5,-441.8)
+world_window=box(717.5,-446.25,728.5,-440.2)
 # OSM way 1372492194 is the mapped cycleway; 1130957739 is a distinct footway.
 corridor=union_all([areas[i] for i in tree.query(world_window.buffer(5),predicate='intersects') if ids[i]==1372492194]).buffer(.047).buffer(-.047).intersection(world_window)
 local=translate(corridor,-center[0],-center[1])
@@ -74,11 +74,26 @@ exclude = union_all([
     deck_footprint(r[2][~eligible], scope),
 ])
 safe = scope.difference(exclude)
+# Restore the road-side edge where a retained polygon clips the mapped stripe.
+# Keep the full mapped outer limits and use the existing remaining cycle deck.
+owned = safe.intersection(deck_footprint(r[2][eligible], scope)).buffer(.0002).buffer(-.0002)
+# Follow the outer edge of the main continuous strip, not the tiny fragments
+# outside it. Sections are clipped to the existing mapped and supported deck.
+edge = []
+for sx in np.linspace(725.94, 727.98, 52):
+    dx = sx - x
+    cut = owned.intersection(LineString([(dx, -445.06-z), (dx, -442.18-z)]))
+    lines = [g for g in getattr(cut, 'geoms', [cut]) if g.geom_type == 'LineString']
+    main = max(lines, key=lambda g: g.length)
+    assert main.length > 1.2
+    edge.append((dx, main.bounds[1]))
+edge_band = Polygon(edge + [(xx, zz + .102) for xx, zz in reversed(edge)])
+stripes = union_all([stripes, edge_band])
 out, covered, counts = partition(r[2][eligible], safe, stripes)
 print(f'cycle footprint: {covered.area:.5f} m²; red: {counts[1]:.5f}; white: {counts[2]:.5f}')
 if opt.write:
-    assert 19.15 < report['removed_union_m2'] < 19.3
-    assert 18.8 < covered.area < 18.95
+    assert 20.24 < report['removed_union_m2'] < 20.29
+    assert 19.90 < covered.area < 19.96
     assert abs(counts[1] + counts[2] - covered.area) < .001
     tmp = ped_path.with_suffix('.tetuan-tmp')
     encode_chunks(tmp, [ped], b'GTAP', 2, np.zeros(3))
