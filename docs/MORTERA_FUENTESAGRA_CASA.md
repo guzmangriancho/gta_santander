@@ -1,0 +1,5 @@
+# Mortera: casa junto a Fuentesagra
+
+Segundo pin (`43.4454427364, -3.9344505870`), referencia de la huella catastral `4508813VP2140N`. [Ortofoto PNOA, EPSG:25830](https://www.ign.es/wms-inspire/pnoa-ma?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG%3A25830&BBOX=424331.795,4810661.418,424441.795,4810751.418&WIDTH=770&HEIGHT=630&FORMAT=image%2Fpng). El tejado de teja contrasta con las cubiertas oscuras del conjunto contiguo. Se trabaja solo esta casa, usando sus cuatro cuerpos catastrales y el relieve nativo. No se añaden muros ni se cambian calles, accesos o vecinos. Proporción, cubierta y orientación siguen la ortofoto; huecos y materiales de fachada son aproximados por falta de una imagen de calle verificada.
+
+Se retiran exclusivamente 147 triángulos de la extrusión genérica. El generador es `pipeline/landmarks/mortera_fuentesagra_casa.py`; prueba `MorteraFuentesagraSmokeTest.gd`: colisión de fachada y cubierta, ruta exterior en ambos sentidos, F1, F5 y carga/descarga.
