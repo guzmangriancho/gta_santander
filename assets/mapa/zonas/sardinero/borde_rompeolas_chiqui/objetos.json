@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": "chiqui_estratos_y_rompeolas",
+      "asset_id": "chiqui_estratos_y_rompeolas",
+      "pos_xz": [
+        1214.0,
+        -2214.0
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "chiqui_estratos_y_rompeolas_col",
+      "collision_layer": 4
+    }
+  ]
+}
