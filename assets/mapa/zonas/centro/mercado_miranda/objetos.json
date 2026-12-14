@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "mercado_miranda",
+      "asset_id": "mercado_miranda",
+      "pos_xz": [
+        1121.675,
+        -459.58000000000004
+      ],
+      "rot_deg": 3.106081835952769,
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mercado_miranda_col",
+      "collision_layer": 4
+    }
+  ]
+}

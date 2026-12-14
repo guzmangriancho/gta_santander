@@ -1351,7 +1351,9 @@
    "machichaco": "assets/biblioteca/local/centro/machichaco/modelos/machichaco.glb",
    "machichaco_col": "assets/biblioteca/local/centro/machichaco/modelos/machichaco_col.glb",
    "monumento_incendio": "assets/biblioteca/local/centro/monumento_incendio/modelos/monumento_incendio.glb",
-   "monumento_incendio_col": "assets/biblioteca/local/centro/monumento_incendio/modelos/monumento_incendio_col.glb"
+   "monumento_incendio_col": "assets/biblioteca/local/centro/monumento_incendio/modelos/monumento_incendio_col.glb",
+   "mercado_miranda": "assets/biblioteca/local/centro/mercado_miranda/modelos/mercado_miranda.glb",
+   "mercado_miranda_col": "assets/biblioteca/local/centro/mercado_miranda/modelos/mercado_miranda_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
