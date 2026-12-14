@@ -1,0 +1,7 @@
+# Avenida de la Reina Victoria 127
+
+Edificio residencial de 1969 en El Sardinero. Es una intervención distinta del jardín al otro lado de la avenida. Catastro, referencia `7136402VP3173E`; ortofoto PNOA para la planta, el eje y la cubierta. [Foto de la fachada desde la avenida](https://panoramax.mapcomplete.org/derivatives/01/51/07/af/9db6-4dce-86e3-0391366693e4/sd.jpg) y [detalle de pilares y ladrillo](https://panoramax.mapcomplete.org/derivatives/e2/ca/50/9f/7026-44a5-937c-b3f729619ca2/sd.jpg).
+
+Se modela el bloque con hastiales de ladrillo, cuatro balcones corridos de vidrio, planta baja abierta entre pilares y cubierta de faldones con lucernarios. La trasera es una aproximación a partir de la huella y de la ortofoto; no es un levantamiento. Se elimina la extrusión de las siete piezas que forman el bloque, conservando la pieza baja separada detrás y las construcciones vecinas. El terreno, la acera y el jardín del otro lado no cambian. No se añade muro, seto, puerta de cierre, ni se modelan interiores.
+
+`pipeline/landmarks/reina_victoria_127.py` regenera los assets y retira de forma localizada 276 triángulos del bloque genérico; conserva las demás posiciones, normales e índices originales. `ReinaVictoria127SmokeTest.gd` comprueba colisión del bloque y de la cubierta, paso entre pilares y frente despejado en ambos sentidos, F1, F5 y streaming. `ReinaVictoria127Capture.gd` genera las vistas comparables de fachada y volumen.

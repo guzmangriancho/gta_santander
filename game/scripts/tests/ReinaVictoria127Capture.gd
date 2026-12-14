@@ -68,7 +68,8 @@ func _run() -> void:
 		["aerea", Vector3(1866,360,-1010), Vector3(1866,12,-1010)],
 		["parada", Vector3(1830,17.4,-982.3), Vector3(1840.3,17.2,-990.6)],
 		["paseo", Vector3(1859,17.2,-989.15), Vector3(1841,16.55,-993)],
-		["edificio", Vector3(1838,16.0,-991), Vector3(1844,26,-950)],
+		["volumen", Vector3(1808,56,-984), Vector3(1843,23,-951)],
+		["edificio", Vector3(1843,18.35,-983), Vector3(1842.2,26.25,-952.6)],
 	]
 
 	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -86,6 +87,8 @@ func _run() -> void:
 	sea.set_shader_parameter("frozen_phase", 2.4)
 	if arg[0].contains("f1"):
 		wm.toggle_layer("buildings")
+	elif only.contains("edificio"):
+		sun.rotation_degrees = Vector3(-38.0, 146.0, 0.0)
 	for view: Array in views:
 		var name := str(view[0])
 		if only != "" and not ("," + only + ",").contains("," + name + ","):
