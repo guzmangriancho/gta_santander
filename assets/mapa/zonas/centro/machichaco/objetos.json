@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "machichaco",
+      "asset_id": "machichaco",
+      "pos_xz": [
+        -473.0,
+        254.9
+      ],
+      "rot_deg": -57.3,
+      "snap_to_ground": false,
+      "collision_asset_id": "machichaco_col",
+      "collision_layer": 4
+    }
+  ]
+}
