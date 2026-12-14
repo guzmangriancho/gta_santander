@@ -112,5 +112,20 @@ func _run() -> void:
 		Vector3(1700.0,5.1,-310.0),Vector3(1660.0,5.3,-310.0)])
 	await _load(Vector3(1916,6,-370))
 	await pair(peligros,"arena Los Peligros")
+	var magdalena := PackedVector3Array([
+		Vector3(2480.7,4.5,-643.1),Vector3(2391.9,5.0,-636.4),Vector3(2319.6,2.6,-604.5),
+		Vector3(2272.9,3.3,-579.7),Vector3(2220.3,4.0,-561.0),Vector3(2190.1,4.8,-550.8)])
+	var bikini := PackedVector3Array([
+		Vector3(2543.8,3.5,-626.5),Vector3(2609.3,3.7,-595.8),Vector3(2655.0,5.4,-591.5),
+		Vector3(2673.3,4.1,-565.1),Vector3(2697.7,2.1,-547.2),Vector3(2752.5,3.3,-534.5)])
+	var fenomeno := PackedVector3Array([
+		Vector3(1331.0,1.6,-82.2),Vector3(1305.2,2.5,-103.5),Vector3(1287.7,4.1,-111.4),
+		Vector3(1277.2,1.6,-85.6),Vector3(1257.3,1.9,-88.9),Vector3(1234.5,2.0,-74.3)])
+	await _load(Vector3(2348,5,-580))
+	await pair(magdalena,"arena La Magdalena")
+	await _load(Vector3(2650,5,-585))
+	await pair(bikini,"arena Bikinis")
+	await _load(Vector3(1288,4,-66))
+	await pair(fenomeno,"arena La Fenomeno")
 	print("SARDINERO_PLAYA_RESULT failures=",fails)
 	quit(1 if fails else 0)
