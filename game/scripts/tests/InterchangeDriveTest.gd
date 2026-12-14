@@ -126,6 +126,10 @@ func run() -> void:
 		for tick in range(3): await physics_frame
 		var hit := ray(p,p.y+0.6,p.y-0.6)
 		check(not hit.is_empty() and hit.collider.name == deck_name and absf(hit.position.y-p.y)<.16,station.id+" auxiliary lane has road collision")
+	for a: Array in spec.get("walk_probes", []):
+		var p := vec(a)
+		var hit := ray(p,p.y+0.35,p.y-0.35)
+		check(not hit.is_empty() and hit.collider.name == "ColSidewalks","bridge footway has separate collision")
 	for route: Dictionary in spec.routes:
 		wm.update_streaming(vec(route.points[0]),true)
 		for tick in range(3): await physics_frame

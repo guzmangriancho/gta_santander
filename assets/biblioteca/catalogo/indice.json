@@ -1225,7 +1225,9 @@
    "s20_hacia_autovia_c_23_12": "assets/biblioteca/local/tuneles/s20_hacia_autovia_c_23_12/estructura.glb",
    "s20_hacia_autovia_c_23_12_colision": "assets/biblioteca/local/tuneles/s20_hacia_autovia_c_23_12/colision.glb",
    "s20_alisal_corban": "assets/biblioteca/local/puentes/s20_alisal_corban/estructura.glb",
-   "s20_alisal_corban_colision": "assets/biblioteca/local/puentes/s20_alisal_corban/colision.glb"
+   "s20_alisal_corban_colision": "assets/biblioteca/local/puentes/s20_alisal_corban/colision.glb",
+   "s20_pctcan": "assets/biblioteca/local/puentes/s20_pctcan/estructura.glb",
+   "s20_pctcan_colision": "assets/biblioteca/local/puentes/s20_pctcan/colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

@@ -9,3 +9,13 @@ godot --headless --path game --disable-render-loop --fixed-fps 120 --script res:
 ```
 
 La prueba recorre el tablero, los cuatro ramales y la autovía bajo el puente. También prueba el gálibo del juego y la colisión de los carriles auxiliares. No regenera el grafo viario ni el terreno.
+
+## Puente atirantado del acceso norte al PCTCAN
+
+`stayed_bridge.py` conserva los dos ejes de avenida de Severo Ochoa. Su ficha toma las dimensiones generales de la constructora: tablero de 22 m, mástil de 30 m, nueve tirantes de vano y dos grupos de seis retenidas. Los anclajes, el perfil de la superficie y los estribos son aproximaciones del juego. No añade ramales en la S-20.
+
+```sh
+python -m pipeline.interchanges.stayed_bridge pipeline/interchanges/sites/s20_pctcan.json --base /ruta/copia-limpia
+python pipeline/sync_game_assets.py
+godot --headless --path game --disable-render-loop --fixed-fps 120 --script res://scripts/tests/InterchangeDriveTest.gd -- s20_pctcan
+```
