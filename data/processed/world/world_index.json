@@ -9626,5 +9626,6 @@
       "junction_count": 0,
       "poi_count": 0
     }
-  ]
+  ],
+  "sidewalk_geometry_version": 1
 }
