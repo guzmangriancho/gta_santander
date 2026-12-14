@@ -79,7 +79,16 @@ def build(p,base,root):
                 y1=max(.16,ground((Q+side[i+1]*sign*.17)[[0,2]])-Q[1]+.11)
             m.quad('muro',P-[0,.04,0],Q-[0,.04,0],Q+[0,y1,0],P+[0,y0,0],normal,stone if full else concrete)
             if not full:
-                P1=P+[0,y0,0]; Q1=Q+[0,y1,0]; m.quad('remate',P1,Q1,Q1-normal*.31,P1-normal*.31,UP,concrete)
+                P1=P+[0,y0,0]; Q1=Q+[0,y1,0]
+                out0=side[i]*sign; out1=side[i+1]*sign
+                m.quad('remate',P1,Q1,Q1+out1*.31,P1+out0*.31,UP,concrete)
+                if q[i]>=length:
+                    # A narrow shoulder meets the original verge outside the
+                    # retaining wall. Sample at the outer edge to follow grade.
+                    T=P1+out0*.31; U=Q1+out1*.31
+                    H=T+out0*.44; K=U+out1*.44
+                    H[1]=ground(H[[0,2]])+.045;K[1]=ground(K[[0,2]])+.045
+                    m.quad('arcen_este',T,U,K,H,UP,(.34,.38,.31))
         if full:
             ang=np.linspace(0,np.pi,15)
             def ring(k):return xyz[k]+width[k]*np.cos(ang)[:,None]*side[k]+np.c_[np.zeros(15),1.9+(height-1.9)*np.sin(ang),np.zeros(15)]
@@ -121,11 +130,33 @@ def build(p,base,root):
         for i in range(len(coord)-1):
             P=xyz[k]+coord[i]*side[k]+[0,aa[i],0];Q=xyz[k]+coord[i+1]*side[k]+[0,aa[i+1],0]; h=max(P[1]+.32,Q[1]+.32,ground(P[[0,2]])+.10,ground(Q[[0,2]])+.10)
             m.quad('fronton',P,Q,[Q[0],h,Q[2]],[P[0],h,P[2]],hn,stone)
-    ident=p['id']; ap=root/'assets/biblioteca/local/tuneles'/ident;ap.mkdir(parents=True,exist_ok=True); ag=ap/'estructura.glb';cg=ap/'colision.glb';m.write(ag);m.write(cg,('luz',)); paths.extend([ag,cg]);
-    ca=root/'assets/biblioteca/catalogo/indice.json'; cat=read(ca);cat['recursos']['modelos'].update({ident:str(ag.relative_to(root)),ident+'_colision':str(cg.relative_to(root))});save(ca,cat,1)
-    zi=root/'assets/mapa/indice_zonas.json';zs=read(zi); z='tuneles/'+ident;if_app=z not in zs['zonas'];
-    if if_app:zs['zonas'].append(z)
-    save(zi,zs);zd=root/'assets/mapa/zonas'/z;save(zd/'zona.json',dict(nombre=p['name'],activa=True));save(zd/'objetos.json',dict(items=[dict(id=ident,asset_id=ident,collision_asset_id=ident+'_colision',collision_layer=2,pos_xz=m.origin[[0,2]].tolist(),y_offset=0.,snap_to_ground=False,rot_deg=0.,scale=1.)]));
+    ident=p['id']
+    ca=root/'assets/biblioteca/catalogo/indice.json'; cat=read(ca)
+    cat['recursos']['modelos'].pop(ident,None)
+    cat['recursos']['modelos'].pop(ident+'_colision',None)
+    placed=[]
+    # Zone objects stream with their anchor chunk. Give each cell its own
+    # shell so neither portal depends on the central chunk being loaded.
+    for ck,_,center,_,_ in chunks:
+        cm=Model(center[[0,2]])
+        for material,(faces,params) in m.rows.items():
+            fs=np.asarray(faces)
+            if not fs.size: continue
+            ws=fs[:,:,:3].mean(axis=1)+m.origin-center
+            mask=(ws[:,0]>=-250)&(ws[:,0]<250)&(ws[:,2]>=-250)&(ws[:,2]<250)
+            if not mask.any(): continue
+            part=fs[mask].copy();part[:,:,:3]+=m.origin-center
+            cm.rows[material]=(list(part),params)
+        if not cm.rows: continue
+        asset=f'{ident}_{ck}'; ap=root/'assets/biblioteca/local/tuneles'/asset; ap.mkdir(parents=True,exist_ok=True)
+        ag=ap/'estructura.glb';cg=ap/'colision.glb';cm.write(ag);cm.write(cg,('luz',));paths.extend([ag,cg])
+        cat['recursos']['modelos'].update({asset:str(ag.relative_to(root)),asset+'_colision':str(cg.relative_to(root))})
+        placed.append(dict(id=asset,asset_id=asset,collision_asset_id=asset+'_colision',collision_layer=2,pos_xz=center[[0,2]].tolist(),y_offset=0.,snap_to_ground=False,rot_deg=0.,scale=1.))
+    save(ca,cat,1)
+    zi=root/'assets/mapa/indice_zonas.json';zs=read(zi); z='tuneles/'+ident
+    if z not in zs['zonas']:zs['zonas'].append(z)
+    save(zi,zs);zd=root/'assets/mapa/zonas'/z;save(zd/'zona.json',dict(nombre=p['name'],activa=True))
+    save(zd/'objetos.json',dict(items=placed))
     qr=np.linspace(a+1.3,b-1.2,215); qa=root/w/'tunnel_tests'/f'{ident}.json'; points=[[float(np.interp(x,q,xyz[:,i])) for i in range(3)] for x in qr]; save(qa,dict(points=points,length_plan_m=float(length),gallery_start_m=gal,profile_status=p['disclaimer'],chunks=[{'id':i,'center':c.tolist()} for i,_,c,_,_ in chunks]));return paths+[qa]
 
 

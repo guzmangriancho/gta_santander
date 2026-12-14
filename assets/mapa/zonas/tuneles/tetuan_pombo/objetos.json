@@ -1,13 +1,41 @@
 {
   "items": [
     {
-      "id": "tetuan_pombo",
-      "asset_id": "tetuan_pombo",
-      "collision_asset_id": "tetuan_pombo_colision",
+      "id": "tetuan_pombo_c_31_12",
+      "asset_id": "tetuan_pombo_c_31_12",
+      "collision_asset_id": "tetuan_pombo_c_31_12_colision",
       "collision_layer": 2,
       "pos_xz": [
-        1187.4555371694685,
-        -547.0214193751609
+        1058.0,
+        -310.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "tetuan_pombo_c_31_13",
+      "asset_id": "tetuan_pombo_c_31_13",
+      "collision_asset_id": "tetuan_pombo_c_31_13_colision",
+      "collision_layer": 2,
+      "pos_xz": [
+        1058.0,
+        -810.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "tetuan_pombo_c_32_13",
+      "asset_id": "tetuan_pombo_c_32_13",
+      "collision_asset_id": "tetuan_pombo_c_32_13_colision",
+      "collision_layer": 2,
+      "pos_xz": [
+        1558.0,
+        -810.0
       ],
       "y_offset": 0.0,
       "snap_to_ground": false,

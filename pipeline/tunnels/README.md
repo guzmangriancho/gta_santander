@@ -30,3 +30,5 @@ godot --headless --path game --fixed-fps 120 --script res://scripts/tests/FootBo
 ```
 
 El generador usa la malla de superficie original o el contorno existente, si lo hay, para abrir solo las bocas. Retoca el pavimento local, sin regenerar el terreno fuera de ellas. La prueba comprueba el suelo, el terreno por encima de la bóveda y el recorrido a pie en ambos sentidos. `FootBorePreview.gd` produce vistas de geometría con materiales simplificados, no capturas de la escena completa.
+
+Pombo divide la estructura de la bóveda y las bocas por chunk para que cada acceso cargue desde su aproximación, aunque no se haya montado el tramo central. `TunnelGameCapture.gd` usa las mallas y materiales del juego, con sombras, copas de árboles, POI pesados y detalle automático de fachada desactivados para dibujar por software.

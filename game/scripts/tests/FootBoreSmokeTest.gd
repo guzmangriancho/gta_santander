@@ -39,9 +39,22 @@ func walk(points: Array[Vector3], label: String) -> void:
 	print("WALK ",label," ",reached,"/",points.size()," floor=",p.is_on_floor()," max_air=",max_air," max_delta_y=",max_off," last=",p.position," target=",points[mini(reached,points.size()-1)])
 	test(reached==points.size() and p.is_on_floor() and max_air<13,label+" complete without teleport")
 	p.queue_free();await physics_frame
+func probe_stream(p: Vector3, asset_id: String, label: String) -> void:
+	var local_world:=WorldManager.new();root.add_child(local_world)
+	local_world.initialize(WorldDataLoader.resolve_repo_path("data/processed/world"))
+	local_world._near_radius=230.;local_world._mid_radius=390.;local_world._occlusion_enabled=false;local_world._auto_facade_radius=0.
+	local_world.update_streaming(p,true)
+	var mounted:=false
+	for chunk: WorldChunk in local_world._loaded_chunks.values():
+		for item: Dictionary in chunk.get_placed_zone_items():
+			if str(item.get("asset_id",""))==asset_id: mounted=true
+	test(mounted,label+" streams its portal asset from the approach")
+	local_world.free()
 func run() -> void:
 	var wd:=WorldDataLoader.resolve_repo_path("data/processed/world"); var spec: Dictionary=WorldDataLoader.load_json(wd.path_join("tunnel_tests/tetuan_pombo.json")); var points:Array[Vector3]=[]
 	for row: Array in spec.points: points.append(gv(row))
+	probe_stream(Vector3(1000.,35.,-508.),"tetuan_pombo_c_31_12","Las Canteras")
+	probe_stream(Vector3(1304.,32.,-674.),"tetuan_pombo_c_32_13","Joaquín Costa")
 	w=WorldManager.new();root.add_child(w);w.initialize(wd); w._near_radius=380.;w._mid_radius=420.;w._unload_radius=540.;w._occlusion_enabled=false;w._auto_facade_radius=0.
 	w.update_streaming(points[100],true)
 	for i in range(6):await physics_frame
