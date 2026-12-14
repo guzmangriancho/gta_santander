@@ -97,6 +97,46 @@ def cerrias(base):
     canopy(base,o,w,[uv([(334,240),(366,234),(377,254),(371,282),(341,285),(328,265)])])
 
 
+def portio(base):
+    """Restore the Urros de Liencres offshore rock groups; the beach already matches MDT05."""
+    o=(-10769.,-1500.); w=760.
+    mayor=[(37,150),(44,128),(60,122),(85,124),(100,132),(112,150),(112,175),(105,192),(88,202),(65,205),(48,196),(38,178)]
+    menor=[(128,150),(135,133),(150,128),(168,132),(182,142),(186,155),(180,170),(165,180),(145,182),(130,172)]
+    ne=[(580,55),(588,38),(605,30),(625,30),(645,40),(650,58),(645,75),(630,88),(610,92),(592,85),(582,72)]
+    def changes(x,z,h):
+        u=(x-o[0])*700/w;v=(z-o[1])*700/w
+        sd=np.maximum(np.maximum(signed(mayor,u,v),signed(menor,u,v)),signed(ne,u,v))
+        restore_outcrop(x,z,h,sd)
+        return h
+    terrain(base,o,w,changes)
+    def masks(u,v):
+        sd=np.maximum(np.maximum(signed(mayor,u,v),signed(menor,u,v)),signed(ne,u,v))
+        return smooth(-6,5,sd),np.zeros_like(u),smooth(-10,-4,sd)*(1-smooth(1,5,sd))*.66
+    paint(base,o,w,masks)
+
+
+def arnia(base):
+    """Restore the offshore island and raised west abrasion platform; the beach already matches MDT05."""
+    o=(-9873.,-2055.); w=1000.
+    island=[(306,215),(312,202),(325,196),(340,200),(348,212),(344,226),(332,236),(318,234),(308,226)]
+    platform=[(135,470),(150,455),(180,448),(220,446),(260,438),(300,425),(330,420),(345,432),(340,448),(300,455),(260,462),(220,468),(180,478),(150,485),(135,480)]
+    point=[(445,355),(458,348),(470,355),(468,368),(455,372),(444,366)]
+    ne_foam=[(530,250),(540,244),(552,248),(556,258),(548,266),(535,264)]
+    def changes(x,z,h):
+        u=(x-o[0])*700/w;v=(z-o[1])*700/w
+        sd=np.maximum(np.maximum(signed(island,u,v),signed(platform,u,v)),signed(point,u,v))
+        restore_outcrop(x,z,h,sd)
+        return h
+    terrain(base,o,w,changes)
+    def masks(u,v):
+        sd=np.maximum(np.maximum(signed(island,u,v),signed(platform,u,v)),signed(point,u,v))
+        foam=smooth(-10,-4,sd)*(1-smooth(1,5,sd))*.66
+        sd_ne=signed(ne_foam,u,v)
+        foam=np.maximum(foam,smooth(-4,0,sd_ne)*(1-smooth(0,5,sd_ne))*.6)
+        return smooth(-6,5,sd),np.zeros_like(u),foam
+    paint(base,o,w,masks)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias']);p.add_argument('--base',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia']);p.add_argument('--base',required=True);a=p.parse_args()
     globals()[a.site](a.base)
