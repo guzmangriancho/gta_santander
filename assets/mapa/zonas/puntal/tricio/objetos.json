@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "puntal_tricio",
+      "asset_id": "puntal_tricio",
+      "pos_xz": [
+        2365.0,
+        503.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "puntal_tricio_colision",
+      "collision_layer": 4
+    }
+  ]
+}

@@ -23,6 +23,7 @@ var _terrain_mi: MeshInstance3D
 var _terrain_canopy: Node3D
 const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
 const LANDMARK_EXCLUDED_REFS: Dictionary = {
+	"000411700VP41A": true,
 	"4929201VP3142H": true,
 	"4929401VP3142H": true,
 	"4324017VP3142C": true,
