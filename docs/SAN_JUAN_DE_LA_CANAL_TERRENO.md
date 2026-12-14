@@ -1,0 +1,3 @@
+# Playa de San Juan de la Canal: terreno
+
+Revisión en la rama `playas`. Las cotas del arenal ya coincidían con MDT05 (0-7 m) y no se tocan. Lo que faltaba era la arena misma: el juego renderizaba el arenal como pradera y solo daba arena a una franja estrecha junto al agua. Se pinta el canal de arena de la página 14_05 del atlas costero con el polígono oficial del OSM (`natural=beach`, way 38834953, ODbL), 21.050 texels nuevos; el resto de la página se conserva. Reproducir con `python pipeline/pilots/playas_costa_quebrada.py sjdc --base 32a9ba7a`. Prueba: `game/scripts/tests/SjdcSmokeTest.gd`. Sin cambios de altura, mar, caminos ni edificios.
