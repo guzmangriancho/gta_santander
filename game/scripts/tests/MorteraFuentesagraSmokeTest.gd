@@ -101,8 +101,12 @@ func _run() -> void:
 	var a:=at(2,85,-6)
 	var b:=at(2,85,-2.9)
 	_check(site_id(item_at(a,b,4))=="mortera_fuentesagra_casa","pared de entrada con colisión")
-	_check(site_id(item_at(at(0,91,0),at(0,87,0),4))=="mortera_fuentesagra_casa","cumbrera con colisión")
+	_check(site_id(item_at(at(0,92,3),at(0,84,3),4))=="mortera_fuentesagra_casa","cubierta superior con colisión")
 	_check(site_id(item_at(at(13,85,0),at(9,85,0),4))!="mortera_fuentesagra_casa","sin cierre añadido hacia la parcela vecina")
+	var inferior:=item_at(at(-5,91,-3.9),at(-5,84,-3.9),4)
+	var superior:=item_at(at(1,92,3.0),at(1,87,3.0),4)
+	_check(site_id(inferior)=="mortera_fuentesagra_casa" and site_id(superior)=="mortera_fuentesagra_casa" and superior.position.y-inferior.position.y>2.4,"cubiertas planas en niveles distintos")
+
 	await pair(PackedVector3Array([Vector3(-10775,85,1728), Vector3(-10781,86.45,1724), Vector3(-10791,84.91,1726), Vector3(-10796,82.94,1732)]),"del acceso existente a la casa")
 	wm.toggle_layer("buildings")
 	_check(not ov.get_node("CustomBuildings").visible,"F1 oculta el edificio")
