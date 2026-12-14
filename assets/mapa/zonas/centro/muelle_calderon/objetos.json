@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": "muelle_calderon",
+      "asset_id": "muelle_calderon",
+      "pos_xz": [
+        -64.0,
+        78.0
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "muelle_calderon_col",
+      "collision_layer": 2
+    }
+  ]
+}
