@@ -1,0 +1,7 @@
+# Jardines frente a Reina Victoria 127, El Sardinero
+
+Intervención pública, distinta del edificio del número 127. Tramo de jardín entre la parada Luis Martínez y el camino que baja al paseo junto al aparcamiento de El Camello y La Concha. No se extiende hasta Piquío.
+
+- Referencia de calle: [marquesina y pérgola (Panoramax)](https://panoramax.mapcomplete.org/derivatives/cb/e9/4d/4e/52c2-47e0-b944-361120ee6ada/sd.jpg). Parada del lado del mar: [OpenStreetMap](https://www.openstreetmap.org/node/2545628328). Se contrastaron la ortofoto PNOA y los caminos y bancos de OSM. La ortofoto no permite fijar todos los postes ocultos por el arbolado; la pérgola aproxima esas separaciones continuando el eje del paseo ya generado.
+- Se añaden únicamente la marquesina y su paño de acera, la pérgola, dos tramos cortos de seto bajo y bancos. La avenida, el carril bici, los paseos, la playa, la explanada de aparcamiento y las rasantes son los nativos. No se añaden vehículos, protección litoral ni cierres residenciales. Los anclajes consultan el terreno y las caras GTAP; el paño visual no añade un escalón de colisión.
+- Generador: `pipeline/landmarks/mirador_reina_victoria.py`. Verificación: `MiradorReinaVictoriaSmokeTest.gd` recorre en ida y vuelta el acceso a la marquesina, el paso de la pérgola y la bajada hasta el paseo; comprueba colisiones, superficies nativas, F1, F5 y vuelta tras descargar la zona. `ReinaVictoria127Capture.gd` reproduce los puntos de vista comparables.

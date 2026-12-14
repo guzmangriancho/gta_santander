@@ -1237,7 +1237,9 @@
    "esclavas_colegio": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_colegio.glb",
    "esclavas_colegio_col": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_colegio_col.glb",
    "esclavas_pistas": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_pistas.glb",
-   "esclavas_pistas_col": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_pistas_col.glb"
+   "esclavas_pistas_col": "assets/biblioteca/local/sardinero/las_esclavas/modelos/esclavas_pistas_col.glb",
+   "mirador_reina_victoria": "assets/biblioteca/local/sardinero/mirador_reina_victoria/modelos/mirador_reina_victoria.glb",
+   "mirador_reina_victoria_col": "assets/biblioteca/local/sardinero/mirador_reina_victoria/modelos/mirador_reina_victoria_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

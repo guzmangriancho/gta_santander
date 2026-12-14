@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "mirador_reina_victoria",
+      "asset_id": "mirador_reina_victoria",
+      "pos_xz": [
+        1863.0,
+        -987.0
+      ],
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "mirador_reina_victoria_col",
+      "collision_layer": 2
+    }
+  ]
+}
