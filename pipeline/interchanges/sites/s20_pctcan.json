@@ -1,0 +1,19 @@
+{
+  "id": "s20_pctcan",
+  "name": "Puente atirantado de acceso norte al PCTCAN",
+  "chunk": "c_17_10",
+  "sides": [
+    [["0002", 1], ["0004", 1], ["0041", 1]],
+    [["0003", -1], ["0042", -1], ["0001", -1]]
+  ],
+  "through": [
+    {"id":"s20_hacia_santander", "edge":"0005", "samples":[110,220]},
+    {"id":"s20_hacia_autovia", "edge":"0039", "samples":[12,150]}
+  ],
+  "deck_width_m": 22,
+  "pylon_height_m": 30,
+  "main_stays": 9,
+  "backstays_per_fan": 6,
+  "sources": ["https://www.openstreetmap.org/way/26002499", "https://www.openstreetmap.org/way/1067838891", "https://www.ign.es/wms-inspire/pnoa-ma", "https://www.ascanserviciosurbanos.es/proyectos/331-construccion-del-puente-y-vial-norte-de-acceso-al-parque-cientifico-y-tecnologico-de-cantabria", "https://www.uneatlantico.es/contactenos"],
+  "status": "Sección general de la memoria de obra; cotas de calzada y detalles ajustados a la malla del juego."
+}

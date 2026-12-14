@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "s20_pctcan",
+      "asset_id": "s20_pctcan",
+      "collision_asset_id": "s20_pctcan_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -5942.0,
+        690.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "s20_albericia",
+  "name": "Túnel doble de La Albericia (S-20)",
+  "chunks": ["c_22_12", "c_23_12"],
+  "section": {"road_half_m": 3.8, "outer_half_m": 4.35, "wall_m": 4.65, "crown_m": 5.30},
+  "status": "Ejes OSM y bocas contrastadas con PNOA. Rasantes y sección de juego estimadas, no levantadas. Mantener intacta la red superior urbana.",
+  "sources": ["https://www.openstreetmap.org/way/22929843", "https://www.openstreetmap.org/way/22929845", "https://www.ign.es/wms-inspire/pnoa-ma", "https://www.transportes.gob.es/en/ministerio/comunicacion/sala-prensa/jue-08102026-1042", "https://eldiariocantabria.publico.es/articulo/cantabria/reabre-s-20-tunel-albericia/20201207151633087661.html"],
+  "tracks": [
+    {"id":"hacia_santander", "osm":22929843, "edges":[["c_22_12","0025"],["c_22_12","0020"],["c_23_12","0013"],["c_23_12","0014"]], "bore":[10,204], "grade":[[-55,16.51],[-46,16.22],[-28,15.28],[10,12.60],[24,12.45],[55,14.15],[110,16.10],[152,17.05],[181,17.85],[204,18.22],[223,18.90],[242,19.49],[257,19.83],[270,20.17],[284,20.55]]},
+    {"id":"hacia_autovia", "osm":22929845, "edges":[["c_23_12","0155"],["c_23_12","0015"],["c_22_12","0021"],["c_22_12","0019"]], "bore":[7,206], "grade":[[-55,20.36],[-42,19.97],[-25,19.35],[7,17.73],[21,17.80],[55,17.15],[110,16.00],[153,14.60],[191,12.63],[206,12.68],[226,13.62],[254,16.15],[267,16.67]]}
+  ]
+}

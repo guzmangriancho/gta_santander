@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "s20_alisal_corban",
+      "asset_id": "s20_alisal_corban",
+      "collision_asset_id": "s20_alisal_corban_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -4942.0,
+        190.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    }
+  ]
+}

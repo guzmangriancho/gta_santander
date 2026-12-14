@@ -32,3 +32,16 @@ godot --headless --path game --fixed-fps 120 --script res://scripts/tests/FootBo
 El generador usa la malla de superficie original o el contorno existente, si lo hay, para abrir solo las bocas. Retoca el pavimento local, sin regenerar el terreno fuera de ellas. La prueba comprueba el suelo, el terreno por encima de la bóveda y el recorrido a pie en ambos sentidos. `FootBorePreview.gd` produce vistas de geometría con materiales simplificados, no capturas de la escena completa.
 
 Pombo divide la estructura de la bóveda y las bocas por chunk para que cada acceso cargue desde su aproximación, aunque no se haya montado el tramo central. `TunnelGameCapture.gd` usa las mallas y materiales del juego, con sombras, copas de árboles, POI pesados y detalle automático de fachada desactivados para dibujar por software.
+
+## Túnel doble de La Albericia (S-20)
+
+La ficha `sites/s20_albericia.json` emplea los dos ejes OSM de La Albericia, uno por sentido, de unos 215 m cada uno entre los nodos marcados como túnel. La ortofoto PNOA y la foto de calle dan la posición y el tipo de boca de hormigón; los puntos exactos, rasantes y sección son aproximaciones para el juego. La cubierta urbana conserva calles de superficie: Ignacio Aguilera, La Gloria, Foramontanos y Mateo Escagedo Salmón. No es un tablero exento.
+
+`twin_bore.py` genera ambas calzadas, estructuras y recortes juntos, leyendo una copia limpia. Conserva la rejilla de terreno, los grafos y las calles de cubierta. Las estructuras están divididas por chunk. El enlace siguiente hacia El Alisal–Corbán queda fuera de esta ficha.
+
+```sh
+python -m pipeline.tunnels.twin_bore pipeline/tunnels/sites/s20_albericia.json --base /ruta/copia-limpia
+python pipeline/sync_game_assets.py
+godot --headless --path game --disable-render-loop --fixed-fps 120 --script res://scripts/tests/TwinBoreSmokeTest.gd -- s20_albericia
+godot --headless --path game --disable-render-loop --fixed-fps 120 --script res://scripts/tests/S20SurfaceSmokeTest.gd
+```
