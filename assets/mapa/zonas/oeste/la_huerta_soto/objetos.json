@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "soto_la_huerta_pub",
+      "asset_id": "la_huerta_soto_pub",
+      "pos_xz": [
+        -8534.0,
+        -232.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "la_huerta_soto_pub_col",
+      "collision_layer": 4,
+      "ref_catastro": "6729037VP2162N"
+    },
+    {
+      "id": "soto_la_huerta_jardin",
+      "asset_id": "la_huerta_soto_jardin",
+      "pos_xz": [
+        -8534.0,
+        -232.0
+      ],
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "la_huerta_soto_jardin_col",
+      "collision_layer": 2
+    }
+  ]
+}
