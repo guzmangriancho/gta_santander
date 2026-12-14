@@ -1379,7 +1379,9 @@
    "pena_horadada": "assets/biblioteca/local/magdalena/pena_horadada/modelos/pena_horadada.glb",
    "pena_horadada_col": "assets/biblioteca/local/magdalena/pena_horadada/modelos/pena_horadada_col.glb",
    "edificio_galeria_culturas": "assets/biblioteca/local/penacastillo/edificio_galeria_culturas/modelos/edificio_galeria_culturas.glb",
-   "edificio_galeria_culturas_col": "assets/biblioteca/local/penacastillo/edificio_galeria_culturas/modelos/edificio_galeria_culturas_col.glb"
+   "edificio_galeria_culturas_col": "assets/biblioteca/local/penacastillo/edificio_galeria_culturas/modelos/edificio_galeria_culturas_col.glb",
+   "pena_horadada_arco": "assets/biblioteca/local/magdalena/pena_horadada_arco/modelos/pena_horadada_arco.glb",
+   "pena_horadada_arco_col": "assets/biblioteca/local/magdalena/pena_horadada_arco/modelos/pena_horadada_arco_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
