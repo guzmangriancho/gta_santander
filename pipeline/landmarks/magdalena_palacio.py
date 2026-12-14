@@ -313,8 +313,15 @@ def build():
  c=p16.centroid; r=min(p16.bounds[2]-p16.bounds[0],p16.bounds[3]-p16.bounds[1])*.5
  for ang in (math.radians(45),math.radians(135),math.radians(225),math.radians(315)):
   tx,tz=c.x+r*.92*math.cos(ang),c.y+r*.92*math.sin(ang)
-  A.cylinder('facade',(tx,top16-1.6,tz),.9,3.4,10)
-  A.lathe('slate',(tx,top16+1.75,tz),1.05,1.3,[(0.0,1.0),(0.7,.55),(1.0,0.06)],10)
+  A.cylinder('facade',(tx,top16-1.6,tz),.72,3.4,10)
+  A.lathe('slate',(tx,top16+1.75,tz),.88,1.3,[(0.0,1.0),(0.7,.55),(1.0,0.06)],10)
+ # The east tower also carries small corbelled corner tourelles.
+ y17,h17,p17=byid['part17']; top17=y17+h17+RAISE['part17']
+ c17=p17.centroid; r17=min(p17.bounds[2]-p17.bounds[0],p17.bounds[3]-p17.bounds[1])*.5
+ for ang in (math.radians(45),math.radians(135),math.radians(225),math.radians(315)):
+  tx,tz=c17.x+r17*.95*math.cos(ang),c17.y+r17*.95*math.sin(ang)
+  A.cylinder('facade',(tx,top17-1.2,tz),.48,2.4,8)
+  A.lathe('slate',(tx,top17+1.15,tz),.58,.95,[(0.0,1.0),(0.7,.55),(1.0,0.06)],8)
  for i,(m0,m1) in enumerate([('flagred','flagyellow'),('flagwhite','flagred'),('flagblue','flagblue')]):
   fx=c.x-1.6+i*1.6
   A.beam('white',(fx,top16+.9,c.y),(fx,top16+4.1,c.y),.05)
@@ -333,7 +340,7 @@ def build():
  # they intersect the main slate roof, instead of using single front faces.
  south=b13[3]
  gy=y13+h13
- for xc,w,h,bottom in ((0.,7.,4.4,gy),(-19.,7.,5.2,gy+1.0)):
+ for xc,w,h,bottom in ((7.5,8.,5.0,gy),):
   front=south+.12; back=south-9.4
   lo=(xc-w,bottom,front); hi=(xc+w,bottom,front); peak=(xc,bottom+h,front)
   lo_b=(xc-w,bottom,back); hi_b=(xc+w,bottom,back); peak_b=(xc,bottom+h,back)
@@ -342,23 +349,57 @@ def build():
    obj.face(wall,[lo_b,hi_b,peak_b],normal=(0,0,-1))
    obj.face(roof,[lo,peak,peak_b,lo_b],normal=(-h,w,0))
    obj.face(roof,[peak,hi,hi_b,peak_b],normal=(h,w,0))
- A.box('glass',(0,gy+1.5,south+.16),(1.8,2.2,.14))
- # South grand staircase: from the esplanade edge (37.4) down to the garden parterre (35.3).
- yT,yG=37.42,35.30; z0,z1=south+2.0,south+12.0
- n=10
+ A.box('glass',(7.5,gy+1.7,south+.16),(2.0,2.4,.14))
+ # Baroque curved gable between the show gable and the east tower: stepped
+ # scroll profile in pale stone with a small round-arched attic window.
+ gx=17.5; gz=10.9; gb=roof_y(gx,gz)-.5
+ for i,(ww,hh) in enumerate(((7.0,1.0),(5.6,1.0),(4.0,1.1),(2.6,1.1),(1.4,1.0))):
+  A.box('white',(gx,gb+i*1.05+hh/2,gz),(ww,hh,1.2))
+ A.box('white',(gx,gb+5.35+0.45,gz),(.5,.9,.5))
+ A.box('white',(gx,gb+2.7,gz+.64),(1.5,1.5,.18))
+ A.box('glass',(gx,gb+2.7,gz+.70),(1.0,1.0,.2))
+ # South grand staircase: the signature double flight. A wide central flight
+ # drops from the esplanade (37.4) to a landing (36.4), then two side flights
+ # angle outwards down to the garden parterre (35.3).
+ yT,yL,yG=37.42,36.40,35.30; z0=south+2.0; zL0,zL1=z0+4.0,z0+7.2; z1=south+12.6
+ n=5
  for i in range(n):
-  yy=yT-(i+.5)*(yT-yG)/n; zz=z0+(i+.5)*(z1-z0)/n
-  A.box('stone',(0,yy-.14,zz),(8.4,.28,(z1-z0)/n+.06))
- # solid stair body under the steps + collision ramp
- A.face('stone',[(-4.2,yG-.05,z1),(4.2,yG-.05,z1),(4.2,yT,z0),(-4.2,yT,z0)],normal=(0,.76,-.65))
- C.face('physics',[(-4.2,yG,z1),(4.2,yG,z1),(4.2,yT,z0),(-4.2,yT,z0)],normal=(0,.76,-.65))
+  yy=yT-(i+.5)*(yT-yL)/n; zz=z0+(i+.5)*(zL0-z0)/n
+  A.box('stone',(0,yy-.14,zz),(8.4,.28,(zL0-z0)/n+.06))
+ A.face('stone',[(-4.2,yL-.05,zL0),(4.2,yL-.05,zL0),(4.2,yT,z0),(-4.2,yT,z0)],normal=(0,.98,-.25))
+ C.face('physics',[(-4.2,yL,zL0),(4.2,yL,zL0),(4.2,yT,z0),(-4.2,yT,z0)],normal=(0,.98,-.25))
+ # landing
+ A.box('stone',(0,yL-.15,(zL0+zL1)/2),(10.4,.3,zL1-zL0))
+ C.face('physics',[(-5.2,yL,zL0),(5.2,yL,zL0),(5.2,yL,zL1),(-5.2,yL,zL1)],normal=(0,1,0))
+ # side flights, angled outwards
  for sgn in (-1,1):
-  A.beam('stone',(sgn*4.3,yT+.8,z0),(sgn*4.3,yG+.8,z1),.34)
+  fx0,fz0=sgn*2.6,zL1; fx1,fz1=sgn*8.2,z1
+  dx,dz=fx1-fx0,fz1-fz0; L=math.hypot(dx,dz); dy=math.atan2(dx,dz)
+  for i in range(n):
+   t=(i+.5)/n; xx=fx0+dx*t; zz=fz0+dz*t; yy=yL-(i+.5)*(yL-yG)/n
+   A.box('stone',(xx,yy-.14,zz),(4.6,.28,L/n+.1),dy=dy)
+  px,pz=dz/L*2.3,-dx/L*2.3
+  q=[(fx0-px,yL,fz0-pz),(fx1-px,yG,fz1-pz),(fx1+px,yG,fz1+pz),(fx0+px,yL,fz0+pz)]
+  C.face('physics',q)
+  A.face('stone',[(x,yy-.05,z) for x,yy,z in q[::-1]])
+  # balustrades along both sides of every flight
+  for so in (-1,1):
+   ox,oz=px*so,pz*so
+   A.beam('stone',(fx0+ox,yL+.8,fz0+oz),(fx1+ox,yG+.8,fz1+oz),.30)
+   for i in range(n+1):
+    t=i/n; xx=fx0+dx*t+ox; zz=fz0+dz*t+oz; yy=yL-i*(yL-yG)/n
+    A.box('stone',(xx,yy+.4,zz),(.15,.8,.15))
+  A.box('stone',(fx0,yL+.55,fz0-.4),(.5,1.1,.5))
+  A.box('stone',(fx1,yG+.55,fz1+.4),(.5,1.1,.5))
+ # balustrade along the upper flight and around the landing
+ for sgn in (-1,1):
+  A.beam('stone',(sgn*4.3,yT+.8,z0),(sgn*4.3,yL+.8,zL0),.34)
   for i in range(n+1):
-   yy=yT-i*(yT-yG)/n; zz=z0+i*(z1-z0)/n
+   yy=yT-i*(yT-yL)/n; zz=z0+i*(zL0-z0)/n
    A.box('stone',(sgn*4.3,yy+.4,zz),(.17,.8,.17))
   A.box('stone',(sgn*4.3,yT+.55,z0-.5),(.5,1.1,.5))
-  A.box('stone',(sgn*4.3,yG+.55,z1+.5),(.5,1.1,.5))
+  A.beam('stone',(sgn*5.2,yL+.8,zL0),(sgn*5.2,yL+.8,zL1),.30)
+  A.box('stone',(sgn*5.2,yL+.55,zL0),(.5,1.1,.5))
  # Esplanade balustrade along the south edge, with the stair opening in the middle.
  yb=37.42
  for x0,x1 in ((-40,-4.8),(4.8,40)):
@@ -366,12 +407,28 @@ def build():
   for x in np.arange(x0,x1,.8):
    A.box('white',(x,yb+.45,south+1.4),(.14,.9,.14))
   A.box('white',(x0,yb+.55,south+1.4),(.5,1.1,.5)); A.box('white',(x1,yb+.55,south+1.4),(.5,1.1,.5))
- # North portico: flat canopy on columns (carriage entrance).
- y14,h14,p14=byid['part14']; nb=p14.bounds[1]
- A.box('white',(0,y14+3.6,nb-1.6),(10.5,.5,3.2))
- for s in (-1,1):
-  A.cylinder('facade',(s*4.2,y14,nb-2.6),.35,3.6,10)
- A.box('door',(0,y14+2.2,nb+.05),(3.6,4.4,.25))
+ # North carriage portico on the rear wing: triple arcade on columns with a
+ # balustraded balcony over the canopy (it was floating mid-courtyard before).
+ rw=b13[1]; pcx=3.3
+ A.box('white',(pcx,y13+3.95,rw-2.2),(11.0,.5,4.4))
+ for i in range(4):
+  cxx=pcx-4.2+i*2.8
+  A.box('stone',(cxx,y13+1.85,rw-4.0),(.5,3.7,.5))
+  A.box('stone',(cxx,y13+.15,rw-4.0),(.8,.3,.8))
+  A.box('stone',(cxx,y13+3.55,rw-4.0),(.8,.3,.8))
+ for i in range(3):
+  ax=pcx-2.8+i*2.8
+  A.box('stone',(ax,y13+3.1,rw-4.0),(2.3,.5,.5))
+  A.box('stone',(ax,y13+3.45,rw-4.0),(1.5,.35,.5))
+ A.box('door',(pcx,y13+1.7,rw-.12),(3.2,3.4,.25))
+ A.box('glass',(pcx,y13+3.9,rw-.12),(2.2,1.4,.2))
+ # balcony balustrade on the canopy, three sides
+ for x0,x1,zline in ((pcx-5.4,pcx+5.4,rw-4.35),):
+  A.beam('white',(x0,y13+5.15,zline),(x1,y13+5.15,zline),.2)
+  for x in np.arange(x0,x1,.75): A.box('white',(x,y13+4.65,zline),(.13,1.0,.13))
+ for sgn in (-1,1):
+  A.beam('white',(pcx+sgn*5.4,y13+5.15,rw-4.35),(pcx+sgn*5.4,y13+5.15,rw-.1),.2)
+  for z in np.arange(rw-4.35,rw-.1,.75): A.box('white',(pcx+sgn*5.4,y13+4.65,z),(.13,1.0,.13))
  return A,C,union_all([p.buffer(.006) for *_,p in parts]).buffer(.006)
 
 def zone_files(shell):
