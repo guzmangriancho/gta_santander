@@ -1179,7 +1179,9 @@
    "centro_botin_tunel_colision": "assets/biblioteca/local/tuneles/centro_botin/colision.glb",
    "cabo_menor_mirador": "assets/biblioteca/local/sardinero/cabo_menor/modelos/cabo_menor_mirador.glb",
    "cabo_menor_mirador_col": "assets/biblioteca/local/sardinero/cabo_menor/modelos/cabo_menor_mirador_col.glb",
-   "cabo_menor_estratos": "assets/biblioteca/local/sardinero/cabo_menor/modelos/cabo_menor_estratos.glb"
+   "cabo_menor_estratos": "assets/biblioteca/local/sardinero/cabo_menor/modelos/cabo_menor_estratos.glb",
+   "grua_de_piedra": "assets/biblioteca/local/centro/grua_de_piedra/modelos/grua_de_piedra.glb",
+   "grua_de_piedra_col": "assets/biblioteca/local/centro/grua_de_piedra/modelos/grua_de_piedra_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

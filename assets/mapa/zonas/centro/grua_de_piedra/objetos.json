@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "grua_de_piedra",
+      "asset_id": "grua_de_piedra",
+      "pos_xz": [
+        -153.35,
+        139.15
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "grua_de_piedra_col",
+      "collision_layer": 4
+    }
+  ]
+}
