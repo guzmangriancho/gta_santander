@@ -1377,7 +1377,9 @@
    "chiqui_estratos_y_rompeolas": "assets/biblioteca/local/sardinero/borde_rompeolas_chiqui/modelos/chiqui_estratos_y_rompeolas.glb",
    "chiqui_estratos_y_rompeolas_col": "assets/biblioteca/local/sardinero/borde_rompeolas_chiqui/modelos/chiqui_estratos_y_rompeolas_col.glb",
    "pena_horadada": "assets/biblioteca/local/magdalena/pena_horadada/modelos/pena_horadada.glb",
-   "pena_horadada_col": "assets/biblioteca/local/magdalena/pena_horadada/modelos/pena_horadada_col.glb"
+   "pena_horadada_col": "assets/biblioteca/local/magdalena/pena_horadada/modelos/pena_horadada_col.glb",
+   "edificio_galeria_culturas": "assets/biblioteca/local/penacastillo/edificio_galeria_culturas/modelos/edificio_galeria_culturas.glb",
+   "edificio_galeria_culturas_col": "assets/biblioteca/local/penacastillo/edificio_galeria_culturas/modelos/edificio_galeria_culturas_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

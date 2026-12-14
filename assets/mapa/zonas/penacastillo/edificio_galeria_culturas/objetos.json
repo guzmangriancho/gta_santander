@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "edificio_galeria_culturas",
+      "asset_id": "edificio_galeria_culturas",
+      "pos_xz": [
+        -4594.797,
+        1974.651
+      ],
+      "rot_deg": 18.974006111534845,
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "edificio_galeria_culturas_col",
+      "collision_layer": 4
+    }
+  ]
+}
