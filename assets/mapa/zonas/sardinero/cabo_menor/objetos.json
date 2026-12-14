@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "cabo_menor_mirador",
+      "asset_id": "cabo_menor_mirador",
+      "pos_xz": [
+        1590.0,
+        -2623.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "cabo_menor_mirador_col",
+      "collision_layer": 4
+    },
+    {
+      "id": "cabo_menor_estratos",
+      "asset_id": "cabo_menor_estratos",
+      "pos_xz": [
+        1590.0,
+        -2623.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true
+    }
+  ]
+}
