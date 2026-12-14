@@ -2,12 +2,14 @@ class_name PedestrianController
 extends CharacterBody3D
 
 ## Human-scale (1.75m) pedestrian controller with walk/jog/sprint paces,
-## smooth acceleration inertia, automatic 15cm curb step-up, and orbit camera.
+## smooth acceleration inertia, automatic curb step-up, and orbit camera.
 
 const WALK_SPEED_MS := 1.39    # ~5.0 km/h
 const JOG_SPEED_MS := 3.06     # ~11.0 km/h
 const SPRINT_SPEED_MS := 5.56  # ~20.0 km/h
-const MAX_STEP_HEIGHT := 0.24  # Handles 15cm curbs cleanly with headroom
+const MAX_STEP_HEIGHT := 0.26
+const MIN_STEP_HEIGHT := 0.025
+const STEP_TREAD_PROBE := 0.04
 
 @export var accel_rate: float = 9.0
 @export var decel_rate: float = 11.0
@@ -292,7 +294,7 @@ func _physics_process(delta: float) -> void:
 	var prev_pos := global_position
 	move_and_slide()
 
-	# Automatic 15cm curb step-up without jumping
+	# Automatic curb step-up only from grounded movement, never while jumping.
 	if was_on_floor and velocity.y <= 0.4 and horiz_vel.length_squared() > 0.04:
 		var slid_xz := Vector2(global_position.x - prev_pos.x, global_position.z - prev_pos.z)
 		var wanted_step := Vector3(horiz_vel.x * delta, 0.0, horiz_vel.z * delta)
@@ -322,42 +324,57 @@ func _physics_process(delta: float) -> void:
 
 
 func _try_step_up(prev_pos: Vector3, step_xz: Vector3, horiz_vel: Vector3) -> void:
-	var col_up := KinematicCollision3D.new()
-	var xform_start := Transform3D(Basis.IDENTITY, prev_pos)
-	var up_vec := Vector3(0.0, MAX_STEP_HEIGHT, 0.0)
-	var up_clear := MAX_STEP_HEIGHT
-	if test_move(xform_start, up_vec, col_up):
-		up_clear = col_up.get_travel().y
-	if up_clear < 0.05:
+	var direction := step_xz.normalized()
+	var capsule := _col_shape.shape as CapsuleShape3D
+	var min_floor_normal := cos(floor_max_angle)
+	var max_advance := capsule.radius + STEP_TREAD_PROBE + step_xz.length()
+	var space := get_world_3d().direct_space_state
+	# The capsule is already touching the curb before its centre reaches the
+	# tread. Confirm a walkable top ahead, instead of accepting edge normals.
+	var tread_xz := prev_pos + direction * max_advance
+	var query := PhysicsRayQueryParameters3D.create(
+		tread_xz + up_direction * (MAX_STEP_HEIGHT + safe_margin),
+		tread_xz - up_direction * safe_margin,
+		collision_mask, [get_rid()],
+	)
+	var tread := space.intersect_ray(query)
+	if tread.is_empty() or tread.normal.dot(up_direction) < min_floor_normal:
+		return
+	var step_h: float = tread.position.y - prev_pos.y
+	if step_h < MIN_STEP_HEIGHT or step_h > MAX_STEP_HEIGHT:
 		return
 
-	var fwd_dir := Vector3(horiz_vel.x, 0.0, horiz_vel.z).normalized()
-	var probe_fwd := fwd_dir * maxf(step_xz.length(), 0.12)
-	var xform_up := Transform3D(Basis.IDENTITY, prev_pos + Vector3(0.0, up_clear, 0.0))
-	var col_fwd := KinematicCollision3D.new()
-	var hit_fwd := test_move(xform_up, probe_fwd, col_fwd)
-	if hit_fwd and col_fwd.get_travel().length() < step_xz.length() * 0.5:
-		# Blocked at +24cm height too -> solid building wall, not a curb
+	var start := global_transform
+	start.origin = prev_pos
+	# Sweep the whole capsule up and across. A wall, low ceiling, or another
+	# obstacle cannot be bypassed just because the tread ray found a surface.
+	var rise := up_direction * (step_h + safe_margin * 2.0)
+	if test_move(start, rise):
+		return
+	var raised := start.translated(rise)
+	var advance := direction * max_advance
+	if test_move(raised, advance):
 		return
 
-	var adv := step_xz
-	if hit_fwd and col_fwd.get_travel().length() < adv.length():
-		adv = col_fwd.get_travel()
-
-	var xform_fwd := Transform3D(Basis.IDENTITY, xform_up.origin + adv)
-	var col_down := KinematicCollision3D.new()
-	if test_move(xform_fwd, Vector3(0.0, -(up_clear + 0.10), 0.0), col_down):
-		var land_y := xform_fwd.origin.y + col_down.get_travel().y
-		var step_h := land_y - prev_pos.y
-		var n_land := col_down.get_normal(0)
-		if n_land.y >= 0.52 and step_h > 0.015 and step_h <= MAX_STEP_HEIGHT:
-			global_position = Vector3(prev_pos.x + adv.x, land_y + 0.005, prev_pos.z + adv.z)
-			velocity.x = horiz_vel.x
-			velocity.z = horiz_vel.z
-			velocity.y = 0.0
-			apply_floor_snap()
-			_visual_y_smooth = clampf(_visual_y_smooth - step_h, -MAX_STEP_HEIGHT, 0.0)
-
+	# Prefer the smallest landing that actually supports the capsule. Search
+	# at most one radius beyond this frame's travel, and never snap down a gap.
+	var landing := KinematicCollision3D.new()
+	var down := -up_direction * (rise.length() + safe_margin * 2.0)
+	for fraction: float in [0.0, 0.33, 0.66, 1.0]:
+		var across := raised.translated(direction * lerpf(step_xz.length(), max_advance, fraction))
+		if not test_move(across, down, landing):
+			continue
+		if landing.get_normal().dot(up_direction) < min_floor_normal:
+			continue
+		var end := across.origin + landing.get_travel()
+		var gained := end.y - prev_pos.y
+		if gained < MIN_STEP_HEIGHT or gained > MAX_STEP_HEIGHT + safe_margin:
+			continue
+		global_position = end
+		velocity = horiz_vel
+		apply_floor_snap()
+		_visual_y_smooth = clampf(_visual_y_smooth - gained, -MAX_STEP_HEIGHT, 0.0)
+		return
 
 func _update_visual_anim(horiz_vel: Vector3, delta: float) -> void:
 	if _visual_root == null:
