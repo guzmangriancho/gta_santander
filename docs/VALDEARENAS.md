@@ -1,0 +1,7 @@
+# Valdearenas: playa y dunas abiertas
+
+La ortofoto PNOA Máxima Actualidad (IGN / SCNE, CC BY 4.0, [servicio WMS](https://www.ign.es/wms-inspire/pnoa-ma)) se cotejó con la planta OSM (arenal 201943677 y polígonos dunares en `liencres_arena_osm.geojson`) y la [vista de dron de El Tomavistas](https://eltomavistasdesantander.com/2016/03/25/la-playa-de-valdearenas-y-el-parque-natural-de-las-dunas-de-liencres-a-vista-de-dron/). No se redistribuyen ni se usan como texturas las fotos. Recorte norte arriba de 1.800 m centrado en E 421450, N 4810650 (EPSG:25830).
+
+Se dibujan por separado la arena de playa y las dunas claras con vegetación rala antes del pinar. Se aplica el material en el terreno existente y se atenúa bajo pendientes fuertes; las calles y las sendas se conservan. Se suaviza solo el borde atlántico, con una variación vertical máxima de 1,12 m por suavizado; el apéndice rectangular sin correspondencia en la ría se hunde en ambas mallas, con hasta 3,08 m de diferencia local. Se conserva la cota del mar. Las bajamares, los bancos móviles, la ría en conjunto y el estacionamiento quedan fuera. La malla cercana sigue siendo de 5 m, con discretización visible en algunos puntos.
+
+`python pipeline/pilots/playas_liencres.py valdearenas --geometry` genera los datos a partir de `e8c1ed5`. `PlayasLiencresSmokeTest.gd -- valdearenas` comprobó 10 casos en Godot 4.5.1: cotas, el saliente sumergido, transecta seca, atlas, datum, F5 y streaming. `PlayasCapture.gd -- valdearenas` reproduce la cenital y las dos vistas a pie.

@@ -65,6 +65,10 @@ uniform bool magdalena_wet_toe = true;
 uniform bool magdalena_grain = true;
 uniform sampler2D magdalena_coast_mask : filter_linear, repeat_disable;
 uniform sampler2D coast_grains : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool liencres_valdearenas_enabled = false;
+uniform sampler2D liencres_valdearenas : filter_linear, repeat_disable;
+uniform bool liencres_canallave_enabled = false;
+uniform sampler2D liencres_canallave : filter_linear, repeat_disable;
 uniform bool sardinero_sand_enabled = false;
 uniform sampler2D sardinero_sand : filter_linear, repeat_disable;
 uniform bool pilot_enabled = false;
@@ -346,6 +350,32 @@ void fragment() {
 			col = mix(col,vec3(.73,.64,.47)*(.87+grain.r*.13+broad.r*.06),sand_cover);
 		}
 	}
+	// Hand traced sand, exposed dune and limestone on the native triangles.
+	if (y > .025) {
+		vec3 beach = vec3(0.);
+		vec2 v = (v_world_pos.xz - vec2(-14642.,890.))/1800.;
+		vec2 c = (v_world_pos.xz - vec2(-13442.,385.))/950.;
+		if (liencres_valdearenas_enabled && min(v.x,v.y)>0. && max(v.x,v.y)<1.) {
+			beach = texture(liencres_valdearenas,v).rgb;
+		}
+		if (liencres_canallave_enabled && min(c.x,c.y)>0. && max(c.x,c.y)<1.) {
+			beach = max(beach,texture(liencres_canallave,c).rgb);
+		}
+		if (max(max(beach.r,beach.g),beach.b)>.002) {
+			vec2 p = v_world_pos.xz;
+			float macro = coast_noise(p*.083)+.5*coast_noise(p*.263+vec2(3.,1.));
+			float grit = texture(coast_grains,p/7.).r;
+			float dry = smoothstep(.025,.49,y);
+			vec3 sand = mix(vec3(.54,.48,.35),vec3(.77,.69,.53),dry);
+			sand *= .89+.11*macro+.06*grit;
+			float dry_dune = (1.-smoothstep(.57,.93,macro))*.81;
+			vec3 dune = mix(sand,vec3(.51,.48,.30)*(.91+.18*grit),dry_dune);
+			vec3 rock = vec3(.46,.435,.39)*(.88+.14*macro+.09*grit);
+			col=mix(col,sand,beach.r*(1.-smoothstep(.36,.61,slope)));
+			col=mix(col,dune,beach.g*smoothstep(1.9,4.,y)*(1.-smoothstep(.36,.65,slope)));
+			col=mix(col,rock,beach.b*smoothstep(.025,.40,y));
+		}
+	}
 	// Surface gradient, in view space, avoids tangent data or seams between chunks.
 	vec3 px=dFdx(VERTEX), py=dFdy(VERTEX);
 	vec3 cx=cross(py,NORMAL), cy=cross(NORMAL,px);
@@ -494,6 +524,11 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_sea_mi)
 
+	var liencres := {}
+	for site: String in ["valdearenas", "canallave"]:
+		var mask := "res://pilot_coastal_materials/atlas-%s.png" % site
+		if ResourceLoader.exists(mask, "Texture2D"):
+			liencres[site] = load(mask) as Texture2D
 	var sardinero_mask := load("res://pilot_coastal_materials/atlas-sardinero-arena-seca.png") as Texture2D
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
@@ -512,6 +547,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 			true, _chunk_mask_tex, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 		)
 		_set_sardinero_sand(ov_mat, sardinero_mask)
+		_set_liencres(ov_mat, liencres)
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		_set_urban_material(ov_mat, urban)
 		_set_urban_pages(ov_mat, urban_pages)
@@ -535,6 +571,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		false, null, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 	)
 	_set_sardinero_sand(detail, sardinero_mask)
+	_set_liencres(detail, liencres)
 	_set_magdalena_material(detail, magdalena_mask, grains)
 	_set_urban_material(detail, urban)
 	_set_urban_pages(detail, urban_pages)
@@ -545,6 +582,13 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
 	_set_coast_pages(detail,coast_pages)
 	return detail
+
+
+static func _set_liencres(mat: ShaderMaterial, atlases: Dictionary) -> void:
+	for site: String in atlases:
+		if atlases[site] != null:
+			mat.set_shader_parameter("liencres_" + site, atlases[site])
+			mat.set_shader_parameter("liencres_" + site + "_enabled", true)
 
 
 static func _set_sardinero_sand(mat: ShaderMaterial, atlas: Texture2D) -> void:
