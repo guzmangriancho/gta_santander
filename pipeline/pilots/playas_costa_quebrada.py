@@ -207,6 +207,16 @@ def carabineros(base):
     paint(base,o,w,masks)
 
 
+def banaperros(base):
+    """Retain the shape of the pocket beach and break up its blanket sand."""
+    o=(-2870.,-2360.); w=300.
+    gravel=[(318,318),(314,329),(315,346),(320,360),(326,370),(341,373),(369,359),(374,346),(376,325),(369,330),(351,335),(337,328)]
+    def masks(u,v):
+        sd=signed(gravel,u,v)
+        return smooth(-3,9,sd)*.87,np.zeros_like(u),np.zeros_like(u)
+    paint(base,o,w,masks)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca','carabineros']);p.add_argument('--base',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca','carabineros','banaperros']);p.add_argument('--base',required=True);a=p.parse_args()
     globals()[a.site](a.base)
