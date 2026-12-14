@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "cear_vela",
+      "asset_id": "cear_vela",
+      "pos_xz": [
+        828.0,
+        -34.0
+      ],
+      "rot_deg": -9.974,
+      "snap_to_ground": false,
+      "collision_asset_id": "cear_vela_col",
+      "collision_layer": 4
+    }
+  ]
+}

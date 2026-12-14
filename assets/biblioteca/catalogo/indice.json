@@ -1327,7 +1327,9 @@
    "puntal_los_reginas_embarcadero": "assets/biblioteca/local/puntal/los_reginas/modelos/puntal_los_reginas_embarcadero.glb",
    "puntal_los_reginas_embarcadero_col": "assets/biblioteca/local/puntal/los_reginas/modelos/puntal_los_reginas_embarcadero_col.glb",
    "nautica_planetario": "assets/biblioteca/local/centro/nautica_planetario/modelos/nautica_planetario.glb",
-   "nautica_planetario_col": "assets/biblioteca/local/centro/nautica_planetario/modelos/nautica_planetario_col.glb"
+   "nautica_planetario_col": "assets/biblioteca/local/centro/nautica_planetario/modelos/nautica_planetario_col.glb",
+   "cear_vela": "assets/biblioteca/local/centro/cear_vela/modelos/cear_vela.glb",
+   "cear_vela_col": "assets/biblioteca/local/centro/cear_vela/modelos/cear_vela_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
