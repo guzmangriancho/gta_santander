@@ -163,6 +163,21 @@ def fortin(base):
     paint(base,o,w,masks)
 
 
+def pescador(base):
+    """El Pescador: restore the rocky NW edge of the cove; cove sand and heights already match MDT05."""
+    o=(-3200.,-2180.); w=700.
+    rock=[(136,228),(142,208),(158,196),(180,193),(196,206),(192,228),(178,246),(156,252),(140,244)]
+    def changes(x,z,h):
+        u=(x-o[0])*700/w;v=(z-o[1])*700/w
+        restore_outcrop(x,z,h,signed(rock,u,v))
+        return h
+    terrain(base,o,w,changes)
+    def masks(u,v):
+        sd=signed(rock,u,v)
+        return smooth(-6,5,sd),np.zeros_like(u),smooth(-10,-4,sd)*(1-smooth(1,5,sd))*.66
+    paint(base,o,w,masks)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin']);p.add_argument('--base',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador']);p.add_argument('--base',required=True);a=p.parse_args()
     globals()[a.site](a.base)
