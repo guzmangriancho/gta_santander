@@ -62,12 +62,15 @@ def partition(faces, corridor, stripe):
     x,z,X,Z = corridor.bounds
     ids = np.flatnonzero((hi[:,0]>=x)&(hi[:,1]>=z)&(lo[:,0]<=X)&(lo[:,1]<=Z)&(faces[:,:,4].min(1)>.60))
     keep = np.ones(len(faces),dtype=bool); add=[]; covered=[]; area=np.zeros(3)
-    for i in ids:
+    patches = [Polygon(xy) for xy in coords[ids]]
+    keys = STRtree(patches).query(corridor, predicate='intersects') if patches else []
+    for k in np.sort(keys):
+        i = ids[k]
         face = faces[i]
         # Preserve zebra bars, special markings and non-deck surfaces.
         rgb = face[:,6:9]
         if float(rgb.max()) - float(rgb.min()) > .27: continue
-        p=Polygon(coords[i]);
+        p=patches[k]
         if p.area <= 1.e-8 or not corridor.intersects(p): continue
         hit = p.intersection(corridor)
         if hit.area <= 1.e-8: continue
