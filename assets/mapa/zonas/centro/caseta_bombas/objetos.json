@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "caseta_bombas",
+      "asset_id": "caseta_bombas",
+      "pos_xz": [
+        994.819,
+        5.408999999999992
+      ],
+      "rot_deg": -10.001847319444783,
+      "snap_to_ground": false,
+      "collision_asset_id": "caseta_bombas_col",
+      "collision_layer": 4
+    }
+  ]
+}

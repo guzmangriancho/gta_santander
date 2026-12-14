@@ -1345,7 +1345,9 @@
    "s20_alisal_corban": "assets/biblioteca/local/puentes/s20_alisal_corban/estructura.glb",
    "s20_alisal_corban_colision": "assets/biblioteca/local/puentes/s20_alisal_corban/colision.glb",
    "s20_pctcan": "assets/biblioteca/local/puentes/s20_pctcan/estructura.glb",
-   "s20_pctcan_colision": "assets/biblioteca/local/puentes/s20_pctcan/colision.glb"
+   "s20_pctcan_colision": "assets/biblioteca/local/puentes/s20_pctcan/colision.glb",
+   "caseta_bombas": "assets/biblioteca/local/centro/caseta_bombas/modelos/caseta_bombas.glb",
+   "caseta_bombas_col": "assets/biblioteca/local/centro/caseta_bombas/modelos/caseta_bombas_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
