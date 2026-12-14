@@ -301,6 +301,11 @@ func initialize(world_dir: String) -> Dictionary:
 	add_child(_overview)
 	_terrain_mat = _overview.build(_world_dir, world_index, _sidewalk_mat, _road_mat)
 
+	var dune_grass := preload("res://scripts/world/PuntalDryGrass.gd").new()
+	dune_grass.name = "PuntalDryGrass"
+	add_child(dune_grass)
+	dune_grass.build()
+
 	_airport = AirportGen.new()
 	_airport.name = "ParayasAirport"
 	add_child(_airport)
