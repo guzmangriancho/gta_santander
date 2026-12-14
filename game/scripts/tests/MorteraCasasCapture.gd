@@ -69,6 +69,9 @@ func _run() -> void:
 		["frente", Vector3(-10491,68.8,1915), Vector3(-10505,69,1952)],
 		["lateral", Vector3(-10523,76,1938), Vector3(-10505,68.8,1950)],
 	]
+	if arg[0].begins_with("1-porche"):
+		views.append(["porche", Vector3(-10505.0,68.15,1925.5), Vector3(-10506.6,68.65,1942.0)])
+
 	if arg[0].begins_with("2-"):
 		focus = Vector3(-10805,84,1733)
 		views = [

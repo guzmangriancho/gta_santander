@@ -17,6 +17,7 @@ R=np.array([[math.cos(DELTA),math.sin(DELTA)],[-math.sin(DELTA),math.cos(DELTA)]
 ROW=next(i for i in read(WORLD/CH/'buildings_and_pois.json')['buildings'] if i['ref_catastro']==REF)
 P={int(p['part_id'][-1]):Polygon((np.array(p['outer_ring_local'])+center(CH)-O)@R.T) for p in ROW['parts']}
 MATS.update({f'mlm_{k}':(rgb,r,0,tex) for k,rgb,r,tex in (
+ ('brick','a3634b',.96,'lm_brick'),('brick_d','87513b',.96,'lm_brick'),('wood','664530',.95,'lm_wood'),('wood_e','452d20',.96,'lm_wood'),
  ('lime','d9bea0',.94,'lm_stucco'),('pink','b18c6b',.94,'lm_stucco'),('trim','998171',.91,None),
  ('plinth','867c6e',.96,'lm_stucco'),('tile','bd8567',.93,'lm_tile'),('tile2','9f664c',.94,'lm_tile'),
  ('edge','8d5742',.95,None),('steel','52544b',.89,None),('gate','827963',.95,None),('fire','a39078',.92,None))})
@@ -31,7 +32,12 @@ def textures():
   d.line((0,y,255,y),fill=(174,167,161),width=2)
   for x in range(-16,256,16):
    u=x+(y//24%2)*8;d.line((u,y,u,y+23),fill=(190,185,177),width=1)
- return {'lm_stucco':stucco,'lm_tile':tile}
+ brick=Image.new('RGB',(256,256),(149,139,127));d=ImageDraw.Draw(brick)
+ for y in range(0,256,15):
+  for x in range(-32,256,32):
+   a=x+(y//15%2)*16;v=int(rng.integers(188,232));d.rectangle((a,y,a+30,y+13),fill=(v,v,v))
+ wood=Image.fromarray(np.uint8(np.clip(221+rng.normal(0,5,(256,256))+9*np.sin(np.arange(256)[None,:]/2.15),0,255))).convert('RGB')
+ return {'lm_stucco':stucco,'lm_tile':tile,'lm_brick':brick,'lm_wood':wood}
 
 
 def transform(m):
@@ -62,10 +68,10 @@ def build():
  m,c=Mesh(),Mesh()
  for i,p in P.items():
   top={1:68.82,2:68.8,3:69.02,4:69.02,5:71.65,6:68.92}[i]
-  block(m,'mlm_lime' if i==5 else 'mlm_pink',p,65.64,top)
+  block(m,'mlm_brick' if i in (3,5) else 'mlm_brick_d',p,65.64,top)
   block(m,'mlm_plinth',p.buffer(.025,join_style=2),65.35,66.31)
   block(c,'physics',p,65.28,top)
- block(m,'mlm_lime',box(-5.32,-10.20,3.31,9.03),71.35,71.66)
+ block(m,'mlm_brick',box(-5.32,-10.20,3.31,9.03),71.35,71.66)
  block(c,'physics',box(-5.32,-10.20,3.31,9.03),71.35,71.66)
  hipped(m,c,-5.49,3.48,-10.46,9.24,71.65,73.35,ridge0=-7.87,ridge1=6.43)
  hipped(m,c,-5.67,5.59,5.96,12.89,68.80,70.15,'mlm_tile2',ridge0=8.96,ridge1=9.93)
@@ -75,6 +81,20 @@ def build():
   x0,x1,z0,z1=xx;m.face('mlm_tile',[(x0,69.52,z0),(x1,68.92,z0),(x1,68.92,z1),(x0,69.52,z1)],normal=y_up())
   c.face('physics',[(x0,69.52,z0),(x1,68.92,z0),(x1,68.92,z1),(x0,69.52,z1)],normal=y_up())
   m.beam('mlm_edge',(x1,68.92,z0),(x1,68.92,z1),.11)
+ # Porch follows the drive-facing short end. The walking surface stays native.
+ porch0,porch1=-4.87,3.09
+ def back(x):return -13.78-.079*(x+4.87)
+ def front(x):return back(x)-2.37
+ for mesh,k in ((m,'mlm_tile2'),(c,'physics')):
+  mesh.face(k,[(porch0,68.13,front(porch0)-.18),(porch1,68.13,front(porch1)-.18),(porch1,68.81,back(porch1)+.36),(porch0,68.81,back(porch0)+.36)],normal=y_up())
+ m.beam('mlm_wood_e',(porch0,68.02,front(porch0)),(porch1,68.02,front(porch1)),.21,.24)
+ for x in np.linspace(porch0+.28,porch1-.28,12):
+  m.beam('mlm_wood',(x,68.06,front(x)-.11),(x,68.65,back(x)+.15),.132,.133)
+ for x in (porch0+.34,porch1-.35):
+  z=front(x)+.08
+  for mesh,mat in ((m,'mlm_wood'),(c,'physics')):mesh.beam(mat,(x,65.55,z),(x,68.05,z),.237,.237)
+  m.beam('mlm_wood_e',(x,67.49,z),(x+(.62 if x<0 else -.62),68.02,front(x+(.62 if x<0 else -.62))+.08),.142)
+  block(m,'mlm_plinth',box(x-.17,z-.17,x+.17,z+.17),65.53,66.34)
  # Front lower doors and upper windows are restrained approximations, not copied from a street photo.
  framed(m,(-3.47,-14.00),(-.44,-14.23),(0,-1),66.33,68.34,2)
  pane(m,'mlm_gate',(.38,-14.30),(2.55,-14.47),(0,-1),66.33,68.36)

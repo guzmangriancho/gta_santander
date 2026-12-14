@@ -5,3 +5,5 @@ Primer pin de la lista. La [consulta pública de Catastro](https://ovc.catastro.
 Cuerpo de dos plantas, alas de una, cubierta larga de teja a cuatro faldones y faldones secundarios más bajos. Huecos y color de fachada aproximados, sin referencia de calle verificada. Se mantienen terreno, acceso y vecinos; no se añaden cierres residenciales. La huella se mantiene en los seis elementos de Catastro salvo el vuelo del alero y el pequeño cierre superior bajo el tejado. Se retiran únicamente 208 triángulos de la extrusión genérica.
 
 Generador `pipeline/landmarks/mortera_la_mar_3a.py`; comprobación `MorteraLaMar3ASmokeTest.gd` (acceso nativo en ambos sentidos, colisiones, F1, F5 y streaming).
+
+Revisión tras indicación de Guzmán: ladrillo visto y porche abierto en el frente de acceso, con pilares, tornapuntas y correas de madera. Huella de los seis cuerpos y suelo nativo conservados; el porche vuela delante del cuerpo bajo. El paso bajo el porche se comprueba a pie en ambos sentidos.

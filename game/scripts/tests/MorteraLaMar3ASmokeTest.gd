@@ -103,7 +103,10 @@ func _run() -> void:
 	_check(site_id(item_at(a,b,4))=="mortera_la_mar_3a","pared de entrada con colisión")
 	_check(site_id(item_at(at(-1,74,0),at(-1,71,0),4))=="mortera_la_mar_3a","cumbrera con colisión")
 	_check(site_id(item_at(at(11,67,0),at(7,67,0),4))!="mortera_la_mar_3a","sin cierre añadido hacia la parcela vecina")
-	await pair(PackedVector3Array([Vector3(-10506.0,66.55,1925.2), Vector3(-10504.15,66.4,1930.8), Vector3(-10504.03,66.33,1934.1), at(1,66.3,-15.69)]),"del acceso existente a la casa")
+	await pair(PackedVector3Array([Vector3(-10506.0,66.55,1925.2), Vector3(-10504.15,66.4,1930.8), Vector3(-10504.03,66.33,1934.1), at(1,66.3,-17.35), at(1,66.3,-15.69)]),"del acceso existente a la casa")
+	_check(site_id(item_at(at(0,70,-15.25),at(0,67.5,-15.25),4))=="mortera_la_mar_3a","tejado del porche con colisión")
+	_check(site_id(item_at(at(0,67,-17),at(0,67,-14.55),4))!="mortera_la_mar_3a","centro del porche despejado")
+
 	wm.toggle_layer("buildings")
 	_check(not ov.get_node("CustomBuildings").visible,"F1 oculta el edificio")
 	wm.toggle_layer("buildings")
