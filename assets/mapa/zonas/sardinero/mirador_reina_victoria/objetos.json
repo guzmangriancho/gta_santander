@@ -11,6 +11,22 @@
       "is_building": false,
       "collision_asset_id": "mirador_reina_victoria_col",
       "collision_layer": 2
+    },
+    {
+      "id": "marquesina_luis_martinez",
+      "asset_id": "marquesina_tus_luis_martinez",
+      "collision_asset_id": "marquesina_tus_col",
+      "collision_layer": 2,
+      "stop_id": 169,
+      "stop_num": 22,
+      "pos_xz": [
+        1836.4,
+        -986.4
+      ],
+      "rot_deg": -19.087244505197642,
+      "y_offset": 16.0832,
+      "snap_to_ground": false,
+      "is_building": false
     }
   ]
 }

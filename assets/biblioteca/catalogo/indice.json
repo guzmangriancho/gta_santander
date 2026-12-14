@@ -1283,7 +1283,11 @@
    "mortera_mirasol_17": "assets/biblioteca/local/pielagos/mortera_mirasol/modelos/mortera_mirasol_17.glb",
    "mortera_mirasol_17_col": "assets/biblioteca/local/pielagos/mortera_mirasol/modelos/mortera_mirasol_17_col.glb",
    "reina_victoria_129": "assets/biblioteca/local/sardinero/reina_victoria_129/modelos/reina_victoria_129.glb",
-   "reina_victoria_129_col": "assets/biblioteca/local/sardinero/reina_victoria_129/modelos/reina_victoria_129_col.glb"
+   "reina_victoria_129_col": "assets/biblioteca/local/sardinero/reina_victoria_129/modelos/reina_victoria_129_col.glb",
+   "marquesina_tus": "assets/biblioteca/local/comunes/marquesina_tus/modelos/marquesina_tus.glb",
+   "marquesina_tus_col": "assets/biblioteca/local/comunes/marquesina_tus/modelos/marquesina_tus_col.glb",
+   "marquesina_tus_luis_martinez": "assets/biblioteca/local/comunes/marquesina_tus/modelos/marquesina_tus_luis_martinez.glb",
+   "marquesina_tus_reina_victoria_129": "assets/biblioteca/local/comunes/marquesina_tus/modelos/marquesina_tus_reina_victoria_129.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

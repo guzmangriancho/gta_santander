@@ -66,6 +66,8 @@ func _run() -> void:
 	wm._layer_flags["pois"] = false
 	var views := [
 		["aerea", Vector3(1866,360,-1010), Vector3(1866,12,-1010)],
+		["tus_129", Vector3(1830.9,17.58,-982.35), Vector3(1827.49,17.28,-974.31)],
+		["tus_22", Vector3(1834.1,17.62,-978.8), Vector3(1836.4,17.28,-986.4)],
 		["parada", Vector3(1830,17.4,-982.3), Vector3(1840.3,17.2,-990.6)],
 		["paseo", Vector3(1859,17.2,-989.15), Vector3(1841,16.55,-993)],
 		["volumen", Vector3(1808,56,-984), Vector3(1843,23,-951)],

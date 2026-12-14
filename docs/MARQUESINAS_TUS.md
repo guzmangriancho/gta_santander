@@ -1,0 +1,5 @@
+# Marquesina verde de TUS
+
+`marquesina_tus.glb` es el modelo reutilizable, con origen en el centro y frente hacia +Z. `marquesina_tus_col.glb` comparte la colisión entre paradas. El generador combina la misma malla con una placa por nombre para que la estructura y el rótulo se dibujen juntos. Para añadir una ubicación verificada, se añade su fila a `STOPS` y se ejecuta `PYTHONPATH=.:pipeline/landmarks python pipeline/landmarks/mirador_reina_victoria.py` desde la raíz.
+
+El [inventario municipal de TUS, CC BY 4.0](http://datos.santander.es/dataset/?id=paradas-bus) identifica la parada 22 (Luis Martínez, id 169) y la 32 (Reina Victoria 129, id 191). Las fotos de calle permiten verificar la forma y la acera: [22](https://panoramax.mapcomplete.org/derivatives/cb/e9/4d/4e/52c2-47e0-b944-361120ee6ada/sd.jpg) y [32](https://panoramax.mapcomplete.org/derivatives/01/51/07/af/9db6-4dce-86e3-0391366693e4/sd.jpg). La segunda foto conserva el rótulo antiguo Luis Martínez; el juego usa el nombre municipal. El tejado de la parada 32 queda a 0,92 m de la calzada del juego. No se modifica la acera ni se deduce el tipo de marquesina a partir del listado municipal por sí solo.

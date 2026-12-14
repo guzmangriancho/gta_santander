@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": "marquesina_reina_victoria_129",
+      "asset_id": "marquesina_tus_reina_victoria_129",
+      "collision_asset_id": "marquesina_tus_col",
+      "collision_layer": 2,
+      "stop_id": 191,
+      "stop_num": 32,
+      "pos_xz": [
+        1827.49,
+        -974.31
+      ],
+      "rot_deg": 160.91275549480235,
+      "y_offset": 16.0938,
+      "snap_to_ground": false,
+      "is_building": false
+    }
+  ]
+}
