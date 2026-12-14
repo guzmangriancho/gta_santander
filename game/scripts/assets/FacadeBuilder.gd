@@ -55,6 +55,7 @@ static func _dist_pt_to_seg_sq_2d(px: float, pz: float, ax: float, az: float, bx
 const CUSTOM_LANDMARK_PART_IDS := {
 	"ES.SDGC.BU.5226403VP3152E_part1": true,
 	"ES.SDGC.BU.5226403VP3152E_part2": true,
+	"ES.SDGC.BU.000411700VP41A_part1": true,
 	"ES.SDGC.BU.6447801VP3164E_part2": true,
 	"ES.SDGC.BU.6447801VP3164E_part3": true,
 	"ES.SDGC.BU.6447801VP3164E_part4": true,

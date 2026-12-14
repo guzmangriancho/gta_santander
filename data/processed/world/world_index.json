@@ -38,7 +38,7 @@
     "ign": "IGN / SCNE (CC BY 4.0) - MDT05 Continuo"
   },
   "totals": {
-    "active_chunks": 429,
+    "active_chunks": 431,
     "buildings": 13844,
     "building_parts": 95944,
     "road_edges_in_chunks": 24515,
@@ -9618,6 +9618,50 @@
       "has_roads_mesh": false,
       "has_pedestrian_mesh": false,
       "has_lane_graph": true,
+      "has_debug_logic_mesh": false,
+      "building_count": 0,
+      "part_count": 0,
+      "road_edge_count": 0,
+      "lane_count": 0,
+      "junction_count": 0,
+      "poi_count": 0
+    },
+    {
+      "id": "c_16_16",
+      "cx": 16,
+      "cy": 16,
+      "dir": "chunks/c_16_16",
+      "center_world_xz": [
+        -6442.0,
+        -2310.0
+      ],
+      "has_terrain_mesh": true,
+      "has_buildings_mesh": false,
+      "has_roads_mesh": false,
+      "has_pedestrian_mesh": false,
+      "has_lane_graph": false,
+      "has_debug_logic_mesh": false,
+      "building_count": 0,
+      "part_count": 0,
+      "road_edge_count": 0,
+      "lane_count": 0,
+      "junction_count": 0,
+      "poi_count": 0
+    },
+    {
+      "id": "c_17_16",
+      "cx": 17,
+      "cy": 16,
+      "dir": "chunks/c_17_16",
+      "center_world_xz": [
+        -5942.0,
+        -2310.0
+      ],
+      "has_terrain_mesh": true,
+      "has_buildings_mesh": false,
+      "has_roads_mesh": false,
+      "has_pedestrian_mesh": false,
+      "has_lane_graph": false,
       "has_debug_logic_mesh": false,
       "building_count": 0,
       "part_count": 0,

@@ -68,6 +68,20 @@ uniform bool magdalena_wet_toe = true;
 uniform bool magdalena_grain = true;
 uniform sampler2D magdalena_coast_mask : filter_linear, repeat_disable;
 uniform sampler2D coast_grains : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool liencres_valdearenas_enabled = false;
+uniform sampler2D liencres_valdearenas : filter_linear, repeat_disable;
+uniform bool liencres_canallave_enabled = false;
+uniform sampler2D liencres_canallave : filter_linear, repeat_disable;
+uniform bool puntal_sand_enabled = false;
+uniform sampler2D puntal_sand : filter_linear, repeat_disable;
+uniform bool somo_e_enabled = false;
+uniform sampler2D somo_e : filter_linear, repeat_disable;
+uniform bool somo_w_enabled = false;
+uniform sampler2D somo_w : filter_linear, repeat_disable;
+uniform bool madero_enabled = false;
+uniform sampler2D madero_atlas : filter_linear, repeat_disable;
+uniform bool virgen_rock_enabled = false;
+uniform sampler2D virgen_rock : filter_linear, repeat_disable;
 uniform bool sardinero_sand_enabled = false;
 uniform sampler2D sardinero_sand : filter_linear, repeat_disable;
 uniform bool pilot_enabled = false;
@@ -352,7 +366,7 @@ void fragment() {
 	// Photo-checked Piquío atlas on the existing dry beach at every terrain tier.
 	// Paved surfaces apply afterwards. This never edits terrain or the sea shader.
 	if (sardinero_sand_enabled && y > .15 && !pilot_enabled) {
-		vec2 uv_sard = (v_world_pos.xz - vec2(928.,-2175.))/vec2(1072.,1310.);
+		vec2 uv_sard = (v_world_pos.xz - vec2(928.,-2175.))/vec2(1272.,2025.);
 		if (min(uv_sard.x,uv_sard.y)>0. && max(uv_sard.x,uv_sard.y)<1.) {
 			float sand_cover = texture(sardinero_sand,uv_sard).r;
 			sand_cover *= smoothstep(.15,.42,y)*(1.-smoothstep(7.,9.,y))*(1.-smoothstep(.19,.42,slope));
@@ -392,6 +406,144 @@ void fragment() {
 			}
 		}
 	}
+	// Hand traced sand, exposed dune and limestone on the native triangles.
+	if (y > .025) {
+		vec3 beach = vec3(0.);
+		vec2 v = (v_world_pos.xz - vec2(-14642.,890.))/1800.;
+		vec2 c = (v_world_pos.xz - vec2(-13442.,385.))/950.;
+		if (liencres_valdearenas_enabled && min(v.x,v.y)>0. && max(v.x,v.y)<1.) {
+			beach = texture(liencres_valdearenas,v).rgb;
+		}
+		if (liencres_canallave_enabled && min(c.x,c.y)>0. && max(c.x,c.y)<1.) {
+			beach = max(beach,texture(liencres_canallave,c).rgb);
+		}
+		if (max(max(beach.r,beach.g),beach.b)>.002) {
+			vec2 p = v_world_pos.xz;
+			float macro = coast_noise(p*.083)+.5*coast_noise(p*.263+vec2(3.,1.));
+			float grit = texture(coast_grains,p/7.).r;
+			float dry = smoothstep(.025,.49,y);
+			vec3 sand = mix(vec3(.54,.48,.35),vec3(.77,.69,.53),dry);
+			sand *= .89+.11*macro+.06*grit;
+			float dry_dune = (1.-smoothstep(.57,.93,macro))*.81;
+			vec3 dune = mix(sand,vec3(.51,.48,.30)*(.91+.18*grit),dry_dune);
+			vec3 rock = vec3(.46,.435,.39)*(.88+.14*macro+.09*grit);
+			col=mix(col,sand,beach.r*(1.-smoothstep(.36,.61,slope)));
+			col=mix(col,dune,beach.g*smoothstep(1.9,4.,y)*(1.-smoothstep(.36,.65,slope)));
+			col=mix(col,rock,beach.b*smoothstep(.025,.40,y));
+		}
+	}
+	if (puntal_sand_enabled && y > .025) {
+		vec2 p=v_world_pos.xz;
+		vec2 uv=(p-vec2(1408.,40.))/vec2(3650.,1450.);
+		if (min(uv.x,uv.y)>0. && max(uv.x,uv.y)<1.) {
+			vec2 dune=texture(puntal_sand,uv).rg;
+			if (dune.r>.002) {
+				vec3 grains=texture(coast_grains,p/8.0).rgb;
+				float dry=smoothstep(.025,.54,y);
+				float m=.61*coast_noise(p*.088)+.39*coast_noise(p*.234);
+				vec3 sand=mix(vec3(.51,.445,.327),vec3(.77,.69,.53),dry);
+				sand*=.88+.15*grains.r+.045*m;
+				vec3 tussock=mix(vec3(.48,.43,.29),vec3(.59,.54,.34),grains.g);
+				float patches=1.-smoothstep(.49,.72,m);
+				col=mix(col,sand,dune.r);
+				col=mix(col,tussock,dune.g*patches*smoothstep(.75,2.5,y)*.71);
+			}
+		}
+	}
+	if (virgen_rock_enabled && y > -.04) {
+		vec2 p=v_world_pos.xz;
+		vec2 uv_virgen=(p-vec2(-6542.,-2250.))/800.;
+		if (min(uv_virgen.x,uv_virgen.y)>0. && max(uv_virgen.x,uv_virgen.y)<1.) {
+			vec2 coast=texture(virgen_rock,uv_virgen).rg;
+			float bare=coast.r;
+			float sand=coast.g;
+			if (sand>.002 && y>.014) {
+				float damp=smoothstep(.06,1.40,y);
+				vec3 grain=texture(coast_grains,p/6.).rgb;
+				vec3 arena=mix(vec3(.54,.465,.34),vec3(.76,.681,.515),damp);
+				col=mix(col,arena*(.87+.20*grain.r+.055*coast_noise(p*.11)),sand);
+			}
+			if (bare>.002) {
+				vec3 grit=texture(coast_grains,p/6.8).rgb;
+				float bands=.75+.25*coast_noise(p*vec2(.10,.27));
+				vec3 pale=vec3(.46,.435,.393)*(.88+.19*bands+.13*grit.g);
+				vec3 wet=vec3(.30,.28,.26)*(.92+.16*grit.b);
+				col=mix(col,mix(wet,pale,smoothstep(.01,1.2,y)),bare);
+			}
+		}
+	}
+	if (madero_enabled && y > -.02) {
+		vec2 p=v_world_pos.xz;
+		vec2 uv=(p-vec2(-12288.,-630.))/560.;
+		if (min(uv.x,uv.y)>0. && max(uv.x,uv.y)<1.) {
+			vec3 edge=texture(madero_atlas,uv).rgb;
+			if (max(edge.r,edge.b)>.002) {
+				vec3 grain=texture(coast_grains,p/8.).rgb;
+				vec3 sand=mix(vec3(.49,.405,.295),vec3(.735,.62,.445),smoothstep(.04,1.35,y));
+				float ribs=coast_noise(vec2(dot(p,vec2(.44,.95))*.23,y*.62));
+				vec2 bed=vec2(dot(p,vec2(.84,.54)),dot(p,vec2(-.54,.84)));
+				vec2 q=bed*vec2(.56,1.25);
+				float pebble=1.-smoothstep(.13,.32,length(fract(q)-.5));
+				pebble*=smoothstep(.38,.63,coast_hash(floor(q)))*smoothstep(0.,.59,edge.g);
+				vec3 pebbles=mix(vec3(.61,.50,.364),vec3(.26,.225,.190),pebble*.85)*(.91+.13*grain.r+.12*ribs);
+				micro_height+=pebble*.046;
+				vec3 warm_cliff=coast_limestone(v_world_pos,grain.rg,1.)*vec3(1.04,.936,.839);
+				col=mix(col,sand*(.93+.12*ribs+.08*grain.r),edge.r);
+				col=mix(col,pebbles,edge.g*.87);
+				col=mix(col,warm_cliff,edge.b);
+			}
+		}
+	}
+	if (somo_w_enabled && y > -.02) {
+		vec2 p=v_world_pos.xz;
+		vec2 uv=(p-vec2(-11913.,-1316.))/640.;
+		if (min(uv.x,uv.y)>0. && max(uv.x,uv.y)<1.) {
+			vec3 west=texture(somo_w,uv).rgb;
+			if (max(west.r,max(west.g,west.b))>.002) {
+				vec2 grain=limestone_triplanar(v_world_pos,v_world_nrm);
+				vec3 rock=coast_limestone(v_world_pos,grain,1.)*vec3(.91,.933,.907);
+				float lichen=coast_noise(p*.19)*coast_noise(p*.067);
+				rock=mix(rock,rock*vec3(.70,.78,.59),smoothstep(.16,.44,lichen)*smoothstep(.33,.85,v_world_nrm.y)*.48);
+				float wet=smoothstep(.03,1.61,y);
+				vec3 sand=mix(vec3(.45,.38,.283),vec3(.73,.641,.485),wet);
+				vec2 q=p*.88; vec2 c=floor(q);
+				vec2 delta=fract(q)-vec2(.24+.52*coast_hash(c),.27+.44*coast_hash(c+9.));
+				float cobble=(1.-smoothstep(.15,.32,length(delta)))*smoothstep(.15,.79,coast_hash(c+42.));
+				vec3 toe=mix(vec3(.41,.385,.337),rock*.58,cobble*.91);
+				col=mix(col,sand*(.94+.12*grain.x),west.r);
+				col=mix(col,toe*(.82+.18*wet+.14*grain.y),west.g);
+				float rock_edge=max(west.b,west.g*smoothstep(.13,.47,1.-v_world_nrm.y)*.75);
+				col=mix(col,rock,rock_edge);
+				micro_height+=west.g*cobble*.045;
+			}
+		}
+	}
+
+	if (somo_e_enabled && y > -.02) {
+		vec2 p=v_world_pos.xz;
+		vec2 uv=(p-vec2(-11913.,-1316.))/640.;
+		if (min(uv.x,uv.y)>0. && max(uv.x,uv.y)<1.) {
+			vec3 east=texture(somo_e,uv).rgb;
+			if (max(east.r,max(east.g,east.b))>.002) {
+				vec2 grain=limestone_triplanar(v_world_pos,v_world_nrm);
+				vec3 rock=coast_limestone(v_world_pos,grain,1.)*vec3(.97,.95,.908);
+				float cushion=smoothstep(.30,.66,coast_noise(p*.07))*.64;
+				float moss=smoothstep(.53,.97,v_world_nrm.y)*smoothstep(4.,10.,y)*cushion;
+				rock=mix(rock,vec3(.258,.294,.17)*(.86+.25*grain.x),moss);
+				float wet=smoothstep(.06,1.67,y);
+				vec3 sand=mix(vec3(.456,.393,.288),vec3(.743,.654,.493),wet);
+				float drift=coast_noise(vec2(p.x*.22,p.y*.65));
+				vec3 dune=mix(vec3(.56,.49,.329),vec3(.48,.455,.275),drift);
+				float rest=smoothstep(1.65,4.40,y)*smoothstep(.50,.86,v_world_nrm.y)*east.r;
+				col=mix(col,sand*(.92+.095*grain.x+.11*drift),east.r);
+				col=mix(col,dune*(.94+.10*grain.y),rest*.68);
+				col=mix(col,rock,east.g*smoothstep(.13,.52,1.-v_world_nrm.y)*.84);
+				col=mix(col,rock,east.b);
+				micro_height+=east.r*wet*(drift-.52)*.035;
+			}
+		}
+	}
+
 	// Surface gradient, in view space, avoids tangent data or seams between chunks.
 	vec3 px=dFdx(VERTEX), py=dFdy(VERTEX);
 	vec3 cx=cross(py,NORMAL), cy=cross(NORMAL,px);
@@ -541,6 +693,16 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(_sea_mi)
 
+	var liencres := {}
+	for site: String in ["valdearenas", "canallave"]:
+		var mask := "res://pilot_coastal_materials/atlas-%s.png" % site
+		if ResourceLoader.exists(mask, "Texture2D"):
+			liencres[site] = load(mask) as Texture2D
+	var somo_e_mask := _load_somo("oriental")
+	var somo_w_mask := _load_somo("occidental")
+	var puntal_mask := load("res://pilot_coastal_materials/atlas-puntal.png") as Texture2D
+	var madero_mask := load("res://pilot_coastal_materials/atlas-madero.png") as Texture2D
+	var virgen_mask := load("res://pilot_coastal_materials/atlas-virgen-del-mar.png") as Texture2D
 	var sardinero_mask := load("res://pilot_coastal_materials/atlas-sardinero-arena-seca.png") as Texture2D
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
@@ -566,6 +728,12 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 			true, _chunk_mask_tex, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 		)
 		_set_sardinero_sand(ov_mat, sardinero_mask)
+		_set_puntal(ov_mat, puntal_mask)
+		_set_liencres(ov_mat, liencres)
+		_set_somo(ov_mat, "w", somo_w_mask)
+		_set_somo(ov_mat, "e", somo_e_mask)
+		_set_madero(ov_mat, madero_mask)
+		_set_virgen_rock(ov_mat, virgen_mask)
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
 		if not unified:
 			_set_urban_material(ov_mat, urban)
@@ -592,6 +760,12 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		false, null, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 	)
 	_set_sardinero_sand(detail, sardinero_mask)
+	_set_puntal(detail, puntal_mask)
+	_set_liencres(detail, liencres)
+	_set_somo(detail, "w", somo_w_mask)
+	_set_somo(detail, "e", somo_e_mask)
+	_set_madero(detail, madero_mask)
+	_set_virgen_rock(detail, virgen_mask)
 	_set_magdalena_material(detail, magdalena_mask, grains)
 	if not unified:
 		_set_urban_material(detail, urban)
@@ -605,6 +779,42 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
 	_set_coast_pages(detail,coast_pages)
 	return detail
+
+
+static func _set_liencres(mat: ShaderMaterial, atlases: Dictionary) -> void:
+	for site: String in atlases:
+		if atlases[site] != null:
+			mat.set_shader_parameter("liencres_" + site, atlases[site])
+			mat.set_shader_parameter("liencres_" + site + "_enabled", true)
+
+
+static func _set_puntal(mat: ShaderMaterial, atlas: Texture2D) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("puntal_sand", atlas)
+		mat.set_shader_parameter("puntal_sand_enabled", true)
+
+
+static func _load_somo(site: String) -> Texture2D:
+	var path := "res://pilot_coastal_materials/atlas-somocuevas-%s.png" % site
+	return load(path) as Texture2D if ResourceLoader.exists(path, "Texture2D") else null
+
+
+static func _set_somo(mat: ShaderMaterial, side: String, atlas: Texture2D) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("somo_%s" % side, atlas)
+		mat.set_shader_parameter("somo_%s_enabled" % side, true)
+
+
+static func _set_madero(mat: ShaderMaterial, atlas: Texture2D) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("madero_atlas", atlas)
+		mat.set_shader_parameter("madero_enabled", true)
+
+
+static func _set_virgen_rock(mat: ShaderMaterial, atlas: Texture2D) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("virgen_rock", atlas)
+		mat.set_shader_parameter("virgen_rock_enabled", true)
 
 
 static func _set_sardinero_sand(mat: ShaderMaterial, atlas: Texture2D) -> void:

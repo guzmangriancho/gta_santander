@@ -1,0 +1,5 @@
+# Playa de El Fortín: terreno
+
+Revisión en la rama `playas`. El peñón del fuerte, la arena de la cabecera y la boca del canal ya coincidían con PNOA/MDT05. Lo que faltaba era el bajo intermareal de la cabecera de la cala: MDT05 le da 1-2 m y el juego lo tenía sumergido a -6 m. Se restauran 282 nodos nativos solo en la silueta trazada sobre PNOA, en subida únicamente; el agua del canal y la boca quedan abiertas. Roca y espuma en la página 14_05 del atlas costero, conservando el arenal de San Juan de la Canal pintado en la misma página. Reproducir con `python pipeline/pilots/playas_costa_quebrada.py fortin --base c44b6a24`. Prueba: `game/scripts/tests/FortinSmokeTest.gd`. Pendiente como entrega aparte de edificio: la pequeña estructura del fuerte sobre el peñón (visible en PNOA en la punta norte de la cala).
+
+La arena y el peñón de El Fortín propiamente dicho, 150 m al sur-sureste, ya coincidían con MDT05 y se verifican sin cambios; esta entrega cubre el bajo intermareal del canal en su acceso norte.

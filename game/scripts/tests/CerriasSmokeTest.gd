@@ -27,7 +27,7 @@ func _bodies(wm: WorldManager) -> Dictionary:
 	return result
 
 func _run() -> void:
-	for path: String in ["06_06.png", "07_06.png", "08_06.png"]:
+	for path: String in ["06_05.png", "07_05.png", "06_06.png", "07_06.png", "08_06.png"]:
 		var source := "res://pilot_coastal_materials/costa-mapa/"+path
 		var raw := Image.load_from_file(source)
 		var imported := (load(source) as Texture2D).get_image()
@@ -46,7 +46,7 @@ func _run() -> void:
 	var space := wm.get_world_3d().direct_space_state
 	# Existing sand and the east-west rock rims, plus water in the bay.
 	for row: Array in [[435,512,1.,7.],[467,511,.2,5.],[495,523,2.,8.],[397,527,3.,10.],
-			[453,540,5.,14.],[452,473,.2,5.],[431,449,1.,7.],[567,573,.2,6.],[540,415,-7.,-.25]]:
+			[453,540,5.,14.],[452,473,.2,5.],[431,449,1.,7.],[567,573,.2,6.],[540,415,-7.,-.25], [151,13,2.,11.], [234,109,2.,9.], [187,87,-8.,-.8]]:
 		var x: float = -11302.0 + float(row[0])*740.0/900.0
 		var z: float = -1255.0 + float(row[1])*740.0/900.0
 		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x,60,z),Vector3(x,-9,z),1))
