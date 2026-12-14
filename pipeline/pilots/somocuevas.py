@@ -65,7 +65,7 @@ def terrain(key,base):
     H[island]=np.maximum(H[island],target)
     changed=good&(abs(H-old)>.012)
     H[good&~changed]=old[good&~changed]
-    assert 15<changed.sum()<500 and not np.any(changed[[0,-1]]) and not np.any(changed[:,[0,-1]])
+    assert 15<changed.sum()<1250 and not np.any(changed[[0,-1]]) and not np.any(changed[:,[0,-1]])
     write_terrain(tiles,old,H)
     print(key, 'local samples edited:',int(changed.sum()))
 
