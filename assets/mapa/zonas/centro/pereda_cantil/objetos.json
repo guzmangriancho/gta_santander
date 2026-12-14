@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "id": "pereda_cantil_c_29_11",
+      "asset_id": "pereda_cantil_c_29_11",
+      "pos_xz": [
+        58,
+        190
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "pereda_cantil_c_29_11_col",
+      "collision_layer": 2
+    },
+    {
+      "id": "pereda_cantil_c_30_11",
+      "asset_id": "pereda_cantil_c_30_11",
+      "pos_xz": [
+        558,
+        190
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "pereda_cantil_c_30_11_col",
+      "collision_layer": 2
+    }
+  ]
+}

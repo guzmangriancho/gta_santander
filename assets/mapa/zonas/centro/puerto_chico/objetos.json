@@ -34,7 +34,9 @@
     38.91,
     39.92
    ],
-   "rot_deg": -174.7
+   "rot_deg": -174.7,
+   "snap_to_ground": false,
+   "y_offset": 4.0304
   },
   {
    "id": "banco_04",
@@ -43,7 +45,9 @@
     56.82,
     38.23
    ],
-   "rot_deg": -167.4
+   "rot_deg": -167.4,
+   "snap_to_ground": false,
+   "y_offset": 4.0194
   },
   {
    "id": "banco_05",
@@ -52,7 +56,9 @@
     74.46,
     35.28
    ],
-   "rot_deg": 175.1
+   "rot_deg": 175.1,
+   "snap_to_ground": false,
+   "y_offset": 4.0086
   },
   {
    "id": "banco_06",
@@ -61,7 +67,9 @@
     92.01,
     32.76
    ],
-   "rot_deg": -164.4
+   "rot_deg": -164.4,
+   "snap_to_ground": false,
+   "y_offset": 3.9978
   },
   {
    "id": "banco_07",
@@ -70,7 +78,9 @@
     109.77,
     30.0
    ],
-   "rot_deg": -172.7
+   "rot_deg": -172.7,
+   "snap_to_ground": false,
+   "y_offset": 3.9946
   },
   {
    "id": "banco_08",
@@ -79,7 +89,9 @@
     127.47,
     27.35
    ],
-   "rot_deg": -164.3
+   "rot_deg": -164.3,
+   "snap_to_ground": false,
+   "y_offset": 3.9928
   },
   {
    "id": "banco_09",
@@ -88,7 +100,9 @@
     145.08,
     23.88
    ],
-   "rot_deg": -172.5
+   "rot_deg": -172.5,
+   "snap_to_ground": false,
+   "y_offset": 3.9911
   },
   {
    "id": "banco_10",
@@ -97,7 +111,9 @@
     162.36,
     19.2
    ],
-   "rot_deg": -172.1
+   "rot_deg": -172.1,
+   "snap_to_ground": false,
+   "y_offset": 3.92
   },
   {
    "id": "banco_11",
@@ -106,7 +122,9 @@
     180.2,
     17.42
    ],
-   "rot_deg": 173.7
+   "rot_deg": 173.7,
+   "snap_to_ground": false,
+   "y_offset": 3.9706
   },
   {
    "id": "banco_12",
@@ -115,7 +133,9 @@
     197.36,
     15.32
    ],
-   "rot_deg": -153.2
+   "rot_deg": -153.2,
+   "snap_to_ground": false,
+   "y_offset": 3.9645
   },
   {
    "id": "banco_13",
@@ -124,7 +144,9 @@
     214.92,
     11.98
    ],
-   "rot_deg": -172.0
+   "rot_deg": -172.0,
+   "snap_to_ground": false,
+   "y_offset": 3.932
   },
   {
    "id": "banco_14",
@@ -133,7 +155,9 @@
     232.45,
     11.91
    ],
-   "rot_deg": -146.9
+   "rot_deg": -146.9,
+   "snap_to_ground": false,
+   "y_offset": 3.9713
   },
   {
    "id": "banco_15",
@@ -142,7 +166,9 @@
     249.03,
     7.08
    ],
-   "rot_deg": -179.6
+   "rot_deg": -179.6,
+   "snap_to_ground": false,
+   "y_offset": 3.8069
   },
   {
    "id": "banco_16",
@@ -151,7 +177,9 @@
     266.96,
     5.89
    ],
-   "rot_deg": -173.3
+   "rot_deg": -173.3,
+   "snap_to_ground": false,
+   "y_offset": 3.8788
   },
   {
    "id": "banco_17",
@@ -178,7 +206,9 @@
     36.51,
     41.54
    ],
-   "rot_deg": -174.8
+   "rot_deg": -174.8,
+   "snap_to_ground": false,
+   "y_offset": 4.031
   },
   {
    "id": "papelera_02",
@@ -187,7 +217,9 @@
     76.03,
     36.79
    ],
-   "rot_deg": 175.2
+   "rot_deg": 175.2,
+   "snap_to_ground": false,
+   "y_offset": 4.0076
   },
   {
    "id": "papelera_03",
@@ -196,7 +228,9 @@
     115.33,
     30.98
    ],
-   "rot_deg": -177.2
+   "rot_deg": -177.2,
+   "snap_to_ground": false,
+   "y_offset": 3.994
   },
   {
    "id": "papelera_04",
@@ -205,7 +239,9 @@
     154.35,
     23.05
    ],
-   "rot_deg": -160.1
+   "rot_deg": -160.1,
+   "snap_to_ground": false,
+   "y_offset": 3.9902
   },
   {
    "id": "papelera_05",
@@ -214,7 +250,9 @@
     193.45,
     18.79
    ],
-   "rot_deg": -153.6
+   "rot_deg": -153.6,
+   "snap_to_ground": false,
+   "y_offset": 3.9864
   },
   {
    "id": "papelera_06",
@@ -223,7 +261,9 @@
     232.16,
     13.65
    ],
-   "rot_deg": -146.9
+   "rot_deg": -146.9,
+   "snap_to_ground": false,
+   "y_offset": 3.9715
   },
   {
    "id": "papelera_07",
@@ -232,7 +272,9 @@
     270.54,
     6.86
    ],
-   "rot_deg": -173.2
+   "rot_deg": -173.2,
+   "snap_to_ground": false,
+   "y_offset": 3.8596
   },
   {
    "id": "aparcabicis_1",
@@ -241,7 +283,9 @@
     55.6,
     37.18
    ],
-   "rot_deg": 100.0
+   "rot_deg": 100.0,
+   "snap_to_ground": false,
+   "y_offset": 4.0202
   },
   {
    "id": "mupi_embarcadero",
@@ -251,6 +295,545 @@
     60.0
    ],
    "rot_deg": 190.0
+  },
+  {
+   "id": "norays_muelle_cantil_04",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    29.518,
+    46.518
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.03,
+   "rot_deg": 106.71
+  },
+  {
+   "id": "norays_muelle_cantil_05",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    40.191,
+    45.238
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.0287,
+   "rot_deg": 94.8
+  },
+  {
+   "id": "norays_muelle_cantil_06",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    51.149,
+    43.923
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.0219,
+   "rot_deg": 94.95
+  },
+  {
+   "id": "norays_muelle_cantil_07",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    62.003,
+    42.621
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.0153,
+   "rot_deg": 102.34
+  },
+  {
+   "id": "norays_muelle_cantil_08",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    72.862,
+    41.318
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.0086,
+   "rot_deg": 93.17
+  },
+  {
+   "id": "norays_muelle_cantil_09",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    83.664,
+    40.022
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.002,
+   "rot_deg": 98.16
+  },
+  {
+   "id": "norays_muelle_cantil_10",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    94.31,
+    38.743
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9954,
+   "rot_deg": 103.43
+  },
+  {
+   "id": "norays_muelle_cantil_11",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    105.096,
+    37.444
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.994,
+   "rot_deg": 97.26
+  },
+  {
+   "id": "norays_muelle_cantil_12",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    116.037,
+    36.119
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.993,
+   "rot_deg": 93.91
+  },
+  {
+   "id": "norays_muelle_cantil_13",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    126.832,
+    34.813
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9919,
+   "rot_deg": 105.02
+  },
+  {
+   "id": "norays_muelle_cantil_14",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    137.532,
+    33.518
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9909,
+   "rot_deg": 101.36
+  },
+  {
+   "id": "norays_muelle_cantil_15",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    148.308,
+    32.213
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9898,
+   "rot_deg": 99.93
+  },
+  {
+   "id": "norays_muelle_cantil_16",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    158.932,
+    30.927
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9888,
+   "rot_deg": 107.63
+  },
+  {
+   "id": "norays_muelle_cantil_17",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    169.587,
+    29.637
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9878,
+   "rot_deg": 98.0
+  },
+  {
+   "id": "norays_muelle_cantil_18",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    180.526,
+    28.313
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9867,
+   "rot_deg": 87.7
+  },
+  {
+   "id": "norays_muelle_cantil_19",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    191.418,
+    26.995
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9856,
+   "rot_deg": 97.91
+  },
+  {
+   "id": "norays_muelle_cantil_20",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    201.72,
+    25.748
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9834,
+   "rot_deg": 107.7
+  },
+  {
+   "id": "norays_muelle_cantil_21",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    212.297,
+    24.468
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9789,
+   "rot_deg": 98.0
+  },
+  {
+   "id": "norays_muelle_cantil_22",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    223.217,
+    23.146
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9743,
+   "rot_deg": 84.78
+  },
+  {
+   "id": "norays_muelle_cantil_23",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    233.857,
+    21.858
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9697,
+   "rot_deg": 110.04
+  },
+  {
+   "id": "norays_muelle_cantil_25",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    254.409,
+    17.482
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9499,
+   "rot_deg": 90.99
+  },
+  {
+   "id": "norays_muelle_cantil_26",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    265.355,
+    18.436
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9324,
+   "rot_deg": 97.31
+  },
+  {
+   "id": "norays_muelle_cantil_27",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    276.109,
+    19.372
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9073,
+   "rot_deg": 74.47
+  },
+  {
+   "id": "norays_muelle_cantil_28",
+   "asset_id": "noray_puertochico",
+   "pos_xz": [
+    286.52,
+    20.279
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.8772,
+   "rot_deg": 78.03
+  },
+  {
+   "id": "palmeras_paseo_cantil_03",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    27.73,
+    42.99
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9921,
+   "rot_deg": 107.94
+  },
+  {
+   "id": "palmeras_paseo_cantil_04",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    41.264,
+    37.132
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.028,
+   "rot_deg": 94.92
+  },
+  {
+   "id": "palmeras_paseo_cantil_05",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    55.162,
+    35.697
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.0195,
+   "rot_deg": 98.02
+  },
+  {
+   "id": "palmeras_paseo_cantil_06",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    69.006,
+    34.267
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.011,
+   "rot_deg": 97.75
+  },
+  {
+   "id": "palmeras_paseo_cantil_07",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    82.76,
+    32.71
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.0025,
+   "rot_deg": 96.87
+  },
+  {
+   "id": "palmeras_paseo_cantil_08",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    96.362,
+    31.159
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9949,
+   "rot_deg": 101.41
+  },
+  {
+   "id": "palmeras_paseo_cantil_09",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    110.144,
+    29.584
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9935,
+   "rot_deg": 95.78
+  },
+  {
+   "id": "palmeras_paseo_cantil_10",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    123.952,
+    27.909
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9922,
+   "rot_deg": 101.8
+  },
+  {
+   "id": "palmeras_paseo_cantil_11",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    137.614,
+    26.018
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9909,
+   "rot_deg": 100.9
+  },
+  {
+   "id": "palmeras_paseo_cantil_12",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    151.237,
+    24.132
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9895,
+   "rot_deg": 104.18
+  },
+  {
+   "id": "palmeras_paseo_cantil_13",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    164.822,
+    22.252
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9882,
+   "rot_deg": 100.96
+  },
+  {
+   "id": "palmeras_paseo_cantil_14",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    178.63,
+    20.34
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9869,
+   "rot_deg": 90.04
+  },
+  {
+   "id": "palmeras_paseo_cantil_15",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    192.388,
+    18.608
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9855,
+   "rot_deg": 101.94
+  },
+  {
+   "id": "palmeras_paseo_cantil_16",
+   "asset_id": "palmera_piquio",
+   "pos_xz": [
+    205.59,
+    16.963
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9818,
+   "rot_deg": 101.5
+  },
+  {
+   "id": "farolas_paseo_cantil_02",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    37.336,
+    43.575
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.03,
+   "rot_deg": 98.89
+  },
+  {
+   "id": "farolas_paseo_cantil_03",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    60.834,
+    39.759
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.016,
+   "rot_deg": 99.55
+  },
+  {
+   "id": "farolas_paseo_cantil_04",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    84.473,
+    36.111
+   ],
+   "snap_to_ground": false,
+   "y_offset": 4.0015,
+   "rot_deg": 98.0
+  },
+  {
+   "id": "farolas_paseo_cantil_05",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    107.948,
+    33.274
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9937,
+   "rot_deg": 95.82
+  },
+  {
+   "id": "farolas_paseo_cantil_06",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    131.58,
+    29.438
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9914,
+   "rot_deg": 102.62
+  },
+  {
+   "id": "farolas_paseo_cantil_07",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    154.908,
+    24.069
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9892,
+   "rot_deg": 103.3
+  },
+  {
+   "id": "farolas_paseo_cantil_08",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    178.45,
+    21.249
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9869,
+   "rot_deg": 90.43
+  },
+  {
+   "id": "farolas_paseo_cantil_09",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    201.847,
+    18.003
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9834,
+   "rot_deg": 105.25
+  },
+  {
+   "id": "farolas_paseo_cantil_10",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    225.018,
+    13.717
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9735,
+   "rot_deg": 95.85
+  },
+  {
+   "id": "farolas_paseo_cantil_11",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    247.916,
+    11.012
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9603,
+   "rot_deg": 97.55
+  },
+  {
+   "id": "farolas_paseo_cantil_12",
+   "asset_id": "farola_pereda",
+   "pos_xz": [
+    271.144,
+    10.307
+   ],
+   "snap_to_ground": false,
+   "y_offset": 3.9217,
+   "rot_deg": 86.24
   }
  ]
 }

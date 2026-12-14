@@ -1185,7 +1185,11 @@
    "palacete_embarcadero": "assets/biblioteca/local/centro/palacete_embarcadero/modelos/palacete_embarcadero.glb",
    "palacete_embarcadero_col": "assets/biblioteca/local/centro/palacete_embarcadero/modelos/palacete_embarcadero_col.glb",
    "muelle_calderon": "assets/biblioteca/local/centro/muelle_calderon/modelos/muelle_calderon.glb",
-   "muelle_calderon_col": "assets/biblioteca/local/centro/muelle_calderon/modelos/muelle_calderon_col.glb"
+   "muelle_calderon_col": "assets/biblioteca/local/centro/muelle_calderon/modelos/muelle_calderon_col.glb",
+   "pereda_cantil_c_29_11": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_29_11.glb",
+   "pereda_cantil_c_29_11_col": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_29_11_col.glb",
+   "pereda_cantil_c_30_11": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_30_11.glb",
+   "pereda_cantil_c_30_11_col": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_30_11_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
