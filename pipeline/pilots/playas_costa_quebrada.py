@@ -178,6 +178,21 @@ def pescador(base):
     paint(base,o,w,masks)
 
 
+def maruca(base):
+    """La Maruca: restore the rock reef off the point; the beach strip already matches MDT05."""
+    o=(-3200.,-2180.); w=700.
+    reef=[(383,10),(400,5),(420,15),(435,18),(455,25),(460,45),(450,68),(435,70),(420,48),(400,32),(383,25)]
+    def changes(x,z,h):
+        u=(x-o[0])*700/w;v=(z-o[1])*700/w
+        restore_outcrop(x,z,h,signed(reef,u,v))
+        return h
+    terrain(base,o,w,changes)
+    def masks(u,v):
+        sd=signed(reef,u,v)
+        return smooth(-6,5,sd),np.zeros_like(u),smooth(-10,-4,sd)*(1-smooth(1,5,sd))*.66
+    paint(base,o,w,masks)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador']);p.add_argument('--base',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca']);p.add_argument('--base',required=True);a=p.parse_args()
     globals()[a.site](a.base)
