@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "duna_zaera",
+      "asset_id": "duna_zaera",
+      "pos_xz": [
+        846.0,
+        60.0
+      ],
+      "rot_deg": -10.8,
+      "snap_to_ground": false,
+      "collision_asset_id": "duna_zaera_col",
+      "collision_layer": 4
+    }
+  ]
+}
