@@ -1203,7 +1203,13 @@
    "puntal_tricio": "assets/biblioteca/local/puntal/tricio/modelos/puntal_tricio.glb",
    "puntal_tricio_colision": "assets/biblioteca/local/puntal/tricio/modelos/puntal_tricio_colision.glb",
    "puntal_capricho": "assets/biblioteca/local/puntal/capricho/modelos/puntal_capricho.glb",
-   "puntal_capricho_colision": "assets/biblioteca/local/puntal/capricho/modelos/puntal_capricho_colision.glb"
+   "puntal_capricho_colision": "assets/biblioteca/local/puntal/capricho/modelos/puntal_capricho_colision.glb",
+   "puertochico_delfines_0": "assets/biblioteca/local/tuneles/puertochico_delfines_0/estructura.glb",
+   "puertochico_delfines_0_colision": "assets/biblioteca/local/tuneles/puertochico_delfines_0/colision.glb",
+   "puertochico_delfines_1": "assets/biblioteca/local/tuneles/puertochico_delfines_1/estructura.glb",
+   "puertochico_delfines_1_colision": "assets/biblioteca/local/tuneles/puertochico_delfines_1/colision.glb",
+   "puertochico_delfines_2": "assets/biblioteca/local/tuneles/puertochico_delfines_2/estructura.glb",
+   "puertochico_delfines_2_colision": "assets/biblioteca/local/tuneles/puertochico_delfines_2/colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

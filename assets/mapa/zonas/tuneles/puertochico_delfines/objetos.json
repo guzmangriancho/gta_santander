@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "puertochico_delfines_0",
+      "asset_id": "puertochico_delfines_0",
+      "collision_asset_id": "puertochico_delfines_0_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        385.1502083920995,
+        -489.72095375302206
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "puertochico_delfines_1",
+      "asset_id": "puertochico_delfines_1",
+      "collision_asset_id": "puertochico_delfines_1_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        518.0409999999999,
+        -809.287
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "puertochico_delfines_2",
+      "asset_id": "puertochico_delfines_2",
+      "collision_asset_id": "puertochico_delfines_2_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        626.3497826652416,
+        -1068.4520326268764
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    }
+  ]
+}
