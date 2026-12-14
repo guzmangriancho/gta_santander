@@ -1323,7 +1323,9 @@
    "los_reginas_escala": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_escala.glb",
    "los_reginas_escala_col": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_escala_col.glb",
    "los_reginas_pasarela": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_pasarela.glb",
-   "los_reginas_pasarela_col": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_pasarela_col.glb"
+   "los_reginas_pasarela_col": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_pasarela_col.glb",
+   "puntal_los_reginas_embarcadero": "assets/biblioteca/local/puntal/los_reginas/modelos/puntal_los_reginas_embarcadero.glb",
+   "puntal_los_reginas_embarcadero_col": "assets/biblioteca/local/puntal/los_reginas/modelos/puntal_los_reginas_embarcadero_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

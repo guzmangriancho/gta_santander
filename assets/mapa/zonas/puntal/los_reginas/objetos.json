@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "puntal_los_reginas_embarcadero",
+      "asset_id": "puntal_los_reginas_embarcadero",
+      "pos_xz": [
+        2334.2,
+        505.0
+      ],
+      "rot_deg": -122.34354857612607,
+      "snap_to_ground": false,
+      "collision_asset_id": "puntal_los_reginas_embarcadero_col",
+      "collision_layer": 2,
+      "is_building": false
+    }
+  ]
+}
