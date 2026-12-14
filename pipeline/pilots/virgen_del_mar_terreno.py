@@ -35,6 +35,18 @@ EAST_BEACH_PX=[(403,548),(423,534),(444,517),(470,514),(493,514),(516,521),
 EAST_BEACH=affine_transform(Polygon(EAST_BEACH_PX).buffer(4.5),[800/750,0,0,800/750,-6542.,-2250.])
 assert EAST_BEACH.is_valid
 
+# OSM way 730118979, native world x/z. Verified against the PNOA
+# 130 m crop centred on (429117 E, 4814441 N). The smoother deposit
+# is bounded by bare rock on both sides; the wet mouth is not extended.
+CALA_ESTE=Polygon([(-6063.57,-1995.82),(-6069.97,-1998.92),(-6075.38,-1999.65),
+    (-6082.83,-1998.72),(-6088.23,-2000.12),(-6092.65,-1998.15),
+    (-6097.41,-1995.83),(-6099.41,-1998.90),(-6097.68,-2002.59),
+    (-6092.58,-2004.56),(-6086.49,-2004.49),(-6081.42,-2004.44),
+    (-6072.93,-2007.38),(-6069.85,-2009.72),(-6066.46,-2011.02),
+    (-6060.71,-2010.96),(-6052.26,-2009.53),(-6055.05,-2001.13),
+    (-6054.76,-1996.39)])
+assert CALA_ESTE.is_valid
+
 def baseline(p):
     return subprocess.check_output(['git','show',f'{BASE}:{p.relative_to(ROOT)}'],cwd=ROOT)
 
@@ -120,6 +132,11 @@ def material():
     path=ROOT/'game/pilot_coastal_materials/atlas-virgen-del-mar.png'
     b=EAST_BEACH.buffer(9.)
     sand=smooth(-6.,8.,distance(b.boundary,points(x,z))*np.where(contains_xy(b,x,z),1.,-1.))
+    # This separate pocket already has native collision. Add only its dry
+    # appearance, blending inward from the mapped deposit and not the rock.
+    cala_edge=distance(CALA_ESTE.boundary,points(x,z))
+    cala_sand=np.where(contains_xy(CALA_ESTE,x,z),smooth(0.,2.8,cala_edge),0.)
+    sand=np.maximum(sand,cala_sand)
     Image.fromarray(np.rint(255.*np.stack((rock,sand,np.zeros_like(rock)),axis=-1)).astype('uint8')).save(path,optimize=True)
 
 
