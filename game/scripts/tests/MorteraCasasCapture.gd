@@ -96,6 +96,14 @@ func _run() -> void:
 			["lateral", Vector3(-10415,96.2,1506), Vector3(-10428,94.9,1516)],
 		]
 
+	if arg[0].begins_with("5-"):
+		focus = Vector3(-10520,70,1852)
+		views = [
+			["aerea", Vector3(-10500,174,1851), Vector3(-10500,70,1851)],
+			["frente", Vector3(-10519,72.05,1844), Vector3(-10534,72.4,1852)],
+			["lateral", Vector3(-10513,77.8,1867), Vector3(-10530,71.4,1856)],
+		]
+
 
 	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	wm.update_streaming(focus, true)
@@ -121,7 +129,7 @@ func _run() -> void:
 		camera.position = view[1]
 		if name == "aerea":
 			camera.keep_aspect = Camera3D.KEEP_HEIGHT
-			camera.set_orthogonal(171.0 if arg[0].begins_with("3-") else 78.0, 25.0, 650.0)
+			camera.set_orthogonal(171.0 if arg[0].begins_with("3-") else (108.0 if arg[0].begins_with("5-") else 78.0), 25.0, 650.0)
 			camera.look_at(view[2], Vector3.FORWARD)
 			sun.shadow_enabled = false
 		else:

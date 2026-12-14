@@ -1,0 +1,7 @@
+# Mortera, pin 5: chalets de Barrio La Mar 10
+
+`43.4444347428, -3.9310671130` cae dentro de la parte 1 de `4808018VP2140N`. Catastro agrupa los chalets de la urbanización en cuatro referencias bajo Barrio La Mar 10: `4808017VP2140N` (bloques 9–12), `4808014VP2140N` (13), `4808018VP2140N` (14–15), `4808016VP2140N` (16–22). Son 14 viviendas; PNOA confirma el patrón de cubiertas oscuras y diferencia el conjunto de las hileras con otra tipología junto a él. Se conservan orientación, silueta y huella de cada casa, incluidos anexos catastrales contiguos. Carpintería, acabados y pequeñas marquesinas de entrada son aproximaciones.
+
+[Catastro, referencia del pin](https://ovc.catastro.meh.es/ovcservweb/OVCSWLocalizacionRC/OVCCallejero.asmx/Consulta_DNPRC?Provincia=CANTABRIA&Municipio=PIELAGOS&RC=4808018VP2140N), [ortofoto ampliada IGN/SCNE](https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&CRS=EPSG:25830&BBOX=424592.327,4810530.407,424751.327,4810643.407&WIDTH=1208&HEIGHT=858&FORMAT=image/png). No se trata el terreno, el pavimento nativo ni los cierres vegetales aparentes en la foto; falta posición y tipo verificables para intervenir en esos tramos.
+
+`MorteraLaMarChaletsSmokeTest.gd`: colisión de 14 cubiertas, recorrido en ambas direcciones por las dos calles, F1, F5 y streaming. El recorte de GTAB conserva la edición independiente del pin 4 en el mismo chunk.

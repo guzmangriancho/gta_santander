@@ -1,0 +1,186 @@
+{
+  "items": [
+    {
+      "id": "mortera_la_mar_chalets_1",
+      "asset_id": "mortera_la_mar_chalets_1",
+      "pos_xz": [
+        -10507.923541289465,
+        1893.1083549864306
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_1_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808017VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_2",
+      "asset_id": "mortera_la_mar_chalets_2",
+      "pos_xz": [
+        -10495.064633267495,
+        1895.5890404613688
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_2_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808017VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_3",
+      "asset_id": "mortera_la_mar_chalets_3",
+      "pos_xz": [
+        -10480.66811673484,
+        1899.666247497077
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_3_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808017VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_4",
+      "asset_id": "mortera_la_mar_chalets_4",
+      "pos_xz": [
+        -10467.830130408425,
+        1902.1399355695776
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_4_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808017VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_5",
+      "asset_id": "mortera_la_mar_chalets_5",
+      "pos_xz": [
+        -10520.485129081686,
+        1876.7791099987496
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_5_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808014VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_6",
+      "asset_id": "mortera_la_mar_chalets_6",
+      "pos_xz": [
+        -10535.345936696913,
+        1848.908436184682
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_6_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808018VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_7",
+      "asset_id": "mortera_la_mar_chalets_7",
+      "pos_xz": [
+        -10530.25866669842,
+        1861.965422729762
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_7_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808018VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_8",
+      "asset_id": "mortera_la_mar_chalets_8",
+      "pos_xz": [
+        -10504.770014901274,
+        1839.4063694641632
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_8_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808016VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_9",
+      "asset_id": "mortera_la_mar_chalets_9",
+      "pos_xz": [
+        -10500.21900699006,
+        1851.874897534208
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_9_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808016VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_10",
+      "asset_id": "mortera_la_mar_chalets_10",
+      "pos_xz": [
+        -10494.29200187259,
+        1868.1277012228445
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_10_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808016VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_11",
+      "asset_id": "mortera_la_mar_chalets_11",
+      "pos_xz": [
+        -10482.673333423143,
+        1831.3428791771253
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_11_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808016VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_12",
+      "asset_id": "mortera_la_mar_chalets_12",
+      "pos_xz": [
+        -10478.12067881148,
+        1843.8109840954114
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_12_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808016VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_13",
+      "asset_id": "mortera_la_mar_chalets_13",
+      "pos_xz": [
+        -10473.069299823785,
+        1857.6416421138592
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_13_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808016VP2140N"
+    },
+    {
+      "id": "mortera_la_mar_chalets_14",
+      "asset_id": "mortera_la_mar_chalets_14",
+      "pos_xz": [
+        -10468.520152682457,
+        1870.11209561146
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_chalets_14_col",
+      "collision_layer": 4,
+      "ref_catastro": "4808016VP2140N"
+    }
+  ]
+}
