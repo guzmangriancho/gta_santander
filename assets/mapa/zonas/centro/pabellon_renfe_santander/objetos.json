@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "pabellon_renfe_santander",
+      "asset_id": "pabellon_renfe_santander",
+      "pos_xz": [
+        -821.722576874513,
+        372.3521166013637
+      ],
+      "rot_deg": 19.91240641738601,
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "pabellon_renfe_santander_col",
+      "collision_layer": 4
+    }
+  ]
+}
