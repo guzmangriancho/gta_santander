@@ -29,6 +29,7 @@ uniform sampler2D golf_matalenas_atlas : filter_linear_mipmap, repeat_disable, h
 uniform bool pereda_grass_enabled = false;
 uniform sampler2D pereda_grass : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool centro_paving = false;
+uniform bool physical_sidewalks = false;
 uniform sampler2D centro_paving_mask : filter_linear, repeat_disable;
 uniform bool paving_pages_enabled = false;
 uniform sampler2D paving_page_index : filter_nearest, repeat_disable;
@@ -408,7 +409,8 @@ void fragment() {
 			}
 		}
 		vec2 rollout=paving_rollout_enabled ? sample_paving_rollout(v_world_pos.xz) : vec2(0.);
-		paved=max(paved,rollout.r);
+		// Once the physical decks are baked, the terrain retains only distant road asphalt.
+		if (!physical_sidewalks) { paved=max(paved,rollout.r); } else { paved=0.; }
 
 		if (paved>0.0) {
 			float cover=smoothstep(.14,.8,paved)*smoothstep(1.65,2.2,y);
@@ -534,6 +536,8 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var golf := _load_golf_matalenas()
 	var general := _load_paving_rollout(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny))
 	var unified := not general.is_empty() and ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/unified.tres")
+	var physical := (int(world_idx.get("sidewalk_geometry_version", 0)) == 1
+		and ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/physical.tres"))
 	var urban: Texture2D
 	var urban_pages := {}
 	if not unified:
@@ -554,6 +558,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		if not unified:
 			_set_urban_material(ov_mat, urban)
 			_set_urban_pages(ov_mat, urban_pages)
+		ov_mat.set_shader_parameter("physical_sidewalks", physical)
 		_set_paving_tiles(ov_mat, sidewalk)
 		_set_paving_rollout(ov_mat, general, road)
 		_set_pereda_grass(ov_mat, grass)
@@ -579,6 +584,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	if not unified:
 		_set_urban_material(detail, urban)
 		_set_urban_pages(detail, urban_pages)
+	detail.set_shader_parameter("physical_sidewalks", physical)
 	_set_paving_tiles(detail, sidewalk)
 	_set_paving_rollout(detail, general, road)
 	_set_pereda_grass(detail, grass)

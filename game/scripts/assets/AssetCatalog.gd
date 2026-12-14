@@ -375,6 +375,17 @@ func get_model_mesh(model_id: String, keep_cached: bool = true) -> ArrayMesh:
 					spec["mat"] = tile
 
 
+	# The quay surface continues the same sidewalk granite. Keep every stone
+	# wall and coping material, changing only the named walkable top.
+	if model_id == "muelle_calderon" or model_id.begins_with("pereda_cantil_c_"):
+		var tile := get_sidewalk_material()
+		if tile.albedo_texture != null:
+			for spec: Dictionary in collected:
+				var source := spec.get("mat") as StandardMaterial3D
+				if source != null and source.resource_name == "mc_pavimento":
+					spec["mat"] = tile
+
+
 	var finalized := _merge_surface_specs(collected)
 	if finalized.is_empty():
 		push_warning("AssetCatalog: sin superficies validas tras merge en '%s'" % resolved)

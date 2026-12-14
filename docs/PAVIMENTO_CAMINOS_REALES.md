@@ -57,3 +57,55 @@ texturas en Godot y ejecutar `PavimentoMapaSmokeTest.gd` con renderizador.
 En esta revisión, las 629 costuras compartidas de tesela coinciden píxel por
 píxel. Pasan los controles de verde, agua de la bahía, agua de la dársena,
 material compartido entre LOD, y las pruebas de paso de Calderón y Molnedo.
+
+## Bloques de acera físicos (revisión posterior)
+
+Con `physical.tres` y el marcador de geometría del índice activo, el shader no aplica baldosa al suelo; conserva
+el canal de asfalto para el LOD. `pavement_blocks` aprovecha el atlas de la
+revisión anterior solo como dato de partida. Completa un bloque cerrado si
+el pavimento y una acera física lo respaldan. Se decide una sola vez para el bloque
+completo, antes de cortarlo por celdas. También prolonga las entradas
+pavimentadas hasta los bordes verificados. Recorta en edificios, zonas verdes,
+calzadas, túnel y costa; en una celda con GTCT también verifica que siga
+existiendo terreno seco. El paseo portuario usa el mismo material y UV de
+mundo que la acera, sin cambiar los materiales del muro ni su geometría.
+La cota normal de la acera es +0,235 m sobre la rasante, que da 0,15 m
+sobre una calzada ordinaria. No se aplica a accesos de otra cota ni al agua.
+
+Desde los bins anteriores a esta pasada (`7ccc471`) y su atlas de partida:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m pipeline.pavement_blocks --tiles game/pilot_coastal_materials/pavimento-mapa --write
+```
+
+Es una fase incremental posterior al compilado y a las obras de puerto y
+túnel. `run_pipeline.py` reconstruye el mundo base y no reinstala por sí
+mismo las obras; no ejecutar el postproceso antes que ellas. La pintura de
+acera de los mapas anteriores queda compatible cuando no existe el marcador.
+Esta pasada no modifica el LOD lejano para añadir una malla global.
+
+La banda ciclista de adoquín puede compartir la baldosa solo donde ya existe
+una cara física a la cota normal y el trazado cartografiado atraviesa una
+plaza pavimentada o el entorno inmediato del cantil. Se trasladan las caras
+reutilizando el plano 3D original. Conservan el recorrido y el apoyo, aunque
+el colisionador pasa al grupo de aceras. No se convierten los carriles bici
+de asfalto, pendientes, vías separadas ni carriles sin firme confirmado.
+
+El bordillo lleva una pieza de piedra de unos 22 cm de ancho donde se tocan
+la acera y la calzada. No duplica la pared vertical de la acera ni cubre las
+marcas del paso de peatones. Cerca de una plaza pavimentada se acepta cerrar
+un hueco corto entre el pavimento real y el borde vial. Un parque, árbol o
+sendero de arena no se toma como señal de acera; se conserva el verde
+cartografiado y cualquier sector sin evidencia suficiente.
+
+### Isletas de rotonda y bordes protegidos
+
+Se buscan anillos cerrados OSM a nivel de calle con una isleta ajardinada
+cartografiada, sin un paseo pavimentado trazado que la atraviese. Solo se
+recortan las caras de acera sobrantes dentro del anillo, fuera de la calzada;
+se conserva el suelo y el parque. Cuando se solicita `--ring-preview`, el
+mismo suelo puede admitir una franja física de piedra de 55 cm sobre el borde
+interior, siempre que no se solape con la calzada ni con la zona ajardinada.
+La opción de prueba no activa el modo de mapa completo. Los remates que no
+se deben modificar se guardan en `config/pavement_preserved_edges.json`,
+fuera de ampliaciones, nueva piedra o recortes de isleta.

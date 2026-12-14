@@ -32,6 +32,9 @@ func _run() -> void:
 	_check(not mat.get_shader_parameter("centro_paving") and not other.get_shader_parameter("centro_paving")
 		and not mat.get_shader_parameter("paving_pages_enabled") and not other.get_shader_parameter("paving_pages_enabled"),
 		"only the unified atlas is active")
+	if ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/physical.tres"):
+		_check(mat.get_shader_parameter("physical_sidewalks") and other.get_shader_parameter("physical_sidewalks"),
+			"both terrain LODs suppress painterly sidewalk; atlas is only fallback asphalt")
 	var origin: Vector2 = mat.get_shader_parameter("paving_rollout_origin")
 	var lookup := index.get_image()
 	var images := {}
