@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "darsena_molnedo_c_30_11",
+      "asset_id": "darsena_molnedo_c_30_11",
+      "pos_xz": [
+        558,
+        190
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "darsena_molnedo_c_30_11_col",
+      "collision_layer": 2
+    },
+    {
+      "id": "darsena_molnedo_c_30_12",
+      "asset_id": "darsena_molnedo_c_30_12",
+      "pos_xz": [
+        558,
+        -310
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "darsena_molnedo_c_30_12_col",
+      "collision_layer": 2
+    },
+    {
+      "id": "darsena_molnedo_c_31_11",
+      "asset_id": "darsena_molnedo_c_31_11",
+      "pos_xz": [
+        1058,
+        190
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "darsena_molnedo_c_31_11_col",
+      "collision_layer": 2
+    }
+  ]
+}
