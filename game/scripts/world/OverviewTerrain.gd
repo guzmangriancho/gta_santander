@@ -24,6 +24,8 @@ uniform ivec2 grid_size_xy = ivec2(44, 20);
 
 // Local production material. Separate from the opt-in capture pilots, so
 // neither the rest of Santander nor the accepted Mataleñas look is repainted.
+uniform bool golf_matalenas_enabled = false;
+uniform sampler2D golf_matalenas_atlas : filter_linear_mipmap, repeat_disable, hint_default_black;
 uniform bool pereda_grass_enabled = false;
 uniform sampler2D pereda_grass : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool centro_paving = false;
@@ -346,6 +348,37 @@ void fragment() {
 			col = mix(col,vec3(.73,.64,.47)*(.87+grain.r*.13+broad.r*.06),sand_cover);
 		}
 	}
+	// Mataleñas: three traced surface classes, on the same terrain at every LOD.
+	// Atlas values are coverage, not orthophoto pixels or physical surface heights.
+	if (golf_matalenas_enabled && !pilot_enabled && y > 8.5) {
+		vec2 p = v_world_pos.xz;
+		vec2 uv = (p - vec2(758., -3050.)) / 950.;
+		if (min(uv.x, uv.y) > 0. && max(uv.x, uv.y) < 1.) {
+			vec3 cover = texture(golf_matalenas_atlas, uv).rgb;
+			if (max(cover.r, max(cover.g, cover.b)) > .009) {
+				float low_slope = 1. - smoothstep(.14, .30, slope);
+				float pixels = max(length(dFdx(p)), length(dFdy(p)));
+				float mowing = .022 * sin(dot(p, vec2(.27, 1.06))) * (1. - smoothstep(.24, 1.1, pixels));
+				float broad = coast_noise(p * .033);
+				float grass_grain = texture(coast_grains, p / 3.8).b;
+				float lawn = pereda_grass_enabled ? texture(pereda_grass, p * vec2(1.,-1.) / 3.8).g : .35;
+				float fine = (lawn - .35) * .26 * (1. - smoothstep(.12, .8, pixels));
+				vec3 fairway = mix(vec3(.247,.385,.176), vec3(.311,.444,.205), broad);
+				vec3 green = mix(vec3(.293,.447,.188), vec3(.345,.488,.211), broad);
+				fairway *= .96 + .085*grass_grain + fine + mowing;
+				green *= .97 + .065*grass_grain + fine*.55 + mowing*.58;
+				float sand_grain = texture(coast_grains, p / 1.45).r;
+				vec3 sand = vec3(.57,.50,.37) * (.82 + .26*sand_grain + .075*broad);
+				col = mix(col, fairway, cover.r*low_slope);
+				col = mix(col, green, cover.g*low_slope);
+				// A narrow warmer edge suggests the soil in the bunker lip.
+				float lip = smoothstep(.17,.63,cover.b) - smoothstep(.70,.96,cover.b);
+				col = mix(col, vec3(.31,.256,.161), lip*.65*low_slope);
+				col = mix(col, sand, smoothstep(.36,.77,cover.b)*low_slope);
+				surface_roughness = mix(surface_roughness,.97,cover.b*low_slope);
+			}
+		}
+	}
 	// Surface gradient, in view space, avoids tangent data or seams between chunks.
 	vec3 px=dFdx(VERTEX), py=dFdy(VERTEX);
 	vec3 cx=cross(py,NORMAL), cy=cross(NORMAL,px);
@@ -498,6 +531,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
 	var grass := _load_pereda_grass()
+	var golf := _load_golf_matalenas()
 	var urban := load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
 	var general := _load_paving_rollout(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny))
 	var urban_pages := _load_urban_pages(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), chunk_size)
@@ -518,6 +552,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		_set_paving_tiles(ov_mat, sidewalk)
 		_set_paving_rollout(ov_mat, general, road)
 		_set_pereda_grass(ov_mat, grass)
+		_set_golf_matalenas(ov_mat, golf)
 		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
 		_set_covachos_coast(ov_mat, covachos_atlas, covachos_bounds)
 		_set_coast_pages(ov_mat,coast_pages)
@@ -541,6 +576,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_set_paving_tiles(detail, sidewalk)
 	_set_paving_rollout(detail, general, road)
 	_set_pereda_grass(detail, grass)
+	_set_golf_matalenas(detail, golf)
 	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
 	_set_coast_pages(detail,coast_pages)
@@ -565,6 +601,22 @@ static func _set_covachos_coast(mat: ShaderMaterial, atlas: Texture2D, bounds: V
 		mat.set_shader_parameter("covachos_coast_atlas", atlas)
 		mat.set_shader_parameter("covachos_coast_bounds", bounds)
 		mat.set_shader_parameter("covachos_coast_enabled", true)
+
+
+static func _load_golf_matalenas() -> ImageTexture:
+	const SOURCE := "assets/biblioteca/local/sardinero/golf_matalenas/texturas/terreno/mascara/golf_matalenas_mascara.png"
+	var img := Image.new()
+	var data := FileAccess.get_file_as_bytes(AssetCatalog.resolve_asset_path(SOURCE))
+	if data.is_empty() or img.load_png_from_buffer(data) != OK:
+		return null
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
+static func _set_golf_matalenas(mat: ShaderMaterial, atlas: Texture2D) -> void:
+	if atlas != null:
+		mat.set_shader_parameter("golf_matalenas_atlas", atlas)
+		mat.set_shader_parameter("golf_matalenas_enabled", true)
 
 
 static func _load_pereda_grass() -> ImageTexture:
