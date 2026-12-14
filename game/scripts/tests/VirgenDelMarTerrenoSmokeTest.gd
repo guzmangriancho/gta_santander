@@ -1,0 +1,45 @@
+extends SceneTree
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func check(ok: bool, label: String) -> void:
+	print("PASS " if ok else "FAIL ",label)
+	failures += int(not ok)
+
+func ground(world: WorldManager, x: float, z: float) -> float:
+	var query := PhysicsRayQueryParameters3D.create(Vector3(x,60,z),Vector3(x,-15,z),1)
+	var hit := world.get_world_3d().direct_space_state.intersect_ray(query)
+	return -999. if hit.is_empty() else float((hit.position as Vector3).y)
+
+func _run() -> void:
+	var world := WorldManager.new()
+	root.add_child(world)
+	world.initialize(WorldDataLoader.resolve_repo_path("data/processed/world"))
+	world._near_radius = 715.
+	world._mid_radius = 790.
+	world._unload_radius = 840.
+	var site := Vector3(-6130.,10.,-1850.)
+	world.update_streaming(site,true)
+	await physics_frame
+	await physics_frame
+	check(world._loaded_chunks.has(Vector2i(16,16)) and world._loaded_chunks.has(Vector2i(17,16)),"two new northern parcels stream in")
+	var top := ground(world,-6150.,-1915.)
+	check(top>14. and top<29.,"emergent island hillside: %.2f m" % top)
+	var rock := ground(world,-6050.,-2090.)
+	check(rock>0. and rock<16.,"northeastern limestone shelf: %.2f m" % rock)
+	var sand := ground(world,-6030.,-1746.)
+	check(sand>0. and sand<2.1,"east tidal beach where prior terrain was submerged: %.2f m" % sand)
+	check(ground(world,-6112.,-1760.)<-.25 and ground(world,-6215.,-1765.)<-.25,"channel stays open at both transverse probes")
+	check(ground(world,-6095.,-1825.)>0. and ground(world,-5945.,-1830.)<-.25,"shore and open sea remain distinct")
+	check(is_zero_approx(world._overview._sea_mi.position.y),"sea datum is unchanged")
+	check(world._terrain_mat.get_shader_parameter("virgen_rock_enabled")==true,"retail terrain material samples both new masks")
+	world.update_streaming(Vector3(-200.,8.,80.),true)
+	await physics_frame
+	check(ground(world,-6150.,-1915.)<-900.,"island collision streams out")
+	world.update_streaming(site,true)
+	await physics_frame
+	await physics_frame
+	check(absf(ground(world,-6150.,-1915.)-top)<.03,"same collision after return")
+	quit(0 if failures==0 else 1)
