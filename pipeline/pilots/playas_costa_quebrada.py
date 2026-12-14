@@ -40,7 +40,7 @@ def restore_outcrop(X,Z,H,sd,fade=1.):
     keep=(sd>-8.)&np.isfinite(H); idx=np.where(keep)
     with rasterio.open(ROOT/'datos_reales/comun/mdt05_continuo.tif') as dtm:
         dtm_heights=np.array([r[0] for r in dtm.sample(zip(435192.+X[idx],4812440.-Z[idx]))])
-    toe=np.where(dtm_heights>0,dtm_heights,-.3+sd[idx]*.33)
+    toe=np.where(dtm_heights>0,dtm_heights,-.3-np.abs(sd[idx])*.33)
     H[idx]+=np.maximum(0.,toe-H[idx])*(fade if np.isscalar(fade) else fade[idx])
 
 
@@ -120,16 +120,15 @@ def arnia(base):
     o=(-9873.,-2055.); w=1000.
     island=[(306,215),(312,202),(325,196),(340,200),(348,212),(344,226),(332,236),(318,234),(308,226)]
     platform=[(135,470),(150,455),(180,448),(220,446),(260,438),(300,425),(350,408),(395,398),(408,415),(405,445),(395,468),(350,460),(300,455),(260,462),(220,468),(180,478),(150,485),(135,480)]
-    point=[(445,355),(458,348),(470,355),(468,368),(455,372),(444,366)]
     ne_foam=[(530,250),(540,244),(552,248),(556,258),(548,266),(535,264)]
     def changes(x,z,h):
         u=(x-o[0])*700/w;v=(z-o[1])*700/w
-        sd=np.maximum(np.maximum(signed(island,u,v),signed(platform,u,v)),signed(point,u,v))
+        sd=np.maximum(signed(island,u,v),signed(platform,u,v))
         restore_outcrop(x,z,h,sd)
         return h
     terrain(base,o,w,changes)
     def masks(u,v):
-        sd=np.maximum(np.maximum(signed(island,u,v),signed(platform,u,v)),signed(point,u,v))
+        sd=np.maximum(signed(island,u,v),signed(platform,u,v))
         foam=smooth(-10,-4,sd)*(1-smooth(1,5,sd))*.66
         sd_ne=signed(ne_foam,u,v)
         foam=np.maximum(foam,smooth(-4,0,sd_ne)*(1-smooth(0,5,sd_ne))*.6)

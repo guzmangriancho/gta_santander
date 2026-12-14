@@ -34,7 +34,7 @@ func _run() -> void:
 	var space := wm.get_world_3d().direct_space_state
 	# Restored island, platform and rock knoll; open water; untouched beach and cliff.
 	for row: Array in [[327,215,3.,9.],[400,220,-7.,0.],[250,445,1.,6.],[145,480,4.,12.],
-			[370,435,8.,20.],[430,420,-.5,3.],[470,480,0.,4.],[458,360,1.,5.],[600,540,35.,50.]]:
+			[370,435,8.,20.],[430,420,-.5,3.],[470,480,0.,4.],[600,540,35.,50.],[240,452,-7.,.5],[310,440,-2.,1.],[180,472,-7.,.5]]:
 		var y := _ray(space,float(row[0]),float(row[1]))
 		_check(y >= float(row[2]) and y <= float(row[3]), "native terrain at %s,%s: %.2f m" % [row[0],row[1],y])
 	var water := wm._overview._sea_mi.material_override as ShaderMaterial
