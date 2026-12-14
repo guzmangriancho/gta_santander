@@ -509,11 +509,11 @@
    "id": "norays_muelle_cantil_23",
    "asset_id": "noray_puertochico",
    "pos_xz": [
-    233.857,
-    21.858
+    241.2,
+    20.969
    ],
    "snap_to_ground": false,
-   "y_offset": 3.9697,
+   "y_offset": 3.9666,
    "rot_deg": 110.04
   },
   {

@@ -1189,7 +1189,9 @@
    "pereda_cantil_c_29_11": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_29_11.glb",
    "pereda_cantil_c_29_11_col": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_29_11_col.glb",
    "pereda_cantil_c_30_11": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_30_11.glb",
-   "pereda_cantil_c_30_11_col": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_30_11_col.glb"
+   "pereda_cantil_c_30_11_col": "assets/biblioteca/local/centro/pereda_cantil/modelos/pereda_cantil_c_30_11_col.glb",
+   "los_raqueros": "assets/biblioteca/local/centro/los_raqueros/modelos/los_raqueros.glb",
+   "los_raqueros_col": "assets/biblioteca/local/centro/los_raqueros/modelos/los_raqueros_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
