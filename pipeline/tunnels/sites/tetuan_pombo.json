@@ -1,0 +1,13 @@
+{
+  "id": "tetuan_pombo",
+  "name": "Antiguo túnel de Tetuán · Tren de Pombo",
+  "tunnel_osm": 423610106,
+  "west_osm": 789295476,
+  "east_osm": 1041385195,
+  "bore_width_m": 3.8,
+  "bore_height_m": 3.45,
+  "gallery_start_m": 263.0,
+  "grade_profile": [[-34,33.68],[-22,33.68],[-9,32.95],[0,32.66],[36,32.3],[135,31.18],[234,29.96],[274,29.45],[311,28.6],[328,28.25],[346,29.12],[361,29.86],[374,30.18],[383,28.48]],
+  "terminal_station_m": 379.1,
+  "disclaimer": "Datos de planta OSM y dimensiones publicadas; rasante jugable estimada, no medida in situ."
+}

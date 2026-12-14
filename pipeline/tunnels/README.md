@@ -19,3 +19,14 @@ godot --headless --path game --disable-render-loop --fixed-fps 60 --script res:/
 ```
 
 En el Centro Botín se conservan los Jardines de Pereda encima. No se reconstruye la entrada al aparcamiento de Alfonso XIII ni se usa para llegar de una boca a la otra. El gálibo de diseño es de 5 m; la cota de la calzada interior es estimada.
+
+## Antiguo túnel de Tetuán (Pombo)
+
+La variante peatonal usa el eje de OpenStreetMap [423610106](https://www.openstreetmap.org/way/423610106) y sus dos enlaces existentes. El [proyecto municipal](https://www.santander.es/content/antiguo-tunel-tetuan-se-convertira-itinerario-peatonal-ciclista) describe 290 m de túnel histórico, alturas de 3,25 a 3,60 m y una galería oriental de 65 m abierta al norte. Los 327,6 m del eje OSM en el juego se refieren a otra extensión: no son la longitud de la bóveda histórica. La sección de 3,80 × 3,45 m, el punto de transición a la galería y la rasante se han ajustado para encajar en el juego; no son un levantamiento. No se tocó el grafo de tráfico ni se modeló ningún acceso de autovía.
+
+```sh
+python -m pipeline.tunnels.foot_bore pipeline/tunnels/sites/tetuan_pombo.json --base /ruta/copia-de-08369565
+godot --headless --path game --fixed-fps 120 --script res://scripts/tests/FootBoreSmokeTest.gd
+```
+
+El generador usa la malla de superficie original o el contorno existente, si lo hay, para abrir solo las bocas. Retoca el pavimento local, sin regenerar el terreno fuera de ellas. La prueba comprueba el suelo, el terreno por encima de la bóveda y el recorrido a pie en ambos sentidos. `FootBorePreview.gd` produce vistas de geometría con materiales simplificados, no capturas de la escena completa.

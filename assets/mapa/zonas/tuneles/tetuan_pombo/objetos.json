@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "tetuan_pombo",
+      "asset_id": "tetuan_pombo",
+      "collision_asset_id": "tetuan_pombo_colision",
+      "collision_layer": 2,
+      "pos_xz": [
+        1187.4555371694685,
+        -547.0214193751609
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    }
+  ]
+}

@@ -1209,7 +1209,9 @@
    "puertochico_delfines_1": "assets/biblioteca/local/tuneles/puertochico_delfines_1/estructura.glb",
    "puertochico_delfines_1_colision": "assets/biblioteca/local/tuneles/puertochico_delfines_1/colision.glb",
    "puertochico_delfines_2": "assets/biblioteca/local/tuneles/puertochico_delfines_2/estructura.glb",
-   "puertochico_delfines_2_colision": "assets/biblioteca/local/tuneles/puertochico_delfines_2/colision.glb"
+   "puertochico_delfines_2_colision": "assets/biblioteca/local/tuneles/puertochico_delfines_2/colision.glb",
+   "tetuan_pombo": "assets/biblioteca/local/tuneles/tetuan_pombo/estructura.glb",
+   "tetuan_pombo_colision": "assets/biblioteca/local/tuneles/tetuan_pombo/colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
