@@ -217,6 +217,20 @@ def banaperros(base):
     paint(base,o,w,masks)
 
 
+def rosamunda(base):
+    """Recover the MDT-positive southern tongue and keep the sandy pocket."""
+    o=(-2620.,-2575.); w=260.
+    tongue=[(237,398),(251,381),(275,372),(292,368),(304,354),(313,361),(304,383),(283,404),(260,411),(232,409)]
+    def changes(x,z,h):
+        restore_outcrop(x,z,h,signed(tongue,(x-o[0])*700/w,(z-o[1])*700/w),fade=.86)
+        return h
+    def masks(u,v):
+        sd=signed(tongue,u,v)
+        return smooth(-2,7,sd),np.zeros_like(u),smooth(-9,-3,sd)*(1-smooth(-1,5,sd))*.37
+    terrain(base,o,w,changes)
+    paint(base,o,w,masks)
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca','carabineros','banaperros']);p.add_argument('--base',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('site',choices=['cerrias','portio','arnia','sjdc','fortin','pescador','maruca','carabineros','banaperros','rosamunda']);p.add_argument('--base',required=True);a=p.parse_args()
     globals()[a.site](a.base)
