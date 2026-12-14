@@ -355,6 +355,8 @@ func _load_zone_folder(zone_rel: String, z_dir: String) -> void:
 			continue
 		var sup: Dictionary = sup_v as Dictionary
 		sup["_zone"] = zone_rel
+		if str(sup.get("aplicacion", "")) == "atlas_suelo":
+			continue
 		if str(sup.get("aplicacion", "")) == "malla_peatonal":
 			var mesh_chunk := str(sup.get("chunk", ""))
 			if not mesh_chunk.is_empty():
@@ -559,8 +561,8 @@ func _build_superficie(
 	out_meshes: Array,
 	out_placed: Array
 ) -> void:
-	if str(sup.get("aplicacion", "")) == "malla_peatonal":
-		return # Material de la malla real, no crear otro plano.
+	if str(sup.get("aplicacion", "")) in ["malla_peatonal", "atlas_suelo"]:
+		return # El acabado ya vive en la malla física o en el terreno.
 	var mat_id := str(sup.get("material", sup.get("textura_id", "tex_baldosa")))
 	if mat_id.is_empty() or not catalog.has_material_or_texture(mat_id):
 		return

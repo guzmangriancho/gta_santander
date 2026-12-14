@@ -29,6 +29,9 @@ func _run() -> void:
 		"packed atlas within 256 array layers")
 	_check(world._road_mat.albedo_texture == mat.get_shader_parameter("paving_road_tex")
 		and world._road_mat.albedo_texture == other.get_shader_parameter("paving_road_tex"), "native road albedo used for distant roads")
+	_check(not mat.get_shader_parameter("centro_paving") and not other.get_shader_parameter("centro_paving")
+		and not mat.get_shader_parameter("paving_pages_enabled") and not other.get_shader_parameter("paving_pages_enabled"),
+		"only the unified atlas is active")
 	var origin: Vector2 = mat.get_shader_parameter("paving_rollout_origin")
 	var lookup := index.get_image()
 	var images := {}
@@ -44,6 +47,9 @@ func _run() -> void:
 		[-10112,1880,false,false,"Mortera retained grass"],
 		[4430,1820,false,false,"Somo coastal holdout"],
 		[2000,2370,false,false,"bay water"],
+		[355,-17,false,false,"Molnedo west basin"],
+		[505,-12,false,false,"Molnedo central basin"],
+		[752,-34,false,false,"Molnedo northeast basin"],
 	]:
 		var pos := (Vector2(point[0]+.5,point[1]+.5) - origin) / 125.
 		var value := Color(0., 0., 0.)

@@ -532,9 +532,13 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
 	var grass := _load_pereda_grass()
 	var golf := _load_golf_matalenas()
-	var urban := load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
 	var general := _load_paving_rollout(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny))
-	var urban_pages := _load_urban_pages(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), chunk_size)
+	var unified := not general.is_empty() and ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/unified.tres")
+	var urban: Texture2D
+	var urban_pages := {}
+	if not unified:
+		urban = load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
+		urban_pages = _load_urban_pages(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), chunk_size)
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
 	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
 	if ov_meta is Dictionary:
@@ -547,8 +551,9 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		)
 		_set_sardinero_sand(ov_mat, sardinero_mask)
 		_set_magdalena_material(ov_mat, magdalena_mask, grains)
-		_set_urban_material(ov_mat, urban)
-		_set_urban_pages(ov_mat, urban_pages)
+		if not unified:
+			_set_urban_material(ov_mat, urban)
+			_set_urban_pages(ov_mat, urban_pages)
 		_set_paving_tiles(ov_mat, sidewalk)
 		_set_paving_rollout(ov_mat, general, road)
 		_set_pereda_grass(ov_mat, grass)
@@ -571,8 +576,9 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	)
 	_set_sardinero_sand(detail, sardinero_mask)
 	_set_magdalena_material(detail, magdalena_mask, grains)
-	_set_urban_material(detail, urban)
-	_set_urban_pages(detail, urban_pages)
+	if not unified:
+		_set_urban_material(detail, urban)
+		_set_urban_pages(detail, urban_pages)
 	_set_paving_tiles(detail, sidewalk)
 	_set_paving_rollout(detail, general, road)
 	_set_pereda_grass(detail, grass)

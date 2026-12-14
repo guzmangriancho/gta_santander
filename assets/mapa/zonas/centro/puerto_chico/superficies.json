@@ -74,7 +74,8 @@
     ]
    ],
    "material": "tex_baldosa",
-   "y_offset": 0.2
+   "y_offset": 0.2,
+   "aplicacion": "atlas_suelo"
   },
   {
    "id": "paseo_muelle_resto_1",
@@ -98,7 +99,8 @@
     ]
    ],
    "material": "tex_baldosa",
-   "y_offset": 0.2
+   "y_offset": 0.2,
+   "aplicacion": "atlas_suelo"
   },
   {
    "id": "paseo_muelle_resto_2",
@@ -122,7 +124,8 @@
     ]
    ],
    "material": "tex_baldosa",
-   "y_offset": 0.2
+   "y_offset": 0.2,
+   "aplicacion": "atlas_suelo"
   },
   {
    "id": "paseo_muelle_resto_3",
@@ -142,21 +145,24 @@
     ]
    ],
    "material": "tex_baldosa",
-   "y_offset": 0.2
+   "y_offset": 0.2,
+   "aplicacion": "atlas_suelo"
   },
   {
    "id": "acera_oeste",
    "tipo": "surface_id",
    "surface_id": "plaza_15043992_f890c1",
    "material": "tex_baldosa",
-   "y_offset": 0.12
+   "y_offset": 0.12,
+   "aplicacion": "atlas_suelo"
   },
   {
    "id": "acera_este",
    "tipo": "surface_id",
    "surface_id": "plaza_15043993_f0df34",
    "material": "tex_baldosa",
-   "y_offset": 0.12
+   "y_offset": 0.12,
+   "aplicacion": "atlas_suelo"
   },
   {
    "id": "muelle_maura",
@@ -201,7 +207,8 @@
    ],
    "material": "tex_baldosa",
    "ancho_m": 4.0,
-   "y_offset": 0.12
+   "y_offset": 0.12,
+   "aplicacion": "atlas_suelo"
   }
  ]
 }
