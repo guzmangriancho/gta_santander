@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "mortera_la_mar_3a",
+      "asset_id": "mortera_la_mar_3a",
+      "pos_xz": [
+        -10505.5,
+        1951.5
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "mortera_la_mar_3a_col",
+      "collision_layer": 4,
+      "ref_catastro": "4507215VP2140N"
+    }
+  ]
+}
