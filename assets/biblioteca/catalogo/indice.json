@@ -1225,7 +1225,11 @@
    "rcms_sede": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_sede.glb",
    "rcms_sede_col": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_sede_col.glb",
    "rcms_pasarela": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_pasarela.glb",
-   "rcms_pasarela_col": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_pasarela_col.glb"
+   "rcms_pasarela_col": "assets/biblioteca/local/centro/club_maritimo/modelos/rcms_pasarela_col.glb",
+   "la_frontera_pub": "assets/biblioteca/local/centro/la_frontera/modelos/la_frontera_pub.glb",
+   "la_frontera_pub_col": "assets/biblioteca/local/centro/la_frontera/modelos/la_frontera_pub_col.glb",
+   "la_frontera_jardin": "assets/biblioteca/local/centro/la_frontera/modelos/la_frontera_jardin.glb",
+   "la_frontera_jardin_col": "assets/biblioteca/local/centro/la_frontera/modelos/la_frontera_jardin_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

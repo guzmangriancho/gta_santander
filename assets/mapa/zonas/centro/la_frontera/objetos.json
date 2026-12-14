@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "cueto_frontera_pub",
+      "asset_id": "la_frontera_pub",
+      "pos_xz": [
+        -824.0,
+        -1353.0
+      ],
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "la_frontera_pub_col",
+      "collision_layer": 4,
+      "ref_catastro": "4439203VP3143G"
+    },
+    {
+      "id": "cueto_frontera_jardin",
+      "asset_id": "la_frontera_jardin",
+      "pos_xz": [
+        -824.0,
+        -1353.0
+      ],
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "la_frontera_jardin_col",
+      "collision_layer": 2
+    },
+    {
+      "id": "cueto_frontera_palmera",
+      "asset_id": "palmera_piquio",
+      "pos_xz": [
+        -820.75,
+        -1343.75
+      ],
+      "scale": 0.86,
+      "snap_to_ground": true,
+      "is_building": false
+    }
+  ]
+}
