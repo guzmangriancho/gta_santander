@@ -1375,7 +1375,9 @@
    "gran_hotel_sardinero": "assets/biblioteca/local/sardinero/gran_hotel_sardinero/modelos/gran_hotel_sardinero.glb",
    "gran_hotel_sardinero_col": "assets/biblioteca/local/sardinero/gran_hotel_sardinero/modelos/gran_hotel_sardinero_col.glb",
    "chiqui_estratos_y_rompeolas": "assets/biblioteca/local/sardinero/borde_rompeolas_chiqui/modelos/chiqui_estratos_y_rompeolas.glb",
-   "chiqui_estratos_y_rompeolas_col": "assets/biblioteca/local/sardinero/borde_rompeolas_chiqui/modelos/chiqui_estratos_y_rompeolas_col.glb"
+   "chiqui_estratos_y_rompeolas_col": "assets/biblioteca/local/sardinero/borde_rompeolas_chiqui/modelos/chiqui_estratos_y_rompeolas_col.glb",
+   "pena_horadada": "assets/biblioteca/local/magdalena/pena_horadada/modelos/pena_horadada.glb",
+   "pena_horadada_col": "assets/biblioteca/local/magdalena/pena_horadada/modelos/pena_horadada_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

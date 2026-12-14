@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "id": "pena_horadada",
+      "asset_id": "pena_horadada",
+      "pos_xz": [
+        2650.0,
+        -238.0
+      ],
+      "snap_to_ground": false,
+      "collision_asset_id": "pena_horadada_col",
+      "collision_layer": 4
+    }
+  ]
+}
