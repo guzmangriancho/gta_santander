@@ -1,0 +1,184 @@
+{
+  "id": "s20_alisal_corban",
+  "name": "Enlace S-20 El Alisal–Corbán",
+  "chunk": "c_19_11",
+  "bridge": {
+    "edges": [
+      [
+        "0016",
+        -1
+      ],
+      [
+        "0065",
+        1
+      ],
+      [
+        "0036",
+        1
+      ]
+    ],
+    "bridge_edge": "0065",
+    "deck_half": 3.8,
+    "edge_half": 5.85,
+    "slab_depth": 0.8,
+    "lane_offset": 1.75,
+    "grade_relative_to_bridge_start": [
+      [
+        -24.73,
+        null
+      ],
+      [
+        -9,
+        null
+      ],
+      [
+        10,
+        52.05
+      ],
+      [
+        31,
+        52.15
+      ],
+      [
+        50,
+        51.73
+      ],
+      [
+        77.12,
+        50.05
+      ],
+      [
+        89.75,
+        null
+      ]
+    ],
+    "support_stations": [
+      13,
+      33.56,
+      58.12
+    ],
+    "rail_from_m": 7,
+    "rail_to_end_m": 4
+  },
+  "ramps": [
+    {
+      "id": "salida_desde_santander",
+      "ramp": [
+        "0001",
+        "0058"
+      ],
+      "trunk_local": "0069",
+      "trunk_extension": [
+        [
+          "c_19_11",
+          "0003"
+        ],
+        [
+          "c_20_11",
+          "0009"
+        ]
+      ],
+      "junction": "split",
+      "aux_m": 52,
+      "ramp_lane": 2,
+      "motorway_drive": [
+        "0069"
+      ]
+    },
+    {
+      "id": "entrada_hacia_santander",
+      "ramp": [
+        "0015"
+      ],
+      "trunk_local": "0019",
+      "trunk_extension": [
+        [
+          "c_19_11",
+          "0020"
+        ],
+        [
+          "c_20_11",
+          "0043"
+        ]
+      ],
+      "junction": "merge",
+      "aux_m": 58,
+      "ramp_lane": 1,
+      "motorway_drive": [
+        "0020"
+      ]
+    },
+    {
+      "id": "entrada_hacia_autovia",
+      "ramp": [
+        "0017",
+        "0064"
+      ],
+      "trunk_local": "0069",
+      "trunk_extension": [
+        [
+          "c_19_11",
+          "0070"
+        ],
+        [
+          "c_19_10",
+          "0181"
+        ]
+      ],
+      "junction": "merge",
+      "aux_m": 46,
+      "ramp_lane": 1,
+      "motorway_drive": [
+        "0070"
+      ]
+    },
+    {
+      "id": "salida_desde_autovia",
+      "ramp": [
+        "0022",
+        "0066"
+      ],
+      "trunk_local": "0019",
+      "trunk_extension": [
+        [
+          "c_19_11",
+          "0021"
+        ],
+        [
+          "c_19_10",
+          "0082"
+        ]
+      ],
+      "junction": "split",
+      "aux_m": 46,
+      "ramp_lane": 2,
+      "motorway_drive": [
+        "0019"
+      ]
+    }
+  ],
+  "sources": [
+    "https://www.openstreetmap.org/way/307898696",
+    "https://www.ign.es/wms-inspire/pnoa-ma",
+    "https://www.santander.es/sites/default/files/5_transporte.pdf"
+  ],
+  "status": "Huella y ramales de ortofoto y grafo OSM. Losa, peraltes y cotas enlazados al juego; no son medidas de obra.",
+  "through": [
+    {
+      "id": "s20_hacia_santander",
+      "edge": "0019",
+      "samples": [
+        260,
+        375
+      ]
+    },
+    {
+      "id": "s20_hacia_autovia",
+      "edge": "0069",
+      "samples": [
+        205,
+        310
+      ]
+    }
+  ]
+}
