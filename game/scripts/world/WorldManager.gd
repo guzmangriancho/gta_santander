@@ -144,7 +144,7 @@ var _bldg_mats: Array[Material] = []
 var _road_mat: StandardMaterial3D
 var _sidewalk_mat: StandardMaterial3D
 var _markings_mat: StandardMaterial3D
-var _ped_mat: StandardMaterial3D
+var _ped_mat: Material
 var _poi_mat: StandardMaterial3D
 var _poi_box_mesh: BoxMesh
 var _debug_mat: StandardMaterial3D
@@ -421,9 +421,17 @@ func _init_shared_resources() -> void:
 	_markings_mat.vertex_color_use_as_albedo = true
 	_markings_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-	_ped_mat = StandardMaterial3D.new()
-	_ped_mat.vertex_color_use_as_albedo = true
-	_ped_mat.roughness = 0.88
+	var flat_ped := StandardMaterial3D.new()
+	flat_ped.vertex_color_use_as_albedo = true
+	flat_ped.roughness = 0.88
+	_ped_mat = flat_ped
+	if int(world_index.get("sidewalk_geometry_version", 0)) == 1 and _sidewalk_mat.albedo_texture != null:
+		var tiled_ped := ShaderMaterial.new()
+		tiled_ped.shader = preload("res://shaders/physical_pedestrian.gdshader")
+		tiled_ped.set_shader_parameter("stone", _sidewalk_mat.albedo_texture)
+		tiled_ped.set_shader_parameter("stone_tint", _sidewalk_mat.albedo_color)
+		tiled_ped.set_shader_parameter("stone_scale", _sidewalk_mat.uv1_scale)
+		_ped_mat = tiled_ped
 
 	_poi_mat = StandardMaterial3D.new()
 	_poi_mat.vertex_color_use_as_albedo = true
