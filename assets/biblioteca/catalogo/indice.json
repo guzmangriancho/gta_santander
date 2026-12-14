@@ -1319,7 +1319,11 @@
    "mortera_la_mar_chalets_14": "assets/biblioteca/local/pielagos/mortera_la_mar_chalets/modelos/mortera_la_mar_chalets_14.glb",
    "mortera_la_mar_chalets_14_col": "assets/biblioteca/local/pielagos/mortera_la_mar_chalets/modelos/mortera_la_mar_chalets_14_col.glb",
    "marquesina_tus_plaza_brisas": "assets/biblioteca/local/comunes/marquesina_tus/modelos/marquesina_tus_plaza_brisas.glb",
-   "marquesina_tus_reina_victoria_117": "assets/biblioteca/local/comunes/marquesina_tus/modelos/marquesina_tus_reina_victoria_117.glb"
+   "marquesina_tus_reina_victoria_117": "assets/biblioteca/local/comunes/marquesina_tus/modelos/marquesina_tus_reina_victoria_117.glb",
+   "los_reginas_escala": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_escala.glb",
+   "los_reginas_escala_col": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_escala_col.glb",
+   "los_reginas_pasarela": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_pasarela.glb",
+   "los_reginas_pasarela_col": "assets/biblioteca/local/centro/los_reginas/modelos/los_reginas_pasarela_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

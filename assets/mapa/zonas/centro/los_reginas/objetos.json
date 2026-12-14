@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "id": "los_reginas_escala",
+      "asset_id": "los_reginas_escala",
+      "pos_xz": [
+        -47.0,
+        91.71
+      ],
+      "rot_deg": 18.5519761,
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "los_reginas_escala_col",
+      "collision_layer": 2
+    },
+    {
+      "id": "los_reginas_pasarela",
+      "asset_id": "los_reginas_pasarela",
+      "pos_xz": [
+        -47.0,
+        91.71
+      ],
+      "rot_deg": 18.5519761,
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "los_reginas_pasarela_col",
+      "collision_layer": 2
+    }
+  ]
+}
