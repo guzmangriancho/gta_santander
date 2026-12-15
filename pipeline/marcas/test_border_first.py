@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 from shapely import box, Polygon, union_all
-from .border_first import find_gate_ties, fit_center, prioritize_edges, wide_body
+from .border_first import find_gate_ties, fit_center, prioritize_edges, wide_body, separate_asymmetric_banks
 
 
 class BorderFirstCases(unittest.TestCase):
@@ -28,6 +28,15 @@ class BorderFirstCases(unittest.TestCase):
         self.assertTrue(all(self.paved.buffer(.05).covers(Polygon(q)) for q in outer+center))
         self.assertTrue(all(Polygon(q).distance(anchors[0])>6.0 for q in outer))
         self.assertTrue(any(abs(q[2,0]-73.84)<.20 for q in outer))
+
+    def test_short_opposing_bank_has_a_clear_seam(self):
+        bay=lambda u,a,b:np.array([[u,a],[u+2.5,a],[u+2.5,b],[u,b]])
+        long=[bay(2.5*i,5.,0.) for i in range(11)]
+        short=[bay(2.5*i,-5.,0.) for i in range(4)]
+        both=separate_asymmetric_banks(long+short,2.5,4.665)
+        np.testing.assert_array_equal(both[:11],long)
+        self.assertTrue(all(b[2,1]<-.31 and b[2,1]-b[1,1]>=4.665 for b in both[11:]))
+        self.assertTrue(all(Polygon(a).distance(Polygon(b))>=.31 for a in both[:11] for b in both[11:]))
 
     def test_does_not_assume_unpaved_gate(self):
         paths,anchors=find_gate_ties(box(0,0,74,65),self.body,self.loop,[self.route],6.05,1.85)

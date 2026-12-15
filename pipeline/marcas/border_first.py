@@ -155,6 +155,43 @@ def ring_connectors(ring_uv, v_min, v_max, u_min, u_max):
     return ([[LineString(left)],[LineString(right)]] if len(left)>3 else None)
 
 
+def separate_asymmetric_banks(bays, bay_width, min_depth, gap=.32):
+    """Give a short opposing row a visible seam from a long shared back.
+
+    Opposing cells already do not overlap. At a strongly unequal partial
+    back-to-back row, inset only the short bank's back, and only if its
+    verified car footprint and the standard minimum depth still fit. Aisles
+    and all other cells stay unchanged.
+    """
+    groups={}
+    for i,q in enumerate(bays):
+        direction=1 if q[2,1]>q[1,1] else -1
+        key=(round(float(q[2,1]),4),direction)
+        groups.setdefault(key,[]).append(i)
+    runs={}
+    for key,indices in groups.items():
+        runs[key]=[]
+        for i in sorted(indices,key=lambda i:bays[i][0,0]):
+            if not runs[key] or bays[i][0,0]-bays[runs[key][-1][-1]][0,0]>bay_width+.01:
+                runs[key].append([])
+            runs[key][-1].append(i)
+    result=[q.copy() for q in bays]
+    for (edge,direction),seq in runs.items():
+        for row in seq:
+            if len(row)>5:continue
+            xa,xb=bays[row[0]][0,0],bays[row[-1]][1,0]
+            for neighbor in runs.get((edge,-direction),[]):
+                if len(neighbor)<len(row)*1.85:continue
+                na,nb=bays[neighbor[0]][0,0],bays[neighbor[-1]][1,0]
+                if min(xb,nb)-max(xa,na)<.75*(xb-xa):continue
+                spacing=min(abs(float(bays[i][2,1]-bays[i][1,1]))-min_depth for i in row)
+                cut=min(gap,spacing-.008)
+                if cut>=.20:
+                    for i in row:result[i][2:,1]-=direction*cut
+                break
+    return result
+
+
 def fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec):
     shell=np.asarray(body.simplify(1.05).exterior.coords)
     vs=np.diff(shell,axis=0); sizes=np.linalg.norm(vs,axis=1)
@@ -181,7 +218,8 @@ def fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec):
             seeds=np.arange(v0+aisle/2+phase,v1-aisle/2,width_step)
             lanes,bays,_=plan_apron(uv,corridors,seeds,depth,width,aisle,spec,protected=prot)
             if bays and (best is None or (len(bays),len(lanes))>(len(best[1]),len(best[0]))):
-                world=[origin+q[:,0,None]*d+q[:,1,None]*n for q in bays]
+                clean=separate_asymmetric_banks(bays,width,max(float(spec.get('car_length_m',4.6))+.065,depth-.35))
+                world=[origin+q[:,0,None]*d+q[:,1,None]*n for q in clean]
                 best=lanes,world
     return best if best is not None else ([],[])
 
