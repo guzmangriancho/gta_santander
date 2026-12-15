@@ -18,7 +18,16 @@ cli=argparse.ArgumentParser(description='Find and test candidate surface car par
 for field in ('base','out','osm'):cli.add_argument('--'+field,type=Path,required=True)
 cli.add_argument('--previous-inventory',type=Path,help='Keep placements already accepted in this output base')
 cli.add_argument('--retry-perimeter-of',type=Path,help='Retry only perimeter/seed failures recorded by a prior run')
+cli.add_argument('--orthophoto-manifest',type=Path,help='Review frozen PNOA-backed native aisle layouts, with no per-tile evidence copies')
 args=cli.parse_args(); retry=({r['id'] for r in json.loads(args.retry_perimeter_of.read_text()) if r.get('status')=='planner_rejected' and r.get('reason') in ('site seed is not on one wide paved body','no single supported perimeter aisle')} if args.retry_perimeter_of else None)
+ortho = None
+if args.orthophoto_manifest:
+ if retry is not None: cli.error('choose one review mode per run')
+ from PIL import Image
+ from pipeline.marcas.parking_spines import generate_evidenced_rows
+ manifest=read(args.orthophoto_manifest)
+ if manifest.get('version')!=1: cli.error('unsupported orthophoto manifest version')
+ ortho=manifest['sites']
 if retry is not None:
  from pipeline.marcas.parking_spines import generate
 previous={r['id'] for r in json.loads(args.previous_inventory.read_text()) if r['status']=='preview'} if args.previous_inventory else set(); B=args.base.resolve(); O=args.out.resolve()
@@ -52,7 +61,7 @@ def world(e):
  a,b=conv.transform(float(e.get('lon')),float(e.get('lat')));return a-orx,orz-b
 for e in list(t.findall('node'))+list(t.findall('way'))+list(t.findall('relation')):
  tags=valtags(e)
- if tags.get('amenity')!='parking' or (retry is not None and e.get('id') not in retry):continue
+ if tags.get('amenity')!='parking' or (retry is not None and e.get('id') not in retry) or (ortho is not None and e.get('id') not in ortho):continue
  q=dict(id=e.get('id'),osm_type=e.tag,type=tags.get('parking'),name=tags.get('name'),access=tags.get('access')); rows.append(q)
  if e.tag=='node':
   q.update(status='point_without_parking_extent' if land.covers(Point(*world(e))) else 'outside_main_island');continue
@@ -72,6 +81,12 @@ for e in list(t.findall('node'))+list(t.findall('way'))+list(t.findall('relation
  if poly.area<85:q['status']='insufficient_area_for_vehicle_manoeuvre';continue
  cks=[k for k in cks if (B/WORLD/'chunks'/k/'roads_mesh.bin').is_file()]
  if not cks:q['status']='no_baked_road_mesh';continue
+ if ortho is not None:
+  cfg={'verified_outline_world':[list(p) for p in poly.exterior.coords]}
+  spec=dict(id='osm_parking_'+q['id'],chunks=cks,apron_fill=cfg)
+  found.append((q,spec,poly,None,None,Polygon()))
+  q['status']='eligible_for_geometry_planner'
+  continue
  choices=set(); cache={}; gs={}; rel=box(*poly.buffer(24).bounds)
  for ck in cks:
   if ck not in segments_by_tile:
@@ -104,11 +119,24 @@ for e in list(t.findall('node'))+list(t.findall('way'))+list(t.findall('relation
  cfg=dict(asphalt_rgb=[.26,.27,.30],border_first=True,seed_world=[x,z],search_radius_m=radius,entry_ways=sorted(choices),verified_outline_world=[list(p) for p in poly.exterior.coords]);
  spec=dict(id='osm_parking_'+q['id'],chunks=cks,stall_depth_m=5.0,stall_width_m=2.5,aisle_width_m=6.05,apron_fill=cfg)
  found.append((q,spec,poly,cache,gs,occupied)); q['status']='eligible_for_geometry_planner'
-write_json(O/'inventory.json',rows); print('inventory',Counter(r['status'] for r in rows),flush=True)
+if ortho is None:write_json(O/'inventory.json',rows)
+print('inventory',Counter(r['status'] for r in rows),flush=True)
 accepted=[]
 for q,spec,poly,cache,gs,occupied in found:
  try:
-  p,_,aisles,bays=generate(spec,cache,gs); a=np.asarray(p.marks)
+  if ortho is None:
+   p,_,aisles,bays=generate(spec,cache,gs)
+  else:
+   # Load one lot at a time in evidence mode. Do not retain all of the island's tile arrays.
+   cache={ck:get(B,ck)[1:][::-1] for ck in spec['chunks']}
+   gs={ck:mesh(B,ck) for ck in spec['chunks']}
+   ref=ortho[q['id']]
+   root=args.orthophoto_manifest.parent.resolve(); src=(root/ref['image']).resolve()
+   if not src.is_relative_to(root): raise ValueError('orthophoto path escapes manifest folder')
+   if sha256(src.read_bytes()).hexdigest()!=ref['sha256']: raise ValueError('orthophoto digest differs from frozen evidence')
+   with Image.open(src) as rgb:
+    p,_,aisles,bays=generate_evidenced_rows(spec,cache,gs,np.asarray(rgb.convert('RGB')),ref)
+  a=np.asarray(p.marks)
   if not len(a) or not all(poly.covers(Point(*v)) for v in a[:,:,[0,2]].reshape(-1,2)):raise ValueError('output exceeds proven lot outline')
   if any(poly.distance(oldpoly)<.40 for oldpoly in accepted):raise ValueError('parking input duplicates nearby lot')
   if not occupied.is_empty and any(occupied.intersection(Polygon(tri[:,[0,2]])).area>.00005 for tri in a):raise ValueError('proposed strokes overlap existing marking')
@@ -118,12 +146,21 @@ for q,spec,poly,cache,gs,occupied in found:
    x,z=c[[0,2]]; part,ar=split_faces(a,box(x-250,z-250,x+250,z+250)); checked+=ar
    if len(part):pieces.append((ck,part))
   if not pieces or abs(checked-area)>max(.00002,area*1e-6):raise ValueError('cannot assign all strokes to exactly one streaming tile')
- except ValueError as ex:q.update(status='planner_rejected',reason=str(ex)); print('rejected',q['id'],ex,flush=True); continue
+ except (ValueError, OSError) as ex:
+  q.update(status='planner_rejected',reason=str(ex))
+  if ortho is not None:
+   q.update({k:spec['apron_fill'][k] for k in ('directed_access','ortho_row_hypotheses','bay_screen') if k in spec['apron_fill']})
+  print('rejected',q['id'],ex,flush=True); continue
  accepted.append(poly)
  if retry is not None:q['trial_layout']=spec['apron_fill']['trial_layout']
- q.update(status='preview',bays=bays,interior_aisles=aisles,source_ways=spec['apron_fill']['entry_ways'],paint_tiles=[ck for ck,_ in pieces]); print('preview',q['id'],bays,flush=True)
+ q.update(status='preview',bays=bays,interior_aisles=aisles,source_ways=spec['apron_fill'].get('entry_ways',[]),paint_tiles=[ck for ck,_ in pieces]);
+ if ortho is not None:
+  q.update({k:spec['apron_fill'][k] for k in ('directed_access','ortho_row_hypotheses','bay_screen')})
+  q['pnoa_sha256']=ortho[q['id']]['sha256']
+ print('preview',q['id'],bays,flush=True)
  for ck,part in pieces:pending[ck].append((part,spec,cache[ck][0]))
 for ck,items in pending.items():
- dest=output_path(O/'preview',ck); dest.parent.mkdir(parents=True,exist_ok=True); source=output_path(B,ck);c=items[0][2]; arr=np.concatenate([a for a,_,_ in items]); dest.write_bytes(group_bytes(source,arr,c));
+ dest=output_path(O/'preview',ck); dest.parent.mkdir(parents=True,exist_ok=True); source=B/WORLD/'chunks'/ck/'roads_mesh.bin';c=items[0][2]; arr=np.concatenate([a for a,_,_ in items]); dest.write_bytes(group_bytes(source,arr,c));
+ if ortho is not None: continue
  patch=O/f'{ck}.npz';np.savez_compressed(patch,faces=arr,center=c);write_json(O/f'{ck}-sites.json',[sp for _,sp,_ in items])
 write_json(O/'inventory.json',rows); print('final',Counter(r['status'] for r in rows),sum(q.get('bays',0) for q in rows),flush=True)
