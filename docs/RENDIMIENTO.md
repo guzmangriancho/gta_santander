@@ -1,5 +1,7 @@
 # Rendimiento de GTA Santander
 
+Actualización: [tirones de streaming, pausa con Esc y diagnóstico](RENDIMIENTO_STREAMING.md).
+
 ## Qué cambia
 
 En el menú principal, abre **Gráficos** antes de pulsar **Jugar**. Hay tres perfiles y puedes ajustar por separado la distancia de detalle, la resolución 3D, las sombras, las texturas de biblioteca y el material del terreno. Los cambios se guardan al pulsar **Guardar**; **Cancelar** no los cambia. F8 sigue cambiando la distancia durante el juego y F9 alterna la oclusión.
