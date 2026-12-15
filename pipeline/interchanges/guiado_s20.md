@@ -1,5 +1,7 @@
 # S-20: guiado de la salida 2 · El Alisal–Corbán
 
+Referencia histórica del segundo pase. El paso siguiente conserva el diseño de los pórticos, pero sustituye las leyendas reales por destinos comprobados dentro de la isla del juego. Véase `destinos_s20.md`.
+
 Segundo piloto local, limitado al mismo enlace. El PNOA de detalle y fotos a nivel de carretera muestran arcenes pavimentados, líneas de borde, separadores cortos y anchos, flechas por carril y dos pórticos de la salida 2. El juego ya tiene cuñas y parte del cebreado, pero sus separadores se parecían a la línea de carril normal y faltaban las referencias de orientación.
 
 El ensayo sustituye esos separadores por 54 trazos cortos y anchos sobre el firme, añade cuatro flechas (recto en el carril izquierdo y recto/salida en el derecho), completa líneas de borde donde el firme lo permite y modela los dos pórticos con los destinos comprobados para cada sentido. Las posiciones se aproximan a lo observado en PNOA; los tamaños, el símbolo simplificado y la tipografía son de juego, no una réplica de obra. Los pórticos son visuales, sin colisión, y no se han añadido señales de límite ni otros carteles.

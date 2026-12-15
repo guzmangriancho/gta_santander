@@ -190,13 +190,13 @@ def sign_texture(legend, exit_panel=False):
         d.line((5,25,165,25),fill=255,width=2)
         text(26,14,'↗',21); text(151,15,legend[0],17)
         for i,s in enumerate(legend[1:]):
-            text(85,38+17*i,s,16 if i<4 else 15)
+            text(85,(53 if len(legend)==4 else 38)+17*i,s,20 if len(legend)==4 else (16 if i<4 else 15))
         arrow(86,132,True)
     else:
         d.rounded_rectangle((57,8,113,29),radius=2,outline=255,width=2)
         text(85,19,legend[0],18)
         for i,s in enumerate(legend[1:]):
-            text(85,46+21*i,s,22)
+            text(85,(63 if len(legend)==3 else 46)+23*i,s,24 if len(legend)==3 else 22)
         arrow(25,137); arrow(145,137)
     return np.asarray(im)>105
 

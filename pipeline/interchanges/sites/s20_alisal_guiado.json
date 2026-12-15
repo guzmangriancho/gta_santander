@@ -3,15 +3,15 @@
     "salida_desde_santander": {
       "gantry_station_m": 71,
       "arrow_station_m": 82,
-      "through": ["Bilbao", "Burgos", "Palencia", "Oviedo"]
+      "through": ["Bezana", "Aeropuerto"]
     },
     "salida_desde_autovia": {
       "gantry_station_m": 25,
       "arrow_station_m": 51,
-      "through": ["Monte", "Cueto", "El Sardinero"]
+      "through": ["Cueto", "El Sardinero"]
     }
   },
   "exit_number": "2",
   "route": "S-20",
-  "exit_destinations": ["La Albericia", "Cazoña", "PCTCAN", "Corbán", "LIENCRES"]
+  "exit_destinations": ["La Albericia", "Corbán", "Liencres"]
 }

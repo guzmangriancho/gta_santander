@@ -1,0 +1,15 @@
+{
+  "landmarks": {
+    "Bezana": [426772.975, 4810402.173],
+    "Aeropuerto": [433236.065, 4808135.5],
+    "Cueto": [435426.038, 4814871.146],
+    "El Sardinero": [436589.095, 4813733.35],
+    "La Albericia": [430757.548, 4812171.6],
+    "Corbán": [430115.871, 4813072.943],
+    "Liencres": [424958.258, 4812369.236]
+  },
+  "junctions": {
+    "salida_desde_santander": {"approach": "e_19_11_0003", "through": "e_19_11_0069", "exit": "e_19_11_0001"},
+    "salida_desde_autovia": {"approach": "e_19_11_0021", "through": "e_19_11_0019", "exit": "e_19_11_0022"}
+  }
+}
