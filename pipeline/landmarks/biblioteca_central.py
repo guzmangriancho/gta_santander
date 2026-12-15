@@ -26,7 +26,7 @@ ANCHOR = np.array([-1058.0, 843.0])          # world XZ anchor = complex centre
 MATS = {
  'bandas':('b8a58e',.92,0,'bandas'),      # banded masonry texture (stone + brick courses)
  'ladrillo':('7a4c39',.92,0,'ladrillo'),  # pilasters / arches / window surrounds
- 'tejado':('5d6b74',.55,.15,None),        # blue-grey standing-seam metal roof
+ 'tejado':('46525c',.6,.15,None),        # dark charcoal metal roof
  'glass':('26333a',.45,.35,None),
  'vidrio_patio':('3a4a50',.4,.3,None),
  'corten':('6b4632',.75,.12,None),
@@ -34,8 +34,8 @@ MATS = {
  'stone':('cfc5ae',.92,0,None),
  'physics':('ffffff',1.0,0,None),
 }
-YEAVES = 7.5      # eaves height above base
-YRIDGE = 11.6     # ridge height above base
+YEAVES = 5.6      # eaves height above base (real building is low: two levels)
+YRIDGE = 9.0      # ridge height above base (shallow pitch, per photos)
 NAVE_W = 12.5     # nave strip width
 NAVE_GAP = 2.5    # courtyard gap between naves
 N_NAVES = 8
@@ -202,8 +202,8 @@ def wall_with_bands(A,C,ring,y0,y1):
   if np.linalg.norm(b-a)<.05: continue
   n=norm(np.array([b[1]-a[1],0,-(b[0]-a[0])]))
   pts=[(a[0],y0,a[1]),(b[0],y0,b[1]),(b[0],y1,b[1]),(a[0],y1,a[1])]
-  u0=a[0]/1.4; u1=b[0]/1.4
-  uv_=[(u0,y0/1.4),(u1,y0/1.4),(u1,y1/1.4),(u0,y1/1.4)]
+  u0=a[0]/1.1; u1=b[0]/1.1
+  uv_=[(u0,y0/1.1),(u1,y0/1.1),(u1,y1/1.1),(u0,y1/1.1)]
   A.face('bandas',pts,uv_,normal=n)
   C.face('physics',pts,normal=n)
 
@@ -211,10 +211,10 @@ def windows_row(A,axis_x,z_from,z_to,y0,face_sign):
  """Recessed dark windows with brick headers along an E-W-facing long facade."""
  step=4.5; z=z_from+2.6
  while z<z_to-1.6:
-  A.face('glass',[(axis_x+face_sign*.06,y0,z-.85),(axis_x+face_sign*.06,y0,z+.85),
-                  (axis_x+face_sign*.06,y0+2.6,z+.85),(axis_x+face_sign*.06,y0+2.6,z-.85)],
+  A.face('glass',[(axis_x+face_sign*.06,y0,z-.7),(axis_x+face_sign*.06,y0,z+.7),
+                  (axis_x+face_sign*.06,y0+1.7,z+.7),(axis_x+face_sign*.06,y0+1.7,z-.7)],
          normal=(face_sign,0,0))
-  A.beam('ladrillo',(axis_x+face_sign*.10,y0+2.75,z-1.05),(axis_x+face_sign*.10,y0+2.75,z+1.05),.16,.28)
+  A.beam('ladrillo',(axis_x+face_sign*.10,y0+1.85,z-.9),(axis_x+face_sign*.10,y0+1.85,z+.9),.16,.28)
   z+=step
 
 def build():
@@ -243,7 +243,10 @@ def build():
   # gable end triangles N and S (banded)
   zmin,zmax=nav.bounds[1],nav.bounds[3]
   for zg,gn in ((zmin,(0,0,-1)),(zmax,(0,0,1))):
-   A.face('bandas',[(sx0,ye,zg),(sx1,ye,zg),(xc,yr,zg)],normal=gn)
+   A.face('ladrillo',[(sx0,ye,zg),(sx1,ye,zg),(xc,yr,zg)],normal=gn)
+   # small stepped brick pediment at the apex (like the real gable tops)
+   A.box('ladrillo',(xc,yr+.25,zg),(1.1,.5,.5))
+   A.box('ladrillo',(xc,yr+.65,zg),(.6,.4,.4))
   # collision: simple box over nave
   C.box('physics',(xc,(base+yr)/2,(zmin+zmax)/2),(sx1-sx0,yr-base,zmax-zmin))
  # Courtyards between naves: glazed flat roofs (the covered plaza), slightly recessed.
@@ -251,9 +254,9 @@ def build():
   gx0=x0+i*(NAVE_W+NAVE_GAP)+NAVE_W; gx1=gx0+NAVE_GAP
   gap=largest(rect(gx0-.1,miny+3,gx1+.1,maxy-3).intersection(shell))
   if not gap.is_empty:
-   A.sloped('vidrio_patio',gap,lambda x,z: base+6.1)
-   A.beam('ladrillo',(gx0+.1,base+6.0,miny+3.2),(gx0+.1,base+6.0,maxy-3.2),.22,.3)
-   A.beam('ladrillo',(gx1-.1,base+6.0,miny+3.2),(gx1-.1,base+6.0,maxy-3.2),.22,.3)
+   A.sloped("vidrio_patio",gap,lambda x,z: base+5.2)
+   A.beam("ladrillo",(gx0+.1,base+5.1,miny+3.2),(gx0+.1,base+5.1,maxy-3.2),.22,.3)
+   A.beam("ladrillo",(gx1-.1,base+5.1,miny+3.2),(gx1-.1,base+5.1,maxy-3.2),.22,.3)
  # Flat roof at eaves level over chamfer slivers not covered by naves or courtyards.
  covered=union_all([nav for _,_,nav in strips if not nav.is_empty]+[rect(x0+i*(NAVE_W+NAVE_GAP)+NAVE_W-.1,miny+3,x0+i*(NAVE_W+NAVE_GAP)+NAVE_W+NAVE_GAP+.1,maxy-3) for i in range(N_NAVES-1)])
  leftover=shell.difference(covered.buffer(0.05))
@@ -294,14 +297,19 @@ def build():
   # double-leaf dark door under the arch on the outermost gables
   if i in (0,N_NAVES-1):
    A.face('door',[(xc-1.1,base,zn+.05),(xc+1.1,base,zn+.05),(xc+1.1,base+2.5,zn+.05),(xc-1.1,base+2.5,zn+.05)],normal=(0,0,-1))
- # Public entrance (NW): corten canopy on steel columns + glass lobby.
- ex,ez=minx+NAVE_W/2,miny+1.0
- A.box('corten',(ex,base+4.6,ez-3.2),(10.5,.35,5.2))
- A.box('corten',(ex,base+4.6,ez-3.2),(10.9,.14,5.6))
- for cx in (ex-4.6,ex+4.6):
-  A.box('corten',(cx,base+2.3,ez-5.4),(.42,4.6,.42))
- A.box('glass',(ex,base+2.1,ez+.55),(8.6,4.2,.4))
- A.face('door',[(ex-1.3,base,ez+.32),(ex+1.3,base,ez+.32),(ex+1.3,base+2.9,ez+.32),(ex-1.3,base+2.9,ez+.32)],normal=(0,0,-1))
+ # Public entrance (north face, centred between gable ends): the big curved
+ # corten canopy of the 2009 rehab + corten fence wings + glass vestibule.
+ ex,ez=(minx+maxx)/2,miny+1.0
+ A.box('corten',(ex,base+4.9,ez-4.2),(22.0,.3,7.0))
+ A.box('corten',(ex,base+5.25,ez-4.2),(22.4,.22,7.4))
+ A.box('corten',(ex,base+4.45,ez-1.0),(22.0,.28,1.2))   # curved dip toward the door
+ for cxx in (ex-9.5,ex-3.2,ex+3.2,ex+9.5):
+  A.box('corten',(cxx,base+2.45,ez-6.8),(.5,4.9,.5))
+ A.box('glass',(ex,base+2.4,ez+.55),(14.0,4.8,.4))
+ A.face('door',[(ex-1.6,base,ez+.32),(ex+1.6,base,ez+.32),(ex+1.6,base+3.0,ez+.32),(ex-1.6,base+3.0,ez+.32)],normal=(0,0,-1))
+ # corten fence wings flanking the entrance forecourt
+ for sgn in (-1,1):
+  A.box('corten',(ex+sgn*16.5,base+1.15,ez-4.5),(11.0,2.3,.25))
  return A,C,shell
 
 def zone_files(shell):
