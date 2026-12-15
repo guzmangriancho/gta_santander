@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "biblioteca_central",
+   "asset_id": "biblioteca_central",
+   "pos_xz": [
+    -1058.0,
+    843.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "biblioteca_central_colision",
+   "collision_layer": 4
+  }
+ ]
+}

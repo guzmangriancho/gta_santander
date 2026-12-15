@@ -1397,7 +1397,9 @@
    "pantalanes_molnedo_noreste": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_noreste.glb",
    "pantalanes_molnedo_noreste_col": "assets/biblioteca/local/centro/pantalanes_molnedo/modelos/pantalanes_molnedo_noreste_col.glb",
    "estacion_maritima": "assets/biblioteca/local/centro/estacion_maritima/modelos/estacion_maritima.glb",
-   "estacion_maritima_colision": "assets/biblioteca/local/centro/estacion_maritima/modelos/estacion_maritima_colision.glb"
+   "estacion_maritima_colision": "assets/biblioteca/local/centro/estacion_maritima/modelos/estacion_maritima_colision.glb",
+   "biblioteca_central": "assets/biblioteca/local/centro/biblioteca_central/modelos/biblioteca_central.glb",
+   "biblioteca_central_colision": "assets/biblioteca/local/centro/biblioteca_central/modelos/biblioteca_central_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
