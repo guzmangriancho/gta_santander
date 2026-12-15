@@ -15,6 +15,7 @@ import numpy as np
 import shapely as sh
 from pyproj import Transformer
 from shapely import Point, Polygon, LineString, box, union_all
+from shapely.affinity import affine_transform, scale, translate
 
 from .parkings import WORLD, WHITE, Painter, RoadDeck, read, read_chunks, write_mark_group
 
@@ -74,7 +75,7 @@ def osm_evidence(paths):
                 ways[ident]={'tags':tags,'nodes':[nd.get('ref') for nd in el.findall('nd')],'version':ver}
     for ident,w in ways.items():
         for i,nd in enumerate(w['nodes']):
-            if nd in nodes and nodes[nd]['tags'].get('highway')=='give_way':
+            if nd in nodes and nodes[nd]['tags'].get('highway') in ('give_way','stop'):
                 attached[nd].append((ident,i))
     return ways,nodes,attached
 
@@ -102,8 +103,34 @@ def face_clockwise(a,b,c,n,rgba):
     return np.c_[np.array([a,b,c]),np.tile(n,(3,1)),np.tile(rgba,(3,1))]
 
 
+def glyphs(word):
+    # Stroke-font segments in an upright unit square, reader left to right.
+    glyph={
+        'S':[(.91,.94),(.22,.94),(.09,.81),(.09,.63),(.24,.50),(.75,.50),(.90,.37),(.90,.19),(.76,.06),(.09,.06)],
+        'T':[(.04,.94),(.96,.94),None,(.50,.94),(.50,.06)],
+        'O':[(.21,.06),(.09,.18),(.09,.82),(.21,.94),(.79,.94),(.91,.82),(.91,.18),(.79,.06),(.21,.06)],
+        'P':[(.09,.06),(.09,.94),(.78,.94),(.90,.82),(.90,.62),(.78,.50),(.09,.50)],
+        'B':[(.09,.06),(.09,.94),(.74,.94),(.88,.81),(.88,.66),(.74,.52),(.09,.52),None,
+             (.74,.52),(.91,.41),(.91,.20),(.74,.06),(.09,.06)],
+        'L':[(.09,.94),(.09,.06),(.91,.06)],
+        'A':[(.04,.06),(.50,.94),(.96,.06),None,(.22,.40),(.78,.40)],
+        'X':[(.10,.94),(.90,.06),None,(.90,.94),(.10,.06)],
+        'I':[(.50,.94),(.50,.06)],
+        'M':[(.06,.06),(.06,.94),(.50,.45),(.94,.94),(.94,.06)],
+        'U':[(.09,.94),(.09,.19),(.22,.06),(.78,.06),(.91,.19),(.91,.94)],
+    }
+    strokes=[]
+    for i,ch in enumerate(word):
+        path=glyph[ch]; a=0
+        for b,p in enumerate(path+[None]):
+            if p is None:
+                strokes.append(LineString([(x+i*1.19,y) for x,y in path[a:b]]).buffer(.08,cap_style='flat',join_style='bevel'))
+                a=b+1
+    return union_all(strokes)
+
+
 def board_triangles(base, facing, kind):
-    """Catalog silhouettes: R-101 red circle with white horizontal bar; R-1 inverted triangle."""
+    """Red barred circle, inverted triangle or red octagonal STOP."""
     eye=xyz(facing,0.); side=xyz(right(facing),0.); result=[]
     def emit(a,b,c,n,col): result.append(face_clockwise(a,b,c,n,col))
     def fan(poly, center, off, n, col):
@@ -126,11 +153,22 @@ def board_triangles(base, facing, kind):
         fan(disk,center,.013,eye,WHITE)
         fan([(x*.962,y*.962) for x,y in disk],center,.015,eye,RED)
         rect(center,.425,.103,.018,WHITE)
-    else:
+    elif kind=='R-2':
+        alpha=np.arange(8)*np.pi/4+np.pi/8
+        octagon=[(.365*np.cos(a),.365*np.sin(a)) for a in alpha]
+        fan(octagon,center,-.013,-eye,BACK)
+        fan(octagon,center,.013,eye,WHITE)
+        fan([(x*.93,y*.93) for x,y in octagon],center,.015,eye,RED)
+        for panel in sh.constrained_delaunay_triangles(glyphs('STOP')).geoms:
+            points=[center-side*(x-2.285)*.107+UP*(y-.50)*.155+eye*.019
+                    for x,y in list(panel.exterior.coords)[:3]]
+            emit(*points,eye,WHITE)
+    elif kind=='R-1':
         tri=[(-.337,.195),(.337,.195),(0.,-.388)]
         fan(tri,center,-.013,-eye,BACK)
         fan(tri,center,.013,eye,RED)
         fan([(x*.70,y*.70) for x,y in tri],center,.016,eye,WHITE)
+    else: raise ValueError(kind)
     return result
 
 
@@ -232,7 +270,10 @@ def arrow_shape(styles):
 
 
 def filled_arrow(paint, c, d, turns, lane_width):
-    poly=arrow_shape(turns)
+    return drape_template(paint,c,d,arrow_shape(turns),lane_width)
+
+
+def drape_template(paint, c, d, poly, lane_width):
     lo,lat0,hi,lat1=poly.bounds
     if max(-lat0,lat1)>lane_width/2.-.14:return False
     # Subdivide into short triangles to follow road elevation and avoid float.
@@ -253,7 +294,106 @@ def filled_arrow(paint, c, d, turns, lane_width):
     return bool(stamp)
 
 
-def build(root, output, chunks, sources, mode=('arrows','r1','r101')):
+def priority_evidence(tags):
+    direction,side=tags.get('direction'),tags.get('side')
+    kind={'give_way':'R-1','stop':'R-2'}.get(tags.get('highway'))
+    if kind is None or direction not in ('forward','backward') or side not in ('left','right'):
+        return None
+    if tags.get('traffic_sign','').replace('-','').upper()!='ES:'+kind.replace('-',''):
+        return None
+    # OSM side is relative to way order. sidewalk_spot uses driving direction.
+    travel_side=side if direction=='forward' else {'left':'right','right':'left'}[side]
+    return kind,direction,travel_side
+
+
+def world_from_pnoa(bbox, size, pixel):
+    e0,n0,e1,n1=map(float,bbox); w,h=map(float,size); u,v=map(float,pixel)
+    if not (0<=u<=w and 0<=v<=h and e0<e1 and n0<n1): raise ValueError('bad evidence georeference')
+    return np.array([e0+(e1-e0)*u/w-435192.,4812440.-n1+(n1-n0)*v/h])
+
+
+def road_word(word, length, width):
+    poly=glyphs(word); x0,y0,x1,y1=poly.bounds
+    v=width/(x1-x0); u=length/(y1-y0)
+    return affine_transform(poly,[0.,u,v,0.,-u*(y0+y1)/2,-v*(x0+x1)/2])
+
+
+def ground_shape(kind):
+    # First coordinate is forward. For ceda, the point faces the driver.
+    if kind=='M-6.5':
+        a=Polygon([(-1.56,0.),(1.56,-.66),(1.56,.66)])
+        return a.difference(a.buffer(-.125,join_style='mitre'))
+    if kind=='M-6.3': return road_word('STOP',1.46,2.13)
+    if kind=='BUS-PSV':
+        return union_all([translate(road_word(w,1.66,2.05),xoff=p)
+                          for w,p in zip(('SOLO','BUS','TAXI','MOTO'),(3.75,1.25,-1.25,-3.75))])
+    raise ValueError(kind)
+
+
+def is_rightmost(lane, group, center, p, direction):
+    xy=flat(p); pt=Point(*xy); side=right(direction)
+    for other in group:
+        if other['lane_id']==lane['lane_id']:continue
+        segment=LineString((np.asarray(other['points_local'])+center)[:,[0,2]])
+        neighbor=np.array(segment.interpolate(segment.project(pt)).coords[0])
+        if (neighbor-xy)@side>.30:return False
+    return True
+
+
+def ground_placements(spec, c, local, lane_data, ways, nodes, bounds, pavement, occupied, paint, skips):
+    if not spec: return []
+    ew={e.record['global_edge_id']:e for e in local}
+    all_ln=defaultdict(list)
+    for l in lane_data['lanes']: all_ln[l['edge_id']].append(l)
+    hits=[]
+    for rec in spec['marks']:
+        source=spec['orthos'][rec['image']]; ident=rec['id']; kind=rec['type']
+        xy=world_from_pnoa(source['bbox'],source['size'],rec['pixel']); pt=Point(*xy)
+        if not bounds.covers(pt): continue
+        way=str(rec['way']); w=ways.get(way,{}); tags=w.get('tags',{}); direct=rec['direction']
+        if kind=='BUS-PSV':
+            if tags.get('busway')!='right_lane' or tags.get('oneway')!='yes' or direct!='forward':
+                skips['ground_missing_explicit_busway']+=1; continue
+        else:
+            target='R-2' if kind=='M-6.3' else 'R-1'; sid=str(rec['sign_node']); no=nodes.get(sid,{})
+            match=priority_evidence(no.get('tags',{}))
+            if not match or match[:2]!=(target,direct) or sid not in w.get('nodes',[]) or np.linalg.norm(no['p']-xy)>9.:
+                skips['ground_missing_priority_match']+=1; continue
+        poly=ground_shape(kind); a,_,b,_=poly.bounds; nmax=rec.get('max_shift_m',.7); choices=[]
+        for eid,g in all_ln.items():
+            e=ew.get(eid)
+            if e is None or e.way!=way or e.record['is_roundabout']:continue
+            if kind=='BUS-PSV' and (not agrees_oneway(e,ways) or not tags.get('lanes','').isdigit()
+                or len(g)!=int(tags['lanes']) or any(ln['direction']!=direct for ln in g)):continue
+            for l in g:
+                if l['direction']!=direct:continue
+                lp=np.asarray(l['points_local'])+c; le=LineString(lp[:,[0,2]]); L=le.length
+                ss=le.project(pt); m=.35; low,high=-a+m,L-b-m
+                if high<low:continue
+                s=float(np.clip(ss,low,high)); p,d=xy_sample(lp,s); shift=abs(s-ss)
+                if shift>nmax or le.distance(pt)>1.6:continue
+                centerline=LineString(e.p[:,[0,2]])
+                reference=sh.line_interpolate_point(centerline,centerline.project(Point(*flat(p))))
+                direction=osm_dir_at(w,nodes,np.array(reference.coords[0])); mult=1 if direct=='forward' else -1
+                if direction is None or direction@d*mult<.78:continue
+                if kind=='BUS-PSV' and not is_rightmost(l,g,c,p,d):continue
+                choices.append((float(np.linalg.norm(xy-flat(p))),l['lane_id'],l,e,p,d))
+        if not choices: skips['ground_no_compatible_lane']+=1; continue
+        distance,_,l,e,p,d=min(choices,key=lambda a:a[:2]); side=right(d); x,z=flat(p)
+        patch=affine_transform(poly,[d[0],side[0],d[1],side[1],x,z]); guard=patch.buffer(.10)
+        if not bounds.covers(guard) or not pavement.buffer(.012).covers(guard):
+            skips['ground_missing_asphalt']+=1; continue
+        if occupied.intersection(guard).area>.011:
+            skips['ground_preexisting_paint']+=1; continue
+        if not drape_template(paint,p,d,poly,float(l['width_m'])):
+            skips['ground_cannot_drape']+=1; continue
+        occupied=union_all([occupied,patch]); hits.append({'type':kind,'site':ident,'edge':e.key,'way':way,'lane':l['lane_id'],
+             'position':p.round(3).tolist(),'facing':d.round(4).tolist(),'offset_from_ortho_m':round(distance,2),
+             'proof':source['url']})
+    return hits
+
+
+def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground'), ground_spec=None):
     ways,nodes,attached=osm_evidence(sources)
     edges,centers,faces,lanes,index=edge_and_shapes(root,chunks)
     owners={}; report=[]; skips=Counter(); uses=[]
@@ -292,11 +432,17 @@ def build(root, output, chunks, sources, mode=('arrows','r1','r101')):
                     if sign(e,p,d,'R-101','right',e.way,'sentido explícito OSM y final no admisible del grafo del juego'):
                         hits.add((used,e.way)); break
                 else: skips['r101_no_sidewalk']+=1
-        if 'r1' in mode:
+        if 'r1' in mode or 'r2' in mode:
             for ident, parent_refs in attached.items():
-                no=nodes[ident]; tags=no['tags']; xy=no['p']; direct=tags.get('direction'); side=tags.get('side')
-                if not bounds.covers(Point(*xy)) or direct not in ('forward','backward') or side not in ('right','left'): continue
-                if tags.get('traffic_sign','').replace('-','').upper()!='ES:R1' or len(parent_refs)!=1: continue
+                no=nodes[ident]; xy=no['p']; tags=no['tags']
+                if not bounds.covers(Point(*xy)): continue
+                kind={'give_way':'R-1','stop':'R-2'}[tags['highway']]; key=kind.lower().replace('-','')
+                if key not in mode: continue
+                ev=priority_evidence(tags)
+                if not ev or len(parent_refs)!=1:
+                    if key=='r2': skips['r2_incomplete_or_ambiguous_osm']+=1
+                    continue
+                _,direct,side=ev
                 way,k=parent_refs[0]; nids=ways[way]['nodes']
                 if k<=0 or k>=len(nids)-1 or nids[k-1] not in nodes or nids[k+1] not in nodes: continue
                 d0=norm(nodes[nids[k+1]]['p']-nodes[nids[k-1]]['p'])*(1 if direct=='forward' else -1)
@@ -309,10 +455,10 @@ def build(root, output, chunks, sources, mode=('arrows','r1','r101')):
                     align=float(d@d0)
                     if abs(align)<.70 or (align<0 and e.direction=='forward') or (align>0 and e.direction=='reverse'): continue
                     candidates.append((near,e.key,e,p,d if align>0 else -d))
-                if not candidates: skips['r1_no_correspondence']+=1; continue
+                if not candidates: skips[key+'_no_correspondence']+=1; continue
                 _,_,e,p,d=min(candidates,key=lambda x:x[:2])
-                if not sign(e,p,d,'R-1',side,ident,'nodo OSM R1, sentido/lado explícitos y coincidencia con el tramo del juego'):
-                    skips['r1_no_sidewalk']+=1
+                if not sign(e,p,d,kind,side,ident,f'nodo OSM {kind}, sentido/lado explícitos y coincidencia con el tramo del juego'):
+                    skips[key+'_no_sidewalk']+=1
         if 'arrows' in mode:
             ids=defaultdict(list); by_id={ln['lane_id']:ln for ln in lanes[ck]['lanes']}
             connectors=defaultdict(list); by_edge={e.record['global_edge_id']:e for e in local}
@@ -346,6 +492,11 @@ def build(root, output, chunks, sources, mode=('arrows','r1','r101')):
                         skips['arrow_missing_asphalt_or_width']+=1;continue
                     report.append({'type':'arrow','edge':e.key,'way':e.way,'lane':ln['lane_id'],
                                    'turns':turns,'position':p.round(3).tolist(),'facing':d.round(4).tolist(),'proof':'turn:lanes OSM, carril y enlace del juego'})
+        if 'ground' in mode and ground_spec:
+            ground_occupied=union_all([painted_base,*[Polygon(x[:,[0,2]]) for x in paint.marks
+                                            if Polygon(x[:,[0,2]]).area>.0001]],grid_size=.003)
+            report.extend(ground_placements(ground_spec,c,local,lanes[ck],ways,nodes,bounds,pavement,
+                                            ground_occupied,paint,skips))
         row=np.asarray(rendered+paint.marks).reshape(-1,3,10)
         if len(row):
             rel=WORLD/'chunks'/ck/'roads_mesh.bin'
@@ -361,10 +512,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--base',type=Path,required=True);p.add_argument('--root',type=Path,required=True)
     p.add_argument('--chunk',action='append',required=True);p.add_argument('--osm',type=Path,action='append',required=True)
-    p.add_argument('--mode',nargs='+',choices=('arrows','r1','r101'),default=('arrows','r1','r101'))
+    p.add_argument('--mode',nargs='+',choices=('arrows','r1','r101','r2','ground'),default=('arrows','r1','r101','r2','ground'))
+    p.add_argument('--ground-evidence',type=Path)
     args=p.parse_args()
     if args.base.resolve()==args.root.resolve(): p.error('use a separate test root')
-    build(args.base,args.root,args.chunk,args.osm,args.mode)
+    build(args.base,args.root,args.chunk,args.osm,args.mode,read(args.ground_evidence) if args.ground_evidence else None)
 
 
 if __name__=='__main__': main()

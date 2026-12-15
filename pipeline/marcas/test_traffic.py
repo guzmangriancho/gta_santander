@@ -3,7 +3,8 @@ import unittest
 from types import SimpleNamespace
 import numpy as np
 from shapely import Polygon, Point
-from .traffic import agrees_oneway, arrow_shape, board_triangles, exact_turn_tags, osm_dir_at
+from .traffic import (agrees_oneway, arrow_shape, board_triangles, exact_turn_tags, glyphs,
+                      ground_shape, is_rightmost, osm_dir_at, priority_evidence, world_from_pnoa)
 
 
 class TrafficCases(unittest.TestCase):
@@ -37,14 +38,40 @@ class TrafficCases(unittest.TestCase):
         self.assertTrue(arrow_shape({'through'}).covers(Point(1.65,0)))
         self.assertGreater(arrow_shape({'left','through'}).area,left.area)
 
+    def test_stop_evidence_cannot_be_a_generic_stop_node(self):
+        self.assertIsNone(priority_evidence({'highway':'stop','direction':'forward'}))
+        stop=dict(highway='stop',direction='backward',side='right',traffic_sign='ES:R2')
+        self.assertEqual(priority_evidence(stop),('R-2','backward','left'))
+        self.assertIsNone(priority_evidence({**stop,'side':'down'}))
+        self.assertIsNone(priority_evidence({**stop,'traffic_sign':'ES:R1'}))
+        letters=glyphs('STOP')
+        self.assertTrue(letters.is_valid)
+        self.assertEqual(len(letters.geoms),4)
+
+    def test_measured_ground_shapes(self):
+        triangle=ground_shape('M-6.5')
+        self.assertTrue(triangle.covers(Point(-1.55,0.)))
+        self.assertFalse(triangle.covers(Point(0.,0.)))
+        self.assertEqual(len(ground_shape('M-6.3').geoms),4)
+        self.assertGreater(ground_shape('BUS-PSV').area,ground_shape('M-6.3').area)
+        self.assertIsNotNone(world_from_pnoa([435100,4812000,435200,4812100],[500,500],[250,250]))
+        np.testing.assert_array_equal(world_from_pnoa([435100,4812000,435200,4812100],
+                                                        [500,500],[250,250]),[-42.,390.])
+        with self.assertRaises(ValueError): world_from_pnoa([0,0,1,1],[1,1],[2,2])
+
+    def test_bus_rightmost_is_geometric_not_lane_index(self):
+        lanes=[dict(lane_id=k,points_local=[[0.,0.,z],[11.,0.,z]]) for k,z in (('l',-3.),('r',3.))]
+        self.assertFalse(is_rightmost(lanes[0],lanes,np.zeros(3),np.array([5.,0.,-3.]),np.array([1.,0.])))
+        self.assertTrue(is_rightmost(lanes[1],lanes,np.zeros(3),np.array([5.,0.,3.]),np.array([1.,0.])))
+
     def test_design_facing_and_stem_stays_behind_board(self):
-        for kind in ('R-101','R-1'):
+        for kind in ('R-101','R-1','R-2'):
             mesh=np.asarray(board_triangles(np.array([0.,0.,0.]),np.array([1.,0.]),kind))
             pole,board=mesh[:16],mesh[16:]
             self.assertLess(pole[:,:,0].max(),board[:,:,0].min())
             painted=board[board[:,0,3]>.5]
             self.assertEqual(len(painted)>0,True)
-            self.assertTrue(((painted[:,:,1]>1.95)&(painted[:,:,1]<2.72)).all())
+            self.assertTrue(((painted[:,:,1]>1.95)&(painted[:,:,1]<2.75)).all())
 
 
 if __name__=='__main__':unittest.main()

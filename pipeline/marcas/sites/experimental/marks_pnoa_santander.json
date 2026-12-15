@@ -1,0 +1,103 @@
+{
+  "orthos": {
+    "8848034632": {
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG%3A25830&BBOX=435498.37,4814149.44,435572.37,4814223.44&WIDTH=950&HEIGHT=950&LAYERS=OI.OrthoimageCoverage&STYLES=&FORMAT=image%2Fjpeg",
+      "size": [
+        950,
+        950
+      ],
+      "bbox": [
+        435498.37,
+        4814149.44,
+        435572.37,
+        4814223.44
+      ]
+    },
+    "288219072": {
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG%3A25830&BBOX=435734.46,4813848.19,435808.46,4813922.19&WIDTH=950&HEIGHT=950&LAYERS=OI.OrthoimageCoverage&STYLES=&FORMAT=image%2Fjpeg",
+      "size": [
+        950,
+        950
+      ],
+      "bbox": [
+        435734.46,
+        4813848.19,
+        435808.46,
+        4813922.19
+      ]
+    },
+    "448484305": {
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG%3A25830&BBOX=435340.82,4812392.00,435436.82,4812488.00&WIDTH=950&HEIGHT=950&LAYERS=OI.OrthoimageCoverage&STYLES=&FORMAT=image%2Fjpeg",
+      "size": [
+        950,
+        950
+      ],
+      "bbox": [
+        435340.82,
+        4812392.0,
+        435436.82,
+        4812488.0
+      ]
+    }
+  },
+  "marks": [
+    {
+      "id": "caceres-stop",
+      "type": "M-6.3",
+      "image": "8848034632",
+      "pixel": [
+        453,
+        471
+      ],
+      "way": "956015403",
+      "direction": "backward",
+      "sign_node": "8848034632",
+      "max_shift_m": 1.4
+    },
+    {
+      "id": "palacio-ceda",
+      "type": "M-6.5",
+      "image": "288219072",
+      "pixel": [
+        504,
+        500
+      ],
+      "way": "24273101",
+      "direction": "forward",
+      "sign_node": "288219072"
+    },
+    {
+      "id": "pereda-mar-oeste",
+      "type": "BUS-PSV",
+      "image": "448484305",
+      "pixel": [
+        247,
+        543
+      ],
+      "way": "448484305",
+      "direction": "forward"
+    },
+    {
+      "id": "pereda-mar-este",
+      "type": "BUS-PSV",
+      "image": "448484305",
+      "pixel": [
+        819,
+        475
+      ],
+      "way": "448484305",
+      "direction": "forward"
+    },
+    {
+      "id": "pereda-edificios",
+      "type": "BUS-PSV",
+      "image": "448484305",
+      "pixel": [
+        669,
+        202
+      ],
+      "way": "448483691",
+      "direction": "forward"
+    }
+  ]
+}
