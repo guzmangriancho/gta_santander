@@ -1,0 +1,41 @@
+[
+  {
+    "way": "1382373675",
+    "chunk": "c_22_10",
+    "status": "rejected",
+    "bays": 0,
+    "mapped_m2": 146.85,
+    "supported_m2": 109.93,
+    "support_ratio": 0.7486,
+    "transverse_support_max_m": 4.467,
+    "measured_stations": 128,
+    "design_depth_m": 5.0,
+    "reason": "insufficient_transverse_existing_asphalt"
+  },
+  {
+    "way": "1382373676",
+    "chunk": "c_22_10",
+    "status": "rejected",
+    "bays": 0,
+    "mapped_m2": 177.19,
+    "supported_m2": 109.74,
+    "support_ratio": 0.6193,
+    "transverse_support_max_m": 4.269,
+    "measured_stations": 143,
+    "design_depth_m": 5.0,
+    "reason": "insufficient_transverse_existing_asphalt"
+  },
+  {
+    "way": "1382544127",
+    "chunk": "c_22_10",
+    "status": "rejected",
+    "bays": 0,
+    "mapped_m2": 183.32,
+    "supported_m2": 73.16,
+    "support_ratio": 0.3991,
+    "transverse_support_max_m": 2.996,
+    "measured_stations": 148,
+    "design_depth_m": 5.0,
+    "reason": "insufficient_transverse_existing_asphalt"
+  }
+]
