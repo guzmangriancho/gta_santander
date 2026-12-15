@@ -86,7 +86,7 @@ func _measure_frames(world: Node, count: int) -> void:
 	var marker := Time.get_ticks_usec()
 	var cursor := marker
 	var frames: Array[float] = []
-	for i in count:
+	while frames.size() < count or cursor - marker < 4000000:
 		await process_frame
 		var now := Time.get_ticks_usec()
 		frames.push_back((now - cursor) / 1000.0)
@@ -94,5 +94,5 @@ func _measure_frames(world: Node, count: int) -> void:
 	frames.sort()
 	var meta := {"scale":root.scaling_3d_scale, "shadows":world.get_node("SunLight").shadow_enabled}
 	if "graphics_settings" in world:
-		meta["settings"] = world.graphics_settings.values
+		meta["boot_profile_values"] = world.graphics_settings.values
 	print("BENCH_RENDER ", JSON.stringify({"config":meta,"driver":RenderingServer.get_video_adapter_name(), "method":RenderingServer.get_current_rendering_method(),"viewport":str(root.size),"samples":frames.size(),"avg_fps":1000000.0 * frames.size() / (cursor-marker),"p50_ms":frames[frames.size()/2],"p95_ms":frames[ceili(frames.size()*0.95)-1],"msaa":root.msaa_3d}))
