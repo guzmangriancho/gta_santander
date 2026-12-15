@@ -90,6 +90,67 @@ class Painter:
         return True
 
 
+
+
+def deck_ring(base, chunks_spec, legs_spec, half_width=25., step=.75):
+    """Usable-area polygon from the GAME's asphalt, not from the ortho: along
+    the v3 legs, probe the deck extent sideways, filtered to the asphalt
+    tone(s) found under the leg corridor (so the paseo/park surfaces, being a
+    different material, never count as parking deck). Returns (ring_world,
+    deck, q, aisle, n) with deck the filtered RoadDeck to paint on."""
+    chunks = {}
+    for ck in chunks_spec:
+        d = WORLD / 'chunks' / ck
+        g = read(base / d / 'road_graph.json'); x, z = g['chunk_center_world_xz']
+        chunks[ck] = (np.array([x, 0., z]), g)
+    legs = [assemble(chunks, [tuple(r) for r in leg]) for leg in legs_spec]
+    q, aisle = aisle_center(legs)
+    n = lateral(aisle)
+    groups = []
+    for ck, (c, _) in chunks.items():
+        d = WORLD / 'chunks' / ck
+        grp = [f.copy() for f in read_chunks(base / d / 'roads_mesh.bin', b'GTAR')]
+        for f in grp:
+            f[:, :, :3] += c
+        groups.append(grp)
+    deck_faces = np.concatenate([grp[0] for grp in groups] + [grp[1] for grp in groups])
+    # asphalt tones under the leg corridor (within 6 m of the path)
+    cents = deck_faces[:, :, [0, 2]].mean(1)
+    tones = []
+    for k in range(0, len(q), 4):
+        near = np.hypot(cents[:, 0] - aisle[k][0], cents[:, 1] - aisle[k][2]) < 6.
+        for col in deck_faces[near, 0, 6:10]:
+            if not any(np.linalg.norm(col - t) < .06 for t in tones):
+                tones.append(col)
+    keep = np.zeros(len(deck_faces), bool)
+    for t in tones:
+        keep |= np.linalg.norm(deck_faces[:, 0, 6:10] - t, axis=1) < .06
+    filtered = deck_faces[keep]
+    pts_all = aisle[:, [0, 2]]
+    region = box(pts_all[:, 0].min() - 30, pts_all[:, 1].min() - 30,
+                 pts_all[:, 0].max() + 30, pts_all[:, 1].max() + 30)
+    deck = RoadDeck((filtered,), region)
+    west, east = [], []
+    for k in range(len(q)):
+        for side, acc in ((-1., west), (1., east)):
+            extent = 0.0
+            last_t = None
+            prev_decked = False
+            for t in np.arange(0., half_width, .5):
+                p = aisle[k] + n[k] * side * t
+                hit = deck.at(p[[0, 2]], aisle[k][1], max_distance=.10, max_height_delta=25.)
+                if hit is None:
+                    if last_t is None and t < 3.:
+                        continue          # axis may sit on a joint; keep looking
+                    break
+                if last_t is None and t > 3.:
+                    break                 # separate surface, not our band
+                last_t = t
+            acc.append(aisle[k] + n[k] * side * last_t if last_t is not None else aisle[k].copy())
+    ring = [p[[0, 2]].tolist() for p in west] + [p[[0, 2]].tolist() for p in reversed(east)]
+    return ring, deck, q, aisle, n
+
+
 def utm_ring_to_world(ring):
     # E,N (EPSG:25830) -> world x,z (origin Paseo de Pereda 435192, 4812440)
     return [[e - 435192.0, 4812440.0 - n] for e, n in ring]
@@ -671,8 +732,6 @@ def main():
     build(read(a.spec), a.base.resolve(), a.root.resolve())
 
 
-if __name__ == '__main__':
-    main()
 
 
 def _chain_cells(ch, sections):
@@ -912,3 +971,7 @@ def turning_checks(sections, poly, bands, stall_d, spec=None):
                 checks.append((ci, end, 'giro-en-bolsillo', ok))
             paths.append((ci, end, checks[-1][2], checks[-1][3], path))
     return checks, paths
+
+
+if __name__ == '__main__':
+    main()
