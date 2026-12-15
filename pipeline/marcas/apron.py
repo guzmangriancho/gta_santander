@@ -277,6 +277,9 @@ def generate_single_gate(spec, chunks, groups):
 def generate(spec, chunks, groups):
     from .parkings import Painter, RoadDeck, WHITE
     cfg = spec['apron_fill']
+    if cfg.get('border_first'):
+        from .border_first import generate as generate_border_first
+        return generate_border_first(spec,chunks,groups)
     if 'loop_ways' in cfg:
         return generate_single_gate(spec,chunks,groups)
     refs = graph_paths(chunks, cfg['seed_ways'])

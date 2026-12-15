@@ -1,13 +1,27 @@
 {
   "id": "parking_matalenas_prueba",
   "name": "Mataleñas, piloto geométrico interno",
-  "chunks": ["c_31_17"],
+  "chunks": [
+    "c_31_17"
+  ],
   "stall_width_m": 2.5,
   "stall_depth_m": 5.0,
   "aisle_width_m": 6.05,
   "apron_fill": {
-    "asphalt_rgb": [0.26, 0.27, 0.30],
-    "loop_ways": ["68326956"]
+    "asphalt_rgb": [
+      0.26,
+      0.27,
+      0.3
+    ],
+    "border_first": true,
+    "seed_world": [
+      1060.0,
+      -2864.0
+    ],
+    "search_radius_m": 60.0,
+    "entry_ways": [
+      "68326956"
+    ]
   },
   "status": "Prueba geométrica sobre la calzada del juego. No representa las plazas de pavi-césped que estrenó el aparcamiento real en agosto de 2026."
 }
