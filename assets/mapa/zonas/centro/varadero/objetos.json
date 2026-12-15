@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "varadero",
+      "asset_id": "varadero",
+      "pos_xz": [
+        -1259.06,
+        939.076
+      ],
+      "y_offset": 0.0,
+      "rot_deg": 0.0,
+      "scale": 1,
+      "snap_to_ground": false,
+      "collision_asset_id": "varadero_colision",
+      "collision_layer": 4
+    }
+  ]
+}

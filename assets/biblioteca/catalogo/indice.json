@@ -1401,7 +1401,9 @@
    "biblioteca_central": "assets/biblioteca/local/centro/biblioteca_central/modelos/biblioteca_central.glb",
    "biblioteca_central_colision": "assets/biblioteca/local/centro/biblioteca_central/modelos/biblioteca_central_colision.glb",
    "tabacalera": "assets/biblioteca/local/centro/tabacalera/modelos/tabacalera.glb",
-   "tabacalera_colision": "assets/biblioteca/local/centro/tabacalera/modelos/tabacalera_colision.glb"
+   "tabacalera_colision": "assets/biblioteca/local/centro/tabacalera/modelos/tabacalera_colision.glb",
+   "varadero": "assets/biblioteca/local/centro/varadero/modelos/varadero.glb",
+   "varadero_colision": "assets/biblioteca/local/centro/varadero/modelos/varadero_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

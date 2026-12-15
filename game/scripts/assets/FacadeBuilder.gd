@@ -53,6 +53,14 @@ static func _dist_pt_to_seg_sq_2d(px: float, pz: float, ax: float, az: float, bx
 
 ## Complete custom landmarks can replace just a few parts of a shared parcel.
 const CUSTOM_LANDMARK_PART_IDS := {
+	# Varadero workshop buildings and the Nave/Edificio Sotoliva.
+	"ES.SDGC.BU.4117004VP3141E_part1": true,
+	"ES.SDGC.BU.4117001VP3141E_part1": true,
+	"ES.SDGC.BU.4117001VP3141E_part2": true,
+	"ES.SDGC.BU.4117001VP3141E_part3": true,
+	"ES.SDGC.BU.3917501VP3131F_part1": true,
+	"ES.SDGC.BU.3917501VP3131F_part2": true,
+	"ES.SDGC.BU.3917502VP3131F_part1": true,
 	"ES.SDGC.BU.7136401VP3173E_part1": true,
 	"ES.SDGC.BU.7136401VP3173E_part2": true,
 	"ES.SDGC.BU.4609102VP2140N_part1": true,

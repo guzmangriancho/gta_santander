@@ -124,7 +124,7 @@ def pngs():
  out['rotulo']=im
  return out
 
-def glb(path,mesh,images,label):
+def glb(path,mesh,images,label,materials=None):
  import io
  blob=bytearray(); g={'asset':{'version':'2.0','generator':label},'scene':0,'scenes':[{'nodes':[0]}],
  'nodes':[{'mesh':0}], 'meshes':[{'primitives':[]}],'materials':[],'bufferViews':[],'accessors':[],'buffers':[]}
@@ -152,7 +152,7 @@ def glb(path,mesh,images,label):
        if not any(np.dot(item[0,3:6],other[0,3:6])<-.999 for other in candidates)]
   if not tri: continue
   entries=np.asarray(tri).reshape(-1,8)
-  c,r,m,tex=MATS[name]; attrs={'baseColorFactor':rgb(c),'metallicFactor':m,'roughnessFactor':r}
+  c,r,m,tex=(MATS if materials is None else materials)[name]; attrs={'baseColorFactor':rgb(c),'metallicFactor':m,'roughnessFactor':r}
   if tex:
    if tex not in imap:
     f=io.BytesIO();images[tex].save(f,format='PNG',optimize=True)
@@ -160,6 +160,8 @@ def glb(path,mesh,images,label):
     g.setdefault('textures',[]).append({'source':len(g['images'])-1});imap[tex]=len(g['textures'])-1
    attrs['baseColorTexture']={'index':imap[tex]}
   mat={'name':name,'pbrMetallicRoughness':attrs,'doubleSided':False}
+  if tex and images[tex].mode=='RGBA':
+   mat.update(alphaMode='MASK',alphaCutoff=.45)
   g['materials'].append(mat)
   vs,idx=np.unique(np.round(np.asarray(entries,dtype=np.float32),5),axis=0,return_inverse=True)
   p=attr(np.ascontiguousarray(vs[:,:3]),5126,'VEC3',34962,True)
