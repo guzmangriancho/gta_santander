@@ -1,0 +1,240 @@
+{
+  "new_features": {
+    "R-101": 1095,
+    "R-1": 268,
+    "R-2": 102,
+    "M-6.3": 127,
+    "M-6.5": 215,
+    "arrow": 39
+  },
+  "traffic_chunks": 174,
+  "combined_chunks": 175,
+  "parking_chunks": 3,
+  "overlaps": [
+    {
+      "chunk": "c_19_10",
+      "groups": [
+        "traffic",
+        "parking"
+      ],
+      "distance_m": 212.444
+    },
+    {
+      "chunk": "c_28_13",
+      "groups": [
+        "traffic",
+        "parking"
+      ],
+      "distance_m": 90.116
+    }
+  ],
+  "priority_decisions": {
+    "control_not_explicit_and_directed": 973,
+    "service_or_restricted_road_not_in_public_pilot": 254,
+    "placed": 342,
+    "no_legal_matching_approach": 54,
+    "no_safe_stamp_fit": 32,
+    "osm_way_not_unique": 9,
+    "multiple_lanes_no_lane_level_evidence": 103,
+    "existing_approved_control": 36,
+    "conditional_approach_not_resolved": 1,
+    "multiple_approaches": 1
+  },
+  "skips": {
+    "r101_no_sidewalk": 1347,
+    "r2_incomplete_or_ambiguous_osm": 297,
+    "r1_no_sidewalk": 322,
+    "arrow_turn_mismatch": 228,
+    "r2_no_sidewalk": 54,
+    "r1_no_correspondence": 10,
+    "arrow_existing_mark": 68,
+    "arrow_lane_count": 73,
+    "r2_no_correspondence": 4,
+    "r101_existing_approved_control": 1939,
+    "vertical_existing_approved_control": 43,
+    "arrow_osm_geometry_mismatch": 16,
+    "r101_osm_geometry_mismatch": 1
+  },
+  "geometry": {
+    "paint_support_samples": 104988,
+    "sidewalk_post_feet": 1465
+  },
+  "issues": {},
+  "revision_aparcamientos": {
+    "mallas_activas_totales": 181,
+    "mallas_corregidas": 20,
+    "aparcamientos_ya_en_base": 3,
+    "aparcamientos_previos_conservados": 3,
+    "aparcamientos_recuperados": 20,
+    "plazas_recuperadas": 930,
+    "aparcamientos_nuevos_totales": 23,
+    "plazas_nuevas_totales": 1000,
+    "sondeos_colision": 115,
+    "resultados": [
+      {
+        "id": "1026181399",
+        "nombre": null,
+        "plazas": 27,
+        "teselas": [
+          "c_18_08"
+        ]
+      },
+      {
+        "id": "1331950784",
+        "nombre": "Palacio de Festivales",
+        "plazas": 64,
+        "teselas": [
+          "c_31_12",
+          "c_31_11"
+        ]
+      },
+      {
+        "id": "1393649953",
+        "nombre": null,
+        "plazas": 31,
+        "teselas": [
+          "c_19_10"
+        ]
+      },
+      {
+        "id": "223289534",
+        "nombre": null,
+        "plazas": 26,
+        "teselas": [
+          "c_10_12"
+        ]
+      },
+      {
+        "id": "223298097",
+        "nombre": null,
+        "plazas": 23,
+        "teselas": [
+          "c_07_12",
+          "c_08_12"
+        ]
+      },
+      {
+        "id": "223819443",
+        "nombre": null,
+        "plazas": 78,
+        "teselas": [
+          "c_13_14",
+          "c_14_14"
+        ]
+      },
+      {
+        "id": "224838606",
+        "nombre": null,
+        "plazas": 6,
+        "teselas": [
+          "c_22_02"
+        ]
+      },
+      {
+        "id": "224856899",
+        "nombre": null,
+        "plazas": 53,
+        "teselas": [
+          "c_22_02"
+        ]
+      },
+      {
+        "id": "224856901",
+        "nombre": null,
+        "plazas": 76,
+        "teselas": [
+          "c_22_02"
+        ]
+      },
+      {
+        "id": "231613857",
+        "nombre": "Aparcamiento de la Calle Alta",
+        "plazas": 215,
+        "teselas": [
+          "c_26_10",
+          "c_26_11"
+        ]
+      },
+      {
+        "id": "300656842",
+        "nombre": null,
+        "plazas": 72,
+        "teselas": [
+          "c_20_11"
+        ]
+      },
+      {
+        "id": "304773893",
+        "nombre": null,
+        "plazas": 30,
+        "teselas": [
+          "c_22_06"
+        ]
+      },
+      {
+        "id": "315603080",
+        "nombre": null,
+        "plazas": 4,
+        "teselas": [
+          "c_22_02"
+        ]
+      },
+      {
+        "id": "439021803",
+        "nombre": null,
+        "plazas": 12,
+        "teselas": [
+          "c_20_11"
+        ]
+      },
+      {
+        "id": "4924542",
+        "nombre": "Aparcamiento del Centro Empresarial Zoco Santander",
+        "plazas": 63,
+        "teselas": [
+          "c_19_07"
+        ]
+      },
+      {
+        "id": "530979385",
+        "nombre": null,
+        "plazas": 43,
+        "teselas": [
+          "c_31_14"
+        ]
+      },
+      {
+        "id": "543158630",
+        "nombre": null,
+        "plazas": 21,
+        "teselas": [
+          "c_26_09"
+        ]
+      },
+      {
+        "id": "68333891",
+        "nombre": "Plaza de Rubén Darío",
+        "plazas": 32,
+        "teselas": [
+          "c_31_15"
+        ]
+      },
+      {
+        "id": "857490740",
+        "nombre": null,
+        "plazas": 17,
+        "teselas": [
+          "c_27_10"
+        ]
+      },
+      {
+        "id": "984742963",
+        "nombre": null,
+        "plazas": 37,
+        "teselas": [
+          "c_23_03"
+        ]
+      }
+    ]
+  }
+}

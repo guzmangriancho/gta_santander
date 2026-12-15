@@ -252,6 +252,12 @@ def generate(spec,chunks,groups):
     f=faces[(np.abs(faces[:,0,6:9]-rgb).max(1)<.005)&(faces[:,:,4].min(1)>.55)]
     deck=RoadDeck((f,),region); paved=sh.union_all(deck.polys,grid_size=.002).intersection(region).buffer(.025)
     body=wide_body(paved,seed)
+    if 'verified_outline_world' in cfg:
+        clip=sh.Polygon(cfg['verified_outline_world']).buffer(-.24)
+        if not clip.is_valid or clip.is_empty:raise ValueError('invalid verified parking outline')
+        parts=[p for p in polygons(body.intersection(clip)) if p.covers(sh.Point(*seed))]
+        if len(parts)!=1:raise ValueError('no supported parking body inside mapped outline')
+        body=parts[0]
     depth,width,aisle=[float(spec[k]) for k in ('stall_depth_m','stall_width_m','aisle_width_m')]
     inset=body.buffer(-(depth+aisle/2+.3))
     pieces=polygons(inset.buffer(-4.3).buffer(4.3,quad_segs=10))

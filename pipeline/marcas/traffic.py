@@ -403,7 +403,7 @@ def painted_priority_evidence(tags):
     return kind[1],direction
 
 
-def paint_priority_approaches(c, local, lane_data, ways, nodes, attached, bounds, pavement, occupied, paint):
+def paint_priority_approaches(c, local, lane_data, ways, nodes, attached, bounds, pavement, occupied, paint, already=()):
     """Procedural inference from a signed control and the native legal approach.
 
     Source must identify exactly one OSM way and travel direction. It need not be
@@ -428,6 +428,8 @@ def paint_priority_approaches(c, local, lane_data, ways, nodes, attached, bounds
         if len(refs)!=1:
             result('osm_way_not_unique',osm_ways=sorted({w for w,i in refs}));continue
         kind,direct=evidence; way,k=refs[0]; w=ways[way]; nd=w['nodes']
+        if (kind,sid) in already:
+            result('existing_approved_control',way=way);continue
         way_tags=w['tags']
         if way_tags.get('highway')=='service' or any(way_tags.get(tag) in ('no','private','destination','permit','customers','delivery')
                                                    for tag in ('motor_vehicle','vehicle','access')):
@@ -522,12 +524,23 @@ def paint_priority_approaches(c, local, lane_data, ways, nodes, attached, bounds
     return report,audit
 
 
-def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground'), ground_spec=None):
-    ways,nodes,attached=osm_evidence(sources)
+def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground'), ground_spec=None,
+          island=None, previous=(), evidence=None):
+    ways,nodes,attached=evidence if evidence is not None else osm_evidence(sources)
     edges,centers,faces,lanes,index=edge_and_shapes(root,chunks)
     owners={}; report=[]; skips=Counter(); uses=[]; priority_audit=[]
+    existing_controls={(r['type'],str(r['source'])) for r in previous if 'source' in r}
+    existing_no_entry=defaultdict(list)
+    for r in previous:
+        if r.get('type') not in ('R-101','R-1','R-2'):continue
+        mark=Point(*flat(np.asarray(r['position'])))
+        uses.append(mark)
+        if r['type']=='R-101':existing_no_entry[str(r['way'])].append(mark)
     for ck,c in centers.items():
         region=box(*(np.r_[flat(c)-250,flat(c)+250])); bounds=box(*(np.r_[flat(c)-245,flat(c)+245]))
+        if island is not None:
+            bounds=bounds.intersection(island.buffer(-.60))
+            if bounds.is_empty:continue
         groups=faces[ck]; asphalt=RoadDeck(groups[:2],region); walk=RoadDeck((groups[2],),region)
         pavement=union_all(asphalt.polys,grid_size=.002)
         obstacles,doors=sidewalk_obstacles(root,ck,c)
@@ -536,6 +549,10 @@ def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground
         hits=set()
         def sign(e,p,d,kind,side,ident,proof):
             if not bounds.covers(Point(*flat(p))): return False
+            if kind=='R-101' and any(Point(*flat(p)).distance(x)<14. for x in existing_no_entry[e.way]):
+                skips['r101_existing_approved_control']+=1; return False
+            if kind!='R-101' and (kind,str(ident)) in existing_controls:
+                skips['vertical_existing_approved_control']+=1; return False
             hit=sidewalk_spot(p,d,e.width,side,pavement,walk,bounds,uses,obstacles,doors)
             if hit is None: return False
             uses.append(Point(*flat(hit)))
@@ -611,7 +628,7 @@ def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground
                     lp=np.asarray(ln['points_local'])+c; L=len2(lp)
                     if L<12.: continue
                     p,d=xy_sample(lp,L-7.5)
-                    if ln['width_m']<2.55 or not bounds.covers(Point(*flat(p))): continue
+                    if ln['width_m']<2.55 or not bounds.covers(Point(*flat(p)).buffer(2.5 if island is not None else 0.001)): continue
                     source_dir=osm_dir_at(ways[e.way],nodes,flat(p))
                     if source_dir is None or source_dir @ d * (1. if direction=='forward' else -1.)<.78:
                         skips['arrow_osm_geometry_mismatch']+=1; continue
@@ -626,7 +643,7 @@ def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground
             return union_all([painted_base,*(p for p in prior if p.area>.0001)],grid_size=.003)
         if 'priority' in mode:
             positives,audit=paint_priority_approaches(c,local,lanes[ck],ways,nodes,attached,bounds,
-                                                     pavement,accumulated_paint(),paint)
+                                                     pavement,accumulated_paint(),paint,existing_controls)
             report.extend(positives); priority_audit.extend({'chunk':ck,**row} for row in audit)
         if 'ground' in mode and ground_spec:
             # This mode replaces annotated STOP/ceda, but can keep the existing bus pilot.
