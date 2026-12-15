@@ -1407,7 +1407,9 @@
    "castilla_hermida": "assets/biblioteca/local/centro/castilla_hermida/modelos/castilla_hermida.glb",
    "castilla_hermida_colision": "assets/biblioteca/local/centro/castilla_hermida/modelos/castilla_hermida_colision.glb",
    "camello_muro_paseo_norte": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_muro_paseo_norte.glb",
-   "camello_muro_paseo_norte_col": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_muro_paseo_norte_col.glb"
+   "camello_muro_paseo_norte_col": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_muro_paseo_norte_col.glb",
+   "camello_mirador_neptuno": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_mirador_neptuno.glb",
+   "camello_mirador_neptuno_col": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_mirador_neptuno_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

@@ -1019,6 +1019,26 @@ func reset_promenade_material() -> void:
 		_pedestrian_mi.mesh = _pedestrian_base_mesh
 
 
+static func _promenade_uv_at(p: Vector2, line: PackedVector2Array, meters: PackedFloat32Array) -> Vector2:
+	var best := INF
+	var uv := Vector2(INF, INF)
+	for k in range(line.size()-1):
+		var delta := line[k+1]-line[k]
+		var span := delta.length()
+		if span < .01:
+			continue
+		var unit := delta/span
+		var rel := p-line[k]
+		var u := rel.dot(unit)
+		var d2 := rel.distance_squared_to(unit*clampf(u,0.,span))
+		if d2 < best:
+			best = d2
+			if (k>0 and u<0.) or (k<line.size()-2 and u>span):
+				u = clampf(u,0.,span)
+			uv = Vector2(meters[k]+u,rel.dot(Vector2(-unit.y,unit.x)))
+	return uv
+
+
 func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vector2) -> int:
 	if _pedestrian_mi == null or texture == null:
 		return 0
@@ -1042,6 +1062,21 @@ func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vect
 	var direction := start.direction_to(end)
 	var across := Vector2(-direction.y, direction.x)
 	var length := start.distance_to(end)
+	var projected := PackedVector2Array()
+	var stations := PackedFloat32Array()
+	var lo_xz := start
+	var hi_xz := start
+	if bool(rule.get("usar_polilinea", false)):
+		var dist := 0.0
+		for row: Array in line:
+			var q := Vector2(float(row[0]),float(row[1]))-center_xz
+			if not projected.is_empty():
+				dist += projected[-1].distance_to(q)
+			projected.append(q)
+			stations.append(dist)
+			lo_xz = lo_xz.min(q)
+			hi_xz = hi_xz.max(q)
+		length = dist
 	var limits: Array = rule.get("distancia_centro_m", [-0.2, 2.2])
 	var low := float(limits[0])
 	var high := float(limits[1])
@@ -1064,6 +1099,14 @@ func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vect
 		var v := p.dot(across)
 		var deck := norms[a].y > 0.65 and norms[b].y > 0.65 and norms[c].y > 0.65
 		deck = deck and _is_promenade_deck(colors[a]) and _is_promenade_deck(colors[b]) and _is_promenade_deck(colors[c])
+		if deck and not projected.is_empty():
+			var xz := Vector2(mid.x,mid.z)
+			if xz.x < lo_xz.x-4. or xz.y < lo_xz.y-4. or xz.x > hi_xz.x+4. or xz.y > hi_xz.y+4.:
+				deck = false
+			else:
+				var uv_m := _promenade_uv_at(xz, projected, stations)
+				u = uv_m.x
+				v = uv_m.y
 		if deck and u >= 0.0 and u <= length and v >= low and v <= high:
 			selected.append(a)
 			selected.append(b)
@@ -1077,9 +1120,19 @@ func apply_promenade_material(rule: Dictionary, texture: Texture2D, tile_m: Vect
 		return 0
 	var uv := PackedVector2Array()
 	uv.resize(verts.size())
-	for i in range(verts.size()):
-		var p := Vector2(verts[i].x, verts[i].z) - start
-		uv[i] = Vector2(p.dot(direction) / tile_m.x, clampf((p.dot(across) - low) / (high - low), 0.002, 0.998))
+	if projected.is_empty():
+		for i in range(verts.size()):
+			var p := Vector2(verts[i].x, verts[i].z) - start
+			uv[i] = Vector2(p.dot(direction) / tile_m.x, clampf((p.dot(across) - low) / (high - low), 0.002, 0.998))
+	else:
+		var done := {}
+		var phase := float(rule.get("fase_m", 0.0))
+		for i in selected:
+			if done.has(i):
+				continue
+			done[i] = true
+			var q := _promenade_uv_at(Vector2(verts[i].x,verts[i].z),projected,stations)
+			uv[i] = Vector2((q.x - phase) / tile_m.x,clampf((q.y-low)/(high-low),.002,.998))
 	var mesh := ArrayMesh.new()
 	arrays[Mesh.ARRAY_INDEX] = original
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

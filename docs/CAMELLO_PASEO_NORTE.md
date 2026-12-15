@@ -1,18 +1,22 @@
-# El Camello: borde norte del paseo
+# El Camello: paseo, mirador y bajada a la playa
 
-Se completa un tramo de 192,4 m en el lado de mar del paseo del aparcamiento. El eje del recorrido es el de OSM `724749833`; el borde sigue el giro de la plataforma visible en la ortofoto. El remate se une a un solo poste del tramo existente `724749838`, sin duplicar una segunda línea de barandilla. Se reutilizan los postes, vanos azules y pretil del conjunto de biblioteca de El Camello. El arreglo no cambia el vial, el aparcamiento, el paseo original, el nivel del mar ni los vehículos. No sustituye ningún edificio catastral.
+La revisión reemplaza la entrega inicial del paseo norte (`c727014`). Completa el empalme con el paseo sur frente al Niño Neptuno, conserva la cenefa original de ondas y añade el mirador curvo y su escalera en el lado sur. Se reutilizan los postes de piedra, vanos azules y pretil de El Camello. No se cambian el nivel del mar, el tramo de calzada, los edificios, la escultura ni los vehículos.
 
-- [PNOA / IGN y SCNE, CC BY 4.0](https://www.ign.es/wms-inspire/pnoa-ma): agosto de 2023, resolución nominal 0,15 m. Recorte base EPSG:25830, `436812,4812990,437592,4813690`, norte arriba. La línea de agua de la imagen no se usa para fijar cotas.
-- [OpenStreetMap: tramo norte](https://www.openstreetmap.org/way/724749833) y [tramo sur](https://www.openstreetmap.org/way/724749838), © colaboradores de OpenStreetMap, ODbL. Se comprobó el borde con las caras peatonales y de carretera ya presentes en el juego, no solo con el eje.
-- [Foto del paseo y del encuentro con la playa](http://playacostacan.blogspot.com/2013/05/paseo-del-aparcamiento-del-camello.html) (2013) y [vista actual publicada del aparcamiento y la barandilla](https://www.santanderquehacer.com/playa-del-camello/) (imagen alojada en 2025): poste de piedra, metal azul, losetas y remate enrasado. El catálogo de El Camello enlaza además las imágenes de detalle de abril de 2023. Geometría propia y materiales canónicos; no se incluye ninguna de esas fotos como textura.
-- [Proyecto de semipeatonalización](https://www.eldiario.es/cantabria/ayuntamiento-santander-encarga-proyecto-reurbanizar-paseo-playa-camello_1_12401626.html): se documenta el encargo, no se da por ejecutado ni se introduce en el juego.
+- [PNOA / IGN y SCNE, CC BY 4.0](https://www.ign.es/wms-inspire/pnoa-ma): agosto de 2023, resolución nominal 0,15 m. El recorte de detalle y la cámara cenital comparten EPSG:25830, `437121.5,4813283.5,437238.5,4813388.5`, norte arriba, 780 × 700 píxeles. La forma del saliente y la posición de la bajada se leen en la ortofoto; la línea de agua no se usa para fijar cotas.
+- [OpenStreetMap: tramo norte](https://www.openstreetmap.org/way/724749833) y [tramo sur](https://www.openstreetmap.org/way/724749838), © colaboradores de OpenStreetMap, ODbL. Ejes de partida contrastados con las caras reales GTAR/GTAP, no solo con los ejes.
+- [Fotos del paseo y del encuentro con la playa](http://playacostacan.blogspot.com/2013/05/paseo-del-aparcamiento-del-camello.html) y [vista de la playa](https://www.santanderquehacer.com/playa-del-camello/): remate del muro, postes y metal azul. Se usa geometría propia y la textura canónica de El Camello, no fotos como texturas.
+- [Cantabria, WCS de altitudes](https://geoservicios.cantabria.es/inspire/services/MDT/MapServer/WCSServer), `Altitudes_MDS_2018-19_sin_vegetación`, 1 m. La corrección local modifica 25 nodos y sus normales junto al muro y la bajada. Se excluye el valor constante de mar; las cotas finales se adaptan al terreno simplificado del juego. El número de peldaños no es una medición histórica. El borde intermareal y las rocas quedan para otra pieza.
 
-## Reproducir
+## Generación y comprobaciones
 
 ```sh
-python -B pipeline/landmarks/camello_paseo_norte.py
+python -B pipeline/landmarks/camello_mirador.py
+python -B pipeline/sync_game_assets.py --mode link
+godot --headless --path game --disable-render-loop --fixed-fps 120 --script res://scripts/tests/CamelloMiradorSmokeTest.gd
 godot --headless --path game --script res://scripts/tests/CamelloPaseoNorteSmokeTest.gd
 godot --headless --path game --script res://scripts/tests/CamelloSurfaceSmokeTest.gd
 ```
 
-Se mantiene la geometría de GTAR/GTAP, recortando solo el hueco de hombro. El muro y el paño de unión se hacen en una malla, más una malla de colisión. El acabado, la profundidad de la cimentación y las cotas de apoyo son una aproximación adaptada al terreno del juego. No se recrean la plataforma rocosa intermareal, la inscripción ni las bajadas en este paso. La versión siguiente del sector debe contrastar esos puntos con fotos, PNOA y el relieve existente, sin colocar una nueva costa encima de la actual.
+El generador toma el terreno nativo de `c727014` y las reglas anteriores al paseo norte de `3850409` para no acumular cambios entre regeneraciones. No sustituye los triángulos ni la colisión de GTAP/GTAR. La acera nativa y los rellenos proyectan el mismo motivo, a la misma escala y fase. El relleno del mirador se recorta contra GTAP, GTAR y el relleno norte; los dos paños nuevos comparten 4,985 m de borde sin solape. En la barandilla de arriba queda una sola línea, con un poste en el empalme y paso libre hacia la escalera.
+
+En Godot: diferencias máximas de altura de 5 mm (norte) y 3 mm (sur) entre rayos sucesivos cada 10 cm en las rutas probadas; 351 rayos en la bajada, en tres líneas, sin tramos sin colisión. El peatón cruzó las dos uniones y la escalera en ambos sentidos, hasta la arena y de vuelta. Dos recargas F5 y una descarga y reentrada no duplicaron el mirador, el muro ni los postes. La auditoría de los cuatro GLB no encontró triángulos degenerados, duplicados ni normales opuestas al orden de sus vértices.

@@ -101,6 +101,18 @@
       "is_building": false,
       "collision_asset_id": "camello_muro_paseo_norte_col",
       "collision_layer": 4
+    },
+    {
+      "id": "camello_mirador_neptuno",
+      "asset_id": "camello_mirador_neptuno",
+      "pos_xz": [
+        1986.2,
+        -896.4
+      ],
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "camello_mirador_neptuno_col",
+      "collision_layer": 4
     }
   ]
 }

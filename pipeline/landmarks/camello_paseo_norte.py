@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import struct
 import sys
+import tempfile
 from itertools import pairwise
 
 import numpy as np
@@ -17,9 +18,9 @@ from shapely.ops import substring, nearest_points
 
 from hernan_cortes import ROOT, WORLD, center, ground, read
 from biblioteca_central import Mesh, glb
-from PIL import Image, ImageDraw
+from PIL import Image
 from parque_vaca import native, triangles
-from bolera_mateo import save
+
 
 sys.path.insert(0, str(ROOT/'pipeline'/'materiales'))
 from canon import DRESSED_STONE, STONE, texture
@@ -33,7 +34,7 @@ ANCHOR=np.array([1930.,-978.])
 JOIN=np.array([1978.76,-904.34])
 MATS={
     'sillar':('9f9988',.98,0,'sillar'), 'zocalo':('726e54',.98,0,'sillar'),
-    'remate':('d9d5c9',.94,0,'baldosa'), 'albardilla':('bdb5a4',.94,0,'remate'), 'physics':('ffffff',1.,0,None),
+    'remate':('ffffff',.88,0,'cenefa'), 'albardilla':('bdb5a4',.94,0,'remate'), 'physics':('ffffff',1.,0,None),
 }
 
 
@@ -66,7 +67,7 @@ def surface_sampler(roads=False):
     polygons, planes=[],[]
     for t in surfaces(roads):
         xz=t[:,[0,2]]
-        if xz[:,0].max()<1850 or xz[:,0].min()>1991 or xz[:,1].max()<-1060 or xz[:,1].min()>-899:
+        if xz[:,0].max()<1850 or xz[:,0].min()>2018 or xz[:,1].max()<-1060 or xz[:,1].min()>-858:
             continue
         p=Polygon(xz)
         if p.area<1e-6:continue
@@ -108,7 +109,7 @@ def alignment():
 def world(p,h):return (p[0]-ANCHOR[0],h,p[1]-ANCHOR[1])
 
 
-def build():
+def build(uv_at=None):
     path,axis=alignment()
     rail=LineString(axis)
     paving=surface_sampler(); roadway=surface_sampler(roads=True)
@@ -130,15 +131,17 @@ def build():
     bis=n[1:]+n[:-1];bis/=np.linalg.norm(bis,axis=1)[:,None]
     shift=np.vstack((n[0],bis/np.maximum(.5,(bis*n[:-1]).sum(axis=1))[:,None],n[-1]))
     shore=axis+.22*shift
+    shore[-1]=JOIN  # exact physical and visual connection to the curved terrace
     inland=np.asarray(path.offset_curve(-.64,join_style=2).coords)
     shell=Polygon([*shore,*inland[::-1]]).buffer(0)
-    infill=set_precision(shell.difference(occupied.buffer(.012)),.001)
+    infill=set_precision(shell.difference(occupied.buffer(.00015)),.0001)
     # The paved strip meets the parking pavement in the street photo; the
     # green ribbon here was an unfilled gap between the two native meshes.
     # Stop against the actual east asphalt edge, not against the road axis.
     inner=path.offset_curve(5.5,join_style=2)
     repair=Polygon([*path.coords,*list(inner.coords)[::-1]]).buffer(0)
-    curb_gap=set_precision(repair.difference(occupied.buffer(.012)),.001)
+    curb_gap=set_precision(repair.difference(occupied.buffer(.00015)),.0001)
+    curb_gap=set_precision(curb_gap.difference(infill),.0001)
     assert 1.<infill.area<320. and 5.<curb_gap.area<410.
     assert union_all([infill,curb_gap]).intersection(occupied).area<.0001
     m,c=Mesh(),Mesh()
@@ -146,7 +149,9 @@ def build():
     def surface_at(p):
         # Pad rides just outside the existing edge. Interpolate both near ends
         # and the coast side; do not create a separate walking plane over GTAP.
-        return float(np.interp(rail.project(Point(p)),dist,surf))
+        h=float(np.interp(rail.project(Point(p)),dist,surf))
+        gt,gd=paving(p,True)
+        return h+(gt-h)*max(0.,1.-gd/.95) if gd<.95 else h
     # Fill the missing shoulder with a native-compatible walkable strip.
     def tri(mesh,key,v,hint,uv=None):
         # Compute normals from the quantized exported geometry. Avoid tiny
@@ -164,7 +169,7 @@ def build():
     for shape,height in ((infill,surface_at),(curb_gap,inner_height)):
         for p in triangles(shape,1.3):
             vertices=[world(q,height(q)) for q in p]
-            tri(m,'remate',vertices,(0,1,0),[(q[0]*.77,q[1]*.77) for q in p])
+            tri(m,'remate',vertices,(0,1,0),[uv_at(q) if uv_at else (q[0]*.77,q[1]*.77) for q in p])
             tri(c,'physics',vertices,(0,1,0))
     # Sloped foundation, vertical face with a narrow coping. One physical face
     # blocks the drop below the edge; a second thin face follows the railing.
@@ -187,34 +192,48 @@ def build():
         tri(c,'physics',wall,(n[0],0,n[1]))
         edge_len+=length
     print('North edge',round(rail.length,2),'m; outside native surfaces',round(infill.area+curb_gap.area,2),'m²; paving range',round(min(surf),2),round(max(surf),2))
-    return m,c,axis,surf
+    return m,c,axis,surf,union_all([infill,curb_gap]),surface_at,inner_height,infill
 
 
-def pavers():
-    # Local authored material derived from the canonical limestone, no photo.
-    t=texture(STONE).resize((256,256)); d=ImageDraw.Draw(t)
-    for k in range(0,256,64):
-        d.line((k,0,k,255),fill='#8f8b80',width=2)
-        d.line((0,k,255,k),fill='#959084',width=2)
-    return t
+def write_atomic(path,data):
+    # The native workspace, imported game assets and QA snapshots may share an
+    # inode. Replacing the destination, never truncating it, keeps them separate.
+    with tempfile.NamedTemporaryFile(dir=path.parent,prefix='.'+path.name+'.',delete=False) as dst:
+        dst.write(data)
+        tmp=type(path)(dst.name)
+    tmp.chmod(path.stat().st_mode & 0o777 if path.exists() else 0o644)
+    tmp.replace(path)
 
 
-def install():
-    m,c,axis,surf=build()
+def atomic_glb(path,*args,**kwargs):
+    with tempfile.TemporaryDirectory(dir=path.parent,prefix='.'+path.stem+'.') as stage:
+        tmp=type(path)(stage)/path.name
+        glb(tmp,*args,**kwargs)
+        tmp.replace(path)
+
+
+def save(path,data,indent=2):
+    write_atomic(path,(json.dumps(data,ensure_ascii=False,indent=indent)+'\n').encode())
+
+
+def install_north(uv_at=None):
+    m,c,axis,surf,footprint,height,inner_height,outer=build(uv_at)
     store=ROOT/f'assets/biblioteca/local/{ZONE}/modelos';store.mkdir(parents=True,exist_ok=True)
-    glb(store/(ID+'.glb'),m,{'sillar':texture(DRESSED_STONE),'remate':texture(STONE),'baldosa':pavers()},ID,materials=MATS,filter_collapsed=True)
-    glb(store/(ID+'_col.glb'),c,{},ID+'_col',materials=MATS,filter_collapsed=True)
+    atomic_glb(store/(ID+'.glb'),m,{'sillar':texture(DRESSED_STONE),'remate':texture(STONE),'cenefa':cenefa_image()},ID,materials=MATS,filter_collapsed=True)
+    atomic_glb(store/(ID+'_col.glb'),c,{},ID+'_col',materials=MATS,filter_collapsed=True)
     p=ROOT/'assets/biblioteca/catalogo/indice.json';j=read(p)
     for key in (ID,ID+'_col'):j['recursos']['modelos'][key]=str((store/(key+'.glb')).relative_to(ROOT))
     save(p,j,1)
     d=ROOT/f'assets/mapa/zonas/{ZONE}';p=d/'objetos.json';j=read(p)
     by=[o for o in j['items'] if o['id']!=ID];by.append(dict(id=ID,asset_id=ID,pos_xz=ANCHOR.tolist(),snap_to_ground=False,is_building=False,collision_asset_id=ID+'_col',collision_layer=4));j['items']=by;save(p,j)
-    p=d/'tramos.json';j=read(p)
-    row=next(o for o in j['items'] if o['id']=='camello_barandilla_paseo')
-    old=row['puntos_xz'];south=next(i for i,p in enumerate(old) if np.linalg.norm(np.asarray(p)-JOIN)<.005)
-    assert len(old[south:])==25
-    row['puntos_xz']=np.round(axis[:-1],3).tolist()+old[south:]
-    row['cotas_y']=[round(d,3) for d in surf]+[None]*(len(old[south:])-1)
-    save(p,j)
+    return axis,surf,footprint,height,inner_height,outer
 
-if __name__=='__main__':install()
+
+def cenefa_image():
+    path=ROOT/f'assets/biblioteca/local/{ZONE}/texturas/suelos/cenefa_el_camello/camello_cenefa_color_512x128.png'
+    with Image.open(path) as im:
+        return im.convert('RGB')
+
+if __name__=='__main__':
+    from camello_mirador import install
+    install()
