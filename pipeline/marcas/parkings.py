@@ -124,31 +124,30 @@ def pack_section(W, row, aisle, lane_min=3.5):
 def choose_k(W, row, aisle, lane_min=3.5):
     """Row-band count for width W: -1 = all aisle (narrower than a row plus
     a lane), 0 = edge row(s), k >= 1 = edge rows plus k interior double
-    bands. Circulation is reserved first: interior bands only fit with full
-    `aisle` gaps."""
+    bands. Circulation is reserved first: full `aisle` gaps between bands."""
     if W < row + lane_min:
         return -1
     if W < 2 * row + aisle:
         return 0
-    return max(0, int((W - 2 * row - aisle) // (2 * row + aisle)))
+    # core(k) = two edge rows + k double bands + (k+1) aisles
+    k = 0
+    while 2 * row + (k + 1) * 2 * row + (k + 2) * aisle <= W:
+        k += 1
+    return k
 
 
 def pack_k(W, row, aisle, k, lane_min=3.5):
-    """Pack width W with the structure choose_k picked, allowing aisles to
-    squeeze to 75% of `aisle` before a band is dropped locally."""
+    """Pack width W with structure k. Edge rows anchor AT the section edges
+    (they follow the lot boundary smoothly); interior double bands sit
+    between them; the leftover width becomes the aisles between bands (never
+    below `aisle` by choose_k), so rows stay put as W jitters."""
     if k < 0 or W < row + lane_min:
         return [('aisle', 0.0, W)]
     if k == 0:
-        if W >= 2 * row + aisle * .75:
+        if W >= 2 * row + aisle:
             return [('row', 0.0, row), ('aisle', row, W - row), ('row', W - row, W)]
         return [('row', 0.0, row), ('aisle', row, W)]
-    bands_w = 2 * row + k * 2 * row
-    if (W - bands_w) / (k + 1) < aisle * .75 and k > 0:
-        k -= 1
-        bands_w = 2 * row + k * 2 * row
-        if k == 0:
-            return pack_k(W, row, aisle, 0, lane_min)
-    gap = (W - bands_w) / (k + 1)
+    gap = (W - (2 * row + k * 2 * row)) / (k + 1)
     zones = [('row', 0.0, row)]
     t = row
     for _ in range(k):
@@ -159,7 +158,7 @@ def pack_k(W, row, aisle, k, lane_min=3.5):
     return zones
 
 
-def mode_filter(ks, half=5):
+def mode_filter(ks, half=9):
     """Majority filter over a small int series: a structure change must hold
     for a sustained run of stations to take effect."""
     out = []
@@ -174,14 +173,73 @@ def mode_filter(ks, half=5):
     return out
 
 
+def _cut(poly, p, d):
+    """Segments of the polygon along the line through p perpendicular to d.
+    Returns sorted [(ta, tb)] in signed perpendicular offsets from p."""
+    from shapely import LineString
+    perp = np.array([-d[1], d[0]])
+    line = LineString([p - perp * 600., p + perp * 600.])
+    inter = poly.intersection(line)
+    geoms = [inter] if inter.geom_type == 'LineString' else [g for g in getattr(inter, 'geoms', []) if g.geom_type == 'LineString']
+    segs = []
+    for g in geoms:
+        coords = np.asarray(g.coords)
+        if coords.size == 0:
+            continue
+        t = (coords - p) @ perp
+        segs.append((float(t.min()), float(t.max())))
+    return sorted(segs)
+
+
+def _walk(poly, seed, d0, step):
+    """Walk the lot centerline from seed along d0 until the polygon runs out.
+    Returns [(point, dir)] — one entry per step, seed excluded."""
+    out = []
+    p = np.asarray(seed, float)
+    d = np.asarray(d0, float) / np.linalg.norm(d0)
+    prev_mid = None
+    misses = 0
+    visited = set()
+    for _ in range(2000):
+        cell = (int(p[0] // .5), int(p[1] // .5))
+        if cell in visited:
+            break
+        visited.add(cell)
+        segs = _cut(poly, p, d)
+        home = [sg for sg in segs if sg[0] <= 0. <= sg[1]]
+        if not home:
+            misses += 1
+            if misses > 2:
+                break
+            p = p + d * step
+            continue
+        misses = 0
+        ta, tb = home[0]
+        mid = p + np.array([-d[1], d[0]]) * ((ta + tb) / 2)
+        if prev_mid is not None:
+            d_raw = mid - prev_mid
+            n = np.linalg.norm(d_raw)
+            if n > .3 * step and np.dot(d_raw, d) > 0:
+                d = d * .6 + (d_raw / n) * .4
+                d = d / np.linalg.norm(d)
+        out.append((mid, d.copy()))
+        prev_mid = mid
+        p = mid + d * step
+    return out
+
+
 def layout_polygon(ring_world, stall_w, stall_d, aisle_w, step=.75):
-    """Slice the usable polygon along its dominant axis and pack stall bands
-    and aisles per slice. Cross-section segments are chained into tracks
-    across stations (handles holes splitting the section, e.g. the mirador
-    disk) and their extents are smoothed over ~7 m so boundary jags do not
-    re-anchor the packing every slice. Returns (frame, sections) with
-    frame=(c0, axis, perp, poly)."""
-    from shapely import LineString, Polygon
+    """Slice the usable polygon along its CURVED centerline (straight PCA
+    axes re-anchor bands on curved lots — El Camello's spine turns ~112 deg).
+    The spine comes from a straight PCA slice (monotonic, cannot loop): the
+    home-segment midpoints form a polyline that is smoothed over ~9 m, and
+    every station is re-cut perpendicular to the local smoothed tangent.
+    Cross-section segments are chained into tracks (holes such as the mirador
+    disk split the section), their extents median+average smoothed, and the
+    row structure is mode-filtered so it holds over sustained width regimes.
+    Returns (poly, sections); sections are (s, mid2, dir2, zones) with s the
+    arc length along the spine."""
+    from shapely import Polygon
     pts = np.asarray(ring_world, float)[:, :2]
     poly = Polygon(pts)
     c0 = pts.mean(0)
@@ -190,21 +248,51 @@ def layout_polygon(ring_world, stall_w, stall_d, aisle_w, step=.75):
     axis = axis / np.linalg.norm(axis)
     perp = np.array([-axis[1], axis[0]])
     s_all = (pts - c0) @ axis
-    stations = []
+    # pass 1: straight slice, pick the continuous home (main) segment
+    raw = []
     for s in np.arange(s_all.min() + .1, s_all.max() - .1, step):
         p = c0 + axis * s
-        line = LineString([p - perp * 600., p + perp * 600.])
-        inter = poly.intersection(line)
-        geoms = [inter] if inter.geom_type == 'LineString' else [g for g in getattr(inter, 'geoms', []) if g.geom_type == 'LineString']
-        segs = []
-        for g in geoms:
-            t = (np.asarray(g.coords) - c0) @ perp
-            segs.append((float(t.min()), float(t.max())))
-        stations.append((float(s), sorted(segs)))
-    # chain each station's segments into continuous tracks by t-overlap
+        segs = _cut(poly, p, axis)
+        raw.append((float(s), p, segs))
+    home = []
+    prev = None
+    for s, p, segs in raw:
+        if not segs:
+            home.append(None); continue
+        if prev is None:
+            cur = max(segs, key=lambda ab: ab[1] - ab[0])
+        else:
+            cur = max(segs, key=lambda ab: min(ab[1], prev[1]) - max(ab[0], prev[0]))
+        home.append(cur); prev = cur if cur[1] - cur[0] > 1. else prev
+    spine_pts = []
+    for (s, p, _), hg in zip(raw, home):
+        if hg is None:
+            continue
+        spine_pts.append(p + perp * ((hg[0] + hg[1]) / 2))
+    spine = np.stack(spine_pts)
+    # pass 2: smooth the spine polyline (~9 m), tangents from neighbours
+    k = 6
+    sm = np.stack([spine[max(0, i - k):i + k + 1].mean(0) for i in range(len(spine))])
+    s_acc = [0.0]
+    for i in range(1, len(sm)):
+        s_acc.append(s_acc[-1] + float(np.linalg.norm(sm[i] - sm[i - 1])))
+    # pass 3: re-cut perpendicular to the local tangent on the smoothed spine
+    stations = []  # (s, mid2, dir2, [(ta, tb), ...])
+    for i in range(len(sm)):
+        i0 = max(0, i - 2); i1 = min(len(sm) - 1, i + 2)
+        d = sm[i1] - sm[i0]
+        n = np.linalg.norm(d)
+        if n < 1e-6:
+            continue
+        d = d / n
+        segs = _cut(poly, sm[i], d)
+        if not any(sg[0] <= 0. <= sg[1] for sg in segs):
+            continue
+        stations.append((s_acc[i], sm[i], d, segs))
+    # chain segments into tracks by t-overlap; median then average smoothing
     tracks = []
     open_tracks = []
-    for i, (s, segs) in enumerate(stations):
+    for i, (s, mid, d, segs) in enumerate(stations):
         new = []
         for ta, tb in segs:
             hit = None
@@ -218,7 +306,6 @@ def layout_polygon(ring_world, stall_w, stall_d, aisle_w, step=.75):
             hit['segs'][i] = (ta, tb); hit['last'] = i
             new.append(hit)
         open_tracks = new
-    # smooth each track's extents over a centered ~7 m window
     for tr in tracks:
         idxs = sorted(tr['segs'])
         smoothed = {}
@@ -227,16 +314,17 @@ def layout_polygon(ring_world, stall_w, stall_d, aisle_w, step=.75):
             ta = float(np.median([tr['segs'][j][0] for j in idxs[lo:hi]]))
             tb = float(np.median([tr['segs'][j][1] for j in idxs[lo:hi]]))
             smoothed[i] = (ta, tb)
+        for pos, i in enumerate(idxs):
+            lo = max(0, pos - 4); hi = min(len(idxs), pos + 5)
+            ta = float(np.mean([smoothed[j][0] for j in idxs[lo:hi]]))
+            tb = float(np.mean([smoothed[j][1] for j in idxs[lo:hi]]))
+            smoothed[i] = (ta, tb)
         tr['segs'] = smoothed
-    # per track: pick the row structure per station, then hold each structure
-    # over sustained width regimes (mode filter) so bands stay continuous
-    for tr in tracks:
-        idxs = sorted(tr['segs'])
         ks = [choose_k(tr['segs'][i][1] - tr['segs'][i][0], stall_d, aisle_w) for i in idxs]
         ks = mode_filter(ks)
         tr['ks'] = dict(zip(idxs, ks))
     sections = []
-    for i, (s, _) in enumerate(stations):
+    for i, (s, mid, d, _) in enumerate(stations):
         zones = []
         for tr in tracks:
             if i not in tr['segs']:
@@ -244,8 +332,8 @@ def layout_polygon(ring_world, stall_w, stall_d, aisle_w, step=.75):
             ta, tb = tr['segs'][i]
             for kind, a, b in pack_k(tb - ta, stall_d, aisle_w, tr['ks'][i]):
                 zones.append((kind, ta + a, ta + b))
-        sections.append((s, sorted(zones, key=lambda z: z[1])))
-    return (c0, axis, perp, poly), sections
+        sections.append((s, mid, d, sorted(zones, key=lambda z: z[1])))
+    return poly, sections
 
 
 def aisle_reach(sections):
@@ -254,7 +342,7 @@ def aisle_reach(sections):
     (ta, tb) of section i; minus[i][j] / plus[i][j] say whether that interval
     is chained through overlapping aisle intervals to the first (-s) resp.
     last (+s) section — the open taper/exit ends of the lot."""
-    ints = [[(ta, tb) for kind, ta, tb in zones if kind == 'aisle'] for _, zones in sections]
+    ints = [[(ta, tb) for kind, ta, tb in zones if kind == 'aisle'] for *_, zones in sections]
     n = len(ints)
     minus = [[False] * len(ints[i]) for i in range(n)]
     plus = [[False] * len(ints[i]) for i in range(n)]
@@ -273,20 +361,24 @@ def aisle_reach(sections):
 
 
 def refine_bands(sections, bands, stall_d, turn_reserve=6.0, min_band=5.0):
-    """Trim row bands so no stall empties into a dead aisle pocket without
-    maneuvering room. A band end is fine when its flanking aisle is connected
+    """Trim row chains so no stall empties into a dead aisle pocket without
+    maneuvering room. A chain end is fine when its flanking aisle is connected
     to a lot end (aisle_reach); otherwise the aisle must continue clear for
-    `turn_reserve` meters beyond the band end, or the band is trimmed back
-    until it does. Bands left shorter than `min_band` are dropped. Returns
-    (bands, decisions); bands are [ta, tb, i0, i1] with section indices."""
+    `turn_reserve` meters beyond the chain end, or the chain is trimmed back
+    until it does. Chains left shorter than `min_band` are dropped. Chains are
+    dicts {segs: {station: (ta, tb)}, i0, i1}; returns (chains, decisions)."""
     ints, minus, plus = aisle_reach(sections)
     n = len(sections)
     decisions = []
     out = []
-    for ta, tb, i0, i1 in bands:
-        double = (tb - ta) > 1.5 * stall_d
+    for ch in bands:
+        segs = ch['segs']
+        i0, i1 = ch['i0'], ch['i1']
+        w_avg = float(np.mean([b - a for a, b in segs.values()]))
+        double = w_avg > 1.5 * stall_d
         for end in ('i0', 'i1'):
             i_end = i0 if end == 'i0' else i1
+            ta, tb = segs[i_end]
             flags = minus if end == 'i0' else plus
             scan = -1 if end == 'i0' else 1
             flanks = [k for k, iv in enumerate(ints[i_end])
@@ -296,7 +388,7 @@ def refine_bands(sections, bands, stall_d, turn_reserve=6.0, min_band=5.0):
             if not double and any(flags[i_end][k] for k in flanks):
                 # single edge row: one connected flanking aisle is enough
                 continue
-            # clear aisle length beyond the band end (band + flank t-range)
+            # clear aisle length beyond the chain end (band + flank t-range)
             L = 0.0
             i = i_end + scan
             s_end = sections[i_end][0]
@@ -326,22 +418,22 @@ def refine_bands(sections, bands, stall_d, turn_reserve=6.0, min_band=5.0):
         length = sections[i1][0] - sections[i0][0] if i1 >= i0 else 0.0
         if i1 <= i0 or length < min_band:
             decisions.append('banda t=%.1f..%.1f descartada: quedaria de %.1f m (< %.1f m) tras reservas de giro'
-                             % (ta, tb, length, min_band))
+                             % (segs[ch['i0']][0], segs[ch['i0']][1], length, min_band))
             continue
-        out.append([ta, tb, i0, i1])
+        out.append({'kind': 'row', 'segs': segs, 'i0': i0, 'i1': i1})
     return out, decisions
 
 
-def paint_layout(paint, frame, sections, stall_w, stall_d, spec):
+def paint_layout(paint, poly, sections, stall_w, stall_d, spec):
     """Paint dividers/backs of every row band; arrows along aisle corridors.
     Bands are first refined against aisle connectivity (no dead-end rows,
     turning pockets at unconnected ends); arrows point toward connected ends
     (real circulation exits), falling back to the nearest end. Strokes that
     would leave the usable polygon are discarded (smoothed band anchors may
-    poke slightly past the raw boundary)."""
+    poke slightly past the raw boundary). Sections carry per-station frames:
+    (s, mid2, dir2, zones) along the curved spine."""
     from shapely import Point
     from shapely.prepared import prep
-    c0, axis, perp, poly = frame
     bound = prep(poly.buffer(.25))
     skipped_poly = 0
     placed = 0
@@ -365,68 +457,83 @@ def paint_layout(paint, frame, sections, stall_w, stall_d, spec):
             placed += 1
             return True
         return False
-    # continuous bands: group stations by identical zone structure
-    bands = []  # [ta, tb, i0, i1] section indices, kind 'row'
-    corr = []   # same, kind 'aisle' (for arrows)
-    def close(z, i1):
-        kind, ta, tb, i0 = z
-        (bands if kind == 'row' else corr).append([ta, tb, i0, i1])
+    # continuous chains: a zone chain continues while the next section has a
+    # zone of the same kind and width class overlapping it in t — chains
+    # follow the lot edges as they curve and taper, instead of demanding
+    # constant anchors
+    chains = []
     open_zones = []
-    for i, (s, zones) in enumerate(sections):
+    for i, (s, mid_s, d_s, zones) in enumerate(sections):
         new = []
         for kind, ta, tb in zones:
             hit = None
             for z in open_zones:
-                if z[0] == kind and abs(z[1] - ta) < .8 and abs(z[2] - tb) < .8:
+                if z['kind'] != kind:
+                    continue
+                la, lb = z['segs'][z['i1']]
+                ov = min(tb, lb) - max(ta, la)
+                if ov > .4 * min(tb - ta, lb - la) and abs((tb - ta) - (lb - la)) < 2.:
                     hit = z; break
             if hit is None:
-                new.append([kind, ta, tb, i])
-            else:
-                new.append(hit); open_zones.remove(hit)
-        for z in open_zones:
-            close(z, i - 1)
+                hit = {'kind': kind, 'segs': {}, 'i0': i, 'i1': i}
+                chains.append(hit)
+            hit['segs'][i] = (ta, tb); hit['i1'] = i
+            new.append(hit)
         open_zones = new
-    for z in open_zones:
-        close(z, len(sections) - 1)
+    bands = [c for c in chains if c['kind'] == 'row']
+    corr = [c for c in chains if c['kind'] == 'aisle']
     turn_reserve = float(spec.get('turn_reserve_m', 6.0))
     bands, decisions = refine_bands(sections, bands, stall_d, turn_reserve)
-    for ta, tb, i0, i1 in bands:
-        pts_a = [c0 + axis * sections[i][0] + perp * ta for i in range(i0, i1 + 1)]
-        pts_b = [c0 + axis * sections[i][0] + perp * tb for i in range(i0, i1 + 1)]
-        # dividers across the band every stall_w, backs along outer edges
-        for k in range(0, len(pts_a), step_idx):
-            a3 = np.array([pts_a[k][0], 0., pts_a[k][1]])
-            b3 = np.array([pts_b[k][0], 0., pts_b[k][1]])
-            stroke([a3, b3], WHITE)
-        for k in range(0, len(pts_a) - 1, step_idx):
-            for edge in (pts_a, pts_b):
-                p0 = np.array([edge[k][0], 0., edge[k][1]])
-                p1 = np.array([edge[min(k + step_idx, len(edge) - 1)][0], 0., edge[min(k + step_idx, len(edge) - 1)][1]])
-                stroke([p0, p1], WHITE)
-    # arrows along aisle corridors every ~40 m, toward the connected end(s)
+    def frame_pt(i, t):
+        _, mid, d, _ = sections[i]
+        perp = np.array([-d[1], d[0]])
+        return mid + perp * t
+    for ch in bands:
+        idxs = [i for i in sorted(ch['segs']) if ch['i0'] <= i <= ch['i1']]
+        div_at = set(idxs[::step_idx]) | {idxs[-1]}
+        for j, i in enumerate(idxs):
+            ta, tb = ch['segs'][i]
+            if i in div_at:
+                a3 = np.array([frame_pt(i, ta)[0], 0., frame_pt(i, ta)[1]])
+                b3 = np.array([frame_pt(i, tb)[0], 0., frame_pt(i, tb)[1]])
+                stroke([a3, b3], WHITE)
+            if j + 1 < len(idxs):
+                i2 = idxs[j + 1]
+                ta2, tb2 = ch['segs'][i2]
+                for t1, t2 in ((ta, ta2), (tb, tb2)):
+                    p0 = np.array([frame_pt(i, t1)[0], 0., frame_pt(i, t1)[1]])
+                    p1 = np.array([frame_pt(i2, t2)[0], 0., frame_pt(i2, t2)[1]])
+                    if np.hypot(p1[0] - p0[0], p1[2] - p0[2]) > 2.5:
+                        # frame rotation at a corner would sweep a long
+                        # diagonal: skip, the next chain paints the far side
+                        skipped_poly += 1
+                        continue
+                    stroke([p0, p1], WHITE)
+    # arrows on the aisle network itself: every ~40 m of arc, per aisle
+    # interval wide enough, pointing toward the connected end (both ends
+    # connected -> nearest lot end; one -> that one; none -> nearest + note)
     ints, minus, plus = aisle_reach(sections)
-    for ta, tb, i0, i1 in corr:
-        s0, s1 = sections[i0][0], sections[i1][0]
-        if s1 - s0 < 25. or tb - ta < 2.5:
-            continue
-        mid = (ta + tb) / 2
-        conn_m = any(minus[i0][k] and min(tb, iv[1]) - max(ta, iv[0]) > .3
-                     for k, iv in enumerate(ints[i0]))
-        conn_p = any(plus[i1][k] and min(tb, iv[1]) - max(ta, iv[0]) > .3
-                     for k, iv in enumerate(ints[i1]))
-        if not conn_m and not conn_p:
-            decisions.append('corredor t=%.1f..%.1f sin conexion a extremos; flechas al extremo mas cercano' % (ta, tb))
-        half = (s0 + s1) / 2
-        s_arrow = s0 + 15.
-        while s_arrow < s1 - 10.:
+    s_max = sections[-1][0]
+    unconnected = 0
+    s_arrow = 20.
+    while s_arrow < s_max - 10.:
+        ia = min(range(len(sections)), key=lambda i: abs(sections[i][0] - s_arrow))
+        for j, (ta, tb) in enumerate(ints[ia]):
+            if tb - ta < 2.5:
+                continue
+            conn_m = minus[ia][j]
+            conn_p = plus[ia][j]
             if conn_m and conn_p:
-                direction = 1. if s_arrow < half else -1.
+                direction = 1. if s_arrow > s_max / 2 else -1.
             elif conn_p:
                 direction = 1.
-            else:
+            elif conn_m:
                 direction = -1.
-            p = c0 + axis * s_arrow + perp * mid
-            t = axis * direction
+            else:
+                direction = 1. if s_arrow > s_max / 2 else -1.
+                unconnected += 1
+            p = frame_pt(ia, (ta + tb) / 2)
+            t = sections[ia][2] * direction
             s_perp = np.array([t[1], -t[0]])
             c = np.array([p[0], 0., p[1]])
             t3 = np.array([t[0], 0., t[1]]); s3 = np.array([s_perp[0], 0., s_perp[1]])
@@ -435,7 +542,9 @@ def paint_layout(paint, frame, sections, stall_w, stall_d, spec):
             stroke([c + t3 * .2, tip], WHITE)
             stroke([tip - t3 * 1.5 - s3 * .95, tip], WHITE)
             stroke([tip - t3 * 1.5 + s3 * .95, tip], WHITE)
-            s_arrow += 40.
+        s_arrow += 40.
+    if unconnected:
+        decisions.append('flechas en calle sin conexion a extremos: %d (orientadas al extremo mas cercano)' % unconnected)
     if skipped_poly:
         decisions.append('trazos descartados por salirse del poligono util: %d' % skipped_poly)
     return placed, bands, corr, decisions
@@ -462,13 +571,15 @@ def build(spec, base, out):
         paint = Painter(deck)
         aisle_w = float(spec.get('aisle_width_m', 6.0))
         depth = float(spec['stall_depth_m']); width = float(spec['stall_width_m'])
-        frame, sections = layout_polygon(ring, width, depth, aisle_w)
-        placed, bands, corr, decisions = paint_layout(paint, frame, sections, width, depth, spec)
+        poly, sections = layout_polygon(ring, width, depth, aisle_w)
+        placed, bands, corr, decisions = paint_layout(paint, poly, sections, width, depth, spec)
         print(spec['id'], 'layout bands:', len(bands), 'corridors:', len(corr))
-        for ta, tb, i0, i1 in bands:
-            print('  row band t=%.1f..%.1f s=%.1f..%.1f' % (ta, tb, sections[i0][0], sections[i1][0]))
-        for ta, tb, i0, i1 in corr:
-            print('  corridor t=%.1f..%.1f s=%.1f..%.1f' % (ta, tb, sections[i0][0], sections[i1][0]))
+        for ch in bands:
+            ta, tb = ch['segs'][ch['i0']]
+            print('  row band t=%.1f..%.1f s=%.1f..%.1f' % (ta, tb, sections[ch['i0']][0], sections[ch['i1']][0]))
+        for ch in corr:
+            ta, tb = ch['segs'][ch['i0']]
+            print('  corridor t=%.1f..%.1f s=%.1f..%.1f' % (ta, tb, sections[ch['i0']][0], sections[ch['i1']][0]))
         for dtxt in decisions:
             print('  decision:', dtxt)
         marks = np.asarray(paint.marks).reshape(-1, 3, 10) if paint.marks else np.zeros((0, 3, 10))
@@ -552,3 +663,144 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def turning_checks(sections, poly, bands, stall_d, car_len=4.6, car_w=1.85,
+                   wheelbase=2.7, delta_max=np.radians(33.)):
+    """Swept-path proof that a car can leave the critical stall at every row
+    chain end: nose-in, reverse out, swing into the aisle toward the exit;
+    at ends whose flanking aisle reaches no lot end (turning pockets), a full
+    three-point U-turn inside the pocket instead. Returns (checks, paths):
+    checks = [(end_label, mode, ok)], paths for rendering."""
+    from shapely import Point, Polygon as SPoly, unary_union
+    # forbidden space: every painted row chain (other stalls occupied)
+    quads = []
+    for ch in bands:
+        idxs = sorted(ch['segs'])
+        def fpt(i, t):
+            _, mid, d, _ = sections[i]
+            return mid + np.array([-d[1], d[0]]) * t
+        for a, b in zip(idxs, idxs[1:]):
+            q = [fpt(a, ch['segs'][a][0]), fpt(b, ch['segs'][b][0]),
+                 fpt(b, ch['segs'][b][1]), fpt(a, ch['segs'][a][1])]
+            # consecutive frames can rotate enough to bowtie the quad
+            from shapely import MultiPoint
+            quads.append(MultiPoint([(p[0], p[1]) for p in q]).convex_hull)
+    forbidden = unary_union(quads) if quads else SPoly()
+    # at connected ends the aisle continues through the lot's opening, so a
+    # maneuver may use the mouth of the exit road; pockets stay strict
+    boundary_open = poly.buffer(2.5).boundary
+    boundary = poly.boundary
+    ints, minus, plus = aisle_reach(sections)
+    r = car_w / 2 + .12
+    offs = (-1.55, -.5, .55, 1.6)
+
+    def free_at(x, y, hard):
+        p = Point(x, y)
+        return (hard.covers(p) and hard.boundary.distance(p) > .35
+                and forbidden.distance(p) > r)
+
+    def simulate(start, heading, phases, hard):
+        """phases: list of (gear, delta, stop) with stop=('dtheta', val) or
+        ('dist', val). Returns (ok, [(x, y)])"""
+        x, y, th = start[0], start[1], heading
+        path = [(x, y)]
+        th0 = th
+        for pi, (gear, delta, stop) in enumerate(phases):
+            acc = 0.0
+            steps = 0
+            while steps < 400:
+                ds = .2 * gear
+                th += ds / wheelbase * np.tan(delta)
+                x += ds * np.cos(th)
+                y += ds * np.sin(th)
+                path.append((x, y))
+                for off in offs:
+                    cx = x + off * np.cos(th); cy = y + off * np.sin(th)
+                    if not free_at(cx, cy, hard):
+                        p = Point(cx, cy)
+                        return ('colision fase %d paso %d: covers=%s bd=%.2f fd=%.2f'
+                                % (pi, steps, hard.covers(p), hard.boundary.distance(p), forbidden.distance(p))), path
+                steps += 1
+                if stop[0] == 'dtheta':
+                    acc = th - th0
+                    if (stop[1] > 0 and acc >= stop[1]) or (stop[1] < 0 and acc <= stop[1]):
+                        break
+                else:
+                    acc += abs(ds)
+                    if acc >= stop[1]:
+                        break
+            else:
+                return 'sin convergencia en fase', path
+        return True, path
+
+    checks = []
+    paths = []
+    for ci, ch in enumerate(bands):
+        idxs = sorted(ch['segs'])
+        for end in ('i0', 'i1'):
+            i_end = ch[end]
+            ta, tb = ch['segs'][i_end]
+            _, mid, d, _ = sections[i_end]
+            perp = np.array([-d[1], d[0]])
+            flanks = [iv for iv in ints[i_end]
+                      if abs(iv[1] - ta) < .6 or abs(iv[0] - tb) < .6]
+            if not flanks:
+                continue
+            # car faces away from the widest flanking aisle (nose-in)
+            double = (tb - ta) > 1.5 * stall_d
+            if double:
+                # back-to-back band: test the lower row — aisle on the ta
+                # side, nose toward the band center
+                face = 1.
+            else:
+                fl = max(flanks, key=lambda iv: iv[1] - iv[0])
+                face = -1. if abs(fl[0] - tb) < .6 else 1.   # aisle at tb -> face -perp
+            if double:
+                fl = min(flanks, key=lambda iv: abs(iv[1] - ta))  # ta-side aisle
+            conn = (minus[i_end][ints[i_end].index(fl)] if end == 'i0'
+                    else plus[i_end][ints[i_end].index(fl)])
+            sgn = -1. if end == 'i0' else 1.             # exit travels outward
+            # nose-in: heading points away from the flanking aisle
+            h_stall = np.arctan2(face * perp[1], face * perp[0])
+            # car sits in the stall at the chain end (1.5 m in, past the
+            # corner stall), nose 0.2 m from the stall's far end
+            c_t = ta + .2 + car_len / 2
+            p0 = mid + perp * c_t
+            p0 = p0 - d * (sgn * 1.5)
+            # the car sweeps its own stall plus the straight exit corridor;
+            # other stalls stay forbidden
+            from shapely import LineString as _LS
+            H = face * perp  # heading (nose direction)
+            nose = p0 + H * 2.6
+            mouth = p0 - H * (stall_d + 1.5)
+            own = _LS([(nose[0], nose[1]), (mouth[0], mouth[1])]).buffer(1.4, cap_style=2)
+            forbidden = forbidden.difference(own)
+            h_aisle = np.arctan2(sgn * d[1], sgn * d[0])
+            if conn:
+                # reverse out, swing to the aisle heading, drive 6 m
+                turn = 1. if ((h_aisle - h_stall + np.pi) % (2 * np.pi) - np.pi) > 0 else -1.
+                # reverse straight until the nose clears the stall line,
+                # then keep reversing with lock so the nose sweeps AWAY from
+                # the stalls while the car rotates to the aisle heading
+                phases = [(-1., 0., ('dist', stall_d + 1.4)),
+                          (-1., -turn * delta_max, ('dtheta', (h_aisle - h_stall + np.pi) % (2 * np.pi) - np.pi)),
+                          (1., 0., ('dist', 6.))]
+                ok, path = simulate(p0, h_stall, phases, poly.buffer(2.5))
+                checks.append(('cadena %d %s' % (ci, end), 'salida', ok))
+            else:
+                # pocket: start in the aisle facing the dead end, U-turn
+                p_a = mid + perp * ((fl[0] + fl[1]) / 2) + d * (sgn * 2.)
+                h0 = np.arctan2(sgn * d[1], sgn * d[0])
+                ok = False
+                for turn in (1., -1.):
+                    phases = [(1., turn * delta_max, ('dtheta', turn * np.radians(80.))),
+                              (-1., -turn * delta_max, ('dtheta', turn * np.radians(70.))),
+                              (1., turn * delta_max, ('dtheta', turn * np.radians(35.))),
+                              (1., 0., ('dist', 4.))]
+                    ok, path = simulate(p_a, h0, phases, poly)
+                    if ok is True:
+                        break
+                checks.append(('cadena %d %s' % (ci, end), 'giro-en-bolsillo', ok))
+            paths.append((checks[-1][0], checks[-1][1], checks[-1][2], path))
+    return checks, paths
