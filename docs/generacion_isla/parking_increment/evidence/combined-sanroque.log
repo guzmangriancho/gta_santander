@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AssetCatalog: 1406 modelos, 14 texturas, 14 materiales, 1 conjuntos ref (/tmp/main-activacion.3HFQ66/assets/biblioteca/catalogo/indice.json).
+AutoFacadeSystem: 8 presets (0 auto-descubiertos), 6 mats, 4 vanos [res://config/auto_facade_styles.json].
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS street-pocket parking surface has road collision: ColRoadsMinor
+PASS bridge footway has separate collision
+PASS bridge footway has separate collision
+PASS bridge footway has separate collision
+PASS bridge footway has separate collision
+PASS carril-original starts on surface road
+PASS carril-original ends on surface road
+DRIVE carril-original target 185/185 minY=34.2401161193848 final=(-7813.283, 35.26456, 2425.624) target=(-7815.09, 35.00105, 2426.662) min_wheels=4
+PASS carril-original complete route without teleport
+PASS carril-original no water physics on dry track
+PASS carril-original wheel contact remains supported
+PASS cruce-de-union starts on surface road
+PASS cruce-de-union ends on surface road
+DRIVE cruce-de-union target 223/223 minY=34.2431983947754 final=(-7809.047, 35.215, 2422.2) target=(-7810.28, 34.96282, 2423.887) min_wheels=4
+PASS cruce-de-union complete route without teleport
+PASS cruce-de-union no water physics on dry track
+PASS cruce-de-union wheel contact remains supported
+InterchangeDriveTest failures=0

@@ -1,0 +1,160 @@
+{
+  "base": "162c1cc7bfe381f00662b6916d5c9858edfa5b37",
+  "new_bays": 225,
+  "sites": [
+    {
+      "way": "365957972",
+      "mode": "recinto",
+      "status": "approved",
+      "bays": 3,
+      "chunks": [
+        "c_21_10"
+      ],
+      "layout": "mapped_gate_and_checked_turnaround",
+      "source_ways": [
+        "22933675",
+        "22933678"
+      ]
+    },
+    {
+      "way": "453081163",
+      "mode": "recinto",
+      "status": "approved",
+      "bays": 5,
+      "chunks": [
+        "c_11_12"
+      ],
+      "layout": "mapped_gate_and_checked_turnaround",
+      "source_ways": [
+        "453081162"
+      ]
+    },
+    {
+      "way": "65474720",
+      "mode": "recinto",
+      "status": "approved",
+      "bays": 4,
+      "chunks": [
+        "c_18_14"
+      ],
+      "layout": "reachable_component",
+      "source_ways": [
+        "1442772050",
+        "278190865",
+        "278190868",
+        "278190869",
+        "33639795"
+      ]
+    },
+    {
+      "way": "66334290",
+      "mode": "recinto",
+      "status": "approved",
+      "bays": 166,
+      "chunks": [
+        "c_27_11",
+        "c_27_10"
+      ],
+      "layout": "reachable_component",
+      "source_ways": [
+        "1039012435",
+        "1039012444",
+        "1040465825",
+        "598966299",
+        "598966303"
+      ]
+    },
+    {
+      "way": "679675477",
+      "mode": "street_pocket",
+      "status": "approved",
+      "bays": 38,
+      "chunks": [
+        "c_13_07"
+      ],
+      "site": "evidence/sanroque-site.json",
+      "drive": "evidence/sanroque-drive.json"
+    },
+    {
+      "way": "1382813467",
+      "mode": "street_pocket",
+      "status": "approved",
+      "bays": 9,
+      "chunks": [
+        "c_23_10"
+      ],
+      "site": "evidence/micaela-site.json",
+      "drive": "evidence/micaela-drive.json"
+    },
+    {
+      "way": "1075557923",
+      "status": "review",
+      "chunks": [
+        "c_12_07"
+      ],
+      "reason": "ortofoto: geometría distinta; falso positivo"
+    },
+    {
+      "way": "1382373675",
+      "status": "review",
+      "chunks": [
+        "c_22_10"
+      ],
+      "reason": "solo pintura sobre asfalto existente"
+    },
+    {
+      "way": "1382373676",
+      "status": "review",
+      "chunks": [
+        "c_22_10"
+      ],
+      "reason": "solo pintura sobre asfalto existente"
+    },
+    {
+      "way": "1382544127",
+      "status": "review",
+      "chunks": [
+        "c_22_10"
+      ],
+      "reason": "solo pintura sobre asfalto existente"
+    },
+    {
+      "way": "58646020",
+      "status": "review",
+      "chunks": [
+        "c_29_13"
+      ],
+      "reason": "reintento de acceso pendiente de integración"
+    }
+  ],
+  "tiles": {
+    "c_11_12": {
+      "base_sha256": "b14638cadf698eaeffe9988d8d601891430215b228a0822435f6bf3acb9b6426",
+      "target_sha256": "20dabf2180cce201694700f79954009ce7eb7c9991bcc1349b711755e33aafc9"
+    },
+    "c_13_07": {
+      "base_sha256": "4484bf2ea75fe3e2c8fa245face6eb74e327c0c92e542b8373225025cbdc30a7",
+      "target_sha256": "f4556b8a708681c3edccbbafb31cb9cadeaf49b95ed28695e2192e6f382313e9"
+    },
+    "c_18_14": {
+      "base_sha256": "18d394b3b5ca8e5286ca9dd20e7da9400f90f2f28b80d8f88363d584522aa584",
+      "target_sha256": "2f76530742c752dfe9a5a9a32b0830a0f3409895d1abd7f444e14663c69cb40b"
+    },
+    "c_21_10": {
+      "base_sha256": "ed4311b619556b8bec3242fe8e5f62162b4fdf412272d67e18ed03478f5a6100",
+      "target_sha256": "0ef6cdf371b759591e50ff248fee7f4d3924777e5082906aa41deea66b460d75"
+    },
+    "c_23_10": {
+      "base_sha256": "d8cf869daa2d94f26f6f5ccf4afd6a45945d4348985ff5092e830c4cf1a3ddb2",
+      "target_sha256": "01afa1485f1d2a838dbe7469b59d8686dc6e8f675cbf5418e70b0935ae4f5973"
+    },
+    "c_27_10": {
+      "base_sha256": "5dd0fc82ac0c4fc8b419222c6a529b7f04a50a48f7727ad4662d6451b0d979af",
+      "target_sha256": "7d2a5128ad986e8f3a7c2a3b2d4048f3cd87a7606169be5648a86021cc9f59f6"
+    },
+    "c_27_11": {
+      "base_sha256": "4368e49a77709da4ae400c551d4310130833fc8506fd0fe8202b0fdf33f8046d",
+      "target_sha256": "e7c16ba2b692828e12ff0e3415d4d2fcb2b743a6eef8e0cfbc97aca8bb8ec27c"
+    }
+  }
+}

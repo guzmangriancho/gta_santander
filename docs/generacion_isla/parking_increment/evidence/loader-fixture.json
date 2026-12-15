@@ -1,0 +1,44 @@
+[
+  {
+    "chunk": "c_11_12",
+    "verts": 1204,
+    "indices": 2409,
+    "extra_triangles": 184
+  },
+  {
+    "chunk": "c_13_07",
+    "verts": 7942,
+    "indices": 17382,
+    "extra_triangles": 1180
+  },
+  {
+    "chunk": "c_18_14",
+    "verts": 515,
+    "indices": 1128,
+    "extra_triangles": 156
+  },
+  {
+    "chunk": "c_21_10",
+    "verts": 7552,
+    "indices": 15735,
+    "extra_triangles": 124
+  },
+  {
+    "chunk": "c_23_10",
+    "verts": 4382,
+    "indices": 8979,
+    "extra_triangles": 296
+  },
+  {
+    "chunk": "c_27_10",
+    "verts": 9820,
+    "indices": 24138,
+    "extra_triangles": 2797
+  },
+  {
+    "chunk": "c_27_11",
+    "verts": 13742,
+    "indices": 28821,
+    "extra_triangles": 2679
+  }
+]
