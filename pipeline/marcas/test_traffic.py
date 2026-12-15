@@ -2,9 +2,10 @@
 import unittest
 from types import SimpleNamespace
 import numpy as np
-from shapely import Polygon, Point
+from shapely import Polygon, Point, box
 from .traffic import (agrees_oneway, arrow_shape, board_triangles, exact_turn_tags, glyphs,
-                      ground_shape, is_rightmost, osm_dir_at, priority_evidence, world_from_pnoa)
+                      ground_shape, is_rightmost, osm_dir_at, paint_priority_approaches,
+                      painted_priority_evidence, priority_evidence, RoadEdge, world_from_pnoa)
 
 
 class TrafficCases(unittest.TestCase):
@@ -72,6 +73,69 @@ class TrafficCases(unittest.TestCase):
             painted=board[board[:,0,3]>.5]
             self.assertEqual(len(painted)>0,True)
             self.assertTrue(((painted[:,:,1]>1.95)&(painted[:,:,1]<2.75)).all())
+
+
+class ProceduralPriorityCases(unittest.TestCase):
+    def scenario(self, kind='stop', side='backward', marked=True, lanes_too=False, broken_link=False,
+                 restricted=False, obstacle=None, conflicting=False, oneway='bidirectional'):
+        nodes={'a':{'p':np.array([0.,0.])}, 'b':{'p':np.array([30.,0.])},
+               's':{'p':np.array([6. if side=='backward' else 24.,0.]),'tags':{
+                    'highway':kind,'direction':side,**({'traffic_sign':'ES:R2' if kind=='stop' else 'ES:R1'} if marked else {})}}}
+        ways={'123':{'nodes':['a','s','b'],'tags':{'highway':'residential',**({'access':'private'} if restricted else {})}}}
+        linked={'s':[('123',1)]}
+        if conflicting:
+            nodes['s2']={'p':np.array([7.,0.]),'tags':{'highway':'give_way','direction':side,'traffic_sign':'ES:R1'}}
+            ways['123']['nodes'].insert(2,'s2'); linked['s2']=[('123',2)]
+        p=np.array([[0.,0.,0.],[30.,0.,0.]]); j={'is_intersection':True,'is_chunk_border':False}
+        e=RoadEdge('tile',dict(osm_id='123',global_edge_id=121,oneway=oneway,id='main'),p,j,j)
+        k=RoadEdge('tile',dict(osm_id='456',global_edge_id=122,oneway='bidirectional',id='cross'),p,j,j)
+        y=3.8
+        lanes=[{'lane_id':'forward','edge_id':121,'direction':'forward','width_m':y,'from_node_global':100,'to_node_global':101,
+                'points_local':[[3.,.0,+1.9],[27.,.0,+1.9]]},
+               {'lane_id':'backward','edge_id':121,'direction':'backward','width_m':y,'from_node_global':101,'to_node_global':100,
+                'points_local':[[27.,.0,-1.9],[3.,.0,-1.9]]},
+               {'lane_id':'other','edge_id':122,'direction':'forward','width_m':y,'from_node_global':100 if side=='backward' else 101,
+                'to_node_global':102,'points_local':[[0.,.0,0.],[17.,.0,13.]]}]
+        e.record['is_roundabout']=False
+        if lanes_too: lanes.append({**lanes[0 if side=='forward' else 1],'lane_id':'parallel'})
+        link=dict(from_lane_id=side,to_lane_id='other',junction_degree=3,
+                  junction_node_id=100 if side=='backward' else 101,turn_type='right')
+        lane_data={'lanes':lanes,'connectors':[] if broken_link else [link]}
+        pen=SimpleNamespace(marks=[],y=lambda _,z:0.015)
+        out,audit=paint_priority_approaches(np.zeros(3),[e,k],lane_data,ways,nodes,linked,
+                 box(-50,-50,50,50),box(0,-5,30,5),Polygon() if obstacle is None else obstacle,pen)
+        return out,audit,pen.marks
+
+    def test_procedure_puts_backward_stop_on_backwards_lane_only(self):
+        work,audit,mesh=self.scenario()
+        self.assertEqual([(p['type'],p['lane'],p['direction']) for p in work],[('M-6.3','backward','backward')])
+        self.assertLess(work[0]['facing'][0],-.99)
+        self.assertLess(np.asarray(mesh)[:,:,2].max(),0.)
+        self.assertEqual(audit[0]['status'],'placed')
+
+    def test_procedure_puts_yield_only_in_verified_forward_lane(self):
+        work,audit,mesh=self.scenario(kind='give_way',side='forward')
+        self.assertEqual([(p['type'],p['lane']) for p in work],[('M-6.5','forward')])
+        self.assertGreater(np.asarray(mesh)[:,:,2].min(),0.)
+        self.assertEqual(audit[0]['status'],'placed')
+
+    def test_ambiguous_or_unsupported_has_no_paint(self):
+        cases=[(dict(marked=False),'control_not_explicit_and_directed'),(dict(lanes_too=True),'multiple_lanes_no_lane_level_evidence'),
+               (dict(broken_link=True),'no_legal_matching_approach'),(dict(restricted=True),'service_or_restricted_road_not_in_public_pilot'),
+               (dict(obstacle=box(1,-4,12,-.1)),'no_safe_stamp_fit'),
+               (dict(conflicting=True),'multiple_controls_same_lane_and_junction'),
+               (dict(oneway='forward'),'no_legal_matching_approach')]
+        for params,expected in cases:
+            with self.subTest(params=params):
+                out,audit,mesh=self.scenario(**params)
+                self.assertEqual(out,[]); self.assertEqual(mesh,[])
+                self.assertEqual({a['status'] for a in audit},{expected})
+
+    def test_paint_needs_no_side_but_refuses_unknown_direction_or_mismatched_sign(self):
+        d={'highway':'stop','direction':'backward','traffic_sign':'ES:R2'}
+        self.assertEqual(painted_priority_evidence(d),('M-6.3','backward'))
+        for edit in ({'direction':'both'},{'traffic_sign':'ES:R1'},{'access:conditional':'yes @ (Sa)'},{'stop:all':'yes'}):
+            self.assertIsNone(painted_priority_evidence({**d,**edit}))
 
 
 if __name__=='__main__':unittest.main()

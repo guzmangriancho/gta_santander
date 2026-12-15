@@ -393,10 +393,137 @@ def ground_placements(spec, c, local, lane_data, ways, nodes, bounds, pavement, 
     return hits
 
 
+def painted_priority_evidence(tags):
+    """A control proves priority; side is irrelevant to paint and no shape is inferred."""
+    kind={'stop':('R2','M-6.3'),'give_way':('R1','M-6.5')}.get(tags.get('highway'))
+    direction=tags.get('direction')
+    if kind is None or direction not in ('forward','backward'): return None
+    if tags.get('traffic_sign','').replace('-','').upper()!=f'ES:{kind[0]}': return None
+    if any(k.endswith(':conditional') or k=='stop:all' and v=='yes' for k,v in tags.items()): return None
+    return kind[1],direction
+
+
+def paint_priority_approaches(c, local, lane_data, ways, nodes, attached, bounds, pavement, occupied, paint):
+    """Procedural inference from a signed control and the native legal approach.
+
+    Source must identify exactly one OSM way and travel direction. It need not be
+    possible to render the vertical sign. A given roadside control alone cannot
+    identify which of several lanes contains a painted symbol, so don't pick one.
+    """
+    report=[]; audit=[]
+    by_way=defaultdict(list); edge_rows={e.record['global_edge_id']:e for e in local}
+    by_id={ln['lane_id']:ln for ln in lane_data['lanes']}; grouped=defaultdict(list); cs=defaultdict(list)
+    shapes={e.key:LineString(e.p[:,[0,2]]) for e in local}
+    for e in local: by_way[e.way].append(e)
+    for ln in lane_data['lanes']: grouped[ln['edge_id'],ln['direction']].append(ln)
+    for conn in lane_data['connectors']: cs[conn['from_lane_id']].append(conn)
+    candidates_by_lane=defaultdict(list)
+    for sid, refs in sorted(attached.items()):
+        no=nodes[sid]; xy=no['p']; pt=Point(*xy); tags=no['tags']
+        if not bounds.covers(pt):continue
+        evidence=painted_priority_evidence(tags); base={'source':sid,'control':tags['highway'],'source_world_xz':xy.round(3).tolist()}
+        def result(status,**facts): audit.append({**base,'status':status,**facts})
+        if not evidence:
+            result('control_not_explicit_and_directed');continue
+        if len(refs)!=1:
+            result('osm_way_not_unique',osm_ways=sorted({w for w,i in refs}));continue
+        kind,direct=evidence; way,k=refs[0]; w=ways[way]; nd=w['nodes']
+        way_tags=w['tags']
+        if way_tags.get('highway')=='service' or any(way_tags.get(tag) in ('no','private','destination','permit','customers','delivery')
+                                                   for tag in ('motor_vehicle','vehicle','access')):
+            result('service_or_restricted_road_not_in_public_pilot',way=way);continue
+        if any(tag in way_tags for tag in ('access:conditional','motor_vehicle:conditional','vehicle:conditional','oneway:conditional')):
+            result('conditional_approach_not_resolved',way=way);continue
+        if not 0<k<len(nd)-1 or nd[k-1] not in nodes or nd[k+1] not in nodes:
+            result('osm_approach_incomplete',way=way);continue
+        osm_dir=norm(nodes[nd[k+1]]['p']-nodes[nd[k-1]]['p'])*(1. if direct=='forward' else -1.)
+        upstream=16.; approaches=[]; raw=[]; bad=[]; chunk_lanes=[]
+        for e in by_way[way]:
+            shape=shapes[e.key]; s0=shape.project(pt); L=shape.length; lateral=shape.distance(pt)
+            if lateral>1.7 or L<1.:continue
+            _,d=xy_sample(e.p,s0); alignment=float(d@osm_dir)
+            if abs(alignment)<.78 or e.record.get('is_roundabout'):
+                bad.append(e.key);continue
+            head=e.finish if alignment>0. else e.start
+            to_junction=(L-s0) if alignment>0. else s0
+            if not head.get('is_intersection') or head.get('is_chunk_border') or to_junction>upstream:
+                continue
+            raw.append(e.key)
+            native_dir='forward' if alignment>0. else 'backward'
+            if native_dir!=direct: # generated direction labels and geometry must both agree
+                bad.append(e.key);continue
+            if (e.direction=='forward' and direct=='backward') or (e.direction=='reverse' and direct=='forward'):
+                bad.append(e.key);continue
+            g=grouped[e.record['global_edge_id'],native_dir]
+            chunk_lanes.extend(ln['lane_id'] for ln in g)
+            if len(g)>1:
+                approaches.append((lateral,e,g,None));continue
+            if len(g)!=1: continue
+            ln=g[0]
+            joins=[]
+            for co in cs[ln['lane_id']]:
+                target=by_id.get(co['to_lane_id']); other=edge_rows.get(target['edge_id']) if target is not None else None
+                if (other is not None and other.way!=way and target['from_node_global']==ln['to_node_global'] and
+                    co['junction_node_id']==ln['to_node_global'] and co['junction_degree']>=3 and
+                    co['turn_type'] in ('straight','left','right')): joins.append(co)
+            if joins: approaches.append((lateral,e,g,joins))
+        if not approaches:
+            result('no_legal_matching_approach',way=way,nearby_road_edges=raw,direction_mismatches=bad,
+                   lane_candidates=chunk_lanes); continue
+        if len(approaches)!=1:
+            result('multiple_approaches',way=way,edges=[e.key for _,e,_,_ in approaches]);continue
+        _,e,g,joins=approaches[0]
+        if len(g)!=1:
+            result('multiple_lanes_no_lane_level_evidence',way=way,edge=e.key,lanes=[l['lane_id'] for l in g]);continue
+        ln=g[0]; lid=ln['lane_id']; key=(lid,ln['to_node_global'])
+        candidates_by_lane[key].append((sid,base,xy,osm_dir,kind,direct,way,e,ln))
+    for (lid,junction), same in sorted(candidates_by_lane.items()):
+        if len(same)!=1:
+            # Do not let node ID ordering select a priority when source controls conflict.
+            ids=[s[0] for s in same]
+            for _,base,_,_,_,_,way,e,_ in same:
+                audit.append({**base,'status':'multiple_controls_same_lane_and_junction','way':way,'edge':e.key,
+                              'lane':lid,'junction':junction,'conflicting_nodes':ids})
+            continue
+        sid,base,xy,osm_dir,kind,direct,way,e,ln=same[0]
+        def result(status,**facts): audit.append({**base,'status':status,**facts})
+        pt=Point(*xy); upstream=16.
+        pts=np.asarray(ln['points_local'])+c; tile=LineString(pts[:,[0,2]]); L=tile.length; lane_width=float(ln['width_m'])
+        half_clearance=lane_width/2-.15
+        if half_clearance<=0.: result('insufficient_lane_width',way=way,edge=e.key,lane=lid);continue
+        footprint=ground_shape(kind); a,v0,b,v1=footprint.bounds
+        within=tile.buffer(half_clearance,cap_style='flat',join_style='round'); max_back=min(upstream,L+a-.30)
+        clearance_dist=tile.project(pt); attempts=[]
+        candidates=(1.40,1.70,2.0,2.4,2.8,3.3,3.8,4.4) if kind=='M-6.3' else (4.75,5.25,4.25,5.75,3.75,3.25,2.75,2.30)
+        for back in candidates:
+            if back<b+.30 or back>max_back or abs((L-back)-clearance_dist)>7.5:
+                attempts.append('too_short_or_far_from_control');continue
+            p,d=xy_sample(pts,L-back); x,z=flat(p); side=right(d)
+            if d@osm_dir<.76 or min(v0,-v1)<-half_clearance:
+                attempts.append('lane_direction_or_width');continue
+            local_orient=[d[0],side[0],d[1],side[1],x,z]
+            patch=affine_transform(footprint,local_orient); envelope=patch.convex_hull.buffer(.07)
+            if not within.buffer(.008).covers(envelope) or not bounds.covers(envelope) or not pavement.buffer(.008).covers(envelope):
+                attempts.append('not_wholly_on_lane_asphalt');continue
+            if occupied.intersection(envelope).area>.018:
+                attempts.append('existing_mark_conflict');continue
+            if not drape_template(paint,p,d,footprint,lane_width):
+                attempts.append('cannot_drape');continue
+            occupied=union_all([occupied,patch])
+            report.append({'type':kind,'source':sid,'way':way,'edge':e.key,'lane':lid,'direction':direct,
+                           'junction':ln['to_node_global'],'distance_before_lane_end_m':back,
+                           'position':p.round(3).tolist(),'facing':d.round(4).tolist(),
+                           'proof':'control dirigido OSM, enlace nativo y encaje en carril; no certifica pintura real'})
+            result('placed',way=way,edge=e.key,lane=lid,junction=ln['to_node_global']);break
+        else:
+            result('no_safe_stamp_fit',way=way,edge=e.key,lane=lid,reasons=dict(Counter(attempts)))
+    return report,audit
+
+
 def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground'), ground_spec=None):
     ways,nodes,attached=osm_evidence(sources)
     edges,centers,faces,lanes,index=edge_and_shapes(root,chunks)
-    owners={}; report=[]; skips=Counter(); uses=[]
+    owners={}; report=[]; skips=Counter(); uses=[]; priority_audit=[]
     for ck,c in centers.items():
         region=box(*(np.r_[flat(c)-250,flat(c)+250])); bounds=box(*(np.r_[flat(c)-245,flat(c)+245]))
         groups=faces[ck]; asphalt=RoadDeck(groups[:2],region); walk=RoadDeck((groups[2],),region)
@@ -492,11 +619,19 @@ def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground
                         skips['arrow_missing_asphalt_or_width']+=1;continue
                     report.append({'type':'arrow','edge':e.key,'way':e.way,'lane':ln['lane_id'],
                                    'turns':turns,'position':p.round(3).tolist(),'facing':d.round(4).tolist(),'proof':'turn:lanes OSM, carril y enlace del juego'})
+        def accumulated_paint():
+            prior=[Polygon(x[:,[0,2]]) for x in paint.marks]
+            return union_all([painted_base,*(p for p in prior if p.area>.0001)],grid_size=.003)
+        if 'priority' in mode:
+            positives,audit=paint_priority_approaches(c,local,lanes[ck],ways,nodes,attached,bounds,
+                                                     pavement,accumulated_paint(),paint)
+            report.extend(positives); priority_audit.extend({'chunk':ck,**row} for row in audit)
         if 'ground' in mode and ground_spec:
-            ground_occupied=union_all([painted_base,*[Polygon(x[:,[0,2]]) for x in paint.marks
-                                            if Polygon(x[:,[0,2]]).area>.0001]],grid_size=.003)
-            report.extend(ground_placements(ground_spec,c,local,lanes[ck],ways,nodes,bounds,pavement,
-                                            ground_occupied,paint,skips))
+            # This mode replaces annotated STOP/ceda, but can keep the existing bus pilot.
+            selected=ground_spec if 'priority' not in mode else {**ground_spec,'marks':[
+                r for r in ground_spec['marks'] if r['type']=='BUS-PSV']}
+            report.extend(ground_placements(selected,c,local,lanes[ck],ways,nodes,bounds,pavement,
+                                            accumulated_paint(),paint,skips))
         row=np.asarray(rendered+paint.marks).reshape(-1,3,10)
         if len(row):
             rel=WORLD/'chunks'/ck/'roads_mesh.bin'
@@ -504,6 +639,9 @@ def build(root, output, chunks, sources, mode=('arrows','r1','r101','r2','ground
             owners[ck]=int(len(row))
     output.mkdir(parents=True,exist_ok=True)
     (output/'traffic-review.json').write_text(json.dumps({'generated':report,'triangles_by_chunk':owners,'skips':dict(skips)},ensure_ascii=False,indent=2)+'\n')
+    if 'priority' in mode:
+        (output/'priority-review.json').write_text(json.dumps(priority_audit,ensure_ascii=False,indent=2)+'\n')
+        print('PRIORITY AUDIT',dict(Counter(row['status'] for row in priority_audit)))
     print('PLACED',dict(Counter(e['type'] for e in report)),'SKIPS',dict(skips),'CHUNKS',owners)
     return report
 
@@ -512,7 +650,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--base',type=Path,required=True);p.add_argument('--root',type=Path,required=True)
     p.add_argument('--chunk',action='append',required=True);p.add_argument('--osm',type=Path,action='append',required=True)
-    p.add_argument('--mode',nargs='+',choices=('arrows','r1','r101','r2','ground'),default=('arrows','r1','r101','r2','ground'))
+    p.add_argument('--mode',nargs='+',choices=('arrows','r1','r101','r2','ground','priority'),default=('arrows','r1','r101','r2','ground'))
     p.add_argument('--ground-evidence',type=Path)
     args=p.parse_args()
     if args.base.resolve()==args.root.resolve(): p.error('use a separate test root')
