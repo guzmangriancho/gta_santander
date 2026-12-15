@@ -1,0 +1,12 @@
+{
+  "id": "parking_el_camello",
+  "name": "Aparcamiento de El Camello (Paseo Marítimo)",
+  "chunks": ["c_33_13"],
+  "aisle_legs": [[["c_33_13", "0027"], ["c_33_13", "0028"], ["c_33_13", "0029"], ["c_33_13", "0030"]], [["c_33_13", "0031"], ["c_33_13", "0032"], ["c_33_13", "0033"], ["c_33_13", "0034"]]],
+  "aisle_half_gap_m": 2.8,
+  "stall_depth_m": 5.0,
+  "stall_width_m": 2.5,
+  "pmr_stations": [150.0, 152.5],
+  "arrow_stations": [25.0, 65.0, 105.0, 145.0],
+  "status": "Trazas del pasillo desde OSM 66324596 sobre la malla real; plazas de 2,5 x 5,0 m solo donde la malla las sostiene. Orto PNOA como referencia de trazado."
+}
