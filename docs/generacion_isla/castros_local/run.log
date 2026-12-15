@@ -1,0 +1,4 @@
+inventory Counter({'no_mapped_connection_into_lot': 25, 'eligible_for_geometry_planner': 1})
+perimeter first: connected gates 2 mapped mouths reserved 0 edge bays 23 center bays 19 interior aisles 2 rejected strokes 0
+preview 58646020 10
+final Counter({'no_mapped_connection_into_lot': 25, 'preview': 1}) 10
