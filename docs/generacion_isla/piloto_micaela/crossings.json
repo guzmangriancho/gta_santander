@@ -1,0 +1,60 @@
+{
+  "nodes": {
+    "12802692643": [
+      0.701,
+      10.775,
+      {
+        "crossing": "unmarked",
+        "crossing:island": "no",
+        "crossing:markings": "no",
+        "highway": "crossing",
+        "tactile_paving": "no"
+      }
+    ],
+    "12817785084": [
+      44.598,
+      16.326,
+      {
+        "crossing": "unmarked",
+        "crossing:island": "no",
+        "crossing:markings": "no",
+        "highway": "crossing",
+        "tactile_paving": "no"
+      }
+    ]
+  },
+  "paths": {
+    "1382813466": [
+      [
+        [
+          1.178,
+          16.074
+        ],
+        [
+          0.701,
+          10.775
+        ],
+        [
+          -1.336,
+          7.577
+        ]
+      ],
+      {
+        "crossing": "unmarked",
+        "crossing:island": "no",
+        "crossing:markings": "no",
+        "footway": "crossing",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "paving_stones"
+      }
+    ]
+  },
+  "graph": [
+    [
+      44.61994944947978,
+      10.23603805980095,
+      3
+    ]
+  ]
+}
