@@ -25,7 +25,7 @@ REF = '4218301VP3141G'
 ANCHOR = np.array([-1058.0, 843.0])          # world XZ anchor = complex centre
 MATS = {
  'bandas':('b8a58e',.92,0,'bandas'),      # banded masonry texture (stone + brick courses)
- 'ladrillo':('7a4c39',.92,0,'ladrillo'),  # pilasters / arches / window surrounds
+ 'ladrillo':('8a4f38',.92,0,'ladrillo'),  # pilasters / arches / window surrounds
  'tejado':('46525c',.6,.15,None),        # dark charcoal metal roof
  'glass':('26333a',.45,.35,None),
  'vidrio_patio':('3a4a50',.4,.3,None),
@@ -35,6 +35,7 @@ MATS = {
  'physics':('ffffff',1.0,0,None),
  'cubiertaplana':('b9bfc2',.7,.1,None),
  'verde':('1f5c46',.5,.3,None),
+ 'vidrio':('48735f',.35,.25,None),
 }
 YEAVES = 5.6      # eaves height above base (real building is low: two levels)
 YRIDGE = 9.0      # ridge height above base (shallow pitch, per photos)
@@ -293,8 +294,6 @@ def build():
   for ue,gn in ((ub[0],(-1,0,0)),(ub[2],(1,0,0))):
    if ue<-1 or ue>L+1: continue
    A.face('ladrillo',[(ue,base+ye,vlo),(ue,base+ye,vhi),(ue,base+yhi,vridge)],normal=gn)
-   A.box('ladrillo',(ue,base+yhi+.25,vridge),(.5,.5,1.1))
-   A.box('ladrillo',(ue,base+yhi+.65,vridge),(.4,.4,.6))
 
  gable_roof(west,0.0,W1,W1/2,YE,YRW)
  gable_roof(east,F1,W,VR,YE,YRE)
@@ -358,30 +357,27 @@ def build():
    q0=(uf+.06,y1+(r+.35)*math.sin(a0),vc-(r+.35)*math.cos(a0))
    q1=(uf+.06,y1+(r+.35)*math.sin(a1),vc-(r+.35)*math.cos(a1))
    A.face('ladrillo',[p0,q0,q1,p1],normal=n)
- arch(6.0,-.06,base+2.2,base+4.6,1.5)
- arch(56.0,-.06,base+2.2,base+4.8,1.9)
- for vc in (6.0,56.0):
-  for dv in (-3.2,3.2):
-   A.box('ladrillo',(-.03,base+2.9,vc+dv),(.16,1.3,1.1))
-   A.box('glass',(-.09,base+2.9,vc+dv),(.12,1.0,.8))
+ for vc in (6.0,56.0):                      # biforium: two narrow arches in the gable
+  arch(vc-.55,-.06,base+YE+.45,base+YE+1.75,.42)
+  arch(vc+.55,-.06,base+YE+.45,base+YE+1.75,.42)
  # vestibule: green-framed glass between the pavilions, two levels + fascia
- A.box('glass',(.15,base+3.7,(ENT0+ENT1)/2),(.3,7.4,ENT1-ENT0))
+ A.box('vidrio',(.15,base+3.7,(ENT0+ENT1)/2),(.3,7.4,ENT1-ENT0))
  for vv in [ENT0+k*2.75 for k in range(9)]:
   A.box('verde',(.0,base+3.7,vv),(.34,7.4,.18))
  A.box('verde',(.0,base+2.6,(ENT0+ENT1)/2),(.34,.18,ENT1-ENT0))
  A.box('verde',(.0,base+5.2,(ENT0+ENT1)/2),(.34,.18,ENT1-ENT0))
- A.box('corten',(.02,base+7.75,(ENT0+ENT1)/2),(.35,.7,ENT1-ENT0+4))
- A.face('door',[(-.18,base,33.4),(-.18,base,36.6),(-.18,base+3.0,36.6),(-.18,base+3.0,33.4)],normal=(-1,0,0))
+ A.box('corten',(.02,base+7.55,(ENT0+ENT1)/2),(.3,.32,ENT1-ENT0+1))
+ A.face('vidrio',[(-.18,base,33.4),(-.18,base,36.6),(-.18,base+3.0,36.6),(-.18,base+3.0,33.4)],normal=(-1,0,0))
+ A.face('verde',[(-.20,base+3.0,33.2),(-.20,base+3.0,36.8),(-.20,base+3.25,36.8),(-.20,base+3.25,33.2)],normal=(-1,0,0))
  # corten porch canopy: flat slab + upturned front lip, two columns
- A.box('corten',(-3.4,base+4.9,(ENT0+ENT1)/2-1),(6.8,.3,ENT1-ENT0+8))
- A.box('corten',(-3.4,base+5.22,(ENT0+ENT1)/2-1),(7.2,.22,ENT1-ENT0+8.4))
+ A.box('corten',(-3.4,base+5.0,(ENT0+ENT1)/2-1),(7.2,.42,ENT1-ENT0+8.4))
  A.face('corten',[(-6.8,base+4.95,ENT0-5),(-6.8,base+4.95,ENT1+3),(-8.1,base+5.8,ENT1+3),(-8.1,base+5.8,ENT0-5)],normal=(0,1,0))
  for cv in (ENT0+1.0,ENT1-1.0):
-  A.box('corten',(-5.8,base+2.45,cv),(.55,4.9,.55))
+  A.box('corten',(-5.8,base+2.5,cv),(.85,5.0,.85))
  # corten fence wings flanking the forecourt
  for sgn in (-1,1):
   fv=(ENT0-6.5) if sgn<0 else (ENT1+6.5)
-  A.box('corten',(-3.0,base+1.15,fv),(6.0,2.3,.25))
+  A.box('corten',(-3.0,base+1.3,fv),(6.0,2.6,.25))
 
  # --- collision: one block per roof zone ------------------------------------
  C.box('physics',(L/2,base+YF/2,W/2),(L,YF,W))
