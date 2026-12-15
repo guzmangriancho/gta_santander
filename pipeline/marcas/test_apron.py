@@ -1,8 +1,9 @@
 """Synthetic shape regressions; the two game sites are separate visual pilots."""
 import unittest
+import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon, LineString
-from .apron import plan_apron, bay_exit_template
+from .apron import plan_apron, bay_exit_template, edge_cells_on_loop
 
 
 class ApronCases(unittest.TestCase):
@@ -39,6 +40,16 @@ class ApronCases(unittest.TestCase):
         gap=sh.box(-3,-40,3,40)
         lanes,bays,_=self.plan(sh.box(-30,-32,30,32).difference(gap))
         self.assertEqual((lanes,bays),([],[]))
+
+    def test_perimeter_rows_follow_edge_and_leave_gate_free(self):
+        corners=np.array([[-22.,-19.],[22.,-19.],[22.,19.],[-22.,19.],[-22.,-19.]])
+        gate=LineString([(0.,-33.),(0.,-19.)])
+        lot=sh.box(-35.,-32.,35.,32.)
+        outer=edge_cells_on_loop(lot,corners,gate,6.05,2.5,5.)
+        self.assertGreater(len(outer),8)
+        self.assertTrue(all(lot.covers(Polygon(q)) and not Polygon(q).intersects(gate.buffer(10.)) for q in outer))
+        self.assertTrue(any(abs(q[2,0]-34.9)<.12 for q in outer))
+        self.assertFalse(edge_cells_on_loop(sh.box(-26.,-23.,26.,23.),corners,gate,6.05,2.5,5.))
 
     def test_no_stalls_for_car_that_does_not_fit(self):
         _,bays,_=self.plan(sh.box(-30,-32,30,32),{'car_length_m':5.5})

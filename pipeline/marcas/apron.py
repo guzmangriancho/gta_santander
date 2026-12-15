@@ -76,7 +76,7 @@ def bay_exit_template(aisle, width, depth, length, vehicle_w, radius):
     return None
 
 
-def plan_apron(asphalt, connectors, seeds, depth, width, aisle, car):
+def plan_apron(asphalt, connectors, seeds, depth, width, aisle, car, protected=()):
     """Pack cells between connected cross aisles in the inferred local frame.
 
     Protect every verified turn before assigning stalls. A lane needs a link
@@ -112,7 +112,7 @@ def plan_apron(asphalt, connectors, seeds, depth, width, aisle, car):
             adjusted[i] -= need; adjusted[i+1] += need
         adjusted = np.clip(adjusted,nominal-.5,nominal+.5)
     centers = adjusted
-    lanes, reservations = [], []
+    lanes, reservations = [], list(protected)
     paved = asphalt.buffer(.055)
     # Reserve the existing connector travel lanes; preserve the measured alignment.
     reservations.extend([g.buffer(aisle/2, cap_style='flat') for g in connect])
@@ -168,9 +168,117 @@ def plan_apron(asphalt, connectors, seeds, depth, width, aisle, car):
     return lanes, bays, checked
 
 
+def draw_bay_marks(paint, bays, xyz, color):
+    unique = {}
+    for q in bays:
+        for i,j in ((0,3),(1,2),(2,3)):
+            p,r = q[i],q[j]
+            key = tuple(sorted((tuple(np.round(p,5)),tuple(np.round(r,5)))))
+            unique[key] = (p,r)
+    for p,r in unique.values():
+        paint.polyline([xyz(p),xyz(r)],color)
+
+
+def edge_cells_on_loop(asphalt, corners, gate, aisle, width, depth):
+    """Outside the circulation loop, use the actual first edge of paving.
+
+    The real edge must leave a full row in addition to the existing aisle.
+    The driveway and intersections are kept free even if they look wide.
+    """
+    from shapely.geometry.polygon import orient
+    p = orient(Polygon(corners),sign=1.)
+    out = []
+    paved = asphalt.buffer(.055)
+    gate_guard = gate.buffer(aisle+depth)
+    for a,b in zip(np.array(p.exterior.coords)[:-1],np.array(p.exterior.coords)[1:]):
+        ds = np.linalg.norm(b-a); along = (b-a)/ds; n = np.array([along[1],-along[0]])
+        footprints = []
+        def measure(s):
+            c = a+s*along
+            ray = LineString([c,c+n*(aisle/2+2*depth)])
+            segs = [l for l in lines(paved.intersection(ray)) if l.distance(Point(c))<.04]
+            if not segs: return None
+            limit = max(np.max((np.asarray(l.coords)-c)@n) for l in segs)-.16
+            return limit if limit-depth >= aisle/2 else None
+        for s in np.arange(aisle,ds-aisle-width+.001,width):
+            e,f = measure(s),measure(s+width)
+            if e is not None and f is not None:
+                a0,b0 = a+s*along,a+(s+width)*along
+                q = np.array([a0+n*(e-depth),b0+n*(f-depth),b0+n*f,a0+n*e])
+                foot = Polygon(q)
+                if paved.covers(foot) and not gate_guard.intersects(foot):
+                    footprints.append(q)
+                    continue
+            if len(footprints)>=2: out.extend(footprints)
+            footprints=[]
+        if len(footprints)>=2: out.extend(footprints)
+    return out
+
+
+def generate_single_gate(spec, chunks, groups):
+    from .parkings import Painter,RoadDeck,WHITE
+    cfg = spec['apron_fill']
+    paths = graph_paths(chunks,cfg['loop_ways'])
+    closed = [p for p in paths if len(p)>5 and np.linalg.norm(p[0,[0,2]]-p[-1,[0,2]])<.12]
+    if len(closed)!=1:
+        raise ValueError('single-gate layout needs one existing closed service loop')
+    close = LineString(closed[0][:,[0,2]])
+    other = [LineString(p[:,[0,2]]) for p in paths if p is not closed[0]]
+    gate_candidates = [l for l in other if l.length>5 and l.distance(close)<.1]
+    if len(gate_candidates)!=1:
+        raise ValueError('a unique existing driveway into the service loop is required')
+    gate = gate_candidates[0]
+    corners = np.asarray(close.simplify(.85,preserve_topology=False).coords)
+    if len(corners)!=5 or not Polygon(corners).is_valid:
+        raise ValueError('single-gate planner expects a quadrilateral service loop')
+    region = sh.box(*gate.union(close).buffer(10.).bounds)
+    faces = np.concatenate([f for grp in groups.values() for f in grp[:2]])
+    rgb = np.asarray(cfg['asphalt_rgb'])
+    faces = faces[(np.abs(faces[:,0,6:9]-rgb).max(1)<.005)&(faces[:,:,4].min(1)>.55)]
+    deck=RoadDeck((faces,),region)
+    asphalt=sh.union_all(deck.polys,grid_size=.002).intersection(region)
+    depth,width,aisle = [float(spec[k]) for k in ('stall_depth_m','stall_width_m','aisle_width_m')]
+    car_w=float(spec.get('car_width_m',1.85))
+    if not asphalt.buffer(.055).covers(gate.buffer(car_w/2+.12,cap_style='flat')):
+        raise ValueError('the mapped gate has no continuous game asphalt')
+    perimeter = edge_cells_on_loop(asphalt,corners,gate,aisle,width,depth)
+    origin = corners[:-1].mean(0)
+    delta=np.diff(corners,axis=0)
+    ds=delta/np.linalg.norm(delta,axis=1)[:,None]
+    keep = [gate.buffer(aisle+depth),close.buffer(aisle/2)]
+    best = None
+    spacing = aisle + 2*depth
+    for i,j in ((0,2),(1,3)):
+        n=ds[i]-ds[j]; n/=np.linalg.norm(n); d=np.array([n[1],-n[0]])
+        tf=lambda p:to_frame(p,origin,d,n)
+        connector_lines=[[tf(LineString(corners[k:k+2]))] for k in (i,j)]
+        lo=max(ls[0].bounds[1] for ls in connector_lines)
+        hi=min(ls[0].bounds[3] for ls in connector_lines)
+        for phase in np.arange(0.,spacing,.75):
+            seeds=np.arange(lo+aisle/2+phase,hi-aisle/2+.001,spacing)
+            lanes,bays,checked=plan_apron(tf(asphalt),connector_lines,seeds,depth,width,aisle,spec,
+                                         protected=[tf(p) for p in keep])
+            if bays and (best is None or (len(bays),len(lanes))>(len(best[1]),len(best[0]))):
+                best=(lanes,bays,d,n)
+    if best is None:
+        raise ValueError('verified gate but no interior rows with connected aisles')
+    lanes,bays,d,n=best
+    paint=Painter(deck)
+    nominal = float(np.median(closed[0][:,1]))
+    xyz=lambda q:np.array([q[0],nominal,q[1]])
+    draw_bay_marks(paint,perimeter,xyz,WHITE)
+    draw_bay_marks(paint,bays,lambda q:xyz(origin+q[0]*d+q[1]*n),WHITE)
+    print('single verified gate, edge-anchored cells:',len(perimeter),'interior cells:',len(bays))
+    if paint.skipped:
+        raise ValueError(f'whole-cell plan did not survive height sampling ({paint.skipped} strokes)')
+    return paint,sh.Polygon(),len(lanes),len(bays)+len(perimeter)
+
+
 def generate(spec, chunks, groups):
     from .parkings import Painter, RoadDeck, WHITE
     cfg = spec['apron_fill']
+    if 'loop_ways' in cfg:
+        return generate_single_gate(spec,chunks,groups)
     refs = graph_paths(chunks, cfg['seed_ways'])
     cs = [graph_paths(chunks, group) for group in cfg['connector_ways']]
     if not refs or len(cs) != 2 or not all(cs):
@@ -210,14 +318,7 @@ def generate(spec, chunks, groups):
         raise ValueError('No extension with verified two-end turns and bay footprints')
     paint = Painter(deck)
     xyz = lambda p: np.array([*(origin + p[0]*d + p[1]*n), 0.])[[0,2,1]]
-    unique = {}
-    for q in bays:
-        for i,j in ((0,3),(1,2),(2,3)):
-            p,r = q[i],q[j]
-            key = tuple(sorted((tuple(np.round(p,5)),tuple(np.round(r,5)))))
-            unique[key] = (p,r)
-    for p,r in unique.values():
-        paint.polyline([xyz(p),xyz(r)],WHITE)
+    draw_bay_marks(paint,bays,xyz,WHITE)
     # Clean only the older generator's white marks in the replaced half, including
     # the centre connector. Road and untouched western-row triangles are preserved.
     west = sh.union_all(connector_lines[0]); east = sh.union_all(connector_lines[1])
