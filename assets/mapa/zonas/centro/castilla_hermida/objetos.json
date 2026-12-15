@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "castilla_hermida",
+      "asset_id": "castilla_hermida",
+      "pos_xz": [
+        -1876.0,
+        1002.0
+      ],
+      "y_offset": 0.0,
+      "rot_deg": 0.0,
+      "scale": 1,
+      "snap_to_ground": false,
+      "collision_asset_id": "castilla_hermida_colision",
+      "collision_layer": 4
+    }
+  ]
+}

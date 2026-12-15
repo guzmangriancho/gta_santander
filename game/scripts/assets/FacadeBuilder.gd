@@ -408,8 +408,25 @@ const CUSTOM_LANDMARK_PART_IDS := {
 }
 
 
+const CUSTOM_LANDMARK_PARCELS := {
+	"3416101VP3131E": true,
+	"3517003VP3131F": true,
+	"3517006VP3131F": true,
+	"3517008VP3131F": true,
+	"3517009VP3131F": true,
+	"3517010VP3131F": true,
+	"3517004VP3131F": true,
+	"3517005VP3131F": true,
+	"3517007VP3131F": true,
+	"3517011VP3131F": true,
+	"3517012VP3131F": true,
+	"3517013VP3131F": true,
+}
+
+
 static func is_custom_landmark_part(part: Dictionary) -> bool:
-	return CUSTOM_LANDMARK_PART_IDS.has(str(part.get("part_id", "")))
+	var id := str(part.get("part_id", ""))
+	return CUSTOM_LANDMARK_PART_IDS.has(id) or CUSTOM_LANDMARK_PARCELS.has(id.trim_prefix("ES.SDGC.BU.").get_slice("_", 0))
 
 
 static func extract_chunk_facades(

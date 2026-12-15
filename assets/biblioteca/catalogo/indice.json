@@ -1403,7 +1403,9 @@
    "tabacalera": "assets/biblioteca/local/centro/tabacalera/modelos/tabacalera.glb",
    "tabacalera_colision": "assets/biblioteca/local/centro/tabacalera/modelos/tabacalera_colision.glb",
    "varadero": "assets/biblioteca/local/centro/varadero/modelos/varadero.glb",
-   "varadero_colision": "assets/biblioteca/local/centro/varadero/modelos/varadero_colision.glb"
+   "varadero_colision": "assets/biblioteca/local/centro/varadero/modelos/varadero_colision.glb",
+   "castilla_hermida": "assets/biblioteca/local/centro/castilla_hermida/modelos/castilla_hermida.glb",
+   "castilla_hermida_colision": "assets/biblioteca/local/centro/castilla_hermida/modelos/castilla_hermida_colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

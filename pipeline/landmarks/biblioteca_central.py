@@ -124,7 +124,7 @@ def pngs():
  out['rotulo']=im
  return out
 
-def glb(path,mesh,images,label,materials=None):
+def glb(path,mesh,images,label,materials=None,*,filter_collapsed=False):
  import io
  blob=bytearray(); g={'asset':{'version':'2.0','generator':label},'scene':0,'scenes':[{'nodes':[0]}],
  'nodes':[{'mesh':0}], 'meshes':[{'primitives':[]}],'materials':[],'bufferViews':[],'accessors':[],'buffers':[]}
@@ -142,6 +142,11 @@ def glb(path,mesh,images,label,materials=None):
   # Do not export coincident caps where two same-material closed parts meet.
   # Keep one copy of same-facing triangles; opposite-facing pairs are internal.
   tri=np.round(np.asarray(entries,dtype=np.float32),5).reshape(-1,3,8)
+  if filter_collapsed:
+   # One facade can contain very short cadastral edges. Rounding may collapse them.
+   edge0=tri[:,1,:3].astype(float)-tri[:,0,:3]
+   edge1=tri[:,2,:3].astype(float)-tri[:,0,:3]
+   tri=tri[np.linalg.norm(np.cross(edge0,edge1),axis=1)>1e-8]
   groups={}
   for t in tri:
    key=tuple(sorted(map(tuple,t[:,:3])))
