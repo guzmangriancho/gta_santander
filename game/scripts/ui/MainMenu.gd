@@ -26,6 +26,7 @@ var _graphics_summary: Label
 var _graphics := GraphicsSettings.load_saved()
 var _graphics_options: Array[OptionButton] = []
 var _graphics_error: Label
+var _credits: Label
 var _previous_disable_3d := false
 var _bar_fill: ColorRect
 var _bar_back: ColorRect
@@ -103,14 +104,14 @@ void fragment() {
 	_loading.visible = false
 	root.add_child(_loading)
 
-	var credits := _label("Datos: © OpenStreetMap · Catastro · IGN", 12, Color(1, 1, 1, 0.35))
-	credits.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	credits.offset_left = -400
-	credits.offset_top = -36
-	credits.offset_right = -24
-	credits.offset_bottom = -14
-	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	root.add_child(credits)
+	_credits = _label("Datos: © OpenStreetMap · Catastro · IGN", 12, Color(1, 1, 1, 0.35))
+	_credits.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_credits.offset_left = -400
+	_credits.offset_top = -36
+	_credits.offset_right = -24
+	_credits.offset_bottom = -14
+	_credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	root.add_child(_credits)
 
 
 # ------------------------------------------------------------------ UI builders
@@ -244,11 +245,13 @@ func _open_graphics() -> void:
 		_graphics_options[i].select(_graphics.values[i])
 	_graphics_error.text = ""
 	_menu.hide()
+	_credits.hide()
 	_graphics_panel.show()
 
 
 func _close_graphics() -> void:
 	_graphics_panel.hide()
+	_credits.show()
 	_menu.show()
 
 

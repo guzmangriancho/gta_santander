@@ -63,7 +63,11 @@ func _run() -> void:
 		return
 
 	var tex: Texture2D = mgr.asset_catalog.get_texture_pair("tex_asfalto").get("albedo")
-	if not _require(tex != null and maxi(tex.get_width(), tex.get_height()) <= 512, "Texture cap was not applied"):
+	var original := mgr.asset_catalog.get_texture_dimensions("tex_asfalto")
+	if not _require(tex != null and original == Vector2i(1024, 1024) and tex.get_size() == Vector2(512, 512), "Texture cap was not applied"):
+		return
+	var normal: Texture2D = mgr.asset_catalog.get_texture_pair("tex_asfalto").get("normal")
+	if not _require(normal != null and normal.get_size() == Vector2(512, 512), "Normal texture cap was not applied"):
 		return
 	if not _require(sun.shadow_enabled and sun.directional_shadow_mode == DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS, "Low shadows not applied"):
 		return

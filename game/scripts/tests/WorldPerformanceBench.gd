@@ -19,6 +19,9 @@ func _run() -> void:
 			menu._open_graphics()
 			menu._choose_profile(1)
 			await process_frame
+			if "--scroll-menu" in OS.get_cmdline_user_args():
+				menu._graphics_panel.scroll_vertical = int(menu._graphics_panel.get_v_scroll_bar().max_value)
+				await process_frame
 			await RenderingServer.frame_post_draw
 			quit(root.get_texture().get_image().save_png(arg.trim_prefix("--capture-menu=")))
 			return
