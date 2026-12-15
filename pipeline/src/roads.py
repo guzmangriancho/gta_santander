@@ -27,6 +27,10 @@ from .coords import (
 )
 from .island_mask import IslandMask
 from .terrain import TerrainData
+try:
+    from ..tunnels.portal_grade import tunnel_profiles
+except ImportError:  # run_pipeline.py run as a standalone script
+    from tunnels.portal_grade import tunnel_profiles
 
 
 def _parse_int(val: Any) -> int | None:
@@ -1470,12 +1474,15 @@ def finalize_and_export_roads(
         if float(tz) > station_max_tri[eid][si]:
             station_max_tri[eid][si] = float(tz)
 
+    portal_profiles = tunnel_profiles(nodes, edges, station_max_tri, terrain, asphalt_clr,
+                                       tunnel_off, float(r_cfg.get("tunnel_portal_transition_m",72.)))
+
     for e in edges:
         eid = e["id"]
         m = len(e["pts_w2d"])
         st_arr = np.asarray(station_max_tri[eid], dtype=np.float64)
         if e["structure"] == "tunnel":
-            y_fin = st_arr - tunnel_off
+            y_fin = portal_profiles[eid]
         elif e["structure"] == "bridge":
             y_base = st_arr + 0.50
             w_b = np.sin(np.linspace(0.0, math.pi, m)) if m >= 3 else np.full(m, 0.5)

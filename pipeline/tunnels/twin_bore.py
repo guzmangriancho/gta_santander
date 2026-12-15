@@ -61,23 +61,16 @@ def build(site,base,root):
     roads=[[],[],[],[]]; structures=[]
     mouths={-1:[],1:[]}
     for bore in bores:
-        # Blend the two pavement edges to the original asphalt at both cut limits.
-        originals=[]
-        for d,c,_,_,_ in chunks.values():
-            raised=read_chunks(base/d/'roads_mesh.bin',b'GTAR')[0]; raised[:,:,:3]+=c
-            for f in raised[raised[:,:,4].min(1)>.6]:
-                if Polygon(f[:,[0,2]]).intersects(bore.track) and Polygon(f[:,[0,2]]).area>1.e-8: originals.append(f)
-        tree=STRtree([Polygon(f[:,[0,2]]) for f in originals]);
-        def point_height(xz,nominal):
-            h=[]
-            for j in tree.query(Point(*xz),predicate='intersects'):
-                f=originals[j]; x=f[:,[0,2]]; h.append(f[0,1]+(xz-x[0])@np.linalg.solve(x[1:]-x[0],f[1:,1]-f[0,1]))
-            return min(h,key=lambda y:abs(y-nominal)) if h else nominal
+        from .portal_grade import RoadDeck, fit_row
+        rec=unary_union([Point(*bore.xyz[k,[0,2]]).buffer(13.) for k in (0,-1)])
+        def native_groups():
+            for d,c,_,_,_ in chunks.values():
+                for group in read_chunks(base/d/'roads_mesh.bin',b'GTAR')[:2]:
+                    group[:,:,:3]+=c; yield group
+        deck=RoadDeck(native_groups(),rec)
         @lru_cache(maxsize=None)
         def surf(off):
-            v=bore.pts(off).copy(); delta=np.minimum(bore.q-bore.a,bore.b-bore.q); f=np.clip(1-delta/8.,0.,1.); f=f*f*(3.-2*f)
-            for i in np.flatnonzero(f): v[i,1]+=f[i]*(point_height(v[i,[0,2]],v[i,1])-v[i,1])
-            return v
+            return fit_row(bore.q,bore.pts(off),deck,blend=14.,required=abs(off)<bore.half-.24,tolerance=.80)
         cross_section=np.linspace(-bore.half,bore.half,25)
         for a,b in zip(cross_section[:-1],cross_section[1:]):
             roads[0]+=list(deck_triangles(surf(b),surf(a),ASPHALT))

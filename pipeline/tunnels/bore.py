@@ -42,37 +42,48 @@ def build(p,base,root):
         if pieces and np.linalg.norm(pieces[-1][-1,[0,2]]-v[-1,[0,2]])<.02: v=v[::-1]
         if pieces: assert np.linalg.norm(pieces[-1][-1,[0,2]]-v[0,[0,2]])<.02
         pieces.append(v)
-    orig=np.vstack([a[:-1] for a in pieces[:-1]]+[pieces[-1]]); ss=span(orig)
+    orig=np.vstack([a[:-1] for a in pieces[:-1]]+[pieces[-1]])
+    if receivers:=p.get('far_end_receivers'):
+        # A fork may sit immediately past the last tunnel-tagged edge. Use
+        # the centre of its two connecting road axes, not the first fork arm
+        # (which would steer both directions into one lane).
+        continuations=[]
+        for ck,id in receivers:
+            _,center,_,graph=chunks[ck]
+            e=next(e for e in graph['edges'] if e['id'].endswith('_'+id))
+            q=np.asarray(e['spline_points_local'])+center
+            if np.linalg.norm((q[-1]-orig[-1])[[0,2]])<.05:q=q[::-1]
+            if np.linalg.norm((q[0]-orig[-1])[[0,2]])>.05:raise ValueError('disconnected pavement receiver')
+            continuations.append(q)
+        distances=np.arange(.75,1.+min(span(q)[-1] for q in continuations),.75)
+        extension=np.mean([np.stack([np.interp(distances,span(q),q[:,j]) for j in range(3)],axis=-1) for q in continuations],axis=0)
+        orig=np.vstack([orig,extension])
+    ss=span(orig)
     profile=np.asarray(p['profile']); grade=PchipInterpolator(profile[:,0],profile[:,1]); a,b=profile[[0,-1],0]; south,north=p['portals']; half=p['road_half_width']; left=half+p['west_walk_m']; right=half+p['east_cycle_m']; apex=p['vault_height_m']; spring=p['straight_wall_m']
     def at(q):
         v=np.stack([np.interp(q,ss,orig[:,j]) for j in range(3)],axis=-1); v[...,1]=grade(q); return v
     q=np.unique(np.r_[np.arange(a,b,1.0),orig_s:=ss[(ss>a)&(ss<b)],profile[:,0],south,north,b]); xyz=at(q); n=lateral(xyz)
-    native_road=[]
-    from shapely.strtree import STRtree
-    for d,c,_t,_j in chunks.values():
-        for group in read_chunks(base/d/'roads_mesh.bin',b'GTAR')[:2]:
-            group[:,:,:3]+=c
-            valid=(group[:,:,4].min(1)>.6)&(group[:,:,2].min(1)<-1050)&(group[:,:,2].max(1)>-1090)&(group[:,:,0].max(1)>613)&(group[:,:,0].min(1)<643)
-            native_road.extend(f for f in group[valid] if Polygon(f[:,[0,2]]).area>1.e-7)
-    native_tree=STRtree([Polygon(f[:,[0,2]]) for f in native_road])
+    # Both terminals use the actual receiver planes (not a location-specific
+    # station or box). The same rows carry asphalt, edges, curbs and markings.
+    from .portal_grade import RoadDeck, fit_row
+    rec=unary_union([Point(*xyz[k,[0,2]]).buffer(13.) for k in (0,-1)])
+    def native_groups():
+        for d,c,_t,_j in chunks.values():
+            for group in read_chunks(base/d/'roads_mesh.bin',b'GTAR')[:2]:
+                group[:,:,:3]+=c;yield group
+    deck=RoadDeck(native_groups(),rec)
     @lru_cache(maxsize=None)
     def pts(off,rise=0):
-        # At the northern at-grade junction the existing asphalt is the
-        # receiving surface. Reduce raised path edges to flush over 5 m.
         fcurb=np.clip((b-q)/5.,0.,1.); fcurb=fcurb*fcurb*(3.-2.*fcurb)
-        local_rise=rise*fcurb if 0.12<=rise<=0.14 else np.full_like(q,rise)
-        out=xyz+n*off+np.c_[np.zeros_like(q),local_rise,np.zeros_like(q)]
-        for i in np.flatnonzero(q>b-6.0):
-            xz=out[i,[0,2]]; ys=[]
-            for j in native_tree.query(Point(*xz),predicate='intersects'):
-                f=native_road[j]; v=f[:,[0,2]]; ys.append(f[0,1]+(xz-v[0])@np.linalg.solve(v[1:]-v[0],f[1:,1]-f[0,1]))
-            if ys:
-                f=(q[i]-(b-6.0))/6.0; f=f*f*(3-2*f)
-                out[i,1]=(1-f)*out[i,1]+f*(max(ys)+local_rise[i])
-        return out
+        local_rise=rise*fcurb if .12<=rise<=.14 else np.full_like(q,rise)
+        nominal=xyz+n*off
+        top=fit_row(q,nominal,deck,blend=15.,required=abs(off)<half-.24,tolerance=.80)
+        top[:,1]+=local_rise
+        return top
 
     def make_strip(off1,off2,height,color):return list(deck_triangles(pts(off1,height),pts(off2,height),color))
-    new=[make_strip(half,-half,0,ROAD),[],make_strip(left,half,.13,GRAY)+make_strip(-half,-right,.13,RED),[]]
+    offsets=np.linspace(-half,half,15)
+    new=[[f for l,r in zip(offsets[:-1],offsets[1:]) for f in make_strip(l,r,0,ROAD)],[],make_strip(left,half,.13,GRAY)+make_strip(-half,-right,.13,RED),[]]
     # Line markings in the bore only; preserve existing junction approaches.
     inside=(q>=south)&(q<=north);
     for offset in (-half-.13,-right+.13):
@@ -173,7 +184,7 @@ def build(p,base,root):
         catalog['recursos']['modelos'].update({ident:str(mesh.relative_to(root)),ident+'_colision':str(col.relative_to(root))}); items.append(dict(id=ident,asset_id=ident,collision_asset_id=ident+'_colision',collision_layer=1,pos_xz=mid,y_offset=0.,snap_to_ground=False,rot_deg=0.,scale=1.))
     if zone not in zones['zonas']:zones['zonas'].append(zone)
     save(cat,catalog,1); save(zi,zones); save(zone_dir/'zona.json',dict(nombre=p['name'],activa=True)); save(zone_dir/'objetos.json',dict(items=items));
-    qr=np.linspace(a+3.5,b-2.3,325); path=at(qr); i=len(path)//2
+    qr=np.linspace(a-0.0,b-.3,325); path=at(qr); i=len(path)//2
     def route(off, forward):
         track=pts(off); result=np.stack([np.interp(qr,q,track[:,j]) for j in range(3)],axis=-1)
         return np.round(result if forward else result[::-1],4).tolist()

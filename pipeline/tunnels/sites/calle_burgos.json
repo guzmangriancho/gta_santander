@@ -1,0 +1,11 @@
+{
+  "id": "calle_burgos", "name": "Túnel de la calle Burgos",
+  "chunks": ["c_26_11", "c_27_11"],
+  "covered_axes": [[["c_26_11", "0002"], ["c_27_11", "0000"]]],
+  "west_receivers": [[["c_26_11", "0064"], ["c_26_11", "0131"]], [["c_26_11", "0001"]]],
+  "east_receivers": [[["c_27_11", "0043"], ["c_27_11", "0068"], ["c_27_11", "0190"], ["c_27_11", "0080"]], [["c_27_11", "0053"], ["c_27_11", "0078"]]],
+  "ramps_m": [120.0, 81.5], "clear_width_m": 9.4, "tie_half_width_m": [5.6, 5.3], "clearance_m": 5.0,
+  "floor_m": [9.13, 1.18], "brick": true, "clip_foundations": true,
+  "middle_profile": [[0.27, 7.47], [0.48, 5.32], [0.73, 2.86], [0.90, 1.33]],
+  "status": "Caja y gálibo WSP, ejes OSM 4336686 y bocas PNOA. Rasante estimada con tolerancia del terreno del juego, no levantamiento."
+}

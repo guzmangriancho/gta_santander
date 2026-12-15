@@ -1409,7 +1409,13 @@
    "camello_muro_paseo_norte": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_muro_paseo_norte.glb",
    "camello_muro_paseo_norte_col": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_muro_paseo_norte_col.glb",
    "camello_mirador_neptuno": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_mirador_neptuno.glb",
-   "camello_mirador_neptuno_col": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_mirador_neptuno_col.glb"
+   "camello_mirador_neptuno_col": "assets/biblioteca/local/sardinero/el_camello/modelos/camello_mirador_neptuno_col.glb",
+   "cuatro_caminos_c_25_11": "assets/biblioteca/local/tuneles/cuatro_caminos_c_25_11/estructura.glb",
+   "cuatro_caminos_c_25_11_colision": "assets/biblioteca/local/tuneles/cuatro_caminos_c_25_11/colision.glb",
+   "calle_burgos_c_26_11": "assets/biblioteca/local/tuneles/calle_burgos_c_26_11/estructura.glb",
+   "calle_burgos_c_26_11_colision": "assets/biblioteca/local/tuneles/calle_burgos_c_26_11/colision.glb",
+   "calle_burgos_c_27_11": "assets/biblioteca/local/tuneles/calle_burgos_c_27_11/estructura.glb",
+   "calle_burgos_c_27_11_colision": "assets/biblioteca/local/tuneles/calle_burgos_c_27_11/colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

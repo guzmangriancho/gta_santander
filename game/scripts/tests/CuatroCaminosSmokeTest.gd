@@ -246,6 +246,16 @@ func _run() -> void:
 		ch=wm._loaded_chunks[HOME]
 		_check(_ids(ch)==ids,"streaming restores without duplicates")
 	var tracks:=_tracks(ch)
+	# The archived raw OSM tunnel heights do not describe the authored cut.
+	# Keep the untouched upper ring as track 0; use the authored path to probe
+	# the exact new deck in both lanes. Baseline still uses the raw graph.
+	var spec: Variant=WorldDataLoader.load_json(WorldDataLoader.resolve_repo_path("data/processed/world/tunnel_tests/cuatro_caminos.json"))
+	if not baseline and spec is Dictionary:
+		tracks.resize(1)
+		for route: Dictionary in spec.routes:
+			var a:=PackedVector3Array()
+			for p: Array in route.points:a.append(Vector3(p[0],p[1],p[2]))
+			tracks.append(a)
 	for i in range(tracks.size()):
 		var ps:=_resample(tracks[i],2.9)
 		var ok:=0

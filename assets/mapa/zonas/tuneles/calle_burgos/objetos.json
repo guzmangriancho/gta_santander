@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "calle_burgos_c_26_11",
+      "asset_id": "calle_burgos_c_26_11",
+      "collision_asset_id": "calle_burgos_c_26_11_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -1442.0,
+        190.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "calle_burgos_c_27_11",
+      "asset_id": "calle_burgos_c_27_11",
+      "collision_asset_id": "calle_burgos_c_27_11_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -942.0,
+        190.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    }
+  ]
+}

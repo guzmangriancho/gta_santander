@@ -1,0 +1,11 @@
+{
+  "id": "cuatro_caminos", "name": "Paso inferior de Cuatro Caminos",
+  "chunks": ["c_25_11"],
+  "covered_axes": [[["c_25_11", "0008"]], [["c_25_11", "0009"]]],
+  "west_receivers": [[["c_25_11", "0003"]], [["c_25_11", "0048"]]],
+  "east_receivers": [[["c_25_11", "0049"]], [["c_25_11", "0004"]]],
+  "ramps_m": [86.0, 87.0], "clear_width_m": 8.1, "tie_half_width_m": [4.25, 4.40], "clearance_m": 4.4,
+  "floor_m": [28.28, 27.86],
+  "middle_profile": [[0.25, 27.96], [0.65, 27.85]],
+  "status": "Trazado OSM 4876120/4876122 y bocas contrastadas con PNOA. Rasante y sección estimadas para el juego."
+}
