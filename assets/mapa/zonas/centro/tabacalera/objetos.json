@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "tabacalera",
+   "asset_id": "tabacalera",
+   "pos_xz": [
+    -875.0,
+    709.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "tabacalera_colision",
+   "collision_layer": 4
+  }
+ ]
+}
