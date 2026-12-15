@@ -1,0 +1,18 @@
+{
+ "items": [
+  {
+   "id": "estacion_maritima",
+   "asset_id": "estacion_maritima",
+   "pos_xz": [
+    -422.0,
+    321.0
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1,
+   "snap_to_ground": false,
+   "collision_asset_id": "estacion_maritima_colision",
+   "collision_layer": 4
+  }
+ ]
+}
