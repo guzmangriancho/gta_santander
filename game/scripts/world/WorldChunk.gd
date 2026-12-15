@@ -88,7 +88,13 @@ var _debug_mat: Material
 var _has_debug_mesh: bool = false
 var _debug_loaded: bool = false
 var _collider_bodies: Array[StaticBody3D] = []
+const COLLIDER_STAGE_COUNT := 7
+const PROP_GRID_CELL := 32.0
 var _collider_stage: int = 0
+var _road_prop_grid: Dictionary = {}
+var _building_prop_grid: Dictionary = {}
+var _road_grid_built := false
+var _building_grid_built := false
 var _road_segments_loaded: bool = false
 var _road_segments: Array[Dictionary] = []
 
@@ -101,6 +107,7 @@ var _ped_surfaces_cache: Dictionary = {}
 var _zone_overlay: ZoneOverlayRenderer
 var _buildings_layer_visible := true
 var zone_overlay_pending_physics_snap: bool = false
+var zone_overlay_pending_build: bool = false
 
 var _terrain_mesh_near: ArrayMesh
 var _terrain_mesh_mid: ArrayMesh
@@ -217,6 +224,11 @@ func _attach_built_meshes(
 		_pedestrian_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		_pedestrian_mi.visibility_range_end = 0.0
 		add_child(_pedestrian_mi)
+
+
+func mount_prepared_payload(meta: Dictionary, world_dir: String, meshes: Dictionary, poi_mat: Material, poi_box_mesh: BoxMesh, debug_mat: Material) -> void:
+	_init_chunk_common(meta, world_dir, poi_mat, poi_box_mesh, debug_mat)
+	_attach_built_meshes(meshes.get("terrain", {}), meshes.get("buildings"), meshes.get("roads", {}), meshes.get("pedestrian"))
 
 
 func build_from_disk(
@@ -365,7 +377,7 @@ func get_road_segments() -> Array[Dictionary]:
 
 
 func is_collisions_complete() -> bool:
-	return collisions_enabled and _collider_stage >= 4
+	return collisions_enabled and _collider_stage >= COLLIDER_STAGE_COUNT
 
 
 func is_collisions_started() -> bool:
@@ -375,30 +387,31 @@ func is_collisions_started() -> bool:
 func step_collider_build(sync_all: bool = false) -> bool:
 	if is_collisions_complete():
 		return true
-	while _collider_stage < 4:
+	while _collider_stage < COLLIDER_STAGE_COUNT:
 		match _collider_stage:
 			0:
 				_attach_mesh_collider(_terrain_mi, 1, "ColTerrain")
-				_attach_mesh_collider(_roads_major_mi, 1, "ColRoadsMajor")
 			1:
-				_attach_mesh_collider(_roads_minor_mi, 1, "ColRoadsMinor")
-				_attach_mesh_collider(_sidewalks_mi, 2, "ColSidewalks")
+				_attach_mesh_collider(_roads_major_mi, 1, "ColRoadsMajor")
 			2:
+				_attach_mesh_collider(_roads_minor_mi, 1, "ColRoadsMinor")
+			3:
+				_attach_mesh_collider(_sidewalks_mi, 2, "ColSidewalks")
+			4:
 				_attach_mesh_collider(_pedestrian_mi, 2, "ColPedestrian")
+			5:
+				_attach_mesh_collider(_buildings_mi, 4, "ColBuildings")
+			6:
 				if _sardinero != null:
 					_sardinero.set_physics_active(true)
 				if _zone_overlay != null:
 					_zone_overlay.set_collisions_enabled(true)
-			3:
-				_attach_mesh_collider(_buildings_mi, 4, "ColBuildings")
-				collisions_enabled = true
 		_collider_stage += 1
 		if not sync_all:
 			break
-	if _collider_stage >= 4:
+	if _collider_stage >= COLLIDER_STAGE_COUNT:
 		collisions_enabled = true
-	return _collider_stage >= 4
-
+	return _collider_stage >= COLLIDER_STAGE_COUNT
 
 func set_collisions_enabled(enabled: bool) -> void:
 	if enabled:
@@ -621,6 +634,19 @@ func ensure_facades_loaded() -> Dictionary:
 	return _facades_cache
 
 
+# Manual dressing only needs a sparse subset. Keep the full extraction for
+# the inspector and geometry queries that genuinely need all buildings.
+func get_manual_facade_faces(building_keys: Dictionary) -> Dictionary:
+	if building_keys.is_empty() or _chunk_dir.is_empty() or building_count <= 0:
+		return {}
+	if _facades_loaded:
+		return _facades_cache.get("faces_by_id", {})
+	var raw := get_raw_buildings_data()
+	if raw.is_empty():
+		return {}
+	return FacadeBuilder.extract_chunk_facades(raw, center_xz, {}, -1.0, building_keys)["faces_by_id"]
+
+
 func get_narrow_wall_faces(building_keys: Dictionary) -> Dictionary:
 	if building_keys.is_empty() or _chunk_dir.is_empty() or building_count <= 0:
 		return {}
@@ -645,8 +671,31 @@ func ensure_pedestrian_surfaces_loaded() -> Dictionary:
 	return _ped_surfaces_cache
 
 
+func _prop_cell(p: Vector2) -> Vector2i:
+	return Vector2i((p / PROP_GRID_CELL).floor())
+
+
+func _add_prop_grid_span(grid: Dictionary, low: Vector2, high: Vector2, item: Variant) -> void:
+	var lo := _prop_cell(low)
+	var hi := _prop_cell(high)
+	for x in range(lo.x, hi.x + 1):
+		for y in range(lo.y, hi.y + 1):
+			var key := Vector2i(x, y)
+			if not grid.has(key):
+				grid[key] = []
+			(grid[key] as Array).append(item)
+
+
 func is_point_on_road_world(wx: float, wz: float, margin: float = 0.6) -> bool:
-	for seg in get_road_segments():
+	if not _road_grid_built:
+		_road_grid_built = true
+		for seg in get_road_segments():
+			# Right now the default and all zone callers use margins <= 1 m.
+			# Query large custom margins using the exact unindexed path below.
+			var r := Vector2.ONE * (0.5 * float(seg["width_m"]) + 1.0)
+			_add_prop_grid_span(_road_prop_grid, (seg["min_xz"] as Vector2) - r, (seg["max_xz"] as Vector2) + r, seg)
+	var items: Array = _road_prop_grid.get(_prop_cell(Vector2(wx, wz)), []) if margin <= 1.0 else get_road_segments()
+	for seg in items:
 		var min_xz: Vector2 = seg["min_xz"]
 		var max_xz: Vector2 = seg["max_xz"]
 		var r := 0.5 * float(seg["width_m"]) + margin
@@ -661,13 +710,21 @@ func is_point_on_road_world(wx: float, wz: float, margin: float = 0.6) -> bool:
 
 
 func is_point_in_building_world(wx: float, wz: float) -> bool:
-	var fd := ensure_facades_loaded()
+	if not _building_grid_built:
+		_building_grid_built = true
+		var fd := ensure_facades_loaded()
+		for poly: PackedVector2Array in fd.get("building_footprints", []):
+			var lo := poly[0]
+			var hi := lo
+			for point in poly:
+				lo = lo.min(point)
+				hi = hi.max(point)
+			_add_prop_grid_span(_building_prop_grid, lo, hi, poly)
 	var pt := Vector2(wx, wz)
-	for poly in fd.get("building_footprints", []):
+	for poly in _building_prop_grid.get(_prop_cell(pt), []):
 		if Geometry2D.is_point_in_polygon(pt, poly):
 			return true
 	return false
-
 
 func rebuild_zone_overlay(
 	interpreter: ZoneMapInterpreter,
@@ -679,6 +736,7 @@ func rebuild_zone_overlay(
 	tier_cfg: Dictionary = {},
 	detail_scale: float = 1.0
 ) -> void:
+	zone_overlay_pending_build = false
 	if _zone_overlay != null:
 		_zone_overlay.clear_overlay()
 	if interpreter == null or catalog == null or not interpreter.has_entries_for_chunk(self):
@@ -695,7 +753,7 @@ func rebuild_zone_overlay(
 	_zone_overlay.set_buildings_visible(_buildings_layer_visible)
 	_zone_overlay.apply_build_result(catalog, res, center_xz)
 	_zone_overlay.set_lod_tier(lod_tier)
-	var col_ready := collisions_enabled or _collider_stage >= 3
+	var col_ready := is_collisions_complete()
 	_zone_overlay.set_collisions_enabled(col_ready)
 	zone_overlay_pending_physics_snap = not col_ready
 
@@ -713,6 +771,7 @@ func get_zone_stats() -> Dictionary:
 
 
 func clear_zone_overlay() -> void:
+	zone_overlay_pending_build = false
 	if _zone_overlay != null:
 		_zone_overlay.clear_overlay()
 	zone_overlay_pending_physics_snap = false

@@ -383,21 +383,11 @@ static func build_roads_meshes_from_raw(
 		# Leave dirt, junction details, curbs and markings with their original tint.
 		var mat := mats[g] as StandardMaterial3D
 		if g < 3 and not idx.is_empty() and mat != null and mat.albedo_texture != null:
-			var keep := PackedInt32Array()
-			var finish := PackedInt32Array()
-			var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
-			for i in range(0, idx.size(), 3):
-				var a := idx[i]
-				var b := idx[i + 1]
-				var c := idx[i + 2]
-				if _is_finished_road_deck(colors[a], g) and _is_finished_road_deck(colors[b], g) and _is_finished_road_deck(colors[c], g):
-					finish.append(a)
-					finish.append(b)
-					finish.append(c)
-				else:
-					keep.append(a)
-					keep.append(b)
-					keep.append(c)
+			var split: Array = gd.get("deck_indices", [])
+			if split.is_empty():
+				split = _split_road_deck_indices(gd["cols"], idx, g)
+			var keep: PackedInt32Array = split[0]
+			var finish: PackedInt32Array = split[1]
 			if not keep.is_empty():
 				arrays[Mesh.ARRAY_INDEX] = keep
 				mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
@@ -420,6 +410,31 @@ static func build_roads_meshes_from_raw(
 				mesh.surface_set_material(0, mats[g])
 		out[k] = mesh
 	return out
+
+
+# Pure buffer work: classify each vertex once, then keep triangle and
+# surface ordering identical to the synchronous loader. No Resources or
+# rendering/physics calls occur in the worker.
+static func _split_road_deck_indices(colors: PackedColorArray, indices: PackedInt32Array, group: int) -> Array:
+	var finished := PackedByteArray()
+	finished.resize(colors.size())
+	for i in colors.size():
+		finished[i] = int(_is_finished_road_deck(colors[i], group))
+	var keep := PackedInt32Array()
+	var finish := PackedInt32Array()
+	for i in range(0, indices.size(), 3):
+		var a := indices[i]
+		var b := indices[i + 1]
+		var c := indices[i + 2]
+		if finished[a] and finished[b] and finished[c]:
+			finish.append(a)
+			finish.append(b)
+			finish.append(c)
+		else:
+			keep.append(a)
+			keep.append(b)
+			keep.append(c)
+	return [keep, finish]
 
 
 static func _is_finished_road_deck(color: Color, group: int) -> bool:
@@ -536,7 +551,13 @@ static func read_chunk_raw_async_payload(meta: Dictionary, world_dir: String) ->
 	if bool(meta.get("has_buildings_mesh", false)):
 		out["buildings"] = _read_buildings_raw(cdir.path_join("buildings_mesh.bin"))
 	if bool(meta.get("has_roads_mesh", false)):
-		out["roads"] = _read_roads_raw(cdir.path_join("roads_mesh.bin"))
+		var roads := _read_roads_raw(cdir.path_join("roads_mesh.bin"))
+		var names := ["major", "minor", "sidewalks"]
+		for g in names.size():
+			var data: Variant = roads.get(names[g])
+			if data is Dictionary and not (data["indices"] as PackedInt32Array).is_empty():
+				data["deck_indices"] = _split_road_deck_indices(data["cols"], data["indices"], g)
+		out["roads"] = roads
 	if bool(meta.get("has_pedestrian_mesh", false)):
 		out["pedestrian"] = _read_pedestrian_raw(cdir.path_join("pedestrian_mesh.bin"))
 	return out

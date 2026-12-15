@@ -462,7 +462,8 @@ static func extract_chunk_facades(
 	b_data: Dictionary,
 	chunk_center_xz: Vector2,
 	narrow_wall_bkeys: Dictionary = {},
-	min_width_override: float = -1.0
+	min_width_override: float = -1.0,
+	building_filter: Dictionary = {}
 ) -> Dictionary:
 	# Los paños estrechos solo se buscan si hay reglas de textura explícitas o si lo pide AutoFacadeSystem.
 	var narrow_only := (min_width_override < 0.0) and not narrow_wall_bkeys.is_empty()
@@ -483,7 +484,7 @@ static func extract_chunk_facades(
 		if raw_key.is_empty():
 			raw_key = str(b.get("id", ""))
 		var b_key: String = clean_key(raw_key)
-		if b_key.is_empty() or (narrow_only and not narrow_wall_bkeys.has(b_key)):
+		if b_key.is_empty() or (narrow_only and not narrow_wall_bkeys.has(b_key)) or (not building_filter.is_empty() and not building_filter.has(b_key)):
 			continue
 
 		var ground_pois_v: Variant = b.get("ground_floor_pois", [])

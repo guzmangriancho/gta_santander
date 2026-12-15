@@ -131,6 +131,31 @@ const MAX_ASYNC_AF_OCC := 1
 
 var world_index: Dictionary = {}
 var _world_dir: String = ""
+var stream_debug: bool = false
+var _stream_phase_begin_us := 0
+var _stream_costs: Dictionary = {}
+var _stream_targets: Dictionary = {}
+
+
+func _profile_phase(key: String, target: Variant = null) -> void:
+	if not stream_debug:
+		return
+	var now := Time.get_ticks_usec()
+	_stream_costs[key] = float(_stream_costs.get(key, 0.0)) + (now - _stream_phase_begin_us) / 1000.0
+	if target != null:
+		_stream_targets[key] = str(target)
+	_stream_phase_begin_us = now
+
+
+func get_stream_debug() -> Dictionary:
+	_io_mutex.lock()
+	var ready_io := _chunk_io_ready.size()
+	var ready_deco := _af_occ_ready.size()
+	_io_mutex.unlock()
+	return {"tile": str(_last_cam_chunk), "active": _loaded_chunks.size(), "candidates": _pending_loads_count,
+		"io_running": _chunk_io_tasks.size(), "io_ready": ready_io, "assembling": str(_chunk_assembly.get("key", "-")), "assembly_stage": int(_chunk_assembly.get("stage", -1)),
+		"deco_running": _af_occ_tasks.size(), "deco_ready": ready_deco, "parts": _stream_costs.duplicate(), "targets": _stream_targets.duplicate()}
+
 var _overview: OverviewTerrain
 var _airport: AirportGen
 
@@ -210,6 +235,7 @@ var _last_cam_chunk: Vector2i = Vector2i(-1, -1)
 var _io_mutex: Mutex = Mutex.new()
 var _chunk_io_tasks: Dictionary = {}
 var _chunk_io_ready: Dictionary = {}
+var _chunk_assembly: Dictionary = {}
 var _af_occ_tasks: Dictionary = {}
 var _af_occ_ready: Dictionary = {}
 var _manual_ids_snapshot: Dictionary = {}
@@ -230,6 +256,7 @@ func _drain_all_worker_tasks() -> void:
 	_af_occ_tasks.clear()
 	_io_mutex.lock()
 	_chunk_io_ready.clear()
+	_chunk_assembly.clear()
 	_af_occ_ready.clear()
 	_io_mutex.unlock()
 
@@ -535,20 +562,58 @@ func _mount_new_chunk(chunk: WorldChunk, key: Vector2i, d_min: float, defer_heav
 	chunk.apply_lod(tier, _layer_flags, defer_heavy_pois)
 	add_child(chunk)
 	_loaded_chunks[key] = chunk
+	_profile_phase("mount base", key)
 	chunk.mount_terrain_canopy(_layer_flags)
+	_profile_phase("canopy", key)
 	if _overview != null:
 		_overview.set_chunk_loaded(key.x, key.y, true)
 	if zone_interpreter != null and zone_interpreter.has_entries_for_chunk(chunk):
-		chunk.rebuild_zone_overlay(
-			zone_interpreter,
-			asset_catalog,
-			_get_space_state(),
-			Callable(self, "_sample_world_y"),
-			_asset_overlay_vis_m,
-			_asset_lod_near_only,
-			_asset_tier_cfg,
-			_detail_scale
-		)
+		if defer_heavy_pois:
+			chunk.zone_overlay_pending_build = true
+		else:
+			_rebuild_chunk_props(chunk)
+	_profile_phase("editor props", key)
+
+
+func _rebuild_chunk_props(chunk: WorldChunk) -> void:
+	chunk.rebuild_zone_overlay(
+		zone_interpreter, asset_catalog, _get_space_state(), Callable(self, "_sample_world_y"),
+		_asset_overlay_vis_m, _asset_lod_near_only, _asset_tier_cfg, _detail_scale
+	)
+
+
+# Packed payload is still read by workers. Large visual surfaces are created
+# on the main thread one category per frame, without attaching partial chunks.
+func _advance_chunk_assembly() -> bool:
+	var stage: int = _chunk_assembly["stage"]
+	var payload: Dictionary = _chunk_assembly["payload"]
+	var meshes: Dictionary = _chunk_assembly["meshes"]
+	match stage:
+		0:
+			var raw: Dictionary = payload.get("terrain", {})
+			if not raw.is_empty():
+				meshes["terrain"] = WorldDataLoader.build_terrain_pair_from_raw(raw, _shared_terrain_indices, _shared_terrain_indices_mid, _terrain_mat)
+		1:
+			var raw: Dictionary = payload.get("buildings", {})
+			if not raw.is_empty():
+				meshes["buildings"] = WorldDataLoader.build_buildings_mesh_from_raw(raw, _bldg_mats)
+		2:
+			var raw: Dictionary = payload.get("roads", {})
+			if not raw.is_empty():
+				meshes["roads"] = WorldDataLoader.build_roads_meshes_from_raw(raw, _road_mat, _sidewalk_mat, _markings_mat)
+		3:
+			var raw: Dictionary = payload.get("pedestrian", {})
+			if not raw.is_empty():
+				meshes["pedestrian"] = WorldDataLoader.build_pedestrian_mesh_from_raw(raw, _ped_mat)
+	_chunk_assembly["stage"] = stage + 1
+	return stage >= 3
+
+
+func _finish_chunk_assembly() -> WorldChunk:
+	var chunk := WorldChunk.new()
+	chunk.mount_prepared_payload(_chunk_assembly["meta"], _world_dir, _chunk_assembly["meshes"], _poi_mat, _poi_box_mesh, _debug_mat)
+	_chunk_assembly.clear()
+	return chunk
 
 
 func _reap_finished_worker_tasks() -> void:
@@ -661,6 +726,20 @@ func _score_pos_fwd(
 	return score
 
 
+# Start loading before the existing emergency threshold. Looking sideways
+# should not deprioritize the tile the vehicle is heading towards.
+func _stream_priority(target: Vector2, position: Vector2, prediction: Vector2, travel_dir: Vector2, camera_fwd: Vector2, has_fwd: bool, critical_sq: float) -> float:
+	if not travel_dir.is_zero_approx():
+		var offset := target - position
+		var forward_m := offset.dot(travel_dir)
+		var lateral_sq := maxf(0.0, offset.length_squared() - forward_m * forward_m)
+		if forward_m > 0.0 and lateral_sq < critical_sq:
+			var before_critical := maxf(0.0, forward_m - sqrt(critical_sq - lateral_sq))
+			if before_critical <= 360.0:
+				return -200000.0 + before_critical * before_critical + lateral_sq * 0.05
+	return _score_pos_fwd(target, position, prediction, camera_fwd, has_fwd, critical_sq)
+
+
 func update_streaming(
 	focus_pos: Vector3,
 	force_sync_near: bool = false,
@@ -671,7 +750,12 @@ func update_streaming(
 	if _chunk_metas.is_empty():
 		return
 
+	if stream_debug:
+		_stream_costs.clear()
+		_stream_targets.clear()
+		_stream_phase_begin_us = Time.get_ticks_usec()
 	_reap_finished_worker_tasks()
+	_profile_phase("reap")
 
 	var cam_xz := Vector2(focus_pos.x, focus_pos.z)
 	var vel_xz := Vector2(focus_vel.x, focus_vel.z)
@@ -710,6 +794,10 @@ func update_streaming(
 		if min_d > unload_sq and not ch.is_collisions_started():
 			to_unload.append(key)
 
+	if not _chunk_assembly.is_empty():
+		var prepared_center: Vector2 = _chunk_centers[_chunk_assembly["key"]]
+		if minf(cam_xz.distance_squared_to(prepared_center), predict_xz.distance_squared_to(prepared_center)) > unload_sq:
+			_chunk_assembly.clear()
 	var unloads := 0
 	for key in to_unload:
 		if not force_sync_near and unloads >= _max_unloads_per_frame:
@@ -717,6 +805,7 @@ func update_streaming(
 		var ch: WorldChunk = _loaded_chunks[key]
 		_loaded_chunks.erase(key)
 		_auto_facade_queued_set.erase(key)
+		_auto_facade_queue.erase(key)
 		_io_mutex.lock()
 		_chunk_io_ready.erase(key)
 		_af_occ_ready.erase(key)
@@ -725,6 +814,8 @@ func update_streaming(
 		if _overview != null:
 			_overview.set_chunk_loaded(key.x, key.y, false)
 		unloads += 1
+
+	_profile_phase("unload")
 
 	# 2. Gather candidate unloaded chunks inside mid_radius weighted by camera forward
 	var mid_sq := _mid_radius * _mid_radius
@@ -750,7 +841,7 @@ func update_streaming(
 			var d_safety := predict_safety_xz.distance_squared_to(c_vec)
 			var d_min := minf(d_cam, d_pred)
 			if d_min <= mid_sq:
-				var sort_score := _score_pos_fwd(c_vec, cam_xz, predict_xz, fwd_norm, has_fwd, crit_sq)
+				var sort_score := _stream_priority(c_vec, cam_xz, predict_xz, vel_dir, fwd_norm, has_fwd, crit_sq)
 				candidates.append({
 					"key": key,
 					"meta": _chunk_metas[key],
@@ -761,6 +852,8 @@ func update_streaming(
 				})
 		candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["sort_score"]) < float(b["sort_score"]))
 		_pending_loads_count = candidates.size()
+
+	_profile_phase("scan")
 
 	# 3. Handle emergency / teleport synchronous chunk loads
 	var sync_sq := 950.0 * 950.0
@@ -783,8 +876,13 @@ func update_streaming(
 			WorkerThreadPool.wait_for_task_completion(tid)
 			_chunk_io_tasks.erase(key)
 		var ready_io := _pop_ready_chunk_io(key)
-		var chunk := WorldChunk.new()
-		if not ready_io.is_empty():
+		var chunk: WorldChunk
+		if not _chunk_assembly.is_empty() and _chunk_assembly["key"] == key:
+			while int(_chunk_assembly["stage"]) < 4:
+				_advance_chunk_assembly()
+			chunk = _finish_chunk_assembly()
+		elif not ready_io.is_empty():
+			chunk = WorldChunk.new()
 			chunk.build_from_raw_payload(
 				meta,
 				_world_dir,
@@ -802,6 +900,7 @@ func update_streaming(
 				_shared_terrain_indices_mid,
 			)
 		else:
+			chunk = WorldChunk.new()
 			chunk.build_from_disk(
 				meta,
 				_world_dir,
@@ -817,8 +916,10 @@ func update_streaming(
 				_debug_mat,
 				_shared_terrain_indices_mid,
 			)
+		_profile_phase("sync decode+meshes", key)
 		_mount_new_chunk(chunk, key, d_min)
 		chunk.set_collisions_enabled(true)
+		_profile_phase("sync collision", key)
 		# Cosmetic facades are built asynchronously after the teleport.
 		if not startup and _occlusion_enabled and d_min <= occ_sq:
 			chunk.set_occluder_enabled(true)
@@ -826,10 +927,13 @@ func update_streaming(
 			chunk.release_raw_buildings_data()
 		_pending_loads_count = maxi(0, _pending_loads_count - 1)
 
+	_profile_phase("sync extras")
+
 	# 4. Lightweight per-frame LOD / visibility / emergency collider catch-up
 	var col_stage_best_score: float = 1e18
 	var col_stage_best_chunk: WorldChunk = null
 	var zone_snap_chunk: WorldChunk = null
+	var zone_score := INF
 
 	for key_v in _loaded_chunks:
 		var key: Vector2i = key_v as Vector2i
@@ -848,6 +952,7 @@ func update_streaming(
 			if ch.has_auto_facades():
 				ch.clear_auto_facades()
 			_auto_facade_queued_set.erase(key)
+			_auto_facade_queue.erase(key)
 
 		if not _occlusion_enabled or d_min > occ_unload_sq:
 			if ch.occluder_enabled:
@@ -869,20 +974,18 @@ func update_streaming(
 				col_stage_best_score = d_pred
 				col_stage_best_chunk = ch
 
-		if ch.is_collisions_complete() and ch.zone_overlay_pending_physics_snap:
-			if force_sync_near:
-				ch.rebuild_zone_overlay(
-					zone_interpreter,
-					asset_catalog,
-					_get_space_state(),
-					Callable(self, "_sample_world_y"),
-					_asset_overlay_vis_m,
-					_asset_lod_near_only,
-					_asset_tier_cfg,
-					_detail_scale
-				)
-			elif zone_snap_chunk == null:
+		# Keep local collidable props ready before the player reaches them. For
+		# incoming distant chunks, wait for the road physics instead of doing a
+		# fallback-height build and then throwing it away to snap a second time.
+		var props_wait := ch.zone_overlay_pending_build or (ch.is_collisions_complete() and ch.zone_overlay_pending_physics_snap)
+		if props_wait:
+			if force_sync_near or (_intersects_start_area(key, cam_xz) and ch.is_collisions_complete()):
+				_rebuild_chunk_props(ch)
+			elif (ch.is_collisions_complete() or d_min > col_sq) and d_min < zone_score:
+				zone_score = d_min
 				zone_snap_chunk = ch
+
+	_profile_phase("LOD+critical collision")
 
 	# 5. Smooth driving frame budget: AT MOST ONE heavy main-thread op per frame
 	if not force_sync_near:
@@ -891,13 +994,24 @@ func update_streaming(
 		# Op 1: Advance 1 collider build stage on closest predicted chunk
 		if col_stage_best_chunk != null:
 			col_stage_best_chunk.step_collider_build(false)
+			_profile_phase("collider", col_stage_best_chunk.chunk_id)
 			heavy_op_done = true
 
-		# Op 2: Finalize 1 background-loaded chunk from _chunk_io_ready
+		# Op 2: Spend one frame on geometry for one incoming tile.
+		if not heavy_op_done and not _chunk_assembly.is_empty():
+			var key: Vector2i = _chunk_assembly["key"]
+			var center: Vector2 = _chunk_centers[key]
+			var d2 := minf(cam_xz.distance_squared_to(center), predict_xz.distance_squared_to(center))
+			if int(_chunk_assembly["stage"]) >= 4:
+				_mount_new_chunk(_finish_chunk_assembly(), key, d2, true)
+				_pending_loads_count = maxi(0, _pending_loads_count - 1)
+			else:
+				_advance_chunk_assembly()
+				_profile_phase("one mesh category", _chunk_assembly["key"])
+			heavy_op_done = true
 		if not heavy_op_done:
 			var best_io_key := Vector2i(-999999, -999999)
 			var best_io_score := 1e18
-			var best_io_dmin := 0.0
 			var best_io_item: Dictionary = {}
 			var stale_io: Array[Vector2i] = []
 			_io_mutex.lock()
@@ -916,11 +1030,10 @@ func update_streaming(
 				if d_min > unload_sq:
 					stale_io.append(rk)
 					continue
-				var sc := _score_pos_fwd(c_vec, cam_xz, predict_xz, fwd_norm, has_fwd, crit_sq)
+				var sc := _stream_priority(c_vec, cam_xz, predict_xz, vel_dir, fwd_norm, has_fwd, crit_sq)
 				if sc < best_io_score:
 					best_io_score = sc
 					best_io_key = rk
-					best_io_dmin = d_min
 			for sk in stale_io:
 				_chunk_io_ready.erase(sk)
 			if best_io_key.x != -999999 and _chunk_io_ready.has(best_io_key):
@@ -929,27 +1042,9 @@ func update_streaming(
 			_io_mutex.unlock()
 
 			if not best_io_item.is_empty():
-				var meta: Dictionary = best_io_item["meta"] as Dictionary
-				var payload: Dictionary = best_io_item["payload"] as Dictionary
-				var chunk := WorldChunk.new()
-				chunk.build_from_raw_payload(
-					meta,
-					_world_dir,
-					payload,
-					_shared_terrain_indices,
-					_terrain_mat,
-					_bldg_mats,
-					_road_mat,
-					_sidewalk_mat,
-					_markings_mat,
-					_ped_mat,
-					_poi_mat,
-					_poi_box_mesh,
-					_debug_mat,
-					_shared_terrain_indices_mid,
-				)
-				_mount_new_chunk(chunk, best_io_key, best_io_dmin, true)
-				_pending_loads_count = maxi(0, _pending_loads_count - 1)
+				_chunk_assembly = {"key": best_io_key, "meta": best_io_item["meta"], "payload": best_io_item["payload"], "meshes": {}, "stage": 0}
+				_advance_chunk_assembly()
+				_profile_phase("one mesh category", _chunk_assembly["key"])
 				heavy_op_done = true
 
 		# Op 3: Apply 1 background auto-facade + occluder + POI payload
@@ -1000,6 +1095,8 @@ func update_streaming(
 						_layer_flags,
 						_detail_scale
 					)
+					_auto_facade_queued_set.erase(best_af_key)
+					_auto_facade_queue.erase(best_af_key)
 				if bool(best_af_item.get("has_occ", false)):
 					var occ_d: Dictionary = best_af_item.get("occ", {}) as Dictionary
 					ch.apply_precomputed_occluder(
@@ -1009,20 +1106,13 @@ func update_streaming(
 					)
 				ch.apply_lod(ch.lod_tier, _layer_flags)
 				ch.release_raw_buildings_data()
+				_profile_phase("facades+occlusion+POI", best_af_key)
 				heavy_op_done = true
 
 		# Op 4: Snap 1 zone overlay once colliders are complete
 		if not heavy_op_done and zone_snap_chunk != null:
-			zone_snap_chunk.rebuild_zone_overlay(
-				zone_interpreter,
-				asset_catalog,
-				_get_space_state(),
-				Callable(self, "_sample_world_y"),
-				_asset_overlay_vis_m,
-				_asset_lod_near_only,
-				_asset_tier_cfg,
-				_detail_scale
-			)
+			_rebuild_chunk_props(zone_snap_chunk)
+			_profile_phase("editor prop resnap", zone_snap_chunk.chunk_id)
 			heavy_op_done = true
 
 	# 6. Dispatch non-blocking background worker tasks (~0.05 ms)
@@ -1033,10 +1123,10 @@ func update_streaming(
 			io_ready_keys[rk] = true
 		_io_mutex.unlock()
 		for item in candidates:
-			if _chunk_io_tasks.size() >= MAX_ASYNC_CHUNK_IO:
+			if _chunk_io_tasks.size() + io_ready_keys.size() >= MAX_ASYNC_CHUNK_IO:
 				break
 			var k: Vector2i = item["key"] as Vector2i
-			if _loaded_chunks.has(k) or _chunk_io_tasks.has(k) or io_ready_keys.has(k):
+			if _loaded_chunks.has(k) or _chunk_io_tasks.has(k) or io_ready_keys.has(k) or _chunk_assembly.get("key") == k:
 				continue
 			var meta: Dictionary = item["meta"] as Dictionary
 			var tid: int = WorkerThreadPool.add_task(
@@ -1097,6 +1187,7 @@ func update_streaming(
 
 	if _overview != null:
 		_overview.flush_mask_texture()
+	_profile_phase("dispatch+overview mask")
 
 
 func _enqueue_auto_facade(key: Vector2i) -> void:
@@ -1323,8 +1414,15 @@ func is_start_area_ready(pos: Vector3) -> bool:
 
 ## Number of outstanding streaming jobs (chunk loads, IO, auto-facades). 0 = settled.
 func get_pending_work() -> int:
-	return _pending_loads_count + _chunk_io_tasks.size() + _chunk_io_ready.size() \
-		+ _auto_facade_queue.size() + _af_occ_tasks.size() + _af_occ_ready.size()
+	var pending_props := 0
+	for ch: WorldChunk in _loaded_chunks.values():
+		if ch.zone_overlay_pending_build:
+			pending_props += 1
+	_io_mutex.lock()
+	var results_on_deck := _chunk_io_ready.size() + _af_occ_ready.size()
+	_io_mutex.unlock()
+	return _pending_loads_count + _chunk_io_tasks.size() + pending_props \
+		+ _auto_facade_queue.size() + _af_occ_tasks.size() + results_on_deck
 
 
 func get_stats() -> Dictionary:
