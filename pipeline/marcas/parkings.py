@@ -670,8 +670,92 @@ def build(spec, base, out):
             changed.append(dest / 'roads_mesh.bin')
         print(spec['id'], 'stall dividers placed:', placed, 'paint strokes skipped (no deck):', paint.skipped)
         return changed
+    if spec.get('deckfollow'):
+        # rows back-anchored to the REAL game deck edge probed by deck_ring;
+        # the road itself is never deformed and painting stays on existing asphalt
+        ring, deck, q, aisle, n = deck_ring(base, spec['chunks'], spec['aisle_legs'])
+        paint = Painter(deck)
+        depth = float(spec['stall_depth_m']); width = float(spec['stall_width_m']); gap = float(spec['aisle_half_gap_m'])
+        min_depth = float(spec.get('stall_min_depth_m', 4.0))
+        inset = float(spec.get('edge_inset_m', 0.15))
+        center_min = float(spec.get('center_row_min_width_m', 32.0))
+        step = max(1, int(round(width / .75)))
+        n_st = len(q)
+        west_pts, east_pts = ring[:n_st], ring[n_st:][::-1]
+        ext = {}
+        for side, pts in ((-1., west_pts), (1., east_pts)):
+            ext[side] = np.array([np.hypot(p[0] - aisle[k][0], p[1] - aisle[k][2]) for k, p in enumerate(pts)])
+        print(spec['id'], 'deck extent per side: west %.1f..%.1f east %.1f..%.1f (m from axis)' % (
+            ext[-1.].min(), ext[-1.].max(), ext[1.].min(), ext[1.].max()))
+        placed = 0
+        skipped_shallow = 0
+        for side in (-1., 1.):
+            e = ext[side]
+            for k in range(0, n_st - 1, step):
+                a = e[k] - inset
+                if a - gap < min_depth:
+                    skipped_shallow += 1
+                    continue
+                d = min(depth, a - gap)
+                if paint.polyline([aisle[k] + n[k] * side * a, aisle[k] + n[k] * side * (a - d)], WHITE):
+                    placed += 1
+            for k in range(0, n_st - 1 - step, step):
+                a0, a1 = e[k] - inset, e[k + step] - inset
+                if a0 - gap < min_depth or a1 - gap < min_depth:
+                    continue
+                paint.polyline([aisle[k] + n[k] * side * a0, aisle[k + step] + n[k + step] * side * a1], WHITE)
+        width_tot = ext[-1.] + ext[1.]
+        print(spec['id'], 'total deck width %.1f..%.1f m; center double row needs %.1f: %s' % (
+            width_tot.min(), width_tot.max(), center_min,
+            'would trigger' if (spec.get('center_rows') and width_tot.max() >= center_min) else 'not painted'))
+        center_placed = 0
+        if spec.get('center_rows') and width_tot.max() >= center_min:
+            for k in range(0, n_st - 1, step):
+                if width_tot[k] < center_min or width_tot[min(k + step, n_st - 1)] < center_min:
+                    continue
+                if any(abs(q[k] - float(s)) < 6. for s in spec.get('arrow_stations', [])):
+                    continue
+                if paint.polyline([aisle[k] - n[k] * depth, aisle[k] + n[k] * depth], WHITE):
+                    center_placed += 1
+            for k in range(0, n_st - 1 - step, step):
+                if width_tot[k] < center_min or width_tot[k + step] < center_min:
+                    continue
+                paint.polyline([aisle[k], aisle[k + step]], WHITE)
+        print(spec['id'], 'side stalls:', placed, 'center dividers:', center_placed,
+              'stations skipped (depth < %.1f):' % min_depth, skipped_shallow)
+        for station in spec.get('arrow_stations', []):
+            i = int(np.argmin(np.abs(q - float(station))))
+            t = aisle[min(i + 2, len(q) - 1)] - aisle[max(i - 2, 0)]; t = t / max(np.linalg.norm(t), 1e-8)
+            s = np.array([t[2], 0., -t[0]])
+            c = aisle[i]; tip = c + t * 2.9
+            paint.polyline([c - t * 1.8, c + t * .2], WHITE)
+            paint.polyline([c + t * .2, tip], WHITE)
+            paint.polyline([tip - t * 1.5 - s * .95, tip], WHITE)
+            paint.polyline([tip - t * 1.5 + s * .95, tip], WHITE)
+        marks = np.asarray(paint.marks).reshape(-1, 3, 10) if paint.marks else np.zeros((0, 3, 10))
+        changed = []
+        for ck, (c, _) in chunks.items():
+            d = WORLD / 'chunks' / ck
+            dest = out / d; dest.mkdir(parents=True, exist_ok=True)
+            result = []
+            for gi, grp in enumerate(groups[ck]):
+                if gi == 3 and len(marks):
+                    clip = unary_union([Point(*p).buffer(.30) for tri in marks for p in tri[:, [0, 2]]])
+                    keep = [f for f in grp if not clip.covers(Point(*f[:, [0, 2]].mean(0)))]
+                    grp = np.asarray(keep).reshape(-1, 3, 10) if keep else grp[:0]
+                    grp = np.concatenate([grp, marks])
+                result.append(grp)
+            encode_chunks(dest / 'roads_mesh.bin', result, b'GTAR', 3, c)
+            changed.append(dest / 'roads_mesh.bin')
+        print(spec['id'], 'stall dividers placed:', placed, 'paint strokes skipped (no deck):', paint.skipped)
+        return changed
     # legacy aisle-legs mode (fallback)
-    legs = [assemble(chunks, [tuple(r) for r in leg]) for leg in spec['aisle_legs']]
+    legs = []
+    for leg in spec['aisle_legs']:
+        if isinstance(leg, dict) and 'polyline_world' in leg:
+            legs.append(np.asarray([[p[0], 0.0, p[1]] for p in leg['polyline_world']], float))
+        else:
+            legs.append(assemble(chunks, [tuple(r) for r in leg]))
     q, aisle = aisle_center(legs)
     n = lateral(aisle)
     region = box(aisle[:, 0].min() - 12, aisle[:, 2].min() - 12, aisle[:, 0].max() + 12, aisle[:, 2].max() + 12)
