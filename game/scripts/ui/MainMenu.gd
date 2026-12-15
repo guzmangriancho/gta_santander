@@ -2,18 +2,18 @@ extends Control
 
 ## Main menu + loading screen for GTA Santander.
 ## The world scene is loaded/instantiated behind an opaque loading screen and only
-## revealed once chunk streaming and the map data have fully settled.
+## revealed once the spawn area has physics. Far detail streams afterward.
 
 const WORLD_SCENE := "res://scenes/world/WorldRoot.tscn"
 const MIN_LOADING_S := 2.0
-const STABLE_FRAMES := 25
+const STABLE_FRAMES := 3
 const TIMEOUT_S := 120.0
 const ACCENT := Color(0.86, 0.13, 0.17)  # rojo Cantabria
 const TIPS: Array[String] = [
 	"Pulsa M para abrir el mapa. Clic derecho para teletransportarte.",
 	"Tab activa el modo espectador: Espacio sube, Ctrl baja.",
 	"F para subir o bajar del coche.",
-	"H muestra u oculta la información de depuración.",
+	"Esc abre la pausa y los gráficos. H alterna la información de depuración.",
 	"Teclas 1-0: viaja a los lugares más emblemáticos de Santander.",
 	"R trae el coche hasta ti si lo has perdido.",
 ]
@@ -21,6 +21,11 @@ const TIPS: Array[String] = [
 var _bg: TextureRect
 var _menu: Control
 var _loading: Control
+var _graphics_panel: GraphicsPanel
+var _graphics_summary: Label
+var _graphics := GraphicsSettings.load_saved()
+var _credits: Label
+var _previous_disable_3d := false
 var _bar_fill: ColorRect
 var _bar_back: ColorRect
 var _status: Label
@@ -30,10 +35,9 @@ var _title_font: SystemFont
 var _t := 0.0
 
 var _world: Node
-var _phase := 0  # 0 menu, 1 loading resource, 2 streaming, 3 done
-var _load_t := 0.0
+var _phase := 0  # 0 menu, 1 loading resource, 2 streaming, 3 done, 4 error
+var _load_start_ms := 0
 var _stable := 0
-var _max_pending := 1
 var _progress := 0.0
 var _tip_idx := 0
 var _tip_t := 0.0
@@ -91,18 +95,24 @@ void fragment() {
 
 	_menu = _build_menu()
 	root.add_child(_menu)
+	_graphics_panel = GraphicsPanel.new()
+	_graphics_panel.title_font = _title_font
+	_graphics_panel.canceled.connect(_close_graphics)
+	_graphics_panel.saved.connect(_graphics_saved)
+	_graphics_panel.hide()
+	root.add_child(_graphics_panel)
 	_loading = _build_loading()
 	_loading.visible = false
 	root.add_child(_loading)
 
-	var credits := _label("Datos: © OpenStreetMap · Catastro · IGN", 12, Color(1, 1, 1, 0.35))
-	credits.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	credits.offset_left = -400
-	credits.offset_top = -36
-	credits.offset_right = -24
-	credits.offset_bottom = -14
-	credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	root.add_child(credits)
+	_credits = _label("Datos: © OpenStreetMap · Catastro · IGN", 12, Color(1, 1, 1, 0.35))
+	_credits.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	_credits.offset_left = -400
+	_credits.offset_top = -36
+	_credits.offset_right = -24
+	_credits.offset_bottom = -14
+	_credits.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	root.add_child(_credits)
 
 
 # ------------------------------------------------------------------ UI builders
@@ -157,8 +167,43 @@ func _build_menu() -> Control:
 	spacer.custom_minimum_size = Vector2(0, 48)
 	col.add_child(spacer)
 	col.add_child(_menu_button("JUGAR", _on_play))
+	col.add_child(_menu_button("GRÁFICOS", _open_graphics))
+	_graphics_summary = _label("", 15, Color(1, 1, 1, 0.72))
+	col.add_child(_graphics_summary)
+	_update_graphics_summary()
 	col.add_child(_menu_button("SALIR", func(): get_tree().quit()))
 	return m
+
+
+
+
+func _open_graphics() -> void:
+	_menu.hide()
+	_credits.hide()
+	_graphics_panel.show_choices(_graphics.values)
+
+
+func _close_graphics() -> void:
+	_graphics_panel.hide()
+	_credits.show()
+	_menu.show()
+
+
+func _choose_profile(index: int) -> void:
+	_graphics_panel.select_profile(index)
+
+
+func _save_graphics() -> void:
+	_graphics_panel.submit()
+
+
+func _graphics_saved(next: GraphicsSettings) -> void:
+	_graphics = next
+	_update_graphics_summary()
+	_close_graphics()
+
+func _update_graphics_summary() -> void:
+	_graphics_summary.text = "Detalle %s · 3D %s · Sombras %s" % [GraphicsSettings.OPTIONS["distance"][_graphics.values[0]].to_lower(), GraphicsSettings.OPTIONS["scale"][_graphics.values[1]], GraphicsSettings.OPTIONS["shadows"][_graphics.values[2]].to_lower()]
 
 
 func _menu_button(text: String, cb: Callable) -> Button:
@@ -226,13 +271,16 @@ func _on_play() -> void:
 	if _phase != 0:
 		return
 	_phase = 1
-	_load_t = 0.0
+	_load_start_ms = Time.get_ticks_msec()
+	_stable = 0
+	_progress = 0.0
 	_menu.visible = false
 	_loading.visible = true
 	_tip_idx = randi() % TIPS.size()
 	_tip.text = TIPS[_tip_idx]
 	_status.text = "Cargando escena..."
-	ResourceLoader.load_threaded_request(WORLD_SCENE)
+	if ResourceLoader.load_threaded_request(WORLD_SCENE) != OK:
+		_fail_loading("No se pudo iniciar la carga del mundo.")
 
 
 func _process(delta: float) -> void:
@@ -244,9 +292,9 @@ func _process(delta: float) -> void:
 		_bg.scale = Vector2(s, s)
 		_bg.position = Vector2(sin(_t * 0.05) * 30.0, cos(_t * 0.04) * 18.0)
 
-	if _phase == 0:
+	if _phase == 0 or _phase == 4:
 		return
-	_load_t += delta
+	var load_s := (Time.get_ticks_msec() - _load_start_ms) / 1000.0
 	_tip_t += delta
 	if _tip_t > 5.0:
 		_tip_t = 0.0
@@ -264,16 +312,16 @@ func _process(delta: float) -> void:
 			_phase = 2
 			_spawn_world.call_deferred()
 		elif st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			_status.text = "Error cargando el mundo."
+			_fail_loading("Error cargando el mundo.")
 	elif _phase == 2 and _world != null and _world.is_inside_tree():
-		var pending: int = _world.get_pending_work()
-		_max_pending = maxi(_max_pending, pending)
-		var p := 1.0 - float(pending) / float(maxi(_max_pending, 1))
-		_set_progress(maxf(_progress, 0.2 + 0.8 * p))
-		_status.text = "Cargando calles y edificios (%d pendientes)..." % pending if pending > 0 else "Ultimando detalles..."
-		_stable = _stable + 1 if pending == 0 else 0
-		if (_stable >= STABLE_FRAMES and _load_t >= MIN_LOADING_S) or _load_t > TIMEOUT_S:
+		var ready: bool = _world.is_spawn_ready()
+		_set_progress(0.95 if ready else 0.55)
+		_status.text = "Ultimando detalles..." if ready else "Preparando calles y colisiones de salida..."
+		_stable = _stable + 1 if ready else 0
+		if _stable >= STABLE_FRAMES and load_s >= MIN_LOADING_S:
 			_finish()
+		elif load_s > TIMEOUT_S:
+			_fail_loading("La zona de salida no está lista. Vuelve al menú y prueba una distancia más corta.")
 
 	_bar_fill.size = Vector2(_bar_back.size.x * _progress, 4)
 
@@ -287,13 +335,42 @@ func _spawn_world() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var packed: PackedScene = ResourceLoader.load_threaded_get(WORLD_SCENE)
+	if packed == null:
+		_fail_loading("Error al abrir la escena del mundo.")
+		return
+	_previous_disable_3d = get_viewport().disable_3d
+	get_viewport().disable_3d = true
 	_world = packed.instantiate()
+	_world.graphics_settings = _graphics
+	_world.progressive_start = true
 	get_tree().root.add_child(_world)
+	_world.set_loading_input_blocked(true)
 	_set_input_enabled(_world, false)
+
+
+func _fail_loading(message: String) -> void:
+	_phase = 4
+	_status.text = message
+	if is_instance_valid(_world):
+		get_viewport().disable_3d = _previous_disable_3d
+		_world.queue_free()
+		_world = null
+	_saved_input.clear()
+	var back := Button.new()
+	back.text = "Volver al menú"
+	back.pressed.connect(func() -> void:
+		back.queue_free()
+		_loading.hide()
+		_menu.show()
+		_phase = 0
+	)
+	_status.get_parent().add_child(back)
 
 
 func _finish() -> void:
 	_phase = 3
+	get_viewport().disable_3d = _previous_disable_3d
+	_world.set_loading_input_blocked(false)
 	_set_progress(1.0)
 	_status.text = "¡Listo!"
 	_set_input_enabled(_world, true)

@@ -7,6 +7,8 @@ extends CanvasLayer
 ## Static geometry is drawn once into cached canvas items inside a SubViewport;
 ## pan/zoom only changes the viewport canvas transform (GPU-side, very cheap).
 
+signal open_changed(is_open: bool)
+
 signal teleport_requested(world_xz: Vector2)
 
 const TILE := 1000.0
@@ -109,6 +111,12 @@ func _ready() -> void:
 	_load_task = WorkerThreadPool.add_task(_load_data.bind(dir), false, "map_load")
 
 
+func _exit_tree() -> void:
+	if _load_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_load_task)
+		_load_task = -1
+
+
 func is_loaded() -> bool:
 	return _ready_data
 
@@ -152,7 +160,8 @@ func _build_ui() -> void:
 	_vp = SubViewport.new()
 	_vp.disable_3d = true
 	_vp.transparent_bg = false
-	_vp.msaa_2d = Viewport.MSAA_4X
+	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
+		_vp.msaa_2d = Viewport.MSAA_4X
 	_vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR
 	svc.add_child(_vp)
 
@@ -202,9 +211,13 @@ func _set_open(open: bool) -> void:
 		if was_open and is_inside_tree():
 			get_tree().paused = false
 			Input.mouse_mode = _prev_mouse_mode
+	if was_open != _open:
+		open_changed.emit(_open)
 
 
 func _input(event: InputEvent) -> void:
+	if get_tree().paused and not _open:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var kc := (event as InputEventKey).keycode
 		if kc == KEY_M or (kc == KEY_ESCAPE and _open):

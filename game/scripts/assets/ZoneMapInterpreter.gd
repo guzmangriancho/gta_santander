@@ -213,10 +213,9 @@ func build_chunk_overlay(
 				_build_area(area_v as Dictionary, chunk, catalog, sampler, instances, placed_items)
 
 	# 5. fachadas.json (batching de quads por material para reducir draw calls)
-	if not _fachadas_by_face_id.is_empty() and chunk.building_count > 0:
+	if not _active_facade_bkeys.is_empty() and chunk.building_count > 0:
 		var wall_quads: Dictionary = {}
-		var fdata := chunk.ensure_facades_loaded()
-		var by_id: Dictionary = fdata.get("faces_by_id", {})
+		var by_id := chunk.get_manual_facade_faces(_active_facade_bkeys)
 		if not _narrow_wall_bkeys.is_empty():
 			var narrow_by_id := chunk.get_narrow_wall_faces(_narrow_wall_bkeys)
 			if not narrow_by_id.is_empty():
@@ -342,7 +341,9 @@ func _load_zone_folder(zone_rel: String, z_dir: String) -> void:
 		_fachadas_by_face_id[fid] = fac
 		if fid.begins_with("edif_"):
 			var body := fid.substr(5)
-			var us_idx := body.find("_")
+			# Match the final cardinal and hash, not underscores inside a key.
+			var hash_sep := body.rfind("_")
+			var us_idx := body.left(hash_sep).rfind("_") if hash_sep >= 0 else -1
 			if us_idx > 0:
 				var bkey := body.substr(0, us_idx)
 				_active_facade_bkeys[bkey] = true

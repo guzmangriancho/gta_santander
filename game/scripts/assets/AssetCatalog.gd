@@ -50,6 +50,9 @@ void fragment() {
 }
 """
 
+# Set before loading; applies only to image pairs managed by this catalog.
+var texture_max_size: int = 0
+
 var _sidewalk_material: StandardMaterial3D
 var _initialized := false
 var _model_paths: Dictionary = {}
@@ -736,6 +739,10 @@ func _load_image_texture(rel_path: String) -> Dictionary:
 		push_warning("AssetCatalog: fallo al decodificar PNG '%s'" % resolved)
 		return {"texture": null, "size_px": Vector2i.ZERO}
 	var real_size := img.get_size()
+	var long_edge := maxi(real_size.x, real_size.y)
+	if texture_max_size > 0 and long_edge > texture_max_size:
+		var scale := float(texture_max_size) / float(long_edge)
+		img.resize(maxi(1, roundi(real_size.x * scale)), maxi(1, roundi(real_size.y * scale)), Image.INTERPOLATE_LANCZOS)
 	if not img.has_mipmaps():
 		img.generate_mipmaps()
 	return {
