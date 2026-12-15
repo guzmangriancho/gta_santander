@@ -494,7 +494,7 @@ def paint_priority_approaches(c, local, lane_data, ways, nodes, attached, bounds
         footprint=ground_shape(kind); a,v0,b,v1=footprint.bounds
         within=tile.buffer(half_clearance,cap_style='flat',join_style='round'); max_back=min(upstream,L+a-.30)
         clearance_dist=tile.project(pt); attempts=[]
-        candidates=(1.40,1.70,2.0,2.4,2.8,3.3,3.8,4.4) if kind=='M-6.3' else (4.75,5.25,4.25,5.75,3.75,3.25,2.75,2.30)
+        candidates=(1.40,1.70,2.0,2.4,2.8,3.3,3.8,4.4,5.0,5.6,6.2,6.8,7.4) if kind=='M-6.3' else (4.75,5.25,4.25,5.75,3.75,3.25,2.75,2.30,6.25,6.75,7.25,7.75,8.25)
         for back in candidates:
             if back<b+.30 or back>max_back or abs((L-back)-clearance_dist)>7.5:
                 attempts.append('too_short_or_far_from_control');continue
@@ -505,8 +505,10 @@ def paint_priority_approaches(c, local, lane_data, ways, nodes, attached, bounds
             patch=affine_transform(footprint,local_orient); envelope=patch.convex_hull.buffer(.07)
             if not within.buffer(.008).covers(envelope) or not bounds.covers(envelope) or not pavement.buffer(.008).covers(envelope):
                 attempts.append('not_wholly_on_lane_asphalt');continue
-            if occupied.intersection(envelope).area>.018:
-                attempts.append('existing_mark_conflict');continue
+            # Use the whole footprint, including between strokes. A thin point
+            # can otherwise land between zebra stripes without intersecting one.
+            if occupied.intersects(patch.convex_hull.buffer(.30)):
+                attempts.append('existing_mark_clearance');continue
             if not drape_template(paint,p,d,footprint,lane_width):
                 attempts.append('cannot_drape');continue
             occupied=union_all([occupied,patch])

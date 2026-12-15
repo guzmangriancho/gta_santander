@@ -131,6 +131,20 @@ class ProceduralPriorityCases(unittest.TestCase):
                 self.assertEqual(out,[]); self.assertEqual(mesh,[])
                 self.assertEqual({a['status'] for a in audit},{expected})
 
+    def test_priority_clearance_keeps_zebra_gap_out_of_symbol(self):
+        from shapely.affinity import translate
+        from shapely.ops import unary_union
+        zebra = unary_union([box(20.55, 1.25, 20.64, 1.60),
+                             box(20.55, 2.18, 20.64, 2.55)])
+        old, _, _ = self.scenario(kind='give_way', side='forward')
+        original = translate(ground_shape('M-6.5').convex_hull, *np.asarray(old[0]['position'])[[0, 2]])
+        self.assertTrue(original.disjoint(zebra))
+        self.assertLess(original.distance(zebra), .30)
+        moved, _, _ = self.scenario(kind='give_way', side='forward', obstacle=zebra)
+        self.assertEqual(moved[0]['lane'], old[0]['lane'])
+        shift = np.asarray(moved[0]['position'])[[0, 2]]
+        self.assertGreater(translate(ground_shape('M-6.5').convex_hull, *shift).distance(zebra), .30)
+
     def test_paint_needs_no_side_but_refuses_unknown_direction_or_mismatched_sign(self):
         d={'highway':'stop','direction':'backward','traffic_sign':'ES:R2'}
         self.assertEqual(painted_priority_evidence(d),('M-6.3','backward'))
