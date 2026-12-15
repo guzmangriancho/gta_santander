@@ -23,7 +23,9 @@ static func load_saved() -> GraphicsSettings:
 	if config.load(SAVE_PATH) == OK:
 		for i in FIELDS.size():
 			var key: String = FIELDS[i]
-			settings.values[i] = clampi(int(config.get_value("graphics", key, 0)), 0, OPTIONS[key].size() - 1)
+			var saved: Variant = config.get_value("graphics", key, 0)
+			if saved is int:
+				settings.values[i] = clampi(saved, 0, OPTIONS[key].size() - 1)
 	# A reproducible launch override; it never changes the saved choices.
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--graphics=low":

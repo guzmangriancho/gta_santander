@@ -174,8 +174,13 @@ func _build_menu() -> Control:
 
 
 func _build_graphics() -> Control:
-	var overlay := CenterContainer.new()
+	var overlay := ScrollContainer.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var centered := CenterContainer.new()
+	centered.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	centered.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	overlay.add_child(centered)
 	var panel := PanelContainer.new()
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color(0.04, 0.06, 0.10, 0.98)
@@ -185,7 +190,7 @@ func _build_graphics() -> Control:
 	box.content_margin_top = 24
 	box.content_margin_bottom = 24
 	panel.add_theme_stylebox_override("panel", box)
-	overlay.add_child(panel)
+	centered.add_child(panel)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 14)
 	panel.add_child(col)
@@ -213,7 +218,7 @@ func _build_graphics() -> Control:
 			option.add_item(text)
 		_graphics_options.append(option)
 		grid.add_child(option)
-	var info := _label("La distancia mantiene el horizonte y las colisiones. El material simplificado reduce detalle de costa, césped y espuma. El límite de texturas no afecta a los modelos GLB ni a las máscaras del terreno.", 14, Color(1, 1, 1, 0.68))
+	var info := _label("La distancia recorta el detalle, no el horizonte. El material simplificado reduce detalle de costa, césped y espuma. El límite de texturas no afecta a los modelos GLB ni a las máscaras del terreno.", 14, Color(1, 1, 1, 0.68))
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.custom_minimum_size.x = 380.0
 	col.add_child(info)
