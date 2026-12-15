@@ -205,6 +205,7 @@ class GlobalRoadNetwork:
     pre_stats: dict[str, Any]
     carve_corridors: list[dict[str, Any]]
     parking_apron_polys: list[Polygon]
+    sidewalk_strip_masks: list[Polygon]
     median_fill_polys: list[Polygon]
     median_fill_is_major: list[bool]
     median_divider_lines: list[LineString]
@@ -1028,6 +1029,18 @@ def prepare_global_road_network(
     stats["median_fills_area_m2"] = round(sum(p.area for p in median_fill_polys), 1)
     stats["median_divider_lines_count"] = len(median_divider_lines)
     stats["median_dashed_lines_count"] = len(median_dashed_lines)
+    # Photo-proven striped-asphalt strips inside mapped parking (precomputed
+    # audit output, world XZ): bake-stage sidewalk must not cover them.
+    # Absent file = pristine behavior.
+    strip_masks: list[Polygon] = []
+    strip_file = repo_root / "config" / "parking_sidewalk_evidence.json"
+    if strip_file.exists():
+        for lot in json.loads(strip_file.read_text(encoding="utf-8")).get("strip_masks", []):
+            for ring in lot.get("polygons_xz", []):
+                gp = Polygon(ring)
+                if gp.is_valid and gp.area > 0.25:
+                    strip_masks.append(gp)
+
     return GlobalRoadNetwork(
         global_nodes=global_nodes,
         global_edges=global_edges,
@@ -1036,6 +1049,7 @@ def prepare_global_road_network(
         pre_stats=stats,
         carve_corridors=carve_corridors,
         parking_apron_polys=parking_apron_polys,
+        sidewalk_strip_masks=strip_masks,
         median_fill_polys=median_fill_polys,
         median_fill_is_major=median_fill_is_major,
         median_divider_lines=median_divider_lines,
@@ -2020,6 +2034,7 @@ def finalize_and_export_roads(
 
     road_boolean_inputs = {
         "global_edges": edges,
+        "sidewalk_strip_masks": road_net.sidewalk_strip_masks,
         "junction_hubs_world": junction_hubs_world,
         "bridge_tunnel_edges_by_chunk": bridge_tunnel_edges_by_chunk,
         "parking_apron_polys": road_net.parking_apron_polys,

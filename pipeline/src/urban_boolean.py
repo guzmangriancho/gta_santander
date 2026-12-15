@@ -1758,6 +1758,35 @@ def bake_boolean_urban_meshes(
             sw_joint_polys.extend(_extract_polygons(jp_sw, min_area=0.10))
     sw_joint_tree = STRtree(sw_joint_polys) if sw_joint_polys else None
 
+    # Photo-proven striped-asphalt strips inside mapped parking: convert the
+    # procedural sidewalk there to minor asphalt. Empty list = pristine.
+    strip_masks = road_boolean_inputs.get("sidewalk_strip_masks", [])
+    park_strip_polys: list[Polygon] = []
+    if strip_masks:
+        strip_u = shapely.union_all(strip_masks, grid_size=0.004)
+        for rec in road_records:
+            if not rec["sw_polys"]:
+                continue
+            kept_sw: list[Polygon] = []
+            for swp in rec["sw_polys"]:
+                if not swp.intersects(strip_u):
+                    kept_sw.append(swp)
+                    continue
+                park_strip_polys.extend(_extract_polygons(swp.intersection(strip_u), min_area=0.25))
+                kept_sw.extend(_extract_polygons(swp.difference(strip_u), min_area=0.05))
+            rec["sw_polys"] = kept_sw
+        if sw_joint_polys:
+            kept_j: list[Polygon] = []
+            for jp in sw_joint_polys:
+                if not jp.intersects(strip_u):
+                    kept_j.append(jp)
+                    continue
+                park_strip_polys.extend(_extract_polygons(jp.intersection(strip_u), min_area=0.25))
+                kept_j.extend(_extract_polygons(jp.difference(strip_u), min_area=0.10))
+            sw_joint_polys = kept_j
+            sw_joint_tree = STRtree(sw_joint_polys) if sw_joint_polys else None
+    park_strip_tree = STRtree(park_strip_polys) if park_strip_polys else None
+
     road_joint_maj_polys: list[Polygon] = []
     road_joint_min_polys: list[Polygon] = []
     for nid, deg in road_node_deg.items():
@@ -1921,6 +1950,12 @@ def bake_boolean_urban_meshes(
                 pa = parking_apron_polys[int(pidx)]
                 if pa.intersects(chunk_box):
                     min_polys.append(pa)
+
+        if park_strip_tree is not None:
+            for sidx in park_strip_tree.query(chunk_box):
+                pstrip = park_strip_polys[int(sidx)]
+                if pstrip.intersects(chunk_box):
+                    min_polys.append(pstrip)
 
         if median_tree is not None:
             for midx in median_tree.query(urb_box):

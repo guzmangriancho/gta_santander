@@ -196,6 +196,17 @@ def runs(root, tiles, write, only=None, approved_file=None, plan_only=False, rin
     tunnel=union_all([Polygon(ring).buffer(0) for areas in json.loads(dry_file.read_text()).get('sites',{}).values()
                       for ring in areas if len(ring)>=3]) if dry_file.exists() else Polygon()
     locks=load_boundary_locks(root)
+    # Photo-proven striped-asphalt strips inside mapped parking (precomputed
+    # audit output, world XZ) are never extended sidewalk. Localized masks
+    # only; absent file = pristine behavior.
+    gated_park=[]
+    gate_file=root/'config/parking_sidewalk_evidence.json'
+    if gate_file.exists():
+        for lot in json.loads(gate_file.read_text()).get('strip_masks',[]):
+            for ring in lot.get('polygons_xz',[]):
+                gp=Polygon(ring)
+                if gp.is_valid and gp.area>.25: gated_park.append(gp)
+    gated_u=union_all(gated_park,grid_size=.004) if gated_park else Polygon()
     accepted=approved_blocks(idx,world,tiles,trees,authored,tunnel) if approved_file is None else {int(k):v for k,v in json.loads(approved_file.read_text()).items()}
     if plan_only:return accepted
     rules=json.loads((root/'config/pipeline_params.json').read_text())['roads']
@@ -241,6 +252,9 @@ def runs(root, tiles, write, only=None, approved_file=None, plan_only=False, rin
         def mask(seq):
             return rasterize([(g,1) for g in seq if not g.is_empty],out_shape=(512,512),transform=tf,dtype='uint8')>0 if any(not g.is_empty for g in seq) else np.zeros((512,512),bool)
         exclusion=union_all([road, marks, roofs, green, locked, island_cut, authored.intersection(window), tunnel.intersection(window)],grid_size=.004)
+        # Byte-exact no-op outside scope: only touch chunks the strips reach.
+        if not gated_u.is_empty and gated_u.intersects(window):
+            exclusion=union_all([exclusion,gated_u],grid_size=.004)
         available=dry_pix & ~mask([exclusion])
         walk_seeds=mask([native]); legacy_here=clip_union(lookup(legacy,window),window)
         plaza=clip_union(lookup(trees[2],window),window)
