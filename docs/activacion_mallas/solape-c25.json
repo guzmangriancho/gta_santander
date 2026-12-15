@@ -1,0 +1,10 @@
+{
+  "chunk": "c_25_09",
+  "base": "e233eb5f73ae3b36a43d476dc66b023bde58f43471bfb0f4dc0d5c690103b160",
+  "signs": "5d0eea2028663f757f6f5f7a6c6a6fba170c3b63d607dc943675758d172002a9",
+  "motorway": "f92d2c15d214cb31eb8e7d113db171b3c1b6d0cc5461b2ab5a4661ef59be3e30",
+  "combined": "4f59203b9daa7cf2547ebae0fb0d2c466b4dd235d5b2b4c3bf5e6a04b901a852",
+  "sign_triangles": 580,
+  "border_triangles": 296,
+  "planar_distance_m": 94.5216
+}

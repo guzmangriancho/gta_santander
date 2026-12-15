@@ -1,0 +1,13 @@
+# Activación de aparcamientos y carreteras probados
+
+Base `f7ca6cc1281dd0ac0aa7c47999e76e8d8a2cd49a`. Este cambio pone 61 mallas GTAR ya probadas en la ruta normal `data/processed/world/chunks/`. No hace falta copiar un paquete después de actualizar el juego. Solo se activan las zonas de prueba, no se regenera el mapa entero.
+
+- Aparcamientos: Racing con prioridad del borde (168 plazas de borde, 721 interiores; trazado provisional); Mataleñas con la orientación interior anterior recuperada (48 de borde, 29 interiores; no replica la obra real); El Camello pasa de v3 a la v4 de borde completo. Se sustituyen sus plazas anteriores en vez de duplicarlas y se conserva al byte el firme que tenía main.
+- Marcas viales: versión final del piloto de centro/Sardinero y del oeste en 21 teselas, que conserva el Racing en las cuatro teselas compartidas. Incluye 5 STOP pintados, 31 cedas pintados y las señales, flechas e inscripciones blancas de Pereda ya probadas. No se incorporan líneas amarillas/azules, ZBE ni restricciones de circulación. Las marcas de prioridad inferidas no son un levantamiento vial.
+- Autovías: en 39 teselas se reúnen el acabado inicial, los carteles con destinos de la isla, el arcén de salida 2, el segundo enlace, los bordes escogidos y tres guardarraíles de mediana visuales. Solo el arcén añade firme y colisión. No se modifican terreno, aceras, grafo, mando, tráfico ni perfiles de rendimiento.
+
+`c_25_09` es la única tesela compartida entre los dos paquetes de carreteras. Separación de 94,5216 m en planta entre la geometría nueva de un paquete y la del otro. Conserva la capa exacta de señales y agrega después la pintura de borde, sin cambiar el pavimento base. El resto de las uniones y predecesores se comprobó en los respectivos paquetes. `mallas-activos.json` identifica todas las huellas de origen y destino. `solape-c25.json` identifica el caso compuesto.
+
+Comprobación: el motor abrió las mallas desde la ruta normal en la copia de integración. 38 recorridos de autovía con 499 comprobaciones y 2 recorridos de El Camello con 9 comprobaciones, sin fallos. No es una prueba de arranque completo ni de circulación manual de todos los aparcamientos. Las capturas y registros se guardan en el sobre de revisión, no en el juego.
+
+Fuentes de los pilotos: ortofotos [PNOA/IGN-CNIG](https://www.ign.es/wms-inspire/pnoa-ma); etiquetas y extractos © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), licencia ODbL; [catálogo de marcas](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-12199). Las fuentes puntuales y límites de cada revisión permanecen en los paquetes originales.

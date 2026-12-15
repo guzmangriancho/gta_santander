@@ -1,0 +1,429 @@
+[
+  {
+    "chunk": "c_13_06",
+    "scope": "autovias",
+    "base": "70ecae61a357d5c875215c6c2f9ccaeb2b68d79fc2cfe7d1f5047b7571bcee5f",
+    "installed": "cd9d59808190c57007c0ac53132b4caf5c02819bcf49a6da2d0cda97c8706d7a",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_13_07",
+    "scope": "autovias",
+    "base": "fb01400eb3fd9e4e69dd410434957d4c1aa35d9750a49bca72e191a0f00751ed",
+    "installed": "556f6d27d872c8d967b339e1ff4b2297dfcc43255cfa3757e100d9b2748d94e5",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_14_07",
+    "scope": "autovias",
+    "base": "fb2dd090b84c8980b5ebf7f8b5159716e13b60350ac648ce8b11b2a0705f43e8",
+    "installed": "f10c0d4c44471609829486e353ea86063d91ff47bb54711d2ebb08d3711bc4c5",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_14_08",
+    "scope": "autovias",
+    "base": "9d5866f9a702f9ae76875c7d634b54b0340fa27a317d70f511c669ef5dc1bb0d",
+    "installed": "2a8cfb2f5ee55eaea133816976d3a37d37e4bfa420a2368883a44f11eac55997",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_15_06",
+    "scope": "autovias",
+    "base": "e52bf54372de3d0bdc1a9a39d0834129bbed852fe0e7563a0ad3599e2acf88bd",
+    "installed": "b6078d520313d48dab55e569895b086ee2b1bbc2a4fa750fb07e91a976e2c181",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_15_07",
+    "scope": "autovias",
+    "base": "7ad75a0c176d9a476346105bb0df4937fed4854f657e13f7b00d111ef894e721",
+    "installed": "b90ef9dd25a18ad968d82edd862230513c3a58fe9e7a32a4b0d69e7cb3fb3595",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_15_08",
+    "scope": "autovias",
+    "base": "1c7c5f24c77329303a02819d7725ccf1d6dd756058e743bc7364bf783a9c6286",
+    "installed": "24bfea45dd5ec74f2200b348784cd92d1bc38dd2fb5b93e6829f710b7cff2979",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_16_06",
+    "scope": "autovias",
+    "base": "f5e85350648d1078dc34cd9068f208897e23550fe2570011d8725bbb6fecd576",
+    "installed": "7edae308503ef847cf7a275828b0976d13b0447b8c09d6f97f172036846da58e",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_16_08",
+    "scope": "autovias",
+    "base": "604d58a9ddc0d61c86951fcb457ef7fbcb62d6be422b8fa5ac7a0a5d078beb3b",
+    "installed": "79b866cc40dd3d1e74f59cf30e3f2dfa9c78067aa67ca63a769448fd46dfcdce",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_16_09",
+    "scope": "autovias",
+    "base": "b0396547d2ffd219b7995ac3cca30a719b14ccf8f7ef6659161fbc078d94f15b",
+    "installed": "265ad54d22f45b2a3ef3f0b38537c9a2d288e177bd27694e270297ddab64cdd8",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_17_05",
+    "scope": "autovias",
+    "base": "9a8d93a86632083a274fd4aa8b3720ca63b557472aab4c03455040b1c46b836b",
+    "installed": "9cf4e9d9b9e17eb4357a99ed0f6b156882de1a4f1f58622086ace54256e3dc99",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_17_06",
+    "scope": "autovias",
+    "base": "6b7f33df84e013318d77c35cbbaebd5c2bbf518a44eded8a2d80e7fe7cacf147",
+    "installed": "e2fe67fb607a722a6fd97ffcd953b00e22066f2a036082b7115ca82932f64cf8",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_17_07",
+    "scope": "autovias",
+    "base": "23511b7f3e4a8fff725eb3a238649bcf02aae44fc2a8f0fb233b014a0b9a01d6",
+    "installed": "ecca6efbb54458a374453bbe95edf8ee8142268012c50505e3164c77b8c99baa",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_17_09",
+    "scope": "autovias",
+    "base": "dfd8fa5b969c19d891b1e734e21f85cce112437db997e429a4c0e77852155b34",
+    "installed": "59f898116650a289e0a38dddf06c8b4cbde8a2f75bfe6613a532527c16ce238f",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_17_10",
+    "scope": "autovias",
+    "base": "29d9206b8da6b9b7ef30f7d55ba067de9b8c40098fc41487a48d19bfdd396b6f",
+    "installed": "8107113915fbbab05729ef5132e3de1db49d530d510ef0d3161ce0e838c19eb3",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_18_06",
+    "scope": "autovias",
+    "base": "27b55975971ce4ccbe2c6d176e4f393a8ac2cab1e92d31680799dea1355bc5a0",
+    "installed": "3827f2391dd50c0f8631b69967a0ffdbbef276e4303bdbb4221f95928002da4f",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_18_10",
+    "scope": "autovias",
+    "base": "1e3940bf6217c1ab887ff92b6eb8b4b7cb7b0c209742a6aee47ad86f92120171",
+    "installed": "02fc1df69dee90ebc0a4d51b7608de602a2a30bec07abef3bfa6fff041ae730e",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_19_06",
+    "scope": "autovias",
+    "base": "5820c8e3609ce46c7cda6ab22d932062620687a5e107cbd20ca523e984253b3c",
+    "installed": "8dbda996a2ca6f4ca2b608d4b2cdc3876c077d057944b3b2ca0584ff01e9d51e",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_19_10",
+    "scope": "autovias",
+    "base": "02b197b0a6255f0cb5f2aee03dd456dc3fef3cebac82c50c4e393cf7a82fba55",
+    "installed": "13dd75242fe7adb51c363c19d5e36a0fda2094957c076df10040de64ad2117d2",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_19_11",
+    "scope": "autovias",
+    "base": "5e10d9103cdc0d0cfa5df01f1eb453b4b23a718cec84c7433dce2c71925e30a2",
+    "installed": "08f28c01804916b79bcd3aa5c14d4787cb1302dc52f0a11df952eef4ad26b46d",
+    "major_collision_changed": true
+  },
+  {
+    "chunk": "c_20_05",
+    "scope": "autovias",
+    "base": "b59e35e087c9f2f3130f3756bf29e3b9a26a5bb1492d67b13487643a39ea5785",
+    "installed": "6a2682ec617b1e48ee18666d7360a0f140150fa08fea91f93adf5d96e571b04b",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_20_06",
+    "scope": "autovias",
+    "base": "b3539bd4c2ff0cca8fcc3994c6b50795bd8e2ca752617353b7244431203c5d7b",
+    "installed": "580d3095a3a4b0df4968e8b4ca6f334e54e9762738b38a30f9c5d226cd8a2d63",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_20_11",
+    "scope": "autovias",
+    "base": "e83e4c180328b684787c3eb43c1da4cc17c83a42042d3f44540cece8e8469f1d",
+    "installed": "87c1d8008ec15ca57ce3330f95de25ac4f067d71dec0f24ada5d644ff9cec819",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_20_12",
+    "scope": "autovias",
+    "base": "17012a9224b34d95adfa0888af8c25d74b4f06d5121199d5e58426ea00ad6894",
+    "installed": "bd23b3203be6b465c4efe87dab2bca6c9d158a797d9cef08303ef99d7b94aa7f",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_21_05",
+    "scope": "autovias",
+    "base": "4146927f08f7404979a70244b428500eb4e62be7e71ee910fa258af82704b312",
+    "installed": "31697fbba658761d01f9f41cc61216e1c388af9dd65c9dc3aadf2ab32647e942",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_21_12",
+    "scope": "autovias",
+    "base": "9e0e22d7cddb2cb7e7d3f2a645451adc3ebd9d1b48e8dd336433035fb9b8a12b",
+    "installed": "85c05697e7288a9d5f237777ff388fec8961e42046cb409cef29d638055ea197",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_22_01",
+    "scope": "autovias",
+    "base": "a13ba03d28e97589e14942485ca15c338a2accc4a9b78b6ab05daa82110a7a81",
+    "installed": "73750d174c1109e4aff4749f1ae08192905a5e98827f6154cf808aa661311149",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_22_02",
+    "scope": "autovias",
+    "base": "eb1ae17139c1cc1be6c44fd72cdb88694b9ef2c1e7df32f2d934c1a311c91b67",
+    "installed": "d79e0dea9698f8134f723d22a8e9a3e8394bfb7ee55a549fa8952900e809f609",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_22_06",
+    "scope": "autovias",
+    "base": "bd665c18828a010a97ce14540b6a37711ec44f4a13372af6f6c457dac32dd0a5",
+    "installed": "6f90f63bf00ad167b275d5fccd91949d92cf251a1729ce4e84f20d4965a8f38e",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_23_00",
+    "scope": "autovias",
+    "base": "bdf726127bf6a1bef281d4dd4e92a33454f126431cd9963406b10dea2f84169c",
+    "installed": "49d08bfd3895927d273fbbc4b79f5fee82d2a944db0cfbed496b207fd3a8ab09",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_23_01",
+    "scope": "autovias",
+    "base": "21d3db11b24653f69da5cfbbbb4b593cea8c25a546a2a7d5a53abbe87722c620",
+    "installed": "351fc52ba722c400f1f9f4e40045a1525462780632044a37e10728b7473015d4",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_23_02",
+    "scope": "autovias",
+    "base": "c173818a9c29a2d94ded485603ea61d8b3501ae74e6d7b8e8dd1735716b4a7be",
+    "installed": "bc3808f6ad4915a96c1ffa86f673874ee6460611aa7c0e7261b00f738f10f213",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_23_03",
+    "scope": "autovias",
+    "base": "840dee5c6f8b9cf52918e5105aa024fd1ba10a660d14f50cad6b6fdd3dd37e4e",
+    "installed": "22339aa7eac3922baba0a6f808712428485d6cb670e2c5d350f367cd5e8985d6",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_23_04",
+    "scope": "autovias",
+    "base": "30993b4ba750e47483ba460e221a924129ee6b8cfd42e6b68181bcf3f0918c6d",
+    "installed": "0ad3e23331e5d4681763d6793332377d926303d08e2f33863698f7993d9b671d",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_23_05",
+    "scope": "autovias",
+    "base": "e3d5fe6c89c664568abed0589464c1d8064600b4cdbdfa45d854582ea5a87f4f",
+    "installed": "2b40385d30ea23482000543f3016a8e6db56d430621d92f0b804ad08fc9da6fd",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_23_06",
+    "scope": "autovias",
+    "base": "ba755de49198db1e9ef808337ab8a2456f25d7aa1bd401c7b0497f32ece3d37e",
+    "installed": "740f9967bb496a4516379eb0a7d13faf7eb181f22642b9c97fdf335b3e45158c",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_23_07",
+    "scope": "autovias",
+    "base": "81df0ca68a41a5cb199638f75b338514e765de69eb2869aaeeb21ac5ca23f58a",
+    "installed": "ace1b73bc428a1d9efe367a8ca0fd08bf221989baa532dde933527f68abb83a1",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_24_06",
+    "scope": "autovias",
+    "base": "4f5b1b3a26cf39a22fb08916bc2aebb61aafde360acdda45d77ba59eb5ae9795",
+    "installed": "471ca8cbc32f3df309f959828d354fcd0cc951c6128cd183b5021af46a1c4394",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_24_09",
+    "scope": "senales",
+    "base": "1aa54ae46ad01584a64f40661d5ca2e4760cfbbc063b961a7eabbc8e39493987",
+    "installed": "dba862ae11c9631a924f083432d80ceade09b2f1357bf72b7af800254356c515",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_24_10",
+    "scope": "senales",
+    "base": "4234c1f416ed7dcc18262cce52b5e961c96ff4fc5af67dae05679dada9992241",
+    "installed": "7495786d78f1a72979f2d121acaccb72689cc3f59fe5d4008f1294aed2a10d78",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_24_11",
+    "scope": "senales",
+    "base": "cf1ec0f20b0684bcda0b9e44ddb5d0a41de1d71a733ea25386f897439b9bbabb",
+    "installed": "0c9aa6ea2d826ef3ed27d5ccd83bf7f4cb69b67be038d818d3178cae2dfe4cfb",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_25_09",
+    "scope": "autovias-senales",
+    "base": "e233eb5f73ae3b36a43d476dc66b023bde58f43471bfb0f4dc0d5c690103b160",
+    "installed": "4f59203b9daa7cf2547ebae0fb0d2c466b4dd235d5b2b4c3bf5e6a04b901a852",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_25_10",
+    "scope": "senales",
+    "base": "39ef02db511fbc27efb48a06da1b7ff6bd7f200a9db6484580ca3795530c6d5d",
+    "installed": "205833b151640ba1d0dc349bd891c7eeae597c04358b8a9f7d0b99a41294d8da",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_25_11",
+    "scope": "senales",
+    "base": "0be5ccb4d56fabffb66d77896d1700c70394c48c2036a6b6b49b9c1aa97a5601",
+    "installed": "1aef227e7b502110afb4f822288433e329c3bcd7f635188b38b8b3434f913ccd",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_25_12",
+    "scope": "senales",
+    "base": "888fdd0bcc94ea56a1bd025d4a083741f0fb5f7bfebc2f52f2fe1011936e1873",
+    "installed": "8926ed433fbf92a803ac6f673d1716b6d01f30608896585fd02ca9ae4b9b1ecb",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_26_09",
+    "scope": "senales",
+    "base": "316ef7553f5a4ff48f4f46b80d55021544ca5fee9039f994f32ad87e1165ffc2",
+    "installed": "ba537b736cdaf6f981fea42a1507eb36e45153d07d35d34385f32ca739b6cebf",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_26_10",
+    "scope": "senales",
+    "base": "c5896ed062dfbf20680fc087901d49a5cffc8a2bdfeee15c7fa8ad517357727b",
+    "installed": "013328e17fa72675d303c568a238c59038137df583c47fd2b051cff66ce9c660",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_26_11",
+    "scope": "senales",
+    "base": "30e286ebc88181492285b53ce86f23eaf98d31bb1b249c1db208bf8a716eb119",
+    "installed": "7e736870157b8e7c7d5fce3efbc305e2aec6c6b6f5d29a7bf214124d39d898a1",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_26_12",
+    "scope": "senales",
+    "base": "5aa30cd5cbe6f479beb165c4e840fe637c75c8058f279ff4da60136a28e8615f",
+    "installed": "f761cd062313c5cdb7ae79050991363593204248d75990d92e87cecd590e9a08",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_27_10",
+    "scope": "senales",
+    "base": "f1a9ab47786a57d90d1faae032efbb6ed09615115df14ffe1fa6e0d476ee99ea",
+    "installed": "8f8467b837203a1f8c8380da4c39bbbae1095d34a64aab305b20ba9d671b1422",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_27_11",
+    "scope": "senales",
+    "base": "1c2fbe4527b1e5c8654eca1a0acf9d10bd71a0de3c67612de7c69e13f517e7b8",
+    "installed": "cc6f3d5df07581ff47388787cb109ea4cbc88611baf971fc581b4b8102c43b70",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_27_12",
+    "scope": "senales",
+    "base": "5389a98fe9ddf01e96f4bcec41ebf792fc2a27c1a1ad130158378ebbccec4f7c",
+    "installed": "5e5415c5dada6f1bd152a7013d1f743ca8b903cd8498a3cfdea2833e6fcec40b",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_28_11",
+    "scope": "senales",
+    "base": "11e2bfcf2c5caf2eea4578ff3e9328d59661e258fb4d44e7f177d131ff8285fb",
+    "installed": "496ae0e09842b20f1bcd0df50b656643e7df1f97a71cf3820b919a2b6c7cff00",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_29_11",
+    "scope": "senales",
+    "base": "2f5f2b7c0ce30ee03efbc1eefccc48f6369d54784e7dd081a3ba16ee8a4264d1",
+    "installed": "e9781640010b6b41d00fd2a066f3e14639471231e46af801a8d6bcadd2b61dc4",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_29_12",
+    "scope": "senales",
+    "base": "de90ac24b8fa3ed438db8ef6be491496455b42b0e2aa5691894c82199de025e9",
+    "installed": "1e412cf4078ee9797d456e5f4795241255ce25927a496e640ecb788e4c5ef7aa",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_30_14",
+    "scope": "senales",
+    "base": "b3c449ba3ab659009a6dd5b1209dcb0d9ae50826f5c9b0ef4a3d53c2f6b2ecc5",
+    "installed": "5a029779195c6594501687eb5102c918ce2b12742b05349da526d0e31c5f4198",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_30_15",
+    "scope": "senales",
+    "base": "d331f3634ae41bbb0b48df469f5afbb6ff0b3739e66318fa3fcda05a143c01c4",
+    "installed": "fe7dca0cf76f4820c86314ec2a3a842c4e278f722760aac039e13c911ac4d316",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_31_14",
+    "scope": "senales",
+    "base": "dcdf55a98e29a6356ed129906e1a56b74f1307e62bce323cc23945019f2c718d",
+    "installed": "0c4fdea12b53704e963526ae14c37d37acb7d6f1116b9b0459b3b58745b04c77",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_31_15",
+    "scope": "senales",
+    "base": "ef83d1203c3f131e2f9f6a11365ceffee8e0a4f58cabbda8a44747201c990d65",
+    "installed": "df3fb8524b2203557bcc99015c21dee8b17a45b86f302cfb91a2b28e5ab90096",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_31_17",
+    "scope": "matalenas",
+    "base": "f7304c6e4494f88897295b5279385d24d04593c6f38ea42ca77d56274c15dcec",
+    "installed": "0576f0e139e5dab91f74703b92619cadb21ae5c44999b510f94222d3e2112edc",
+    "major_collision_changed": false
+  },
+  {
+    "chunk": "c_33_13",
+    "scope": "camello-v4",
+    "base": "eeec05fc2777aba60d59ff9943c366ac312b341733bba667346a82ceb31fc587",
+    "installed": "7cc26f1a9f0bb626cb01a200b87090bcd163a91ed00d52981f5674d8156ff387",
+    "major_collision_changed": false
+  }
+]
