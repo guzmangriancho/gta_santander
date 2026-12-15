@@ -17,7 +17,11 @@ from pipeline.interchanges.perimetro import get,mesh,group_bytes,output_path,wri
 cli=argparse.ArgumentParser(description='Find and test candidate surface car parks for the existing border-first planner')
 for field in ('base','out','osm'):cli.add_argument('--'+field,type=Path,required=True)
 cli.add_argument('--previous-inventory',type=Path,help='Keep placements already accepted in this output base')
-args=cli.parse_args(); previous={r['id'] for r in json.loads(args.previous_inventory.read_text()) if r['status']=='preview'} if args.previous_inventory else set(); B=args.base.resolve(); O=args.out.resolve()
+cli.add_argument('--retry-perimeter-of',type=Path,help='Retry only perimeter/seed failures recorded by a prior run')
+args=cli.parse_args(); retry=({r['id'] for r in json.loads(args.retry_perimeter_of.read_text()) if r.get('status')=='planner_rejected' and r.get('reason') in ('site seed is not on one wide paved body','no single supported perimeter aisle')} if args.retry_perimeter_of else None)
+if retry is not None:
+ from pipeline.marcas.parking_spines import generate
+previous={r['id'] for r in json.loads(args.previous_inventory.read_text()) if r['status']=='preview'} if args.previous_inventory else set(); B=args.base.resolve(); O=args.out.resolve()
 if O.is_relative_to(B):cli.error('choose a new output outside the base')
 O.mkdir(parents=True,exist_ok=True); t=ET.parse(args.osm).getroot(); conv=Transformer.from_crs('epsg:4326','epsg:25830',always_xy=True); ref=read(B/'datos_reales/island_blueprint.json'); orx,orz=ref['coordinate_reference_system']['source_origin_e_n_m'];land=transform(lambda x,z,*_:(np.asarray(x)-orx,orz-np.asarray(z)),shape(ref['island']['outline']));
 nodes={e.get('id'):e for e in t.findall('node')};K=sorted(read(B/WORLD/'world_index.json')['chunks'],key=lambda e:e['id']); rb=STRtree([box(m['center_world_xz'][0]-250,m['center_world_xz'][1]-250,m['center_world_xz'][0]+250,m['center_world_xz'][1]+250) for m in K]); rows=[]; found=[]; pending=defaultdict(list); segments_by_tile={}
@@ -48,7 +52,7 @@ def world(e):
  a,b=conv.transform(float(e.get('lon')),float(e.get('lat')));return a-orx,orz-b
 for e in list(t.findall('node'))+list(t.findall('way'))+list(t.findall('relation')):
  tags=valtags(e)
- if tags.get('amenity')!='parking':continue
+ if tags.get('amenity')!='parking' or (retry is not None and e.get('id') not in retry):continue
  q=dict(id=e.get('id'),osm_type=e.tag,type=tags.get('parking'),name=tags.get('name'),access=tags.get('access')); rows.append(q)
  if e.tag=='node':
   q.update(status='point_without_parking_extent' if land.covers(Point(*world(e))) else 'outside_main_island');continue
@@ -87,7 +91,9 @@ for e in list(t.findall('node'))+list(t.findall('way'))+list(t.findall('relation
  if not surface_tag and (support<.80 or tags.get('layer','0')!='0' or tags.get('covered')=='yes' or tags.get('tunnel') not in (None,'no')):q['status']='surface_type_not_confirmed';continue
  pp=polygons(f); f=max(pp,key=lambda v:v.area) if pp else None
  if f is None or f.area<85:q['status']='no_continuous_parking_surface';continue
- seed=f.representative_point(); x,z=seed.x,seed.y; a0,b0,a1,b1=poly.bounds; radius=max(x-a0,z-b0,a1-x,b1-z)+13
+ cores=polygons(f.buffer(-5.25)) if retry is not None else []
+ if retry is not None:q['seed_trial_core_count']=len(cores)
+ seed=(max(cores,key=lambda c:c.area) if cores else f).representative_point(); x,z=seed.x,seed.y; a0,b0,a1,b1=poly.bounds; radius=max(x-a0,z-b0,a1-x,b1-z)+13
  occupied=[]; near_lot=poly.buffer(.5)
  for g in gs.values():
   old=g[3]; idx=np.abs(old[:,0,6:9]-[.9,.9,.9]).max(1)<.24
@@ -114,6 +120,7 @@ for q,spec,poly,cache,gs,occupied in found:
   if not pieces or abs(checked-area)>max(.00002,area*1e-6):raise ValueError('cannot assign all strokes to exactly one streaming tile')
  except ValueError as ex:q.update(status='planner_rejected',reason=str(ex)); print('rejected',q['id'],ex,flush=True); continue
  accepted.append(poly)
+ if retry is not None:q['trial_layout']=spec['apron_fill']['trial_layout']
  q.update(status='preview',bays=bays,interior_aisles=aisles,source_ways=spec['apron_fill']['entry_ways'],paint_tiles=[ck for ck,_ in pieces]); print('preview',q['id'],bays,flush=True)
  for ck,part in pieces:pending[ck].append((part,spec,cache[ck][0]))
 for ck,items in pending.items():
