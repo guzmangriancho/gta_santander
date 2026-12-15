@@ -469,6 +469,10 @@ func _build_tramo(
 		var s_len: float = float(spec["single_m"])
 		var use_pretil: bool = bool(tramo.get("pretil", false))
 		var post_positions: Array[Vector3] = []
+		# Optional surveyed elevations, on the same point list. Null preserves
+		# the usual surface snap for portions without an explicit source height.
+		var grades_v: Variant = tramo.get("cotas_y", [])
+		var grades: Array = grades_v if grades_v is Array and grades_v.size() == pts2d.size() else []
 
 		for seg_i in range(pts2d.size() - 1):
 			var a2: Vector2 = pts2d[seg_i]
@@ -479,7 +483,13 @@ func _build_tramo(
 				continue
 			var dir2: Vector2 = seg_xz / total_horiz
 
-			var ya: float = (float(sampler.call(a2.x, a2.y)) if snap else 0.0) + y_off
+			var have_a := not grades.is_empty() and (grades[seg_i] is float or grades[seg_i] is int)
+			var have_b := not grades.is_empty() and (grades[seg_i + 1] is float or grades[seg_i + 1] is int)
+			var explicit_span := have_a or have_b
+			var ya: float = (float(grades[seg_i]) if have_a else float(sampler.call(a2.x, a2.y)) if snap else 0.0) + y_off
+			var yb := ya
+			if explicit_span:
+				yb = (float(grades[seg_i + 1]) if have_b else float(sampler.call(b2.x, b2.y)) if snap else 0.0) + y_off
 			var p3a := Vector3(a2.x, ya, a2.y)
 			_place_post_dedup(post_positions, p3a, dir2, out_instances, post_id)
 
@@ -495,6 +505,9 @@ func _build_tramo(
 				var sp_end2: Vector2 = a2.lerp(b2, t1)
 				var sy0: float = (float(sampler.call(sp_start2.x, sp_start2.y)) if snap else ya) + y_off
 				var sy1: float = (float(sampler.call(sp_end2.x, sp_end2.y)) if snap else ya) + y_off
+				if explicit_span:
+					sy0 = lerpf(ya, yb, t0)
+					sy1 = lerpf(ya, yb, t1)
 				var q0 := Vector3(sp_start2.x, sy0, sp_start2.y)
 				var q1 := Vector3(sp_end2.x, sy1, sp_end2.y)
 

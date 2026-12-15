@@ -89,6 +89,18 @@
       ],
       "rot_deg": 0.0,
       "snap_to_ground": true
+    },
+    {
+      "id": "camello_muro_paseo_norte",
+      "asset_id": "camello_muro_paseo_norte",
+      "pos_xz": [
+        1930.0,
+        -978.0
+      ],
+      "snap_to_ground": false,
+      "is_building": false,
+      "collision_asset_id": "camello_muro_paseo_norte_col",
+      "collision_layer": 4
     }
   ]
 }
