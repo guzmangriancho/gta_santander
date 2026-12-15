@@ -192,7 +192,7 @@ def separate_asymmetric_banks(bays, bay_width, min_depth, gap=.32):
     return result
 
 
-def fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec):
+def fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec,preferred_axis=None):
     shell=np.asarray(body.simplify(1.05).exterior.coords)
     vs=np.diff(shell,axis=0); sizes=np.linalg.norm(vs,axis=1)
     origin=np.asarray(inset.centroid.coords[0]); primary=[]
@@ -201,6 +201,8 @@ def fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec):
         if any(abs(axis@d)>.97 for d in primary):continue
         primary.append(axis)
         if len(primary)>=2:break
+    if preferred_axis is not None:
+        primary=[preferred_axis]
     outside=sh.union_all([Polygon(q) for q in outer])
     routing=paved.difference(outside.buffer(.018))
     ring_keep=ring.buffer(aisle/2,cap_style='round')
@@ -214,7 +216,7 @@ def fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec):
         corridors=ring_connectors(r,v0,v1,u0,u1)
         if corridors is None:continue
         prot=[tf(p) for p in protected]
-        for phase in np.arange(.5,width_step,2.):
+        for phase in np.arange(.5,width_step,.65 if preferred_axis is not None else 2.):
             seeds=np.arange(v0+aisle/2+phase,v1-aisle/2,width_step)
             lanes,bays,_=plan_apron(uv,corridors,seeds,depth,width,aisle,spec,protected=prot)
             if bays and (best is None or (len(bays),len(lanes))>(len(best[1]),len(best[0]))):
@@ -222,6 +224,24 @@ def fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec):
                 world=[origin+q[:,0,None]*d+q[:,1,None]*n for q in clean]
                 best=lanes,world
     return best if best is not None else ([],[])
+
+
+def preferred_axis_of_loop(chunks, spec):
+    """Reuse the orientation perpendicular to the longer sides of a mapped loop.
+
+    This pins heading only, not positions, lane count, or individual spaces.
+    It never takes precedence over the perimeter or vehicle clearances.
+    """
+    if not spec: return None
+    routes=graph_paths(chunks,[spec['loop_way']])
+    loops=[p for p in routes if len(p)>5 and np.linalg.norm(p[0,[0,2]]-p[-1,[0,2]])<.12]
+    if len(loops)!=1: raise ValueError('preferred centre axis needs one existing closed loop')
+    frame=np.asarray(LineString(loops[0][:,[0,2]]).simplify(.85,preserve_topology=False).coords)
+    if len(frame)!=5: raise ValueError('cannot read the longer opposing sides of centre-axis loop')
+    vs=np.diff(frame,axis=0); length=np.linalg.norm(vs,axis=1)
+    a,b=max(((0,2),(1,3)),key=lambda ij:length[ij[0]]+length[ij[1]])
+    n=vs[a]/length[a]-vs[b]/length[b]; n/=np.linalg.norm(n)
+    return np.array([n[1],-n[0]])
 
 
 def generate(spec,chunks,groups):
@@ -248,7 +268,10 @@ def generate(spec,chunks,groups):
     if not gates:raise ValueError('no proven vehicle connection from existing gate to perimeter')
     outer,sweeps=prioritize_edges(paved,body,ring,gates,aisle,width,depth,spec,mouths)
     if not outer:raise ValueError('no complete edge bays fit with the existing gate and perimeter aisle')
-    lanes,center=fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec)
+    fixed=preferred_axis_of_loop(chunks,cfg.get('preferred_center_axis'))
+    lanes,center=fit_center(body,paved,inset,ring,outer,gates,sweeps,width,depth,aisle,spec,fixed)
+    if fixed is not None:
+        print('preferred centre direction',fixed.round(4).tolist())
     paint=Painter(deck)
     nominal=float(np.median(np.concatenate([p[:,1] for p in routes])))
     draw_bay_marks(paint,outer+center,lambda p:np.array([p[0],nominal,p[1]]),WHITE)

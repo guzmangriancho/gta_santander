@@ -21,7 +21,10 @@
     "search_radius_m": 60.0,
     "entry_ways": [
       "68326956"
-    ]
+    ],
+    "preferred_center_axis": {
+      "loop_way": "68326956"
+    }
   },
   "status": "Prueba geométrica sobre la calzada del juego. No representa las plazas de pavi-césped que estrenó el aparcamiento real en agosto de 2026."
 }
