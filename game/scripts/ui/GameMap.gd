@@ -109,6 +109,12 @@ func _ready() -> void:
 	_load_task = WorkerThreadPool.add_task(_load_data.bind(dir), false, "map_load")
 
 
+func _exit_tree() -> void:
+	if _load_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_load_task)
+		_load_task = -1
+
+
 func is_loaded() -> bool:
 	return _ready_data
 
@@ -152,7 +158,8 @@ func _build_ui() -> void:
 	_vp = SubViewport.new()
 	_vp.disable_3d = true
 	_vp.transparent_bg = false
-	_vp.msaa_2d = Viewport.MSAA_4X
+	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
+		_vp.msaa_2d = Viewport.MSAA_4X
 	_vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR
 	svc.add_child(_vp)
 

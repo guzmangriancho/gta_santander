@@ -125,6 +125,7 @@ void fragment() {
 """
 
 const MAX_ASYNC_CHUNK_IO := 2
+const STARTUP_COLLISION_MARGIN_M := 100.0
 const HARDSCAPE_MID_EXTENSION_M := 250.0
 const MAX_ASYNC_AF_OCC := 1
 
@@ -233,7 +234,7 @@ func _drain_all_worker_tasks() -> void:
 	_io_mutex.unlock()
 
 
-func initialize(world_dir: String) -> Dictionary:
+func initialize(world_dir: String, texture_max_size: int = 0, terrain_lite: bool = false) -> Dictionary:
 	_world_dir = world_dir
 	var idx_data: Variant = WorldDataLoader.load_json(world_dir.path_join("world_index.json"))
 	if idx_data == null or not (idx_data is Dictionary):
@@ -287,6 +288,7 @@ func initialize(world_dir: String) -> Dictionary:
 		_chunk_centers[key] = Vector2(float(ca[0]), float(ca[1]))
 
 	asset_catalog = AssetCatalog.new()
+	asset_catalog.texture_max_size = texture_max_size
 	asset_catalog.ensure_loaded()
 	zone_interpreter = ZoneMapInterpreter.new()
 	zone_interpreter.reload_all(world_index)
@@ -299,7 +301,7 @@ func initialize(world_dir: String) -> Dictionary:
 	_overview = OverviewTerrain.new()
 	_overview.name = "OverviewAndSea"
 	add_child(_overview)
-	_terrain_mat = _overview.build(_world_dir, world_index, _sidewalk_mat, _road_mat)
+	_terrain_mat = _overview.build(_world_dir, world_index, _sidewalk_mat, _road_mat, terrain_lite)
 
 	var dune_grass := preload("res://scripts/world/PuntalDryGrass.gd").new()
 	dune_grass.name = "PuntalDryGrass"
@@ -664,6 +666,7 @@ func update_streaming(
 	force_sync_near: bool = false,
 	focus_vel: Vector3 = Vector3.ZERO,
 	cam_fwd_xz: Vector2 = Vector2.ZERO,
+	startup: bool = false,
 ) -> void:
 	if _chunk_metas.is_empty():
 		return
@@ -766,7 +769,8 @@ func update_streaming(
 		var d_safety := float(item["d_safety"])
 		var d_min := float(item["d2"])
 		var is_sync_hit := (
-			(force_sync_near and d_cam <= sync_sq)
+			(force_sync_near and not startup and d_cam <= sync_sq)
+			or (startup and _intersects_start_area(item["key"], cam_xz))
 			or d_cam <= crit_sq
 			or d_safety <= crit_sq
 		)
@@ -816,7 +820,7 @@ func update_streaming(
 		_mount_new_chunk(chunk, key, d_min)
 		chunk.set_collisions_enabled(true)
 		# Cosmetic facades are built asynchronously after the teleport.
-		if _occlusion_enabled and d_min <= occ_sq:
+		if not startup and _occlusion_enabled and d_min <= occ_sq:
 			chunk.set_occluder_enabled(true)
 		if (not af_enabled or chunk.has_auto_facades()) and (not _occlusion_enabled or d_min > occ_sq or chunk.is_occluder_built()):
 			chunk.release_raw_buildings_data()
@@ -851,10 +855,10 @@ func update_streaming(
 		elif d_min <= occ_sq:
 			if ch.is_occluder_built():
 				ch.set_occluder_enabled(true)
-			elif force_sync_near or d_cam <= crit_sq:
+			elif not startup and (force_sync_near or d_cam <= crit_sq):
 				ch.set_occluder_enabled(true)
 
-		if force_sync_near and d_min <= col_sq:
+		if force_sync_near and not startup and d_min <= col_sq:
 			if d_cam <= sync_sq:
 				if not ch.is_collisions_complete():
 					ch.set_collisions_enabled(true)
@@ -1294,6 +1298,27 @@ func find_nearest_poi(world_pos: Vector3, max_dist_m: float = 20.0) -> Dictionar
 						"dist_m": sqrt(d2),
 					}
 	return best_poi
+
+
+# Tile-AABB coverage matters here: a spawn near a chunk corner may need
+# colliders from several tiles even if their centers are well outside 265 m.
+func _intersects_start_area(key: Vector2i, point: Vector2) -> bool:
+	var center: Vector2 = _chunk_centers[key]
+	var delta := (point - center).abs() - Vector2.ONE * (_chunk_size * 0.5)
+	return delta.max(Vector2.ZERO).length_squared() <= STARTUP_COLLISION_MARGIN_M * STARTUP_COLLISION_MARGIN_M
+
+
+func is_start_area_ready(pos: Vector3) -> bool:
+	var point := Vector2(pos.x, pos.z)
+	var found := false
+	for key: Vector2i in _chunk_centers:
+		if not _intersects_start_area(key, point):
+			continue
+		found = true
+		var chunk: WorldChunk = _loaded_chunks.get(key)
+		if chunk == null or not chunk.is_collisions_complete():
+			return false
+	return found
 
 
 ## Number of outstanding streaming jobs (chunk loads, IO, auto-facades). 0 = settled.

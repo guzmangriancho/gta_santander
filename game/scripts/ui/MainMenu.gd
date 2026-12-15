@@ -2,11 +2,11 @@ extends Control
 
 ## Main menu + loading screen for GTA Santander.
 ## The world scene is loaded/instantiated behind an opaque loading screen and only
-## revealed once chunk streaming and the map data have fully settled.
+## revealed once the spawn area has physics. Far detail streams afterward.
 
 const WORLD_SCENE := "res://scenes/world/WorldRoot.tscn"
 const MIN_LOADING_S := 2.0
-const STABLE_FRAMES := 25
+const STABLE_FRAMES := 3
 const TIMEOUT_S := 120.0
 const ACCENT := Color(0.86, 0.13, 0.17)  # rojo Cantabria
 const TIPS: Array[String] = [
@@ -21,6 +21,12 @@ const TIPS: Array[String] = [
 var _bg: TextureRect
 var _menu: Control
 var _loading: Control
+var _graphics_panel: Control
+var _graphics_summary: Label
+var _graphics := GraphicsSettings.load_saved()
+var _graphics_options: Array[OptionButton] = []
+var _graphics_error: Label
+var _previous_disable_3d := false
 var _bar_fill: ColorRect
 var _bar_back: ColorRect
 var _status: Label
@@ -30,10 +36,9 @@ var _title_font: SystemFont
 var _t := 0.0
 
 var _world: Node
-var _phase := 0  # 0 menu, 1 loading resource, 2 streaming, 3 done
-var _load_t := 0.0
+var _phase := 0  # 0 menu, 1 loading resource, 2 streaming, 3 done, 4 error
+var _load_start_ms := 0
 var _stable := 0
-var _max_pending := 1
 var _progress := 0.0
 var _tip_idx := 0
 var _tip_t := 0.0
@@ -91,6 +96,9 @@ void fragment() {
 
 	_menu = _build_menu()
 	root.add_child(_menu)
+	_graphics_panel = _build_graphics()
+	_graphics_panel.hide()
+	root.add_child(_graphics_panel)
 	_loading = _build_loading()
 	_loading.visible = false
 	root.add_child(_loading)
@@ -157,8 +165,107 @@ func _build_menu() -> Control:
 	spacer.custom_minimum_size = Vector2(0, 48)
 	col.add_child(spacer)
 	col.add_child(_menu_button("JUGAR", _on_play))
+	col.add_child(_menu_button("GRÁFICOS", _open_graphics))
+	_graphics_summary = _label("", 15, Color(1, 1, 1, 0.72))
+	col.add_child(_graphics_summary)
+	_update_graphics_summary()
 	col.add_child(_menu_button("SALIR", func(): get_tree().quit()))
 	return m
+
+
+func _build_graphics() -> Control:
+	var overlay := CenterContainer.new()
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0.04, 0.06, 0.10, 0.98)
+	box.set_corner_radius_all(8)
+	box.content_margin_left = 32
+	box.content_margin_right = 32
+	box.content_margin_top = 24
+	box.content_margin_bottom = 24
+	panel.add_theme_stylebox_override("panel", box)
+	overlay.add_child(panel)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 14)
+	panel.add_child(col)
+	col.add_child(_label("Gráficos", 30, Color.WHITE, _title_font))
+	var profiles := HBoxContainer.new()
+	profiles.add_theme_constant_override("separation", 8)
+	col.add_child(profiles)
+	for i in [0, 1, 2]:
+		var button := Button.new()
+		button.text = ["Equilibrado", "Gráfica integrada", "Lejano"][i]
+		button.pressed.connect(_choose_profile.bind(i))
+		profiles.add_child(button)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 20)
+	grid.add_theme_constant_override("v_separation", 8)
+	col.add_child(grid)
+	for i in GraphicsSettings.FIELDS.size():
+		var title: String = ["Distancia de detalle", "Resolución 3D", "Sombras", "Texturas de biblioteca", "Material del terreno"][i]
+		grid.add_child(_label(title, 16, Color.WHITE))
+		var option := OptionButton.new()
+		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		option.custom_minimum_size.y = 36
+		for text: String in GraphicsSettings.OPTIONS[GraphicsSettings.FIELDS[i]]:
+			option.add_item(text)
+		_graphics_options.append(option)
+		grid.add_child(option)
+	var info := _label("La distancia mantiene el horizonte y las colisiones. El material simplificado reduce detalle de costa, césped y espuma. El límite de texturas no afecta a los modelos GLB ni a las máscaras del terreno.", 14, Color(1, 1, 1, 0.68))
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.custom_minimum_size.x = 380.0
+	col.add_child(info)
+	_graphics_error = _label("", 14, Color.SALMON)
+	col.add_child(_graphics_error)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_END
+	actions.add_theme_constant_override("separation", 8)
+	col.add_child(actions)
+	var cancel := Button.new()
+	cancel.text = "Cancelar"
+	cancel.pressed.connect(_close_graphics)
+	actions.add_child(cancel)
+	var save := Button.new()
+	save.text = "Guardar"
+	save.pressed.connect(_save_graphics)
+	actions.add_child(save)
+	return overlay
+
+
+func _open_graphics() -> void:
+	for i in _graphics_options.size():
+		_graphics_options[i].select(_graphics.values[i])
+	_graphics_error.text = ""
+	_menu.hide()
+	_graphics_panel.show()
+
+
+func _close_graphics() -> void:
+	_graphics_panel.hide()
+	_menu.show()
+
+
+func _choose_profile(index: int) -> void:
+	for i in _graphics_options.size():
+		_graphics_options[i].select(GraphicsSettings.PROFILES[index][i])
+
+
+func _save_graphics() -> void:
+	var next := GraphicsSettings.new()
+	for i in _graphics_options.size():
+		next.values[i] = _graphics_options[i].selected
+	if next.save() != OK:
+		_graphics_error.text = "No se pudieron guardar los ajustes."
+		return
+	_graphics = next
+	_update_graphics_summary()
+	_close_graphics()
+
+
+func _update_graphics_summary() -> void:
+	_graphics_summary.text = "Detalle %s · 3D %s · Sombras %s" % [GraphicsSettings.OPTIONS["distance"][_graphics.values[0]].to_lower(), GraphicsSettings.OPTIONS["scale"][_graphics.values[1]], GraphicsSettings.OPTIONS["shadows"][_graphics.values[2]].to_lower()]
 
 
 func _menu_button(text: String, cb: Callable) -> Button:
@@ -226,13 +333,16 @@ func _on_play() -> void:
 	if _phase != 0:
 		return
 	_phase = 1
-	_load_t = 0.0
+	_load_start_ms = Time.get_ticks_msec()
+	_stable = 0
+	_progress = 0.0
 	_menu.visible = false
 	_loading.visible = true
 	_tip_idx = randi() % TIPS.size()
 	_tip.text = TIPS[_tip_idx]
 	_status.text = "Cargando escena..."
-	ResourceLoader.load_threaded_request(WORLD_SCENE)
+	if ResourceLoader.load_threaded_request(WORLD_SCENE) != OK:
+		_fail_loading("No se pudo iniciar la carga del mundo.")
 
 
 func _process(delta: float) -> void:
@@ -244,9 +354,9 @@ func _process(delta: float) -> void:
 		_bg.scale = Vector2(s, s)
 		_bg.position = Vector2(sin(_t * 0.05) * 30.0, cos(_t * 0.04) * 18.0)
 
-	if _phase == 0:
+	if _phase == 0 or _phase == 4:
 		return
-	_load_t += delta
+	var load_s := (Time.get_ticks_msec() - _load_start_ms) / 1000.0
 	_tip_t += delta
 	if _tip_t > 5.0:
 		_tip_t = 0.0
@@ -264,16 +374,16 @@ func _process(delta: float) -> void:
 			_phase = 2
 			_spawn_world.call_deferred()
 		elif st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			_status.text = "Error cargando el mundo."
+			_fail_loading("Error cargando el mundo.")
 	elif _phase == 2 and _world != null and _world.is_inside_tree():
-		var pending: int = _world.get_pending_work()
-		_max_pending = maxi(_max_pending, pending)
-		var p := 1.0 - float(pending) / float(maxi(_max_pending, 1))
-		_set_progress(maxf(_progress, 0.2 + 0.8 * p))
-		_status.text = "Cargando calles y edificios (%d pendientes)..." % pending if pending > 0 else "Ultimando detalles..."
-		_stable = _stable + 1 if pending == 0 else 0
-		if (_stable >= STABLE_FRAMES and _load_t >= MIN_LOADING_S) or _load_t > TIMEOUT_S:
+		var ready: bool = _world.is_spawn_ready()
+		_set_progress(0.95 if ready else 0.55)
+		_status.text = "Ultimando detalles..." if ready else "Preparando calles y colisiones de salida..."
+		_stable = _stable + 1 if ready else 0
+		if _stable >= STABLE_FRAMES and load_s >= MIN_LOADING_S:
 			_finish()
+		elif load_s > TIMEOUT_S:
+			_fail_loading("La zona de salida no está lista. Vuelve al menú y prueba una distancia más corta.")
 
 	_bar_fill.size = Vector2(_bar_back.size.x * _progress, 4)
 
@@ -287,13 +397,42 @@ func _spawn_world() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var packed: PackedScene = ResourceLoader.load_threaded_get(WORLD_SCENE)
+	if packed == null:
+		_fail_loading("Error al abrir la escena del mundo.")
+		return
+	_previous_disable_3d = get_viewport().disable_3d
+	get_viewport().disable_3d = true
 	_world = packed.instantiate()
+	_world.graphics_settings = _graphics
+	_world.progressive_start = true
 	get_tree().root.add_child(_world)
+	_world.set_loading_input_blocked(true)
 	_set_input_enabled(_world, false)
+
+
+func _fail_loading(message: String) -> void:
+	_phase = 4
+	_status.text = message
+	if is_instance_valid(_world):
+		get_viewport().disable_3d = _previous_disable_3d
+		_world.queue_free()
+		_world = null
+	_saved_input.clear()
+	var back := Button.new()
+	back.text = "Volver al menú"
+	back.pressed.connect(func() -> void:
+		back.queue_free()
+		_loading.hide()
+		_menu.show()
+		_phase = 0
+	)
+	_status.get_parent().add_child(back)
 
 
 func _finish() -> void:
 	_phase = 3
+	get_viewport().disable_3d = _previous_disable_3d
+	_world.set_loading_input_blocked(false)
 	_set_progress(1.0)
 	_status.text = "¡Listo!"
 	_set_input_enabled(_world, true)

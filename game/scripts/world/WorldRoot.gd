@@ -41,13 +41,13 @@ const QUALITY_PRESETS: Array[Dictionary] = [
 		"fxaa": Viewport.SCREEN_SPACE_AA_FXAA,
 	},
 	{
-		"name": "Ultra FPS",
-		"near": 650.0,
-		"mid": 1350.0,
-		"unload": 1650.0,
-		"auto": 680.0,
-		"auto_unload": 850.0,
-		"occ": 550.0,
+		"name": "Distancia corta",
+		"near": 520.0,
+		"mid": 900.0,
+		"unload": 1120.0,
+		"auto": 460.0,
+		"auto_unload": 620.0,
+		"occ": 460.0,
 		"shadow_street": 200.0,
 		"shadow_air": 550.0,
 		"detail_scale": 0.72,
@@ -83,6 +83,8 @@ var _chase_camera: ChaseCamera
 var _pedestrian: PedestrianController
 var _quality_idx: int = 0
 var _occlusion_on: bool = true
+var graphics_settings: GraphicsSettings
+var progressive_start := false
 
 var _mode: ControlMode = ControlMode.MODE_CAR
 var _prev_ground_mode: ControlMode = ControlMode.MODE_CAR
@@ -100,6 +102,9 @@ var _map: GameMap
 
 
 func _ready() -> void:
+	if graphics_settings == null:
+		graphics_settings = GraphicsSettings.load_saved()
+	_quality_idx = int(graphics_settings.values[0])
 	_setup_environment()
 
 	_world_mgr = WorldManager.new()
@@ -107,7 +112,7 @@ func _ready() -> void:
 	add_child(_world_mgr)
 
 	var world_dir := WorldDataLoader.resolve_repo_path("data/processed/world")
-	_world_mgr.initialize(world_dir)
+	_world_mgr.initialize(world_dir, graphics_settings.texture_max_size(), graphics_settings.values[4] == 1)
 
 	_skidmarks = SkidmarkSystem.new()
 	_skidmarks.name = "SkidmarkSystem"
@@ -129,7 +134,7 @@ func _ready() -> void:
 	add_child(_pedestrian)
 
 	_apply_mode(ControlMode.MODE_CAR)
-	_apply_quality_preset(0)
+	_apply_quality_preset(_quality_idx)
 
 	_map = GameMap.new()
 	_map.name = "GameMap"
@@ -138,7 +143,7 @@ func _ready() -> void:
 	var vp := get_viewport()
 	if vp != null:
 		vp.use_occlusion_culling = _occlusion_on
-	jump_to_spot(0)
+	jump_to_spot(0, progressive_start)
 
 
 func _process(delta: float) -> void:
@@ -165,8 +170,7 @@ func _process(delta: float) -> void:
 		_map.update_player(focus_pos, body_f3, cam_f3, focus_vel.length() * 3.6, map_street)
 
 	if _sun != null:
-		var q_cfg: Dictionary = QUALITY_PRESETS[_quality_idx]
-		var target_shadow: float = float(q_cfg["shadow_air"]) if (_mode == ControlMode.MODE_FREEFLY and focus_pos.y > 80.0) else float(q_cfg["shadow_street"])
+		var target_shadow := _shadow_distance(_mode == ControlMode.MODE_FREEFLY and focus_pos.y > 80.0)
 		if absf(_sun.directional_shadow_max_distance - target_shadow) > 1.0:
 			_sun.directional_shadow_max_distance = lerpf(_sun.directional_shadow_max_distance, target_shadow, clampf(delta * 4.0, 0.0, 1.0))
 
@@ -280,7 +284,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_quality_idx = (_quality_idx + 1) % QUALITY_PRESETS.size()
 				_apply_quality_preset(_quality_idx)
 				var q_cfg: Dictionary = QUALITY_PRESETS[_quality_idx]
-				_set_notice("Calidad [F8]: %s" % str(q_cfg["name"]), 2.0)
+				_set_notice("Distancia [F8]: %s" % str(q_cfg["name"]), 2.0)
 				_refresh_hud()
 			KEY_F9:
 				_occlusion_on = not _occlusion_on
@@ -298,7 +302,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_refresh_hud()
 
 
-func jump_to_spot(idx: int) -> void:
+func jump_to_spot(idx: int, startup: bool = false) -> void:
 	if idx < 0 or idx >= TELEPORT_SPOTS.size():
 		return
 	_last_spot_idx = idx
@@ -310,7 +314,7 @@ func jump_to_spot(idx: int) -> void:
 	var fwd3 := Vector3(dir2.x, 0.0, dir2.y).normalized()
 
 	if _world_mgr != null:
-		_world_mgr.update_streaming(pos, true, Vector3.ZERO)
+		_world_mgr.update_streaming(pos, true, Vector3.ZERO, Vector2.ZERO, startup)
 
 	if _mode == ControlMode.MODE_CAR:
 		_car.teleport_to(pos, yaw)
@@ -391,6 +395,17 @@ func _exit_freefly_at_camera() -> void:
 
 
 ## Loading-screen helper: outstanding streaming jobs (+1 while the map data loads).
+func set_loading_input_blocked(blocked: bool) -> void:
+	if _car != null:
+		_car.set_driving_active(not blocked and _mode == ControlMode.MODE_CAR)
+
+
+func is_spawn_ready() -> bool:
+	if _world_mgr == null or _car == null:
+		return false
+	return _world_mgr.is_start_area_ready(TELEPORT_SPOTS[0]["pos"])
+
+
 func get_pending_work() -> int:
 	var n := _world_mgr.get_pending_work() if _world_mgr != null else 1
 	if _map == null or not _map.is_loaded():
@@ -584,14 +599,26 @@ func _apply_quality_preset(idx: int) -> void:
 		_world_mgr.apply_quality_preset(q_cfg)
 	var vp := get_viewport()
 	if vp != null:
+		vp.scaling_3d_scale = GraphicsSettings.SCALES[graphics_settings.values[1]]
 		vp.msaa_3d = int(q_cfg["msaa"]) as Viewport.MSAA
-		vp.screen_space_aa = int(q_cfg["fxaa"]) as Viewport.ScreenSpaceAA
+		if RenderingServer.get_current_rendering_method() != "gl_compatibility":
+			vp.screen_space_aa = int(q_cfg["fxaa"]) as Viewport.ScreenSpaceAA
 		if "mesh_lod_threshold" in vp:
 			vp.set("mesh_lod_threshold", float(q_cfg["lod_px"]))
 	if _sun != null:
 		var fpos := _get_focus_position()
 		var use_air := (_mode == ControlMode.MODE_FREEFLY and fpos.y > 80.0)
-		_sun.directional_shadow_max_distance = float(q_cfg["shadow_air"]) if use_air else float(q_cfg["shadow_street"])
+		var mode: int = graphics_settings.values[2]
+		_sun.shadow_enabled = mode != 2
+		_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if mode == 1 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		_sun.directional_shadow_max_distance = _shadow_distance(use_air)
+
+
+func _shadow_distance(air: bool) -> float:
+	if graphics_settings.values[2] == 1:
+		return 420.0 if air else 165.0
+	var preset := QUALITY_PRESETS[_quality_idx]
+	return float(preset["shadow_air"] if air else preset["shadow_street"])
 
 
 func _get_active_camera() -> Camera3D:

@@ -607,9 +607,14 @@ static func create_terrain_material(
 	grid_origin_world_xz: Vector2,
 	chunk_size_m: float,
 	grid_size_xy: Vector2i,
+	lite: bool = false,
 ) -> ShaderMaterial:
-	var sh := Shader.new()
-	sh.code = TERRAIN_SHADER_SRC
+	var sh: Shader
+	if lite:
+		sh = preload("res://shaders/terrain_lite.gdshader")
+	else:
+		sh = Shader.new()
+		sh.code = TERRAIN_SHADER_SRC
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	mat.set_shader_parameter("use_chunk_mask", use_mask)
@@ -641,7 +646,7 @@ func _load_tunnel_sea_mesh(path: String) -> ArrayMesh:
 	return mesh
 
 
-func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3D, road: StandardMaterial3D) -> ShaderMaterial:
+func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3D, road: StandardMaterial3D, lite: bool = false) -> ShaderMaterial:
 	var gxy: Array = world_idx["grid_size_x_y"]
 	_grid_nx = int(gxy[0])
 	_grid_ny = int(gxy[1])
@@ -667,6 +672,15 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var sea_cut := _load_tunnel_sea_mesh(world_dir.path_join("tunnel_sea_mesh.bin"))
 	if sea_cut != null:
 		_sea_mi.mesh = sea_cut
+	_sea_mi.position = Vector3(-3000.0, float(world_idx.get("sea_level_m", 0.0)), 1000.0)
+	_sea_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	_sea_mi.material_override = sea_mat
+	add_child(_sea_mi)
+
+	if lite:
+		return _build_lite_terrain(world_dir, world_idx, grid_origin_world_xz, Vector2(wb[0], wb[1]), chunk_size)
+
 	var coast_pages := _load_coast_pages(Vector2(wb[0],wb[1]), Vector2i(_grid_nx,_grid_ny), chunk_size)
 	var covachos_atlas := load("res://pilot_coastal_materials/atlas-costa-covachos.png") as Texture2D
 	var covachos_bounds := Vector4(-9157.0, -1910.0, 700.0, 700.0)
@@ -686,12 +700,6 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		_set_covachos_coast(foam_mat, covachos_atlas, covachos_bounds)
 		_set_coast_pages(foam_mat,coast_pages)
 		_sea_mi.material_override = foam_mat
-	else:
-		_sea_mi.material_override = sea_mat
-	_sea_mi.position = Vector3(-3000.0, float(world_idx.get("sea_level_m", 0.0)), 1000.0)
-	_sea_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	add_child(_sea_mi)
 
 	var liencres := {}
 	for site: String in ["valdearenas", "canallave"]:
@@ -718,12 +726,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		urban = load("res://pilot_coastal_materials/atlas-centro-manzanas.png") as Texture2D
 		urban_pages = _load_urban_pages(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), chunk_size)
 	# 2. Coarse OverviewTerrain mesh (50 m/cell)
-	var ov_meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
-	if ov_meta is Dictionary:
-		var om := ov_meta as Dictionary
-		var ogw := int(om["grid_w"])
-		var ogh := int(om["grid_h"])
-		var ov_indices := WorldDataLoader.build_grid_indices(ogw, ogh)
+	if FileAccess.file_exists(world_dir.path_join("overview_terrain_meta.json")):
 		var ov_mat := create_terrain_material(
 			true, _chunk_mask_tex, grid_origin_world_xz, chunk_size, Vector2i(_grid_nx, _grid_ny)
 		)
@@ -746,14 +749,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
 		_set_covachos_coast(ov_mat, covachos_atlas, covachos_bounds)
 		_set_coast_pages(ov_mat,coast_pages)
-		var ov_mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), ov_indices, ov_mat)
-		if ov_mesh != null:
-			_overview_mi = MeshInstance3D.new()
-			_overview_mi.name = "OverviewTerrainMesh"
-			_overview_mi.mesh = ov_mesh
-			_overview_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			_overview_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-			add_child(_overview_mi)
+		_mount_overview(world_dir, ov_mat)
 
 	# 3. Return shared detail terrain material (without discard) for high-res chunks
 	var detail := create_terrain_material(
@@ -778,6 +774,36 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
 	_set_coast_pages(detail,coast_pages)
+	return detail
+
+
+func _mount_overview(world_dir: String, material: ShaderMaterial) -> void:
+	var meta: Variant = WorldDataLoader.load_json(world_dir.path_join("overview_terrain_meta.json"))
+	if not meta is Dictionary:
+		return
+	var indices := WorldDataLoader.build_grid_indices(int(meta["grid_w"]), int(meta["grid_h"]))
+	var mesh := WorldDataLoader.load_terrain_mesh(world_dir.path_join("overview_terrain.bin"), indices, material)
+	if mesh == null:
+		return
+	_overview_mi = MeshInstance3D.new()
+	_overview_mi.name = "OverviewTerrainMesh"
+	_overview_mi.mesh = mesh
+	_overview_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_overview_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	add_child(_overview_mi)
+
+
+func _build_lite_terrain(world_dir: String, world_idx: Dictionary, grid_origin: Vector2, atlas_origin: Vector2, chunk_size: float) -> ShaderMaterial:
+	var size := Vector2i(_grid_nx, _grid_ny)
+	var paving := _load_paving_rollout(atlas_origin, size)
+	var physical := (int(world_idx.get("sidewalk_geometry_version", 0)) == 1
+		and ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/physical.tres"))
+	var overview := create_terrain_material(true, _chunk_mask_tex, grid_origin, chunk_size, size, true)
+	var detail := create_terrain_material(false, null, grid_origin, chunk_size, size, true)
+	for material in [overview, detail]:
+		material.set_shader_parameter("physical_sidewalks", physical)
+		_set_paving_rollout(material, paving, null)
+	_mount_overview(world_dir, overview)
 	return detail
 
 
