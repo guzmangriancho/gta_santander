@@ -53,6 +53,22 @@ static func _dist_pt_to_seg_sq_2d(px: float, pz: float, ax: float, az: float, bx
 
 ## Complete custom landmarks can replace just a few parts of a shared parcel.
 const CUSTOM_LANDMARK_PART_IDS := {
+	# Estaciones: sustituir únicamente los pabellones y la torre. Las naves
+	# y cuerpos contiguos comparten parcela y mantienen su fachada automática.
+	"ES.SDGC.BU.4422001VP3131H_part20": true,
+	"ES.SDGC.BU.4422001VP3131H_part30": true,
+	"ES.SDGC.BU.4422001VP3131H_part38": true,
+	"ES.SDGC.BU.4422023VP3131H_part8": true,
+	"ES.SDGC.BU.4422023VP3131H_part9": true,
+	"ES.SDGC.BU.4422023VP3131H_part10": true,
+	# Doctor Madrazo: conservar el cuerpo bajo nativo (part8).
+	"ES.SDGC.BU.6030053VP3163A_part1": true,
+	"ES.SDGC.BU.6030053VP3163A_part2": true,
+	"ES.SDGC.BU.6030053VP3163A_part3": true,
+	"ES.SDGC.BU.6030053VP3163A_part4": true,
+	"ES.SDGC.BU.6030053VP3163A_part5": true,
+	"ES.SDGC.BU.6030053VP3163A_part6": true,
+	"ES.SDGC.BU.6030053VP3163A_part7": true,
 	# Varadero workshop buildings and the Nave/Edificio Sotoliva.
 	"ES.SDGC.BU.4117004VP3141E_part1": true,
 	"ES.SDGC.BU.4117001VP3141E_part1": true,
@@ -409,6 +425,19 @@ const CUSTOM_LANDMARK_PART_IDS := {
 
 
 const CUSTOM_LANDMARK_PARCELS := {
+	# Edificios completos con la extrusión nativa recortada. El JSON
+	# de zona carga el modelo, pero no desactiva por sí solo estos paños.
+	"4218301VP3141G": true, # Biblioteca Central
+	"4419013VP3141G": true, # Tabacalera
+	"4923101VP3142D": true, # Estación Marítima
+	"4624501VP3142D": true, # Estación de autobuses
+	"0706202VP3100F": true, # Galería Culturas
+	"6838701VP3163H": true, # Gran Hotel Sardinero
+	"9214551VP2191C": true, # Universidad Europea del Atlántico
+	"7037401VP3173E": true, # Balneario de La Concha / BNS
+	"6431020VP3163A": true, # Mercado de Miranda
+	"6124701VP3162C": true, # Caseta de Bombas
+	# Edificio Castilla y manzana contigua, sin Repsol.
 	"3416101VP3131E": true,
 	"3517003VP3131F": true,
 	"3517006VP3131F": true,

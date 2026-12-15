@@ -368,7 +368,7 @@ def main():
     p=ROOT/'assets/mapa/zonas'/ZONE; p.mkdir(parents=True,exist_ok=True)
     save(p/'zona.json',{'id':ZONE,'nombre':'Escuela de Náutica y Planetario','activa':True,'version':1})
     save(p/'objetos.json',{'items':[{'id':ASSET,'asset_id':ASSET,'pos_xz':ORIGIN.tolist(),
-         'rot_deg':round(-math.degrees(ANGLE),7),'snap_to_ground':False,'collision_asset_id':ASSET+'_col','collision_layer':4},*palms()]})
+         'rot_deg':round(-math.degrees(ANGLE),7),'snap_to_ground':False,'is_building':True,'collision_asset_id':ASSET+'_col','collision_layer':4},*palms()]})
     trim(old)
 
 if __name__=='__main__':

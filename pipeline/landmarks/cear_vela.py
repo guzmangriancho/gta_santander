@@ -408,7 +408,7 @@ def main(base=None):
     p=ROOT/'assets/mapa/zonas'/ZONE;p.mkdir(parents=True,exist_ok=True)
     save(p/'zona.json',{'id':ZONE,'nombre':'CEAR de Vela Príncipe Felipe','activa':True,'version':1})
     save(p/'objetos.json',{'items':[{'id':ASSET,'asset_id':ASSET,'pos_xz':ORIGIN.tolist(), 'rot_deg':-9.974,
-         'snap_to_ground':False,'collision_asset_id':ASSET+'_col','collision_layer':4}]})
+         'snap_to_ground':False,'is_building':True,'collision_asset_id':ASSET+'_col','collision_layer':4}]})
     trim()
     clip_service_strip(base)
 

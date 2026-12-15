@@ -11,6 +11,7 @@
       "rot_deg": 0.0,
       "scale": 1,
       "snap_to_ground": false,
+      "is_building": true,
       "collision_asset_id": "castilla_hermida_colision",
       "collision_layer": 4
     }

@@ -486,7 +486,7 @@ def main(base):
     zone=ROOT/'assets/mapa/zonas'/ZONE;zone.mkdir(parents=True,exist_ok=True)
     save(zone/'zona.json',dict(id=ZONE,nombre='Naves de Gamazo, Fundación ENAIRE',activa=True,version=1))
     save(zone/'objetos.json',dict(items=[dict(id=ASSET,asset_id=ASSET,pos_xz=ORIGIN.tolist(),rot_deg=-YAW,
-          snap_to_ground=False,collision_asset_id=ASSET+'_col',collision_layer=4)]))
+          snap_to_ground=False,is_building=True,collision_asset_id=ASSET+'_col',collision_layer=4)]))
     trim(base)
 
 

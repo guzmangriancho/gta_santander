@@ -507,7 +507,7 @@ def build():
 def zone_files(shell):
  zdir=ROOT/'assets/mapa/zonas/centro/biblioteca_central'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"centro/biblioteca_central","nombre":"Biblioteca Central de Cantabria (antiguo Depósito de Tabaco)","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
- items=[{"id":"biblioteca_central","asset_id":"biblioteca_central","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"biblioteca_central_colision","collision_layer":4}]
+ items=[{"id":"biblioteca_central","asset_id":"biblioteca_central","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"is_building":True,"collision_asset_id":"biblioteca_central_colision","collision_layer":4}]
  (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
  m=idx['recursos']['modelos']

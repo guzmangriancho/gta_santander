@@ -250,7 +250,7 @@ def config():
  write(p,j)
  d=ROOT/'assets/mapa/zonas'/key; d.mkdir(exist_ok=True,parents=True)
  write(d/'zona.json',{'id':key,'nombre':'Eje comercial Castilla–Marqués de la Hermida','activa':True,'version':1})
- write(d/'objetos.json',{'items':[{'id':ID,'asset_id':ID,'pos_xz':ANCHOR.tolist(),'y_offset':0.0,'rot_deg':0.0,'scale':1,'snap_to_ground':False,'collision_asset_id':ID+'_colision','collision_layer':4}]})
+ write(d/'objetos.json',{'items':[{'id':ID,'asset_id':ID,'pos_xz':ANCHOR.tolist(),'y_offset':0.0,'rot_deg':0.0,'scale':1,'snap_to_ground':False,'is_building':True,'collision_asset_id':ID+'_colision','collision_layer':4}]})
 
 
 def main():

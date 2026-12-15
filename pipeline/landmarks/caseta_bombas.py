@@ -169,7 +169,7 @@ def main(base):
     if ZONE not in index['zonas']:index['zonas'].append(ZONE);save(p,index)
     zone=ROOT/'assets/mapa/zonas'/ZONE;zone.mkdir(parents=True,exist_ok=True)
     save(zone/'zona.json',dict(id=ZONE,nombre='Caseta de Bombas de Gamazo',activa=True,version=1))
-    save(zone/'objetos.json',dict(items=[dict(id=ASSET,asset_id=ASSET,pos_xz=origin.tolist(),rot_deg=yaw,snap_to_ground=False,collision_asset_id=ASSET+'_col',collision_layer=4)]))
+    save(zone/'objetos.json',dict(items=[dict(id=ASSET,asset_id=ASSET,pos_xz=origin.tolist(),rot_deg=yaw,snap_to_ground=False,is_building=True,collision_asset_id=ASSET+'_col',collision_layer=4)]))
     path.write_bytes(after)
     print(f'GTAB removed {n} triangles of {REF}: origin {origin}, yaw {yaw:.2f}, {l:.2f} x {w:.2f} m, floor {y:.2f}')
 

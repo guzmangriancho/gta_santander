@@ -253,7 +253,7 @@ def build():
 def zone_files(shell):
  zdir=ROOT/'assets/mapa/zonas/centro/tabacalera'; zdir.mkdir(parents=True,exist_ok=True)
  (zdir/'zona.json').write_text(json.dumps({"id":"centro/tabacalera","nombre":"Centro Cívico Tabacalera (antiguo Depósito de Tabacos Elaborados)","activa":True,"version":1},ensure_ascii=False,indent=2)+"\n")
- items=[{"id":"tabacalera","asset_id":"tabacalera","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"collision_asset_id":"tabacalera_colision","collision_layer":4}]
+ items=[{"id":"tabacalera","asset_id":"tabacalera","pos_xz":[float(ANCHOR[0]),float(ANCHOR[1])],"y_offset":0.0,"rot_deg":0.0,"scale":1,"snap_to_ground":False,"is_building":True,"collision_asset_id":"tabacalera_colision","collision_layer":4}]
  (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
  m=idx['recursos']['modelos']

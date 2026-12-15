@@ -9,6 +9,7 @@
       ],
       "rot_deg": -9.8958769,
       "snap_to_ground": false,
+      "is_building": true,
       "collision_asset_id": "nautica_planetario_col",
       "collision_layer": 4
     },

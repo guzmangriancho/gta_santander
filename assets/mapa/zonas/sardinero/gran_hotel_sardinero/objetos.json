@@ -9,6 +9,7 @@
       ],
       "rot_deg": 75.77962913484843,
       "snap_to_ground": false,
+      "is_building": true,
       "collision_asset_id": "gran_hotel_sardinero_col",
       "collision_layer": 4
     }

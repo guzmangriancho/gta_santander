@@ -392,7 +392,7 @@ def register():
  d=ROOT/f'assets/mapa/zonas/centro/{ASSET}';d.mkdir(parents=True,exist_ok=True)
  def write(p,j): p.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\n')
  write(d/'zona.json',{'id':f'centro/{ASSET}','nombre':'Varadero y Sala Naos (Nave Sotoliva)','activa':True,'version':1})
- write(d/'objetos.json',{'items':[{'id':ASSET,'asset_id':ASSET,'pos_xz':ORIGIN.tolist(),'y_offset':0.,'rot_deg':0.,'scale':1,'snap_to_ground':False,'collision_asset_id':ASSET+'_colision','collision_layer':4}]})
+ write(d/'objetos.json',{'items':[{'id':ASSET,'asset_id':ASSET,'pos_xz':ORIGIN.tolist(),'y_offset':0.,'rot_deg':0.,'scale':1,'snap_to_ground':False,'is_building':True,'collision_asset_id':ASSET+'_colision','collision_layer':4}]})
 
 
 def trim(refs,chunk):

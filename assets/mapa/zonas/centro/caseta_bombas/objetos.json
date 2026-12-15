@@ -9,6 +9,7 @@
       ],
       "rot_deg": -10.001847319444783,
       "snap_to_ground": false,
+      "is_building": true,
       "collision_asset_id": "caseta_bombas_col",
       "collision_layer": 4
     }

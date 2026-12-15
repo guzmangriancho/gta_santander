@@ -156,6 +156,6 @@ def main():
  if ZONE not in idx['zonas']:idx['zonas'].append(ZONE);save(ip,idx)
  zp=ROOT/'assets/mapa/zonas'/ZONE;zp.mkdir(parents=True,exist_ok=True)
  save(zp/'zona.json',dict(id=ZONE,nombre='Gran Hotel Sardinero',activa=True,version=1))
- save(zp/'objetos.json',dict(items=[dict(id=A,asset_id=A,pos_xz=O.tolist(),rot_deg=math.degrees(math.atan2(-U[1],U[0])),snap_to_ground=False,collision_asset_id=A+'_col',collision_layer=4)]))
+ save(zp/'objetos.json',dict(items=[dict(id=A,asset_id=A,pos_xz=O.tolist(),rot_deg=math.degrees(math.atan2(-U[1],U[0])),snap_to_ground=False,is_building=True,collision_asset_id=A+'_col',collision_layer=4)]))
  p.write_bytes(b)
 if __name__=='__main__':main()

@@ -9,6 +9,7 @@
       ],
       "rot_deg": -9.974,
       "snap_to_ground": false,
+      "is_building": true,
       "collision_asset_id": "cear_vela_col",
       "collision_layer": 4
     }
