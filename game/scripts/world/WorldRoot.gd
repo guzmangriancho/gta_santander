@@ -99,12 +99,19 @@ var _notice_timer: float = 0.0
 var _inspector_active: bool = false
 var _inspected_data: Dictionary = {}
 var _map: GameMap
+var _pause_menu: PauseMenu
+var _perf_probe: PerformanceProbe
+var _perf_text := ""
+var _loaded_texture_mode := 0
+var _loaded_terrain_mode := 0
 
 
 func _ready() -> void:
 	if graphics_settings == null:
 		graphics_settings = GraphicsSettings.load_saved()
 	_quality_idx = int(graphics_settings.values[0])
+	_loaded_texture_mode = int(graphics_settings.values[3])
+	_loaded_terrain_mode = int(graphics_settings.values[4])
 	_setup_environment()
 
 	_world_mgr = WorldManager.new()
@@ -140,6 +147,11 @@ func _ready() -> void:
 	_map.name = "GameMap"
 	add_child(_map)
 	_map.teleport_requested.connect(_teleport_to_map_point)
+	_map.open_changed.connect(func(_open: bool): reset_performance_frame_clock())
+	_pause_menu = PauseMenu.new()
+	_pause_menu.name = "PauseMenu"
+	_pause_menu.world = self
+	add_child(_pause_menu)
 	var vp := get_viewport()
 	if vp != null:
 		vp.use_occlusion_culling = _occlusion_on
@@ -150,6 +162,8 @@ func _process(delta: float) -> void:
 	if _world_mgr == null:
 		return
 
+	if _perf_probe != null:
+		_perf_probe.observe(_world_mgr)
 	var focus_pos := _get_focus_position()
 	var focus_vel := _get_focus_velocity()
 	var cam_fwd_xz := Vector2.ZERO
@@ -199,8 +213,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var ek := event as InputEventKey
 		match ek.keycode:
 			KEY_H:
-				hud.set_debug_visible(not hud.debug_visible)
-				_refresh_hud()
+				set_performance_debug(not is_performance_debug_enabled())
 			KEY_1:
 				jump_to_spot(0)
 			KEY_2:
@@ -536,6 +549,45 @@ func _setup_environment() -> void:
 	add_child(we)
 
 
+func is_game_map_open() -> bool:
+	return _map != null and _map.is_open()
+
+
+func graphics_options_for_pause() -> Array:
+	var values := graphics_settings.values.duplicate()
+	values[0] = _quality_idx
+	return values
+
+
+func apply_graphics_from_pause(settings: GraphicsSettings) -> void:
+	graphics_settings = settings
+	_quality_idx = int(graphics_settings.values[0])
+	_apply_quality_preset(_quality_idx)
+
+
+func has_pending_graphics_reload() -> bool:
+	return int(graphics_settings.values[3]) != _loaded_texture_mode or int(graphics_settings.values[4]) != _loaded_terrain_mode
+
+
+func is_performance_debug_enabled() -> bool:
+	return _perf_probe != null
+
+
+func reset_performance_frame_clock() -> void:
+	if _perf_probe != null:
+		_perf_probe.reset_clock()
+
+
+func set_performance_debug(enabled: bool) -> void:
+	if enabled == is_performance_debug_enabled():
+		return
+	_perf_probe = PerformanceProbe.new() if enabled else null
+	_perf_text = "Midiendo rendimiento..." if enabled else ""
+	_world_mgr.stream_debug = enabled
+	hud.set_debug_visible(enabled)
+	_refresh_hud()
+
+
 func _refresh_hud() -> void:
 	if hud == null or _world_mgr == null:
 		return
@@ -559,8 +611,13 @@ func _refresh_hud() -> void:
 		speed_kmh = (camera.base_speed * 3.6) if camera != null else 0.0
 		gear_or_pace = "Libre"
 
+	if _perf_probe != null:
+		var refreshed := _perf_probe.refresh_if_due(_world_mgr, get_viewport())
+		if not refreshed.is_empty():
+			_perf_text = refreshed
 	var tele := {
 		"mode": mode_str,
+		"performance_text": _perf_text,
 		"speed_kmh": speed_kmh,
 		"gear_or_pace": gear_or_pace,
 		"street": _cached_street,

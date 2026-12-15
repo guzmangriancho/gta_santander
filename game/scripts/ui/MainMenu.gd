@@ -13,7 +13,7 @@ const TIPS: Array[String] = [
 	"Pulsa M para abrir el mapa. Clic derecho para teletransportarte.",
 	"Tab activa el modo espectador: Espacio sube, Ctrl baja.",
 	"F para subir o bajar del coche.",
-	"H muestra u oculta la información de depuración.",
+	"Esc abre la pausa y los gráficos. H alterna la información de depuración.",
 	"Teclas 1-0: viaja a los lugares más emblemáticos de Santander.",
 	"R trae el coche hasta ti si lo has perdido.",
 ]
@@ -21,11 +21,9 @@ const TIPS: Array[String] = [
 var _bg: TextureRect
 var _menu: Control
 var _loading: Control
-var _graphics_panel: Control
+var _graphics_panel: GraphicsPanel
 var _graphics_summary: Label
 var _graphics := GraphicsSettings.load_saved()
-var _graphics_options: Array[OptionButton] = []
-var _graphics_error: Label
 var _credits: Label
 var _previous_disable_3d := false
 var _bar_fill: ColorRect
@@ -97,7 +95,10 @@ void fragment() {
 
 	_menu = _build_menu()
 	root.add_child(_menu)
-	_graphics_panel = _build_graphics()
+	_graphics_panel = GraphicsPanel.new()
+	_graphics_panel.title_font = _title_font
+	_graphics_panel.canceled.connect(_close_graphics)
+	_graphics_panel.saved.connect(_graphics_saved)
 	_graphics_panel.hide()
 	root.add_child(_graphics_panel)
 	_loading = _build_loading()
@@ -174,79 +175,12 @@ func _build_menu() -> Control:
 	return m
 
 
-func _build_graphics() -> Control:
-	var overlay := ScrollContainer.new()
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var centered := CenterContainer.new()
-	centered.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	centered.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	overlay.add_child(centered)
-	var panel := PanelContainer.new()
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.04, 0.06, 0.10, 0.98)
-	box.set_corner_radius_all(8)
-	box.content_margin_left = 32
-	box.content_margin_right = 32
-	box.content_margin_top = 24
-	box.content_margin_bottom = 24
-	panel.add_theme_stylebox_override("panel", box)
-	centered.add_child(panel)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 14)
-	panel.add_child(col)
-	col.add_child(_label("Gráficos", 30, Color.WHITE, _title_font))
-	var profiles := HBoxContainer.new()
-	profiles.add_theme_constant_override("separation", 8)
-	col.add_child(profiles)
-	for i in [0, 1, 2]:
-		var button := Button.new()
-		button.text = ["Equilibrado", "Gráfica integrada", "Lejano"][i]
-		button.pressed.connect(_choose_profile.bind(i))
-		profiles.add_child(button)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 20)
-	grid.add_theme_constant_override("v_separation", 8)
-	col.add_child(grid)
-	for i in GraphicsSettings.FIELDS.size():
-		var title: String = ["Distancia de detalle", "Resolución 3D", "Sombras", "Texturas de biblioteca", "Material del terreno"][i]
-		grid.add_child(_label(title, 16, Color.WHITE))
-		var option := OptionButton.new()
-		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		option.custom_minimum_size.y = 36
-		for text: String in GraphicsSettings.OPTIONS[GraphicsSettings.FIELDS[i]]:
-			option.add_item(text)
-		_graphics_options.append(option)
-		grid.add_child(option)
-	var info := _label("La distancia recorta el detalle, no el horizonte. El material simplificado reduce detalle de costa, césped y espuma. El límite de texturas no afecta a los modelos GLB ni a las máscaras del terreno.", 14, Color(1, 1, 1, 0.68))
-	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	info.custom_minimum_size.x = 380.0
-	col.add_child(info)
-	_graphics_error = _label("", 14, Color.SALMON)
-	col.add_child(_graphics_error)
-	var actions := HBoxContainer.new()
-	actions.alignment = BoxContainer.ALIGNMENT_END
-	actions.add_theme_constant_override("separation", 8)
-	col.add_child(actions)
-	var cancel := Button.new()
-	cancel.text = "Cancelar"
-	cancel.pressed.connect(_close_graphics)
-	actions.add_child(cancel)
-	var save := Button.new()
-	save.text = "Guardar"
-	save.pressed.connect(_save_graphics)
-	actions.add_child(save)
-	return overlay
 
 
 func _open_graphics() -> void:
-	for i in _graphics_options.size():
-		_graphics_options[i].select(_graphics.values[i])
-	_graphics_error.text = ""
 	_menu.hide()
 	_credits.hide()
-	_graphics_panel.show()
+	_graphics_panel.show_choices(_graphics.values)
 
 
 func _close_graphics() -> void:
@@ -256,21 +190,17 @@ func _close_graphics() -> void:
 
 
 func _choose_profile(index: int) -> void:
-	for i in _graphics_options.size():
-		_graphics_options[i].select(GraphicsSettings.PROFILES[index][i])
+	_graphics_panel.select_profile(index)
 
 
 func _save_graphics() -> void:
-	var next := GraphicsSettings.new()
-	for i in _graphics_options.size():
-		next.values[i] = _graphics_options[i].selected
-	if next.save() != OK:
-		_graphics_error.text = "No se pudieron guardar los ajustes."
-		return
+	_graphics_panel.submit()
+
+
+func _graphics_saved(next: GraphicsSettings) -> void:
 	_graphics = next
 	_update_graphics_summary()
 	_close_graphics()
-
 
 func _update_graphics_summary() -> void:
 	_graphics_summary.text = "Detalle %s · 3D %s · Sombras %s" % [GraphicsSettings.OPTIONS["distance"][_graphics.values[0]].to_lower(), GraphicsSettings.OPTIONS["scale"][_graphics.values[1]], GraphicsSettings.OPTIONS["shadows"][_graphics.values[2]].to_lower()]

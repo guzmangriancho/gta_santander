@@ -28,7 +28,14 @@ func _ready() -> void:
 	_notice_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
 	_notice_label.add_theme_constant_override("outline_size", 5)
 	add_child(_notice_label)
+	info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	get_viewport().size_changed.connect(_size_debug_panel)
+	_size_debug_panel()
 	set_debug_visible(debug_visible)
+
+
+func _size_debug_panel() -> void:
+	panel.offset_right = minf(1010.0, get_viewport().get_visible_rect().size.x - 14.0)
 
 
 func set_debug_visible(v: bool) -> void:
@@ -71,7 +78,7 @@ func update_hud(
 	var draw_calls := int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 	var tris_k := Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1000.0
 	lines.append(
-		"GTA SANTANDER 1:1 | FPS: %d (%.1f ms) | DC: %d | Tris: %.0fk | Modo: %s | [F8]%s [F9]Occ:%s" % [
+		"GTA SANTANDER 1:1 | FPS: %d · proceso %.1f ms | DC: %d | Tris: %.0fk | Modo: %s | [F8]%s [F9]Occ:%s" % [
 			fps,
 			frame_ms,
 			draw_calls,
@@ -112,10 +119,14 @@ func update_hud(
 			"ON" if bool(flags.get("debug_logic", false)) else "OFF",
 		]
 	)
-	lines.append("[1-0] Zonas | [Mayús+7-0] A pie | [F5] Recargar | [F6] Insp [K] | [F8] Calidad | [F9] Oclusion | [F] Coche/Peaton | [Tab] Libre | [R] Reset")
+	lines.append("[1-0] Zonas | [Mayús+7-0] A pie | [F5] Recargar | [F6] Insp [K] | [F8] Distancia | [F9] Oclusion | [F] Coche/Peaton | [Tab] Libre | [R] Reset")
 	if not notice.is_empty():
 		lines.append("> %s" % notice)
-	info_label.text = "\n".join(lines)
+	if debug_visible:
+		var performance: String = tele.get("performance_text", "")
+		if not performance.is_empty():
+			lines.append(performance)
+		info_label.text = "\n".join(lines)
 	if _notice_label != null:
 		_notice_label.text = notice if not debug_visible else ""
 

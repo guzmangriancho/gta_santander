@@ -7,6 +7,8 @@ extends CanvasLayer
 ## Static geometry is drawn once into cached canvas items inside a SubViewport;
 ## pan/zoom only changes the viewport canvas transform (GPU-side, very cheap).
 
+signal open_changed(is_open: bool)
+
 signal teleport_requested(world_xz: Vector2)
 
 const TILE := 1000.0
@@ -209,9 +211,13 @@ func _set_open(open: bool) -> void:
 		if was_open and is_inside_tree():
 			get_tree().paused = false
 			Input.mouse_mode = _prev_mouse_mode
+	if was_open != _open:
+		open_changed.emit(_open)
 
 
 func _input(event: InputEvent) -> void:
+	if get_tree().paused and not _open:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var kc := (event as InputEventKey).keycode
 		if kc == KEY_M or (kc == KEY_ESCAPE and _open):
