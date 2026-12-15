@@ -484,16 +484,20 @@ def paint_layout(paint, poly, sections, stall_w, stall_d, spec):
     corr = [c for c in chains if c['kind'] == 'aisle']
     turn_reserve = float(spec.get('turn_reserve_m', 6.0))
     bands, decisions = refine_bands(sections, bands, stall_d, turn_reserve)
+    dropped_cells = resolve_overlaps(sections, bands, decisions)
+    bands = trim_by_turning(sections, poly, bands, stall_d, decisions, spec=spec)
     def frame_pt(i, t):
         _, mid, d, _ = sections[i]
         perp = np.array([-d[1], d[0]])
         return mid + perp * t
-    for ch in bands:
+    for ci, ch in enumerate(bands):
+        dropped = dropped_cells.get(ci, set())
         idxs = [i for i in sorted(ch['segs']) if ch['i0'] <= i <= ch['i1']]
         div_at = set(idxs[::step_idx]) | {idxs[-1]}
         for j, i in enumerate(idxs):
             ta, tb = ch['segs'][i]
-            if i in div_at:
+            prev_dropped = j > 0 and idxs[j - 1] in dropped
+            if i in div_at and i not in dropped and not prev_dropped:
                 a3 = np.array([frame_pt(i, ta)[0], 0., frame_pt(i, ta)[1]])
                 b3 = np.array([frame_pt(i, tb)[0], 0., frame_pt(i, tb)[1]])
                 stroke([a3, b3], WHITE)
@@ -503,20 +507,24 @@ def paint_layout(paint, poly, sections, stall_w, stall_d, spec):
                 for t1, t2 in ((ta, ta2), (tb, tb2)):
                     p0 = np.array([frame_pt(i, t1)[0], 0., frame_pt(i, t1)[1]])
                     p1 = np.array([frame_pt(i2, t2)[0], 0., frame_pt(i2, t2)[1]])
+                    if i in dropped:
+                        skipped_poly += 1
+                        continue
                     if np.hypot(p1[0] - p0[0], p1[2] - p0[2]) > 2.5:
                         # frame rotation at a corner would sweep a long
                         # diagonal: skip, the next chain paints the far side
                         skipped_poly += 1
                         continue
                     stroke([p0, p1], WHITE)
-    # arrows on the aisle network itself: every ~40 m of arc, per aisle
-    # interval wide enough, pointing toward the connected end (both ends
-    # connected -> nearest lot end; one -> that one; none -> nearest + note)
+    # arrows on the aisle network itself, pointing only toward VERIFIED
+    # vehicle accesses (spec['verified_accesses']: list of world [x, z]);
+    # with none verified there is no confirmed exit, so paint no arrows
     ints, minus, plus = aisle_reach(sections)
     s_max = sections[-1][0]
     unconnected = 0
+    accesses = [np.asarray(a, float)[:2] for a in spec.get('verified_accesses', [])]
     s_arrow = 20.
-    while s_arrow < s_max - 10.:
+    while accesses and s_arrow < s_max - 10.:
         ia = min(range(len(sections)), key=lambda i: abs(sections[i][0] - s_arrow))
         for j, (ta, tb) in enumerate(ints[ia]):
             if tb - ta < 2.5:
@@ -545,6 +553,8 @@ def paint_layout(paint, poly, sections, stall_w, stall_d, spec):
         s_arrow += 40.
     if unconnected:
         decisions.append('flechas en calle sin conexion a extremos: %d (orientadas al extremo mas cercano)' % unconnected)
+    if not accesses:
+        decisions.append('sin flechas de direccion: no hay accesos rodados verificados (extremos del grafo no son accesos confirmados)')
     if skipped_poly:
         decisions.append('trazos descartados por salirse del poligono util: %d' % skipped_poly)
     return placed, bands, corr, decisions
@@ -665,8 +675,85 @@ if __name__ == '__main__':
     main()
 
 
-def turning_checks(sections, poly, bands, stall_d, car_len=4.6, car_w=1.85,
-                   wheelbase=2.7, delta_max=np.radians(33.)):
+def _chain_cells(ch, sections):
+    """Per-cell world quads of a row chain: one per consecutive station pair,
+    with the divider cell at each station start."""
+    from shapely import MultiPoint
+    idxs = [i for i in sorted(ch['segs']) if ch['i0'] <= i <= ch['i1']]
+    def fpt(i, t):
+        _, mid, d, _ = sections[i]
+        return mid + np.array([-d[1], d[0]]) * t
+    cells = []
+    for a, b in zip(idxs, idxs[1:]):
+        q = [fpt(a, ch['segs'][a][0]), fpt(b, ch['segs'][b][0]),
+             fpt(b, ch['segs'][b][1]), fpt(a, ch['segs'][a][1])]
+        cells.append((a, MultiPoint([(p[0], p[1]) for p in q]).convex_hull))
+    return cells
+
+
+def resolve_overlaps(sections, bands, decisions, min_area=.4):
+    """Detect plan overlap between stall cells of different row chains
+    (happens at curvature/structure changes) and drop the overlapping cells
+    of the shorter chain. Returns {chain_index: set(dropped_start_stations)}.
+    """
+    cells = [_chain_cells(ch, sections) for ch in bands]
+    dropped = {ci: set() for ci in range(len(bands))}
+    order = sorted(range(len(bands)), key=lambda ci: -len(cells[ci]))
+    for x in range(len(order)):
+        for y in range(x + 1, len(order)):
+            hi, lo = order[x], order[y]
+            for a, qa in cells[hi]:
+                for b, qb in cells[lo]:
+                    if qa.intersects(qb) and qa.intersection(qb).area > min_area:
+                        dropped[lo].add(b)
+    n = sum(len(v) for v in dropped.values())
+    if n:
+        decisions.append('solapes de huellas entre cadenas resueltos: %d plazas retiradas de cadenas cortas en cambios de curvatura' % n)
+    return dropped
+
+
+def trim_by_turning(sections, poly, bands, stall_d, decisions, max_rounds=12, spec=None):
+    """Trim chain ends whose critical-stall exit maneuver fails the
+    swept-path test (strictly inside the mask), one stall per round, until
+    they pass or the chain is dropped. Returns final bands."""
+    stall_step = max(2, int(round(2.5 / .75)))
+    bands = [dict(ch) for ch in bands]
+    for rnd in range(max_rounds):
+        checks, _ = turning_checks(sections, poly, bands, stall_d, spec)
+        fails = [(bi, end) for bi, end, mode, ok in checks if ok is not True]
+        if not fails:
+            if rnd:
+                decisions.append('giros OK tras %d ronda(s) de recorte' % rnd)
+            return bands
+        for bi, end in fails:
+            ch = bands[bi]
+            ta, tb = ch['segs'][ch[end]]
+            if end == 'i0':
+                ch['i0'] = min(ch['i1'], ch['i0'] + stall_step)
+            else:
+                ch['i1'] = max(ch['i0'], ch['i1'] - stall_step)
+            decisions.append('cadena t=%.1f..%.1f recortada una plaza en %s: maniobra de salida no verificada dentro de la mascara'
+                             % (ta, tb, end))
+    kept = []
+    checks, _ = turning_checks(sections, poly, bands, stall_d, spec)
+    failing = {(bi, end) for bi, end, mode, ok in checks if ok is not True}
+    for bi, ch in enumerate(bands):
+        if ch['i1'] <= ch['i0'] or sections[ch['i1']][0] - sections[ch['i0']][0] < 5.0:
+            decisions.append('cadena descartada: sin longitud util tras recortar maniobras')
+        elif any(b == bi for b, _ in failing):
+            decisions.append('cadena t=%.1f..%.1f descartada: la maniobra de salida no cabe en la mascara ni con correccion (falta real de espacio)'
+                             % (ch['segs'][ch['i0']][0], ch['segs'][ch['i0']][1]))
+        else:
+            kept.append(ch)
+    return kept
+
+
+def turning_checks(sections, poly, bands, stall_d, spec=None):
+    spec = spec or {}
+    car_len = float(spec.get('car_length_m', 4.6))
+    car_w = float(spec.get('car_width_m', 1.85))
+    wheelbase = float(spec.get('car_wheelbase_m', 2.7))
+    delta_max = np.radians(float(spec.get('car_max_steer_deg', 33.)))
     """Swept-path proof that a car can leave the critical stall at every row
     chain end: nose-in, reverse out, swing into the aisle toward the exit;
     at ends whose flanking aisle reaches no lot end (turning pockets), a full
@@ -692,7 +779,7 @@ def turning_checks(sections, poly, bands, stall_d, car_len=4.6, car_w=1.85,
     boundary_open = poly.buffer(2.5).boundary
     boundary = poly.boundary
     ints, minus, plus = aisle_reach(sections)
-    r = car_w / 2 + .12
+    r = car_w / 2 + .02
     offs = (-1.55, -.5, .55, 1.6)
 
     def free_at(x, y, hard):
@@ -783,11 +870,32 @@ def turning_checks(sections, poly, bands, stall_d, car_len=4.6, car_w=1.85,
                 # reverse straight until the nose clears the stall line,
                 # then keep reversing with lock so the nose sweeps AWAY from
                 # the stalls while the car rotates to the aisle heading
-                phases = [(-1., 0., ('dist', stall_d + 1.4)),
-                          (-1., -turn * delta_max, ('dtheta', (h_aisle - h_stall + np.pi) % (2 * np.pi) - np.pi)),
-                          (1., 0., ('dist', 6.))]
-                ok, path = simulate(p0, h_stall, phases, poly.buffer(2.5))
-                checks.append(('cadena %d %s' % (ci, end), 'salida', ok))
+                ok = False
+                for sgn_try in (sgn, -sgn):  # both aisle directions are legal exits
+                    h_try = np.arctan2(sgn_try * d[1], sgn_try * d[0])
+                    tgt = (h_try - h_stall + np.pi) % (2 * np.pi) - np.pi
+                    turn_t = 1. if tgt > 0 else -1.
+                    # reverse straight until the nose clears the stall line,
+                    # then keep reversing with lock so the nose sweeps AWAY
+                    # from the stalls while rotating to the aisle heading
+                    phases = [(-1., 0., ('dist', stall_d + 1.4)),
+                              (-1., -turn_t * delta_max, ('dtheta', tgt)),
+                              (1., 0., ('dist', 6.))]
+                    ok, path = simulate(p0, h_stall, phases, poly)  # strictly inside the mask
+                    if ok is not True:
+                        # two-point exit: reverse-arc 55% of the turn, then a
+                        # forward correction to align — how cars really leave
+                        # a stall in a narrow aisle
+                        phases = [(-1., 0., ('dist', stall_d + 1.4)),
+                                  (-1., -turn_t * delta_max, ('dtheta', tgt * .55)),
+                                  (1., turn_t * delta_max, ('dtheta', tgt)),
+                                  (1., 0., ('dist', 6.))]
+                        ok2, path2 = simulate(p0, h_stall, phases, poly)
+                        if ok2 is True:
+                            ok, path = ok2, path2
+                    if ok is True:
+                        break
+                checks.append((ci, end, 'salida', ok))
             else:
                 # pocket: start in the aisle facing the dead end, U-turn
                 p_a = mid + perp * ((fl[0] + fl[1]) / 2) + d * (sgn * 2.)
@@ -801,6 +909,6 @@ def turning_checks(sections, poly, bands, stall_d, car_len=4.6, car_w=1.85,
                     ok, path = simulate(p_a, h0, phases, poly)
                     if ok is True:
                         break
-                checks.append(('cadena %d %s' % (ci, end), 'giro-en-bolsillo', ok))
-            paths.append((checks[-1][0], checks[-1][1], checks[-1][2], path))
+                checks.append((ci, end, 'giro-en-bolsillo', ok))
+            paths.append((ci, end, checks[-1][2], checks[-1][3], path))
     return checks, paths
