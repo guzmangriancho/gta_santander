@@ -69,6 +69,13 @@ class Painter:
 
     def polyline(self, pts, color):
         pts = [np.asarray(p, float) for p in pts]
+        # Densify so the ribbon follows deck curvature; a two-point chord cuts
+        # through bumps (buried mid-stroke) or floats over hollows.
+        dense = [pts[0]]
+        for a, b in zip(pts, pts[1:]):
+            m = max(1, int(np.ceil(np.linalg.norm(b[[0, 2]] - a[[0, 2]]) / .5)))
+            dense.extend(a + (b - a) * (j / m) for j in range(1, m + 1))
+        pts = dense
         ys = [self.y(p[[0, 2]], p[1]) for p in pts]
         if any(v is None for v in ys):
             self.skipped += 1
@@ -100,8 +107,9 @@ def build(spec, base, out):
     deck = RoadDeck((f for grp in groups.values() for f in grp[:2]), region)
     paint = Painter(deck)
     depth = float(spec['stall_depth_m']); width = float(spec['stall_width_m']); gap = float(spec['aisle_half_gap_m'])
-    pmr = {round(v, 1) for v in spec.get('pmr_stations', [])}
     step = max(1, int(round(width / .75)))
+    slots = [round(float(q[k]), 1) for k in range(0, len(q) - 1, step)]
+    pmr = {min(slots, key=lambda s: abs(s - float(v))) for v in spec.get('pmr_stations', [])}
     placed = 0
     for side in (-1., 1.):
         for k in range(0, len(q) - 1, step):
