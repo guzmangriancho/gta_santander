@@ -33,6 +33,8 @@ MATS = {
  'door':('1e2429',.6,.3,None),
  'stone':('cfc5ae',.92,0,None),
  'physics':('ffffff',1.0,0,None),
+ 'cubiertaplana':('b9bfc2',.7,.1,None),
+ 'verde':('1f5c46',.5,.3,None),
 }
 YEAVES = 5.6      # eaves height above base (real building is low: two levels)
 YRIDGE = 9.0      # ridge height above base (shallow pitch, per photos)
@@ -76,12 +78,12 @@ class Mesh:
    pts=[(x,y,z) for x,z in list(t.exterior.coords)[:3]]
    uv=[(p[0]*uvscale,p[2]*uvscale) for p in pts]
    self.face(m,pts,uv,normal=(0,1,0))
- def sloped(self,m,poly,yfn,uvscale=.35):
+ def sloped(self,m,poly,yfn,uvscale=.35,up=True):
   """Triangulated polygon with per-vertex y from yfn(x,z)."""
   for t in constrained_delaunay_triangles(poly).geoms:
    pts=[(x,yfn(x,z),z) for x,z in list(t.exterior.coords)[:3]]
    uv=[(p[0]*uvscale,p[2]*uvscale) for p in pts]
-   self.face(m,pts,uv)
+   self.face(m,pts,uv,normal=(0,1,0) if up else None)
 
 def pngs():
  out={}
@@ -202,8 +204,8 @@ def wall_with_bands(A,C,ring,y0,y1):
   if np.linalg.norm(b-a)<.05: continue
   n=norm(np.array([b[1]-a[1],0,-(b[0]-a[0])]))
   pts=[(a[0],y0,a[1]),(b[0],y0,b[1]),(b[0],y1,b[1]),(a[0],y1,a[1])]
-  u0=a[0]/1.1; u1=b[0]/1.1
-  uv_=[(u0,y0/1.1),(u1,y0/1.1),(u1,y1/1.1),(u0,y1/1.1)]
+  u1=float(np.linalg.norm(b-a))/1.1
+  uv_=[(0,y0/1.1),(u1,y0/1.1),(u1,y1/1.1),(0,y1/1.1)]
   A.face('bandas',pts,uv_,normal=n)
   C.face('physics',pts,normal=n)
 
@@ -218,99 +220,186 @@ def windows_row(A,axis_x,z_from,z_to,y0,face_sign):
   z+=step
 
 def build():
+ """Rebuild in the building's own rotated frame. The real complex (PNOA ortho +
+ Catastro ring) is rotated ~20 deg off the world axes, so the previous
+ axis-aligned naves crossed the real walls and the roofs/window rows missed the
+ facade. u runs along the long axis (north entrance end -> south end,
+ 0..~165 m), v across it (west edge -> east edge, 0..~69 m). Everything is
+ generated in (u,v) local coords and rotated into world at the end.
+ Roofscape per PNOA ortho: gabled west strip (ridge 9.0), wide flat covered
+ plaza (8.2) with open patio cuts, big asymmetric east gable (ridge 11.0).
+ Defects fixed vs v4: gable roofs split at the ridge so delaunay triangles can
+ never flatten or invert them; all roof normals forced up; windows/pilasters
+ anchored to the real wall line (shapely probes) so none float; entrance moved
+ to the real north end between the two brick gable pavilions."""
  A=Mesh(); C=Mesh()
  parts,_=cad_parts()
  big=[(pid,y0,h,poly) for pid,y0,h,poly in parts if h>1]
  base=min(y0 for _,y0,_,_ in big)
- shell=union_all([p for _,_,_,p in big]).buffer(0)
- minx,miny,maxx,maxy=shell.bounds
- # 8 nave strips running N-S (z), clipped to the real footprint.
- x0=minx+1.2
- strips=[]
- for i in range(N_NAVES):
-  sx0=x0+i*(NAVE_W+NAVE_GAP); sx1=sx0+NAVE_W
-  strips.append((sx0,sx1,largest(rect(sx0,miny,sx1,maxy).intersection(shell))))
- ye=base+YEAVES; yr=base+YRIDGE
- for i,(sx0,sx1,nav) in enumerate(strips):
-  if nav.is_empty: continue
-  ring=list(orient(nav,sign=1.).exterior.coords)
-  wall_with_bands(A,C,ring,base,ye)
-  # gable roof: two sloped planes, ridge along nave centre x
-  xc=(sx0+sx1)/2
-  A.sloped('tejado',nav,lambda x,z,sx0=sx0,xc=xc: ye+(yr-ye)*(x-sx0)/(xc-sx0) if x<=xc else ye+(yr-ye)*(1-(x-xc)/(xc-sx0)))
-  # ridge cap
-  A.beam('tejado',(xc,yr+.08,miny+2),(xc,yr+.08,maxy-2),.34,.24)
-  # gable end triangles N and S (banded)
-  zmin,zmax=nav.bounds[1],nav.bounds[3]
-  for zg,gn in ((zmin,(0,0,-1)),(zmax,(0,0,1))):
-   A.face('ladrillo',[(sx0,ye,zg),(sx1,ye,zg),(xc,yr,zg)],normal=gn)
-   # small stepped brick pediment at the apex (like the real gable tops)
-   A.box('ladrillo',(xc,yr+.25,zg),(1.1,.5,.5))
-   A.box('ladrillo',(xc,yr+.65,zg),(.6,.4,.4))
-  # collision: simple box over nave
-  C.box('physics',(xc,(base+yr)/2,(zmin+zmax)/2),(sx1-sx0,yr-base,zmax-zmin))
- # Courtyards between naves: glazed flat roofs (the covered plaza), slightly recessed.
- for i in range(N_NAVES-1):
-  gx0=x0+i*(NAVE_W+NAVE_GAP)+NAVE_W; gx1=gx0+NAVE_GAP
-  gap=largest(rect(gx0-.1,miny+3,gx1+.1,maxy-3).intersection(shell))
-  if not gap.is_empty:
-   A.sloped("vidrio_patio",gap,lambda x,z: base+5.2)
-   A.beam("ladrillo",(gx0+.1,base+5.1,miny+3.2),(gx0+.1,base+5.1,maxy-3.2),.22,.3)
-   A.beam("ladrillo",(gx1-.1,base+5.1,miny+3.2),(gx1-.1,base+5.1,maxy-3.2),.22,.3)
- # Flat roof at eaves level over chamfer slivers not covered by naves or courtyards.
- covered=union_all([nav for _,_,nav in strips if not nav.is_empty]+[rect(x0+i*(NAVE_W+NAVE_GAP)+NAVE_W-.1,miny+3,x0+i*(NAVE_W+NAVE_GAP)+NAVE_W+NAVE_GAP+.1,maxy-3) for i in range(N_NAVES-1)])
- leftover=shell.difference(covered.buffer(0.05))
- if not leftover.is_empty:
-  for g in getattr(leftover,'geoms',[leftover]):
-   if g.geom_type=='Polygon' and g.area>1: A.polygon('stone',g,ye-.02)
- # Cornice band at eaves along the exterior outline.
- oring=list(orient(shell,sign=1.).exterior.coords)
- for a,b in zip(oring,oring[1:]):
+ shell_w=union_all([p for _,_,_,p in big]).buffer(0)
+
+ # --- rotated local frame -------------------------------------------------
+ import numpy.linalg as la
+ nw=np.array([-1118.3-ANCHOR[0],777.5-ANCHOR[1]])   # NW corner, anchor-relative
+ sc=np.array([-1062.8-ANCHOR[0],932.0-ANCHOR[1]])   # S corner of the west edge
+ U=(sc-nw)/la.norm(sc-nw)          # long axis in world xz (points SSE)
+ V=np.array([U[1],-U[0]])
+ if V[0]<0: V=-V                   # across, west -> east
+ O=nw
+ def wl(p):
+  r=np.asarray(p,float)-O; return (float(r@U),float(r@V))
+ ring_w=list(orient(shell_w,sign=1.).exterior.coords)
+ shell=Polygon([wl(p) for p in ring_w]).buffer(0)
+ u0,v0,u1,v1=shell.bounds
+ L=u1; W=v1
+ YE=6.0; YRW=9.0; YRE=11.0; YF=8.2
+
+ # --- exterior walls from the real outline (skip entrance glass zone) -----
+ ENT0,ENT1=24.0,46.0              # vestibule span in v on the north face
+ ring_l=list(orient(shell,sign=1.).exterior.coords)
+ def skip_seg(a,b):
+  mu=(a[0]+b[0])/2; mv=(a[1]+b[1])/2
+  return mu<1.5 and ENT0-0.5<mv<ENT1+0.5     # entrance recess: glass, not wall
+ for a,b in zip(ring_l,ring_l[1:]):
+  Lseg=math.hypot(b[0]-a[0],b[1]-a[1])
+  if Lseg<.05: continue
+  n=max(1,int(Lseg/2.0))                     # subdivide so a long edge can keep
+  pts=[(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n) for k in range(n+1)]  # its ends
+  for p,q in zip(pts,pts[1:]):
+   if skip_seg(p,q): continue
+   wall_with_bands(A,C,[p,q],base,base+YE)
+ for a,b in zip(ring_l,ring_l[1:]):
   if math.hypot(b[0]-a[0],b[1]-a[1])<.05: continue
-  A.beam('stone',(a[0],ye+.06,a[1]),(b[0],ye+.06,b[1]),.3,.22)
- # Window rhythm on the two long outer faces (west of nave 1, east of nave 8).
- wx0=x0; wx1=x0+N_NAVES*(NAVE_W+NAVE_GAP)-NAVE_GAP
- windows_row(A,wx0,miny+2,maxy-2,base+2.0,-1)
- windows_row(A,wx1,miny+2,maxy-2,base+2.0,+1)
- # Brick pilaster strips between bays on the two long faces.
- for i in range(1+N_NAVES*3):
-  z=miny+2+i*4.5
-  for wx,sgn in ((wx0,-1),(wx1,+1)):
-   A.box('ladrillo',(wx+sgn*.10,base+YEAVES/2,z),(.24,YEAVES,.7))
- # North gable ends: arched window per nave (brick arch over dark glass).
- zn=miny
- for i,(sx0,sx1,nav) in enumerate(strips):
-  if nav.is_empty: continue
-  xc=(sx0+sx1)/2
-  A.face('glass',[(xc-1.5,base+2.6,zn+.06),(xc+1.5,base+2.6,zn+.06),(xc+1.5,base+5.2,zn+.06),(xc-1.5,base+5.2,zn+.06)],normal=(0,0,-1))
-  # arch head: semicircle fan
+  A.beam('stone',(a[0],base+YE+.06,a[1]),(b[0],base+YE+.06,b[1]),.3,.22)
+
+ # --- roof zones across the width -----------------------------------------
+ W1=12.0          # west gabled strip
+ F1=42.0          # central covered plaza end
+ VR=52.0          # east gable ridge v
+ west=shell.intersection(rect(-2,-2,L+2,W1))
+ flat=shell.intersection(rect(-2,W1,L+2,F1))
+ east=shell.intersection(rect(-2,F1,L+2,W+2))
+
+ def gable_roof(poly,vlo,vhi,vridge,ye,yhi):
+  """Two sloped planes meeting at v=vridge, split at the ridge so delaunay
+  triangles never cross it (that flattened/inverted the old roofs)."""
+  if poly.is_empty: return
+  A.sloped('tejado',poly.intersection(rect(-2,vlo-.01,L+2,vridge)),
+           lambda u,v,vl=vlo,vr=vridge: base+ye+(yhi-ye)*(v-vl)/(vr-vl))
+  A.sloped('tejado',poly.intersection(rect(-2,vridge,L+2,vhi+.01)),
+           lambda u,v,vr=vridge,vh=vhi: base+yhi-(yhi-ye)*(v-vr)/(vh-vr))
+  ub=poly.bounds
+  A.beam('tejado',(ub[0]+1.5,base+yhi+.08,vridge),(ub[2]-1.5,base+yhi+.08,vridge),.34,.24)
+  for ue,gn in ((ub[0],(-1,0,0)),(ub[2],(1,0,0))):
+   if ue<-1 or ue>L+1: continue
+   A.face('ladrillo',[(ue,base+ye,vlo),(ue,base+ye,vhi),(ue,base+yhi,vridge)],normal=gn)
+   A.box('ladrillo',(ue,base+yhi+.25,vridge),(.5,.5,1.1))
+   A.box('ladrillo',(ue,base+yhi+.65,vridge),(.4,.4,.6))
+
+ gable_roof(west,0.0,W1,W1/2,YE,YRW)
+ gable_roof(east,F1,W,VR,YE,YRE)
+
+ # --- central covered plaza: flat roof with open patio cuts ---------------
+ patios=[(18,14,36,25),(18,27,34,39),
+         (52,13.5,60,17),(52,19.5,60,23),(52,25.5,60,29),
+         (88,20,102,34),(125,16,142,30)]
+ flatr=flat
+ for px0,pz0,px1,pz1 in patios:
+  flatr=flatr.difference(rect(px0,pz0,px1,pz1))
+ if not flatr.is_empty:
+  for g in getattr(flatr,'geoms',[flatr]):
+   if g.geom_type=='Polygon' and g.area>1:
+    A.polygon('cubiertaplana',g,base+YF,uvscale=.25)
+ for px0,pz0,px1,pz1 in patios:
+  pit=rect(px0,pz0,px1,pz1).intersection(shell)
+  if pit.is_empty: continue
+  for g in getattr(pit,'geoms',[pit]):
+   if g.geom_type!='Polygon': continue
+   A.polygon('stone',g,base+.12,uvscale=.4)
+   wall_with_bands(A,C,list(orient(g,sign=-1.).exterior.coords),base,base+YF)
+
+ # ridge skylight boxes (seen on the real roofs)
+ for uu in (30,60,90,120):
+  A.box('glass',(uu,base+YRW+.35,W1/2),(6.0,.7,2.2))
+  A.box('glass',(uu,base+YRE+.35,VR),(7.0,.7,2.6))
+
+ # --- windows + pilasters anchored to the real wall line -------------------
+ import shapely.geometry as _sg
+ prepare(shell)
+ def wall_at(u,side):
+  po=(u,-0.45) if side<0 else (u,W+0.45)
+  pi=(u,0.55) if side<0 else (u,W-0.55)
+  return (not shell.contains(_sg.Point(*po))) and shell.contains(_sg.Point(*pi))
+ for side in (-1,1):
+  vw=-0.02 if side<0 else W+0.02
+  u=5.0
+  while u<L-3.0:
+   if wall_at(u,side):
+    for wy,wh in ((1.9,1.5),(3.9,1.2)):
+     A.box('ladrillo',(u,base+wy+wh/2,vw+side*.03),(1.7,wh+.35,.16))
+     A.box('glass',(u,base+wy+wh/2,vw+side*.09),(1.35,wh,.12))
+   u+=4.5
+  u=7.25
+  while u<L-2.0:
+   if wall_at(u,side):
+    A.box('ladrillo',(u,base+YE/2,vw+side*.10),(.75,YE,.22))
+   u+=4.5
+
+ # --- north end: brick gable pavilions + corten entrance (2009 rehab) ------
+ def arch(vc,uf,y0,y1,r):
+  n=(-1,0,0)
+  A.face('glass',[(uf,y0,vc-r),(uf,y0,vc+r),(uf,y1,vc+r),(uf,y1,vc-r)],normal=n)
   seg=8
   for k in range(seg):
    a0=math.pi*k/seg; a1=math.pi*(k+1)/seg
-   p0=(xc-1.5*math.cos(a0),base+5.2+1.5*math.sin(a0),zn+.06)
-   p1=(xc-1.5*math.cos(a1),base+5.2+1.5*math.sin(a1),zn+.06)
-   A.face('glass',[(xc,base+5.2,zn+.06),p0,p1],normal=(0,0,-1))
-   # brick ring around the arch
-   q0=(xc-1.85*math.cos(a0),base+5.2+1.85*math.sin(a0),zn+.10)
-   q1=(xc-1.85*math.cos(a1),base+5.2+1.85*math.sin(a1),zn+.10)
-   A.face('ladrillo',[p0,q0,q1,p1],normal=(0,0,-1))
-  # double-leaf dark door under the arch on the outermost gables
-  if i in (0,N_NAVES-1):
-   A.face('door',[(xc-1.1,base,zn+.05),(xc+1.1,base,zn+.05),(xc+1.1,base+2.5,zn+.05),(xc-1.1,base+2.5,zn+.05)],normal=(0,0,-1))
- # Public entrance (north face, centred between gable ends): the big curved
- # corten canopy of the 2009 rehab + corten fence wings + glass vestibule.
- ex,ez=(minx+maxx)/2,miny+1.0
- A.box('corten',(ex,base+4.9,ez-4.2),(22.0,.3,7.0))
- A.box('corten',(ex,base+5.25,ez-4.2),(22.4,.22,7.4))
- A.box('corten',(ex,base+4.45,ez-1.0),(22.0,.28,1.2))   # curved dip toward the door
- for cxx in (ex-9.5,ex-3.2,ex+3.2,ex+9.5):
-  A.box('corten',(cxx,base+2.45,ez-6.8),(.5,4.9,.5))
- A.box('glass',(ex,base+2.4,ez+.55),(14.0,4.8,.4))
- A.face('door',[(ex-1.6,base,ez+.32),(ex+1.6,base,ez+.32),(ex+1.6,base+3.0,ez+.32),(ex-1.6,base+3.0,ez+.32)],normal=(0,0,-1))
- # corten fence wings flanking the entrance forecourt
+   p0=(uf,y1+r*math.sin(a0),vc-r*math.cos(a0))
+   p1=(uf,y1+r*math.sin(a1),vc-r*math.cos(a1))
+   A.face('glass',[(uf,y1,vc),p0,p1],normal=n)
+   q0=(uf+.06,y1+(r+.35)*math.sin(a0),vc-(r+.35)*math.cos(a0))
+   q1=(uf+.06,y1+(r+.35)*math.sin(a1),vc-(r+.35)*math.cos(a1))
+   A.face('ladrillo',[p0,q0,q1,p1],normal=n)
+ arch(6.0,-.06,base+2.2,base+4.6,1.5)
+ arch(56.0,-.06,base+2.2,base+4.8,1.9)
+ for vc in (6.0,56.0):
+  for dv in (-3.2,3.2):
+   A.box('ladrillo',(-.03,base+2.9,vc+dv),(.16,1.3,1.1))
+   A.box('glass',(-.09,base+2.9,vc+dv),(.12,1.0,.8))
+ # vestibule: green-framed glass between the pavilions, two levels + fascia
+ A.box('glass',(.15,base+3.7,(ENT0+ENT1)/2),(.3,7.4,ENT1-ENT0))
+ for vv in [ENT0+k*2.75 for k in range(9)]:
+  A.box('verde',(.0,base+3.7,vv),(.34,7.4,.18))
+ A.box('verde',(.0,base+2.6,(ENT0+ENT1)/2),(.34,.18,ENT1-ENT0))
+ A.box('verde',(.0,base+5.2,(ENT0+ENT1)/2),(.34,.18,ENT1-ENT0))
+ A.box('corten',(.02,base+7.75,(ENT0+ENT1)/2),(.35,.7,ENT1-ENT0+4))
+ A.face('door',[(-.18,base,33.4),(-.18,base,36.6),(-.18,base+3.0,36.6),(-.18,base+3.0,33.4)],normal=(-1,0,0))
+ # corten porch canopy: flat slab + upturned front lip, two columns
+ A.box('corten',(-3.4,base+4.9,(ENT0+ENT1)/2-1),(6.8,.3,ENT1-ENT0+8))
+ A.box('corten',(-3.4,base+5.22,(ENT0+ENT1)/2-1),(7.2,.22,ENT1-ENT0+8.4))
+ A.face('corten',[(-6.8,base+4.95,ENT0-5),(-6.8,base+4.95,ENT1+3),(-8.1,base+5.8,ENT1+3),(-8.1,base+5.8,ENT0-5)],normal=(0,1,0))
+ for cv in (ENT0+1.0,ENT1-1.0):
+  A.box('corten',(-5.8,base+2.45,cv),(.55,4.9,.55))
+ # corten fence wings flanking the forecourt
  for sgn in (-1,1):
-  A.box('corten',(ex+sgn*16.5,base+1.15,ez-4.5),(11.0,2.3,.25))
- return A,C,shell
+  fv=(ENT0-6.5) if sgn<0 else (ENT1+6.5)
+  A.box('corten',(-3.0,base+1.15,fv),(6.0,2.3,.25))
+
+ # --- collision: one block per roof zone ------------------------------------
+ C.box('physics',(L/2,base+YF/2,W/2),(L,YF,W))
+ C.box('physics',(L/2,base+(YE+YRW)/2-.5,W1/2),(L,YRW-YE+1,W1))
+ C.box('physics',(L/2,base+(YE+YRE)/2-.5,(F1+W)/2),(L,YRE-YE+1,W-F1))
+
+ # --- rotate everything into the world frame --------------------------------
+ def rot_mesh(M):
+  # (U,V) is a reflection (det -1), so positions map correctly but every
+  # triangle's winding mirrors: reverse each triple after transforming or all
+  # faces point the wrong way (this was the 'polygons al reves' defect).
+  for m in list(M.b):
+   t=[(p[0]*U[0]+p[2]*V[0]+O[0], p[1], p[0]*U[1]+p[2]*V[1]+O[1],
+       p[3]*U[0]+p[5]*V[0], p[4], p[3]*U[1]+p[5]*V[1], p[6], p[7])
+      for p in M.b[m]]
+   M.b[m]=[v for k in range(0,len(t),3) for v in (t[k],t[k+2],t[k+1])]
+ rot_mesh(A); rot_mesh(C)
+ return A,C,shell_w
 
 def zone_files(shell):
  zdir=ROOT/'assets/mapa/zonas/centro/biblioteca_central'; zdir.mkdir(parents=True,exist_ok=True)
