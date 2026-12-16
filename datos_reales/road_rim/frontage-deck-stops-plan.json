@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "23220880": {
+      "osm_id": 23220880,
+      "source_length_m": 1211.06026,
+      "remove": [
+        {
+          "stations_m": [
+            527.81123,
+            533.31123
+          ],
+          "witness_e_n": [
+            [
+              431101.383894849,
+              4807270.463227123
+            ],
+            [
+              431096.40734944586,
+              4807268.121433871
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    },
+    "23220901": {
+      "osm_id": 23220901,
+      "source_length_m": 121.73147,
+      "remove": [
+        {
+          "stations_m": [
+            94.62095,
+            99.12095
+          ],
+          "witness_e_n": [
+            [
+              431325.18953717354,
+              4807308.457505687
+            ],
+            [
+              431326.35003069224,
+              4807304.109718345
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_21_01_0015",
+      "chunk": "c_21_01",
+      "way": "23220880",
+      "name": "Avenida de la Libertad",
+      "highway": "tertiary",
+      "full_edge": false,
+      "cut_e_n": [
+        431101.3837345855,
+        4807270.463567699
+      ],
+      "facing_e_n": [
+        -0.9048098489083848,
+        -0.42581584906903824
+      ],
+      "old_endpoint_e_n": [
+        431098.217,
+        4807268.973
+      ],
+      "stations_m": [
+        527.8112308870045,
+        533.3112308674057
+      ],
+      "bank_range_along_m": 3.5,
+      "treatment": "compact_stop",
+      "deck_seat_m": -1.35,
+      "terminal_plane": true
+    },
+    {
+      "edge": "e_21_01_0020",
+      "chunk": "c_21_01",
+      "way": "23220901",
+      "name": null,
+      "highway": "residential",
+      "full_edge": false,
+      "cut_e_n": [
+        431325.1893907934,
+        4807308.457466616
+      ],
+      "facing_e_n": [
+        0.25784368264910795,
+        -0.9661866462117691
+      ],
+      "old_endpoint_e_n": [
+        431325.834,
+        4807306.042
+      ],
+      "stations_m": [
+        94.62094914928565,
+        99.12094914709925
+      ],
+      "bank_range_along_m": 2.5,
+      "treatment": "compact_stop",
+      "deck_seat_m": -1.35,
+      "terminal_plane": true
+    }
+  ]
+}

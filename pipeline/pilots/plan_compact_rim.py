@@ -10,6 +10,7 @@ for key in ('base','candidates','output'):p.add_argument(key,type=Path)
 p.add_argument('--qa-holds',type=Path)
 p.add_argument('--cross-chunk',action='store_true',help='Check short edge runs with a continuous same-way approach across a chunk seam')
 p.add_argument('--march-seam',action='store_true',help='Permit a dry gate on the continuing tile when the edge tile has no safe footprint')
+p.add_argument('--deck-stop',action='store_true',help='Seat a small fence on retained asphalt where access cannot move farther inland')
 p.add_argument('--terminal-plane',action='store_true',help='Use a perpendicular clipping plane for offset lanes')
 args=p.parse_args();
 if args.march_seam and not args.cross_chunk:p.error('--march-seam requires --cross-chunk')
@@ -46,15 +47,17 @@ for r in cand:
  # For existing homes, stop past the last projected frontage and never occupy a roof.
  limit=min(27,edge_len-2.8,L.length-18)
  if args.march_seam and peer and peer_chunk!=k and abs(peer['width_m']-w)<.1:limit=min(27,L.length-8)
- for h in np.arange(2.5,limit,.5):
+ for h in np.arange(2.5,limit,.25 if args.deck_stop else .5):
   if args.march_seam and edge_len-2.8<h<edge_len+1.5:continue
   q=L.interpolate(h);d=(np.array(L.interpolate(max(0,h-2)).coords[0])-np.array(L.interpolate(h+2).coords[0]));d/=np.linalg.norm(d);st=g.project(q);sg=1 if m>st else -1;
   if abs(abs(m-st)-h)>.12 or g.distance(q)>.06:continue
-  uv=np.array(q.coords[0]);left=np.array([-d[1],d[0]]);gate=LineString([uv+.6*d-left*(.48*w),uv+.6*d+left*(.48*w)]); pad=gate.buffer(.53);tail=LineString([old,q]);
+  uv=np.array(q.coords[0]);left=np.array([-d[1],d[0]]);seat=(-1.35 if args.deck_stop else .6); half=(.45 if args.deck_stop else .48)*w;gate=LineString([uv+seat*d-left*half,uv+seat*d+left*half]); pad=gate.buffer(.30 if args.deck_stop else .53);tail=LineString([old,L.interpolate(h-seat if args.deck_stop else h)]);
   if not land.covers(pad) or len(bt.query(pad,predicate='intersects')):continue
-  if any(.4<L.project(roofs[j].centroid)<h-.9 and L.distance(roofs[j])<14. for j in bt.query(tail.buffer(20),predicate='intersects')):continue
+  if any(.4<L.project(roofs[j].centroid)<h-(seat if args.deck_stop else 0)-.9 and L.distance(roofs[j])<14. for j in bt.query(tail.buffer(20),predicate='intersects')):continue
   ph=[B.ground(*(uv+.6*d+left*s)) for s in (0,w*.45,-w*.45)];h0=float(np.interp(h,S,Y));slope=abs(float((np.interp(h+5,S,Y)-np.interp(max(.5,h-2),S,Y))/7));
-  if slope>.115 or min(ph)<.8 or max(ph)-min(ph)>1.15 or abs(max(ph)-h0)>1.2:continue
+  if args.deck_stop:
+   if slope>.18 or h0<1.8:continue
+  elif slope>.115 or min(ph)<.8 or max(ph)-min(ph)>1.15 or abs(max(ph)-h0)>1.2:continue
   u,v=sorted((st,min(g.length,max(0,m+sg*2)))); rec=dict(edge=e['id'],chunk=k,way=r['osm'],name=e['name'],highway=e['highway'],full_edge=False,cut_e_n=list(q.coords[0]),facing_e_n=d.tolist(),old_endpoint_e_n=list(old.coords[0]),stations_m=[u,v],bank_range_along_m=float(h),treatment='compact_stop');
   if h>edge_len and args.march_seam:
    seam=L.interpolate(edge_len);a0,a1=sorted((m,g.project(seam)))
@@ -63,6 +66,7 @@ for r in cand:
   elif peer:
    rec['approach_edge']=peer['id']
    if args.terminal_plane:rec['terminal_plane']=True
+  if args.deck_stop:rec.update(deck_seat_m=seat,terminal_plane=True)
   plan.append(rec);remove[r['osm']].append((u,v));print(r['edge'],r['name'],peer['id'] if peer else '',h,round(slope*100,1),ph);break
 manifest={};
 for k,rs in remove.items():

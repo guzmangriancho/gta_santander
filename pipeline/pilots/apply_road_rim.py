@@ -259,17 +259,27 @@ def maps_for_chunk(C):
 for c in idx['chunks']:
  if c['id'] in touched:maps_for_chunk(c)
 B=Bake(W)
+def retained_deck_sampler(chunk,anchor):
+ C=next(c for c in idx['chunks'] if c['id']==chunk);cx,cz=C['center_world_xz'];f=BASE/C['dir']/'roads_mesh.bin';
+ groups=read_chunks(f,b'GTAR');faces=np.concatenate(groups[:2]); P=faces[:,:,[0,2]]+[cx,cz];near=(np.linalg.norm(P.mean(axis=1)-anchor,axis=1)<22.);P=P[near];ys=faces[near,:,1];
+ a=P[:,0];v=P[:,1]-a;w=P[:,2]-a;det=v[:,0]*w[:,1]-v[:,1]*w[:,0];good=abs(det)>1.e-7;a,v,w,det,ys=a[good],v[good],w[good],det[good],ys[good];
+ def height(point):
+  q=point-a;u=(q[:,0]*w[:,1]-q[:,1]*w[:,0])/det+tolerance;t=(v[:,0]*q[:,1]-v[:,1]*q[:,0])/det+tolerance;hit=(u>=0)&(t>=0)&(u+t<=1.+3*tolerance);
+  assert np.any(hit),(chunk,point,'no retained road deck at fence footing');return float(np.max((ys[:,0]+(u-tolerance)*(ys[:,1]-ys[:,0])+(t-tolerance)*(ys[:,2]-ys[:,0]))[hit]))
+ tolerance=1.e-6
+ return height
 for m,p,u,w in caps:
  d=np.array([-u[1],u[0]]);q=p+max(2.9,w*.66)*u
  if m.get('treatment')=='compact_stop':
   # Existing approaches with frontage do not have room for a full pad.
   # Use a fence seated on dry ground just past the retained asphalt lip.
-  q=p+.60*u
-  for k in (-.47,0.,.47):
-   x=q+w*k*d;e0=utm(x-.13*d);e1=utm(x+.13*d); y=B.ground(*utm(x))
+  seat=m.get('deck_seat_m');q=p+(seat if seat is not None else .60)*u
+  height=retained_deck_sampler(m['chunk'],q) if seat is not None else lambda point:B.ground(*utm(point));width=.42 if seat is not None else .47; rail=.44 if seat is not None else .50
+  for k in (-width,0.,width):
+   x=q+w*k*d;e0=utm(x-.13*d);e1=utm(x+.13*d);y=height(x)
    B.box(*e0,*e1,.22,y+.94,y+.94,1.0,'timber')
-  a,b=utm(q-w*.50*d),utm(q+w*.50*d)
-  for h in (.40,.72):B.box(*a,*b,.15,B.ground(*a)+h,B.ground(*b)+h,.16,'timber')
+  a,b=q-w*rail*d,q+w*rail*d
+  for h in (.40,.72):B.box(*utm(a),*utm(b),.15,height(a)+h,height(b)+h,.16,'timber')
   continue
  # Terrain-tessellated turnaround seats onto steep native approaches, rather
  # than floating a single flat polygon across a sloping road.

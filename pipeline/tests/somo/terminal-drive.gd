@@ -6,6 +6,7 @@ class TestCar extends CarController:
 	var terminal_mode := true
 	var speed_integral := 0.0
 	var hold_neutral := false
+	var park_handbrake := false
 	var hill_assist := false
 	var stop_point := Vector3.ZERO
 	func _ready() -> void:
@@ -14,6 +15,7 @@ class TestCar extends CarController:
 		max_contacts_reported = 12
 	func _read_inputs() -> void:
 		if hold_neutral:
+			_handbrake_in = park_handbrake
 			_throttle_in = 0.
 			_brake_in = 0.
 			_steer_in = 0.
@@ -76,6 +78,7 @@ func drive(route: Dictionary) -> void:
 	var car := TestCar.new()
 	root.add_child(car)
 	car.hill_assist = route.get("hill_assist",false)
+	car.park_handbrake = route.get("park_handbrake",false)
 	car.stop_point=endp
 	car.global_position=Vector3(p.x,h.position.y+.51,p.z)
 	car.rotation.y=atan2(-direction.x,-direction.z)
