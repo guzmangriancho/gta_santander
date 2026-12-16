@@ -594,6 +594,120 @@
           "bank": "Pedreña"
         }
       ]
+    },
+    "100536129": {
+      "osm_id": 100536129,
+      "source_length_m": 67.5766,
+      "remove": [
+        {
+          "stations_m": [
+            46.49398,
+            67.57663
+          ],
+          "witness_e_n": [
+            [
+              423105.1227103591,
+              4810147.38658825
+            ],
+            [
+              423097.786,
+              4810167.144
+            ]
+          ],
+          "treatment": "remove_isolated_sliver",
+          "bank": "Canal sur occidental"
+        },
+        {
+          "stations_m": [
+            0,
+            4.09175
+          ],
+          "witness_e_n": [
+            [
+              423130.423,
+              4810110.647
+            ],
+            [
+              423126.4546825249,
+              4810111.644434409
+            ]
+          ],
+          "treatment": "remove_isolated_sliver",
+          "bank": "Canal sur occidental"
+        }
+      ]
+    },
+    "56204621": {
+      "osm_id": 56204621,
+      "source_length_m": 408.1016,
+      "remove": [
+        {
+          "stations_m": [
+            12.81142,
+            76.81142
+          ],
+          "witness_e_n": [
+            [
+              423355.02375271945,
+              4809580.808606072
+            ],
+            [
+              423334.1778016871,
+              4809640.712895441
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur occidental"
+        }
+      ]
+    },
+    "56199399": {
+      "osm_id": 56199399,
+      "source_length_m": 631.6575,
+      "remove": [
+        {
+          "stations_m": [
+            170.26423,
+            208.26423
+          ],
+          "witness_e_n": [
+            [
+              424266.2425104844,
+              4809557.377160548
+            ],
+            [
+              424295.5333217791,
+              4809581.438412667
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur occidental"
+        }
+      ]
+    },
+    "195098479": {
+      "osm_id": 195098479,
+      "source_length_m": 362.2539,
+      "remove": [
+        {
+          "stations_m": [
+            162.71693,
+            208.71693
+          ],
+          "witness_e_n": [
+            [
+              424673.6724619487,
+              4809594.3706378
+            ],
+            [
+              424653.72697112855,
+              4809554.712697551
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur occidental"
+        }
+      ]
     }
   },
   "surface_ends": [

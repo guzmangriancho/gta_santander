@@ -792,7 +792,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
 	var grass := _load_pereda_grass()
 	var golf := _load_golf_matalenas()
-	var general := _load_paving_rollout(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny))
+	var general := _load_paving_rollout(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), world_dir)
 	var unified := not general.is_empty() and ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/unified.tres")
 	var physical := (int(world_idx.get("sidewalk_geometry_version", 0)) == 1
 		and ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/physical.tres"))
@@ -908,7 +908,7 @@ func _mount_overview(world_dir: String, material: ShaderMaterial) -> void:
 
 func _build_lite_terrain(world_dir: String, world_idx: Dictionary, grid_origin: Vector2, atlas_origin: Vector2, chunk_size: float) -> ShaderMaterial:
 	var size := Vector2i(_grid_nx, _grid_ny)
-	var paving := _load_paving_rollout(atlas_origin, size)
+	var paving := _load_paving_rollout(atlas_origin, size, world_dir)
 	var physical := (int(world_idx.get("sidewalk_geometry_version", 0)) == 1
 		and ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/physical.tres"))
 	var overview := create_terrain_material(true, _chunk_mask_tex, grid_origin, chunk_size, size, true)
@@ -1123,11 +1123,36 @@ static func _set_coast_pages(mat: ShaderMaterial, pages: Dictionary) -> void:
 	mat.set_shader_parameter("coast_pages_enabled", true)
 
 
-static func _load_paving_rollout(origin: Vector2, size: Vector2i) -> Dictionary:
+# Apply road-cut ground masks into the existing paving pages on load. This
+# needs no extra sampler slots in the compatibility terrain shader and keeps
+# the default atlases reusable with saves/worlds without these closures.
+static func _load_road_erasure_pages(world_dir: String, grid: Vector2i) -> Dictionary:
+	var f := FileAccess.open(world_dir.path_join("road_end_erasure.bin"), FileAccess.READ)
+	if f == null or f.get_buffer(4).get_string_from_ascii() != "GTPX" or f.get_32() != 1:
+		return {}
+	var side := f.get_32()
+	var count := f.get_32()
+	if side != 256 or count < 1 or count > grid.x*grid.y or f.get_length() != 16 + count*(8+side*side):
+		push_warning("Invalid road-end terrain mask")
+		return {}
+	var pages: Dictionary = {}
+	for i in range(count):
+		var x := f.get_32()
+		var z := f.get_32()
+		if x >= grid.x or z >= grid.y:
+			return {}
+		var im := Image.create_from_data(side,side,false,Image.FORMAT_R8,f.get_buffer(side*side))
+		im.resize(512,512,Image.INTERPOLATE_BILINEAR)
+		pages[Vector2i(x,z)] = im.get_data()
+	return pages
+
+
+static func _load_paving_rollout(origin: Vector2, size: Vector2i, world_dir: String) -> Dictionary:
 	const SIDE := 4
 	const CORE := 125
 	const PADDED := 137
 	const SLOT_COUNT := SIDE * SIDE
+	var erasure := _load_road_erasure_pages(world_dir,size)
 	var folder := "res://pilot_coastal_materials/pavimento-mapa/"
 	var index := Image.create_empty(size.x * SIDE, size.y * SIDE, false, Image.FORMAT_RG8)
 	var layers: Array[Image] = []
@@ -1145,6 +1170,17 @@ static func _load_paving_rollout(origin: Vector2, size: Vector2i) -> Dictionary:
 				push_warning("Invalid urban rollout page: " + path)
 				continue
 			source.convert(Image.FORMAT_RG8)
+			var page_key := Vector2i(ix,iz)
+			if erasure.has(page_key):
+				var pixels := source.get_data()
+				var mask: PackedByteArray = erasure[page_key]
+				for i in range(mask.size()):
+					if mask[i] == 0:
+						continue
+					var factor := 1. - float(mask[i])/255.
+					pixels[i*2] = roundi(float(pixels[i*2])*factor)
+					pixels[i*2+1] = roundi(float(pixels[i*2+1])*factor)
+				source = Image.create_from_data(512,512,false,Image.FORMAT_RG8,pixels)
 			for z in range(SIDE):
 				for x in range(SIDE):
 					var crop := source.get_region(Rect2i(x * CORE,z * CORE,PADDED,PADDED))
