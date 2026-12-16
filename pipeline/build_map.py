@@ -12,8 +12,8 @@ import struct
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
-from shapely.geometry import LineString, Polygon, shape
+from PIL import Image, ImageDraw
+from shapely.geometry import LineString, Polygon, box, shape
 
 ROOT = Path(__file__).resolve().parents[1]
 VEC = ROOT / "datos_reales" / "vectorial"
@@ -21,8 +21,38 @@ WORLD = ROOT / "data" / "processed" / "world"
 OUT = WORLD / "map"
 
 idx = json.loads((WORLD / "world_index.json").read_text(encoding="utf8"))
+
+# Allow over-water lines only where the exported world has a bridge deck.
+from collections import defaultdict
+from shapely import make_valid
+from shapely.ops import unary_union
+
 OE, ON = idx["origin_e_n_m"]
 BX0, BZ0, BX1, BZ1 = idx["world_bounds_xz"]
+BOUNDS = box(BX0, BZ0, BX1, BZ1)
+bp = json.loads((ROOT / "datos_reales" / "island_blueprint.json").read_text(encoding="utf8"))
+LAND = unary_union([
+    make_valid(Polygon([(e-OE, ON-n) for e, n in bp[key]["outline"]["coordinates"][0]]))
+    for key in ("island", "somo_island")
+]).intersection(BOUNDS)
+# Conservatively inset by one metre to account for integer coordinate encoding.
+ROAD_LAND = LAND.buffer(-0.8)
+
+
+def baked_bridge_masks():
+    spans = defaultdict(list)
+    for chunk in idx["chunks"]:
+        path = WORLD / chunk["dir"] / "road_graph.json"
+        if not path.is_file() or not path.with_name("roads_mesh.bin").is_file():
+            continue
+        graph = json.loads(path.read_text(encoding="utf8"))
+        x0, z0 = graph["chunk_center_world_xz"]
+        for edge in graph["edges"]:
+            if edge["structure"] != "bridge" or len(edge["spline_points_local"]) < 2:
+                continue
+            xy = [(x+x0, z+z0) for x, _, z in edge["spline_points_local"]]
+            spans[str(edge["osm_id"])].append(LineString(xy).buffer(max(2.0, edge["width_m"]*0.5)))
+    return {osm_id: unary_union(parts).intersection(BOUNDS) for osm_id, parts in spans.items()}
 
 
 def xz(e: float, n: float) -> tuple[float, float]:
@@ -58,6 +88,7 @@ def build_roads() -> tuple[list, list[str]]:
     names: list[str] = []
     name_idx: dict[str, int] = {}
     roads = []
+    bridge_masks = baked_bridge_masks()
     for f in data["features"]:
         p = f["properties"]
         cls = ROAD_CLASS.get(p.get("highway") or "")
@@ -79,14 +110,28 @@ def build_roads() -> tuple[list, list[str]]:
                 name_idx[nm] = len(names)
                 names.append(nm)
             ni = name_idx[nm]
+        bridge = bridge_masks.get(str(p.get("osm_id")))
         for line in lines:
             pts = [xz(c[0], c[1]) for c in line]
             if len(pts) < 2 or not any(inside(x, z) for x, z in pts):
                 continue
+            # Clip after simplification so a chord cannot cut across a bay.
             ls = LineString(pts).simplify(SIMPLIFY[cls], preserve_topology=False)
-            fl = flat(ls.coords)
-            if len(fl) >= 4:
-                roads.append([cls, ni, fl])
+            cut = ls.intersection(ROAD_LAND)
+            if bridge is not None:
+                wet_deck = ls.intersection(bridge).difference(ROAD_LAND)
+                if not wet_deck.is_empty:
+                    cut = cut.union(wet_deck)
+            if cut.geom_type == "LineString" and not cut.is_empty:
+                parts = [cut]
+            elif cut.geom_type in ("MultiLineString", "GeometryCollection"):
+                parts = [g for g in cut.geoms if g.geom_type == "LineString"]
+            else:
+                parts = []
+            for part in parts:
+                fl = flat(part.coords)
+                if len({tuple(fl[i:i+2]) for i in range(0, len(fl), 2)}) >= 2:
+                    roads.append([cls, ni, fl])
     # Draw order: minor first so major roads overlay them
     roads.sort(key=lambda r: -r[0])
     return roads, names
@@ -188,7 +233,22 @@ def build_base_image() -> None:
     up = 4
     img = Image.fromarray(ys.astype(np.float32), mode="F").resize((gw * up, gh * up), Image.Resampling.BICUBIC)
     h = np.asarray(img)
-    land = np.clip((h - 0.6) / 1.2, 0.0, 1.0)[..., None]
+    # The overview DEM supplies shade, not shoreline: at 50 m it can erase
+    # narrow banks or make a dry road appear to float on the map.
+    iw, ih = img.size
+    aa = 2
+    coast = Image.new("L", (iw * aa, ih * aa))
+    draw = ImageDraw.Draw(coast)
+    scale_x, scale_z = iw * aa / (BX1 - BX0), ih * aa / (BZ1 - BZ0)
+    def pixels(ring):
+        return [((x - BX0) * scale_x, (z - BZ0) * scale_z) for x, z in ring.coords]
+    for poly in (LAND.geoms if hasattr(LAND, "geoms") else [LAND]):
+        if poly.geom_type != "Polygon":
+            continue
+        draw.polygon(pixels(poly.exterior), fill=255)
+        for hole in poly.interiors:
+            draw.polygon(pixels(hole), fill=0)
+    land = np.asarray(coast.resize((iw, ih), Image.Resampling.BOX), dtype=np.float32)[..., None] / 255.0
     gy, gx = np.gradient(h)
     shade = np.clip(1.0 + (-gx - gy) * 0.035, 0.82, 1.12)[..., None]
     elev = np.clip(h / 250.0, 0.0, 1.0)[..., None]

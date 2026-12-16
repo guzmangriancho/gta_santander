@@ -1,714 +1,765 @@
 {
-  "titulo": "Santander, Costa Quebrada y Liencres | Datos reales continuos",
-  "version": 2,
-  "fecha_utc": "2026-12-10T16:09:10.269935+00:00",
-  "crs": "EPSG:25830",
-  "proyeccion": "ETRS89 / UTM zona 30N",
-  "orden_ejes": "Este (X), Norte (Y), en metros",
-  "bbox": [
-    418000,
-    4805000,
-    443000,
-    4817200
-  ],
-  "orden_bbox": [
-    "min_x",
-    "min_y",
-    "max_x",
-    "max_y"
-  ],
-  "dimensiones_m": {
-    "ancho": 25000,
-    "alto": 12200
-  },
-  "superficie_km2": 305.0,
+ "titulo": "Santander, Costa Quebrada y Liencres | Datos reales continuos",
+ "version": 2,
+ "fecha_utc": "2026-12-16T01:01:37.142068+00:00",
+ "crs": "EPSG:25830",
+ "proyeccion": "ETRS89 / UTM zona 30N",
+ "orden_ejes": "Este (X), Norte (Y), en metros",
+ "bbox": [
+  418000,
+  4805000,
+  443000,
+  4817200
+ ],
+ "orden_bbox": [
+  "min_x",
+  "min_y",
+  "max_x",
+  "max_y"
+ ],
+ "dimensiones_m": {
+  "ancho": 25000,
+  "alto": 12200
+ },
+ "superficie_km2": 305.0,
+ "origin_x": 435192,
+ "origin_y": 4812440,
+ "origen": {
   "origin_x": 435192,
   "origin_y": 4812440,
-  "origen": {
-    "origin_x": 435192,
-    "origin_y": 4812440,
-    "lugar": "Paseo de Pereda, Santander",
-    "referencia": "https://www.openstreetmap.org/way/380886524",
-    "distancia_al_eje_osm_m": 2.15
+  "lugar": "Paseo de Pereda, Santander",
+  "referencia": "https://www.openstreetmap.org/way/380886524",
+  "distancia_al_eje_osm_m": 2.15
+ },
+ "transformacion_local_3d": {
+  "x": "utm_x - origin_x",
+  "y": "utm_y - origin_y (eje norte: renombrar según motor)",
+  "z": "cota ortométrica del MDT si aplica",
+  "escala": "1 unidad = 1 m; restar el origen en doble precisión antes de convertir a float32"
+ },
+ "conteo_total_entidades": 232606,
+ "regla_conteo": "Suma de las seis capas vectoriales. Un objeto OSM puede aparecer en más de una capa. No incluye píxeles.",
+ "capas_vectoriales": {
+  "calles_osm": {
+   "archivo": "vectorial/calles_osm.geojson",
+   "entidades": 30982,
+   "formato": "GeoJSON 2008 con CRS explícito",
+   "geometrias": {
+    "LineString": 30446,
+    "Polygon": 431,
+    "MultiLineString": 105
+   },
+   "tags_no_vacios": {
+    "highway": 30980,
+    "lanes": 4277,
+    "oneway": 7252,
+    "name": 10870,
+    "surface": 9536,
+    "maxspeed": 2654,
+    "bridge": 407,
+    "width": 114,
+    "tunnel": 182
+   },
+   "bytes": 17085942,
+   "sha256": "69639e055a3a5bbca130f4cc19efd117245ffd2f2149ae024deed6adc217fcee",
+   "referencias_aeroway_no_transitables": 2
   },
-  "transformacion_local_3d": {
-    "x": "utm_x - origin_x",
-    "y": "utm_y - origin_y (eje norte: renombrar según motor)",
-    "z": "cota ortométrica del MDT si aplica",
-    "escala": "1 unidad = 1 m; restar el origen en doble precisión antes de convertir a float32"
+  "costa_osm": {
+   "archivo": "vectorial/costa_osm.geojson",
+   "entidades": 87,
+   "formato": "GeoJSON 2008 con CRS explícito",
+   "geometrias": {
+    "LineString": 86,
+    "MultiLineString": 1
+   },
+   "tags_no_vacios": {},
+   "bytes": 307240,
+   "sha256": "9d0db4b9b0257f4d226e7664daad219968483aebd631520d1d9615c6f5edf4e6"
   },
-  "conteo_total_entidades": 194374,
-  "regla_conteo": "Suma de las seis capas vectoriales. Un objeto OSM puede aparecer en más de una capa. No incluye píxeles.",
-  "capas_vectoriales": {
-    "calles_osm": {
-      "archivo": "vectorial/calles_osm.geojson",
-      "entidades": 30982,
-      "formato": "GeoJSON 2008 con CRS explícito",
-      "geometrias": {
-        "LineString": 30446,
-        "Polygon": 431,
-        "MultiLineString": 105
-      },
-      "tags_no_vacios": {
-        "highway": 30980,
-        "lanes": 4277,
-        "oneway": 7252,
-        "name": 10870,
-        "surface": 9536,
-        "maxspeed": 2654,
-        "bridge": 407,
-        "width": 114,
-        "tunnel": 182
-      },
-      "bytes": 17085942,
-      "sha256": "69639e055a3a5bbca130f4cc19efd117245ffd2f2149ae024deed6adc217fcee",
-      "referencias_aeroway_no_transitables": 2
-    },
-    "costa_osm": {
-      "archivo": "vectorial/costa_osm.geojson",
-      "entidades": 87,
-      "formato": "GeoJSON 2008 con CRS explícito",
-      "geometrias": {
-        "LineString": 86,
-        "MultiLineString": 1
-      },
-      "tags_no_vacios": {},
-      "bytes": 307240,
-      "sha256": "9d0db4b9b0257f4d226e7664daad219968483aebd631520d1d9615c6f5edf4e6"
-    },
-    "edificios_catastro": {
-      "archivo": "vectorial/edificios_catastro.geojson",
-      "entidades": 16485,
-      "formato": "GeoJSON 2008 con CRS explícito",
-      "geometrias": {
-        "Polygon": 12407,
-        "MultiPolygon": 4078
-      },
-      "desglose_municipal": {
-        "Santander": 10753,
-        "Santa Cruz de Bezana": 2209,
-        "Piélagos": 2380,
-        "Ribamontán al Mar": 1143
-      },
-      "bytes": 19161164,
-      "sha256": "ccc51c01fc6235e9caa15bcb25c7c8c906bb995148f05c0dc32ebb5c96d5cdb7"
-    },
-    "partes_edificios_catastro": {
-      "archivo": "vectorial/partes_edificios_catastro.geojson",
-      "entidades": 112266,
-      "formato": "GeoJSON 2008 con CRS explícito",
-      "geometrias": {
-        "Polygon": 112266
-      },
-      "desglose_municipal": {
-        "Santander": 71360,
-        "Santa Cruz de Bezana": 17130,
-        "Piélagos": 17501,
-        "Ribamontán al Mar": 6275
-      },
-      "bytes": 78283207,
-      "sha256": "17e4d7a50bca13bb6f4dc40ec2569252a540ceb2ebbc06fb48d352c421ee176b"
-    },
-    "peatonal_osm": {
-      "archivo": "vectorial/peatonal_osm.geojson",
-      "entidades": 19095,
-      "formato": "GeoJSON 2008 con CRS explícito",
-      "geometrias": {
-        "Point": 5053,
-        "LineString": 12495,
-        "Polygon": 1502,
-        "MultiLineString": 41,
-        "MultiPolygon": 4
-      },
-      "tags_no_vacios": {},
-      "bytes": 8435167,
-      "sha256": "5800af8d2c45f0c7bde433b1a9541e946525ece374f7e2aaa9b8e44354f58cbd"
-    },
-    "pois_comercios_osm": {
-      "archivo": "vectorial/pois_comercios_osm.geojson",
-      "entidades": 15459,
-      "formato": "GeoJSON 2008 con CRS explícito",
-      "geometrias": {
-        "Point": 15459
-      },
-      "tags_no_vacios": {},
-      "bytes": 7424300,
-      "sha256": "114b19fd58717ab66fc9ac941e9d84c21143101ff81c53083b1d2e9ab75bc61e"
-    }
+  "edificios_catastro": {
+   "archivo": "vectorial/edificios_catastro.geojson",
+   "entidades": 22826,
+   "formato": "GeoJSON 2008 con CRS explícito",
+   "geometrias": {
+    "Polygon": 16929,
+    "MultiPolygon": 5897
+   },
+   "desglose_municipal": {
+    "Santander": 10753,
+    "Santa Cruz de Bezana": 2209,
+    "Piélagos": 2380,
+    "Ribamontán al Mar": 1143,
+    "Camargo": 4255,
+    "Marina de Cudeyo": 2086
+   },
+   "bytes": 25628120,
+   "sha256": "d84feaea348c3e6f2ef56b8b4c0d13133b4facb2fd98ecc340871b01cfaa729a"
   },
-  "capas_raster": {
-    "mdt05_continuo": {
-      "archivo": "comun/mdt05_continuo.tif",
-      "ancho_px": 5000,
-      "alto_px": 2440,
-      "resolucion_m_px": 5.0,
-      "bandas": 1,
-      "dtype": "int16",
-      "nodata": null,
-      "bounds": [
-        418000.0,
-        4805000.0,
-        443000.0,
-        4817200.0
-      ],
-      "geotransform_gdal": [
-        418000.0,
-        5.0,
-        0.0,
-        4817200.0,
-        0.0,
-        -5.0
-      ],
-      "bytes": 2752909,
-      "sha256": "bc5911f52e43c16590bc6ba49a2fa927d55f935facc801b23e88a41c6a9bc3cb",
-      "cota_min_m": -1,
-      "cota_max_m": 237,
-      "nota": "Cota ortométrica del WCS, terreno y ceros suministrados por IGN sobre el mar. No es batimetría. No hay resampling adicional del mosaico de 5 m."
-    },
-    "ortofoto_ref_continuo": {
-      "archivo": "comun/ortofoto_ref_continuo.tif",
-      "ancho_px": 12500,
-      "alto_px": 6100,
-      "resolucion_m_px": 2.0,
-      "bandas": 3,
-      "dtype": "uint8",
-      "nodata": null,
-      "bounds": [
-        418000.0,
-        4805000.0,
-        443000.0,
-        4817200.0
-      ],
-      "geotransform_gdal": [
-        418000.0,
-        2.0,
-        0.0,
-        4817200.0,
-        0.0,
-        -2.0
-      ],
-      "bytes": 6608809,
-      "sha256": "0257c3a3b0d7b3e217d7f962999f063524a1f3d44c81e2d6fd586b398d2576a9",
-      "nota": "RGB de referencia 2 m/px; blanco/ausencia de PNOA en mar abierto. No se inventó relleno. Compresión JPEG 35 dentro de GeoTIFF para la descarga compacta. Conservar solo como referencia visual."
-    }
+  "partes_edificios_catastro": {
+   "archivo": "vectorial/partes_edificios_catastro.geojson",
+   "entidades": 144157,
+   "formato": "GeoJSON 2008 con CRS explícito",
+   "geometrias": {
+    "Polygon": 144157
+   },
+   "desglose_municipal": {
+    "Santander": 71360,
+    "Santa Cruz de Bezana": 17130,
+    "Piélagos": 17501,
+    "Ribamontán al Mar": 6275,
+    "Camargo": 23752,
+    "Marina de Cudeyo": 8139
+   },
+   "bytes": 99597358,
+   "sha256": "0cb6244a838df18dad8e89909edf2c7cf9e4c9279070f085f1a1b7ee7c83f5e7"
   },
-  "hitos_verificados": {
-    "El Astillero": {
-      "nombre_en_osm": "El Astillero",
-      "x": 433713.502,
-      "y": 4805582.477,
-      "fuente": "https://www.openstreetmap.org/node/288260421"
-    },
-    "Soto de la Marina": {
-      "nombre_en_osm": "Soto de la Marina",
-      "x": 427619.447,
-      "y": 4812965.663,
-      "fuente": "https://www.openstreetmap.org/node/288260833"
-    },
-    "Liencres": {
-      "nombre_en_osm": "Liencres",
-      "x": 424958.258,
-      "y": 4812369.236,
-      "fuente": "https://www.openstreetmap.org/node/288260839"
-    },
-    "Mortera": {
-      "nombre_en_osm": "Mortera",
-      "x": 424850.715,
-      "y": 4810521.468,
-      "fuente": "https://www.openstreetmap.org/node/288260863"
-    },
-    "Pedreña": {
-      "nombre_en_osm": "Pedreña",
-      "x": 437881.771,
-      "y": 4809810.783,
-      "fuente": "https://www.openstreetmap.org/node/288260872"
-    },
-    "Centro / Paseo de Pereda": {
-      "nombre_en_osm": "Paseo de Pereda",
-      "x": 435226.338,
-      "y": 4812448.153,
-      "fuente": "https://www.openstreetmap.org/node/600474239"
-    },
-    "Costa Quebrada": {
-      "nombre_en_osm": "Costa Quebrada",
-      "x": 425233.656,
-      "y": 4813644.567,
-      "fuente": "https://www.openstreetmap.org/node/1425080516"
-    },
-    "El Sardinero": {
-      "nombre_en_osm": "Segunda Playa de El Sardinero",
-      "x": 436430.379,
-      "y": 4814081.134,
-      "fuente": "https://www.openstreetmap.org/way/27226148"
-    },
-    "Dunas de Liencres": {
-      "nombre_en_osm": "Playa de Valdearenas",
-      "x": 421354.934,
-      "y": 4810577.125,
-      "fuente": "https://www.openstreetmap.org/way/201943677"
-    },
-    "Cabo Mayor": {
-      "nombre_en_osm": "Faro de Cabo Mayor",
-      "x": 436076.949,
-      "y": 4815570.422,
-      "fuente": "https://www.openstreetmap.org/way/969477705"
-    }
+  "peatonal_osm": {
+   "archivo": "vectorial/peatonal_osm.geojson",
+   "entidades": 19095,
+   "formato": "GeoJSON 2008 con CRS explícito",
+   "geometrias": {
+    "Point": 5053,
+    "LineString": 12495,
+    "Polygon": 1502,
+    "MultiLineString": 41,
+    "MultiPolygon": 4
+   },
+   "tags_no_vacios": {},
+   "bytes": 8435167,
+   "sha256": "5800af8d2c45f0c7bde433b1a9541e946525ece374f7e2aaa9b8e44354f58cbd"
   },
-  "alcance": {
-    "catastro_municipios": {
-      "39900": "Santander",
-      "39073": "Santa Cruz de Bezana",
-      "39052": "Piélagos",
-      "39061": "Ribamontán al Mar"
-    },
-    "raster_y_osm": "Rectángulo completo; incluye el entorno y las dos orillas de la bahía. Sin subdivisión en bloques.",
-    "catastro": "Cuatro municipios: Santander, Santa Cruz de Bezana, Piélagos y Ribamontán al Mar en el mismo rectángulo. No se amplía la cobertura raster/OSM.",
-    "regla_edificios": "Huella completa cubierta por el bbox, sin intersección de recorte. Las partes requieren huella completa y edificio padre incluido.",
-    "volumenes": "Partes 2D y plantas oficiales para extrusión; no son sólidos 3D. No hay altura sobre rasante en metros disponible en estas descargas. Alturas faltantes quedan nulas.",
-    "peatonal": "Incluye polígonos, ejes, cruces puntuales y aceras etiquetadas en el eje de una calle; estas últimas no se inventan como geometría a ambos lados.",
-    "carreteras": "Todos los ways con highway y geometría disponible dentro del rectángulo; etiquetas ausentes se dejan en null. Dos referencias adicionales con aeroway (perímetro y eje de pista); no deben entrar en el grafo rodado.",
-    "poi": "Puntos nativos y puntos interiores derivados de geometrías de superficie o línea. Se mantienen IDs OSM aunque varias representaciones describan un solo lugar.",
-    "formato_vectorial": "JSON geográfico con CRS legado. No cumple RFC 7946 porque mantiene metros EPSG:25830 como se solicitó. QGIS/GDAL: abrir y comprobar CRS EPSG:25830."
-  },
-  "control_calidad": {
-    "catastro": {
-      "39900": {
-        "edificios": {
-          "leidos": 10753,
-          "incluidos": 10753
-        },
-        "partes": {
-          "leidos": 71360,
-          "incluidos": 71360,
-          "numberOfFloorsAboveGround": 71360
-        }
-      },
-      "39073": {
-        "edificios": {
-          "leidos": 2209,
-          "incluidos": 2209
-        },
-        "partes": {
-          "leidos": 17130,
-          "incluidos": 17130,
-          "numberOfFloorsAboveGround": 17130
-        }
-      },
-      "39052": {
-        "edificios": {
-          "leidos": 4913,
-          "incluidos": 2380,
-          "fuera": 2525,
-          "excluido_borde": 8
-        },
-        "partes": {
-          "leidos": 27643,
-          "incluidos": 17501,
-          "numberOfFloorsAboveGround": 17501,
-          "fuera": 10107,
-          "excluido_borde": 15,
-          "excluido_padre_fuera": 20
-        }
-      },
-      "39061": {
-        "edificios": {
-          "leidos": 2040,
-          "fuera": 893,
-          "incluidos": 1143,
-          "excluido_borde": 4
-        },
-        "partes": {
-          "leidos": 10176,
-          "excluido_padre_fuera": 3901,
-          "numberOfFloorsAboveGround": 6275,
-          "numberOfFloorsBelowGround": 6275,
-          "heightBelowGround": 6275,
-          "incluidos": 6275
-        }
-      }
-    },
-    "osm": {
-      "multipoligonos_relaciones_no_ensambladas_en_extracto_regional": 6,
-      "relaciones_no_ensambladas_ids": [
-        1274532,
-        2401595,
-        2700765,
-        4011113,
-        13643770,
-        17869327
-      ],
-      "fecha_replica_osm": "2026-12-09T21:20:55Z"
-    },
-    "costa": {
-      "vias_fuente": 87,
-      "componentes_al_unir_extremos": 47,
-      "extremos_libres_interiores": 0,
-      "longitud_m_aproximada": 117749
-    },
-    "rasters": "Las 15 piezas de cada servicio cubren exactamente su cuadrícula sin huecos o dobles celdas. MDT05 contrastado, píxel a píxel, contra todas las respuestas WCS.",
-    "vectorial": "CRS y recuentos verificados con GDAL; geometría no vacía, válida y dentro del rectángulo, sin IDs repetidos dentro de cada capa.",
-    "cobertura_este_y_sur": {
-      "mdt05_continuo": {
-        "Somo": {
-          "valid_pct": 100.0,
-          "sample_min_max": [
-            0.0,
-            53.0
-          ]
-        },
-        "El Puntal": {
-          "valid_pct": 100.0,
-          "sample_min_max": [
-            0.0,
-            9.0
-          ]
-        },
-        "Parayas": {
-          "valid_pct": 100.0,
-          "sample_min_max": [
-            0.0,
-            24.0
-          ]
-        },
-        "Ría del Carmen": {
-          "valid_pct": 100.0,
-          "sample_min_max": [
-            0.0,
-            56.0
-          ]
-        }
-      },
-      "ortofoto_ref_continuo": {
-        "Somo": {
-          "valid_pct": 100.0,
-          "nonwhite_pct": 99.997
-        },
-        "El Puntal": {
-          "valid_pct": 100.0,
-          "nonwhite_pct": 100.0
-        },
-        "Parayas": {
-          "valid_pct": 100.0,
-          "nonwhite_pct": 99.949
-        },
-        "Ría del Carmen": {
-          "valid_pct": 100.0,
-          "nonwhite_pct": 99.853
-        }
-      },
-      "calles_osm": {
-        "in_site": {
-          "Somo": 265,
-          "El Puntal": 0,
-          "Parayas": 174,
-          "Ría del Carmen": 143
-        },
-        "within_250m": {
-          "Somo": 311,
-          "El Puntal": 0,
-          "Parayas": 539,
-          "Ría del Carmen": 555
-        }
-      },
-      "peatonal_osm": {
-        "in_site": {
-          "Somo": 156,
-          "El Puntal": 0,
-          "Parayas": 112,
-          "Ría del Carmen": 83
-        },
-        "within_250m": {
-          "Somo": 168,
-          "El Puntal": 1,
-          "Parayas": 219,
-          "Ría del Carmen": 403
-        }
-      },
-      "costa_osm": {
-        "in_site": {
-          "Somo": 4,
-          "El Puntal": 2,
-          "Parayas": 0,
-          "Ría del Carmen": 4
-        },
-        "within_250m": {
-          "Somo": 4,
-          "El Puntal": 2,
-          "Parayas": 1,
-          "Ría del Carmen": 11
-        }
-      },
-      "pois_comercios_osm": {
-        "in_site": {
-          "Somo": 300,
-          "El Puntal": 7,
-          "Parayas": 697,
-          "Ría del Carmen": 49
-        },
-        "within_250m": {
-          "Somo": 304,
-          "El Puntal": 7,
-          "Parayas": 964,
-          "Ría del Carmen": 126
-        }
-      }
-    }
-  },
-  "fuentes": {
-    "catastro": {
-      "autor": "Dirección General del Catastro, Ministerio de Hacienda",
-      "ficha": "https://www.catastro.hacienda.gob.es/webinspire/",
-      "atom_cantabria": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/ES.SDGC.BU.atom_39.xml",
-      "descargas": [
-        {
-          "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39052-PIELAGOS/A.ES.SDGC.BU.39052.zip",
-          "bytes": 3976746,
-          "sha256": "66bd7196259750d6694f25e1af4381aff69c823eeeb7aa09116a712dd68b4cf1",
-          "last_modified": "Fri, 21 Aug 2026 18:14:31 GMT"
-        },
-        {
-          "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39073-SANTA%20CRUZ%20DE%20BEZANA/A.ES.SDGC.BU.39073.zip",
-          "bytes": 2299101,
-          "sha256": "a3ec8d456213418a5bbc669906a294a61c6e267c22e2225a8c6d0c3a57b10d8d",
-          "last_modified": "Fri, 21 Aug 2026 18:24:16 GMT"
-        },
-        {
-          "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39900-SANTANDER/A.ES.SDGC.BU.39900.zip",
-          "bytes": 9978200,
-          "sha256": "131b38df7f69100cf04151a46cb371a0a739206c4d3e33ddcb9d7c262b2463cd",
-          "last_modified": "Fri, 21 Aug 2026 18:31:58 GMT"
-        },
-        {
-          "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39061-RIBAMONTAN%20AL%20MAR/A.ES.SDGC.BU.39061.zip",
-          "bytes": 1565886,
-          "sha256": "77b1830b1f46c36b148731c47d306522112dd1df1d97f3c8d73a50ecb1101963",
-          "fecha_atom": "2026-08-21"
-        }
-      ],
-      "fecha_publicacion_en_atom": "2026-08-21"
-    },
-    "osm": {
-      "autor": "© colaboradores de OpenStreetMap",
-      "licencia": "ODbL 1.0",
-      "atribucion": "https://www.openstreetmap.org/copyright",
-      "pagina_descarga": "https://download.geofabrik.de/europe/spain/cantabria/",
-      "descarga": {
-        "url": "https://download.geofabrik.de/europe/spain/cantabria/cantabria-261209.osm.pbf",
-        "bytes": 35815667,
-        "sha256": "1424e68e3c960b3ecb086bcc17032ef1ac11b00397d98ff5ea645b687c42be1b",
-        "last_modified": "Thu, 10 Dec 2026 00:13:12 GMT"
-      },
-      "fecha_replica": "2026-12-09T21:20:55Z"
-    },
-    "ign_mdt05": {
-      "autor": "IGN / SCNE",
-      "licencia": "https://www.ign.es/web/politica-datos",
-      "ficha": "https://www.idee.es/csw-codsi-idee/srv/api/records/spaignwcs_mdt",
-      "servicio": "https://servicios.idee.es/wcs-inspire/mdt",
-      "peticiones": [
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28418000%2C423000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "257a4516d2afde60261d4319ba67d26a44e596b95fc1793239f5f3ac3cd9267a",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28418000%2C423000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "748112440d1dfd8fca4782e1ab763a9567b72e906c772753b67dfd57132669ba",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28418000%2C423000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
-          "bytes": 881336,
-          "sha256": "2d75bdb6f983a95e0c51c84081936fd7c96f0a5140567fb7b6bf5ef09c13c87f",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28423000%2C428000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "a1916b7731298e3c39f93ee3d40030b4f32f0686ed4557d5dd0d71fc792c1a5a",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28423000%2C428000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "8da7ef16f54d93e11b5f1ea1924be7e96d87c92937e5a7693eb27ba63b46132a",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28423000%2C428000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
-          "bytes": 881336,
-          "sha256": "75d1046bbbcf9b0af2f73c14b2660398bd26e13380f393224aca5ad81361d9dc",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28428000%2C433000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "6c86d7ed2fbccd13b95477a2c2bd02a15bc01f9222146bae87300b4734316baf",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28428000%2C433000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "edfdba4f393c780480787892db04e23bc058fa82309557ce5619750b107fe79a",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28428000%2C433000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
-          "bytes": 881336,
-          "sha256": "c523eb8e46644244a1e75c1027f22989578afbc95f42066a42622641e0e6952a",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28433000%2C438000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "a791594fe34838a5979b5f00b7de8c062f169baf7e01810698f41d5feee960d1",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28433000%2C438000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "70437a5e14eae4b120d46f20ca1e9177b1e3b976f95b1ff0a1b0a02d788c2d35",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28433000%2C438000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
-          "bytes": 881336,
-          "sha256": "88b51644e45f194c723790544e8fd5b7f68bbe891c17998b0f971febe2669d5a",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28438000%2C443000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "f7eb6ab0e2dde22d0fe0a0e0cb402700dd344f7b653dd63ee1d2fc0cd6216db9",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28438000%2C443000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
-          "bytes": 2002456,
-          "sha256": "4459687f6537106ed56b1359f01b8b270fe1743fa87acd0fd40ffe18797cbaa8",
-          "last_modified": null
-        },
-        {
-          "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28438000%2C443000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
-          "bytes": 881336,
-          "sha256": "1ace4c55c80af06f442427af1c48396353ffbe9ee8fbf7c6d1108e7a6d4ce54b",
-          "last_modified": null
-        }
-      ]
-    },
-    "pnoa": {
-      "autor": "Obra derivada de PNOA Máxima Actualidad, IGN / SCNE",
-      "licencia": "https://www.ign.es/web/politica-datos",
-      "servicio": "https://www.ign.es/wms-inspire/pnoa-ma",
-      "peticiones": [
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=418000%2C4805000%2C424000%2C4811000&width=3000&height=3000&format=image%2Fjpeg",
-          "bytes": 1881142,
-          "sha256": "b7265e2043e0df8884706efc0c8d53b5d35042b491b7e66c1acf01639f50acd1",
-          "last_modified": "Thu, 10 Dec 2026 15:33:51 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=418000%2C4811000%2C424000%2C4817000&width=3000&height=3000&format=image%2Fjpeg",
-          "bytes": 699695,
-          "sha256": "92464da1c39028e6dc81fe558091b7e13fe701729dcfa80337e34f4288992c11",
-          "last_modified": "Thu, 10 Dec 2026 15:33:46 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=418000%2C4817000%2C424000%2C4817200&width=3000&height=100&format=image%2Fjpeg",
-          "bytes": 2257,
-          "sha256": "4057e77cceb3f64c2133b742a74299173c78d76c79d378b3c49906df2f789a22",
-          "last_modified": "Thu, 10 Dec 2026 15:33:42 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=424000%2C4805000%2C430000%2C4811000&width=3000&height=3000&format=image%2Fjpeg",
-          "bytes": 2020380,
-          "sha256": "584f1059ffd0119debc13feb6d8f37b5a0ea669a13c56c222c4d4c7c3dcdb9eb",
-          "last_modified": "Thu, 10 Dec 2026 15:33:50 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=424000%2C4811000%2C430000%2C4817000&width=3000&height=3000&format=image%2Fjpeg",
-          "bytes": 1249706,
-          "sha256": "686de4d2d4e5ab350fe79b3380bd29a346936a45770d849a6d4f019f04650c82",
-          "last_modified": "Thu, 10 Dec 2026 15:33:48 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=424000%2C4817000%2C430000%2C4817200&width=3000&height=100&format=image%2Fjpeg",
-          "bytes": 2257,
-          "sha256": "4057e77cceb3f64c2133b742a74299173c78d76c79d378b3c49906df2f789a22",
-          "last_modified": "Thu, 10 Dec 2026 15:33:43 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=430000%2C4805000%2C436000%2C4811000&width=3000&height=3000&format=image%2Fjpeg",
-          "bytes": 1937443,
-          "sha256": "a8cb0b3682a74de61dc98a8578c5bb2717a9990648931761349343ed96034d34",
-          "last_modified": "Thu, 10 Dec 2026 15:33:52 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=430000%2C4811000%2C436000%2C4817000&width=3000&height=3000&format=image%2Fjpeg",
-          "bytes": 1924385,
-          "sha256": "e5fa78b70aa9502bbeeafa6bb97c10c0d5d3ce25fb42527eabf930b2daef74d7",
-          "last_modified": "Thu, 10 Dec 2026 15:33:54 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=430000%2C4817000%2C436000%2C4817200&width=3000&height=100&format=image%2Fjpeg",
-          "bytes": 2257,
-          "sha256": "4057e77cceb3f64c2133b742a74299173c78d76c79d378b3c49906df2f789a22",
-          "last_modified": "Thu, 10 Dec 2026 15:33:50 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=436000%2C4805000%2C442000%2C4811000&width=3000&height=3000&format=image%2Fjpeg",
-          "bytes": 1732589,
-          "sha256": "24c50d69bb91660efa5835c792cfa63715df1981894e7691384ad1698f11c2f0",
-          "last_modified": "Thu, 10 Dec 2026 15:33:57 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=436000%2C4811000%2C442000%2C4817000&width=3000&height=3000&format=image%2Fjpeg",
-          "bytes": 1266448,
-          "sha256": "045ae6df61858c889aa620d1e44fdfe1f7e259ce7ac17c583f1146b9699936f0",
-          "last_modified": "Thu, 10 Dec 2026 15:33:56 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=436000%2C4817000%2C442000%2C4817200&width=3000&height=100&format=image%2Fjpeg",
-          "bytes": 2257,
-          "sha256": "4057e77cceb3f64c2133b742a74299173c78d76c79d378b3c49906df2f789a22",
-          "last_modified": "Thu, 10 Dec 2026 15:33:52 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=442000%2C4805000%2C443000%2C4811000&width=500&height=3000&format=image%2Fjpeg",
-          "bytes": 300296,
-          "sha256": "b54a1c8fa1c904ed5ad61a13c577ad7b715af6565878eecf5ba25e6a173be225",
-          "last_modified": "Thu, 10 Dec 2026 15:33:53 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=442000%2C4811000%2C443000%2C4817000&width=500&height=3000&format=image%2Fjpeg",
-          "bytes": 230145,
-          "sha256": "b994bac07a49a2f8876456994af7f88a9ad9cf4c7dfc43322ec9978d54ee5ed5",
-          "last_modified": "Thu, 10 Dec 2026 15:33:54 GMT"
-        },
-        {
-          "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=442000%2C4817000%2C443000%2C4817200&width=500&height=100&format=image%2Fjpeg",
-          "bytes": 619,
-          "sha256": "50069d61797079786cbddb0d9aba7d6bf810d5fbf4c667704b63868baa0da767",
-          "last_modified": "Thu, 10 Dec 2026 15:33:54 GMT"
-        }
-      ]
-    },
-    "comprobacion_hitos": [
-      "https://turismodecantabria.com/disfrutala/naturaleza/parque-natural-de-las-dunas-de-liencres/",
-      "https://turismo.santander.es/que-hacer/rutas-por-santander/cabo-mayor"
-    ],
-    "especificacion_geojson": "https://www.rfc-editor.org/info/rfc7946/"
-  },
-  "blueprint": {
-    "archivo": "island_blueprint.json",
-    "schema_version": "1.3.0",
-    "sha256": "28b75f03979ac11567e6bc4af55b0525fe4d1435d6f79731f3c531acc2d39dfb",
-    "canonico": true,
-    "origen_comun_e_n_m": [
-      435192,
-      4812440
-    ]
+  "pois_comercios_osm": {
+   "archivo": "vectorial/pois_comercios_osm.geojson",
+   "entidades": 15459,
+   "formato": "GeoJSON 2008 con CRS explícito",
+   "geometrias": {
+    "Point": 15459
+   },
+   "tags_no_vacios": {},
+   "bytes": 7424300,
+   "sha256": "114b19fd58717ab66fc9ac941e9d84c21143101ff81c53083b1d2e9ab75bc61e"
   }
+ },
+ "capas_raster": {
+  "mdt05_continuo": {
+   "archivo": "comun/mdt05_continuo.tif",
+   "ancho_px": 5000,
+   "alto_px": 2440,
+   "resolucion_m_px": 5.0,
+   "bandas": 1,
+   "dtype": "int16",
+   "nodata": null,
+   "bounds": [
+    418000.0,
+    4805000.0,
+    443000.0,
+    4817200.0
+   ],
+   "geotransform_gdal": [
+    418000.0,
+    5.0,
+    0.0,
+    4817200.0,
+    0.0,
+    -5.0
+   ],
+   "bytes": 2752909,
+   "sha256": "bc5911f52e43c16590bc6ba49a2fa927d55f935facc801b23e88a41c6a9bc3cb",
+   "cota_min_m": -1,
+   "cota_max_m": 237,
+   "nota": "Cota ortométrica del WCS, terreno y ceros suministrados por IGN sobre el mar. No es batimetría. No hay resampling adicional del mosaico de 5 m."
+  },
+  "ortofoto_ref_continuo": {
+   "archivo": "comun/ortofoto_ref_continuo.tif",
+   "ancho_px": 12500,
+   "alto_px": 6100,
+   "resolucion_m_px": 2.0,
+   "bandas": 3,
+   "dtype": "uint8",
+   "nodata": null,
+   "bounds": [
+    418000.0,
+    4805000.0,
+    443000.0,
+    4817200.0
+   ],
+   "geotransform_gdal": [
+    418000.0,
+    2.0,
+    0.0,
+    4817200.0,
+    0.0,
+    -2.0
+   ],
+   "bytes": 6608809,
+   "sha256": "0257c3a3b0d7b3e217d7f962999f063524a1f3d44c81e2d6fd586b398d2576a9",
+   "nota": "RGB de referencia 2 m/px; blanco/ausencia de PNOA en mar abierto. No se inventó relleno. Compresión JPEG 35 dentro de GeoTIFF para la descarga compacta. Conservar solo como referencia visual."
+  }
+ },
+ "hitos_verificados": {
+  "El Astillero": {
+   "nombre_en_osm": "El Astillero",
+   "x": 433713.502,
+   "y": 4805582.477,
+   "fuente": "https://www.openstreetmap.org/node/288260421"
+  },
+  "Soto de la Marina": {
+   "nombre_en_osm": "Soto de la Marina",
+   "x": 427619.447,
+   "y": 4812965.663,
+   "fuente": "https://www.openstreetmap.org/node/288260833"
+  },
+  "Liencres": {
+   "nombre_en_osm": "Liencres",
+   "x": 424958.258,
+   "y": 4812369.236,
+   "fuente": "https://www.openstreetmap.org/node/288260839"
+  },
+  "Mortera": {
+   "nombre_en_osm": "Mortera",
+   "x": 424850.715,
+   "y": 4810521.468,
+   "fuente": "https://www.openstreetmap.org/node/288260863"
+  },
+  "Pedreña": {
+   "nombre_en_osm": "Pedreña",
+   "x": 437881.771,
+   "y": 4809810.783,
+   "fuente": "https://www.openstreetmap.org/node/288260872"
+  },
+  "Centro / Paseo de Pereda": {
+   "nombre_en_osm": "Paseo de Pereda",
+   "x": 435226.338,
+   "y": 4812448.153,
+   "fuente": "https://www.openstreetmap.org/node/600474239"
+  },
+  "Costa Quebrada": {
+   "nombre_en_osm": "Costa Quebrada",
+   "x": 425233.656,
+   "y": 4813644.567,
+   "fuente": "https://www.openstreetmap.org/node/1425080516"
+  },
+  "El Sardinero": {
+   "nombre_en_osm": "Segunda Playa de El Sardinero",
+   "x": 436430.379,
+   "y": 4814081.134,
+   "fuente": "https://www.openstreetmap.org/way/27226148"
+  },
+  "Dunas de Liencres": {
+   "nombre_en_osm": "Playa de Valdearenas",
+   "x": 421354.934,
+   "y": 4810577.125,
+   "fuente": "https://www.openstreetmap.org/way/201943677"
+  },
+  "Cabo Mayor": {
+   "nombre_en_osm": "Faro de Cabo Mayor",
+   "x": 436076.949,
+   "y": 4815570.422,
+   "fuente": "https://www.openstreetmap.org/way/969477705"
+  }
+ },
+ "alcance": {
+  "catastro_municipios": {
+   "39900": "Santander",
+   "39073": "Santa Cruz de Bezana",
+   "39052": "Piélagos",
+   "39061": "Ribamontán al Mar",
+   "39016": "Camargo",
+   "39040": "Marina de Cudeyo"
+  },
+  "raster_y_osm": "Rectángulo completo; incluye el entorno y las dos orillas de la bahía. Sin subdivisión en bloques.",
+  "catastro": "Seis municipios: Santander, Santa Cruz de Bezana, Piélagos, Ribamontán al Mar, Camargo y Marina de Cudeyo en el mismo rectángulo. No se amplía la cobertura raster/OSM.",
+  "regla_edificios": "Huella completa cubierta por el bbox, sin intersección de recorte. Las partes requieren huella completa y edificio padre incluido.",
+  "volumenes": "Partes 2D y plantas oficiales para extrusión; no son sólidos 3D. No hay altura sobre rasante en metros disponible en estas descargas. Alturas faltantes quedan nulas.",
+  "peatonal": "Incluye polígonos, ejes, cruces puntuales y aceras etiquetadas en el eje de una calle; estas últimas no se inventan como geometría a ambos lados.",
+  "carreteras": "Todos los ways con highway y geometría disponible dentro del rectángulo; etiquetas ausentes se dejan en null. Dos referencias adicionales con aeroway (perímetro y eje de pista); no deben entrar en el grafo rodado.",
+  "poi": "Puntos nativos y puntos interiores derivados de geometrías de superficie o línea. Se mantienen IDs OSM aunque varias representaciones describan un solo lugar.",
+  "formato_vectorial": "JSON geográfico con CRS legado. No cumple RFC 7946 porque mantiene metros EPSG:25830 como se solicitó. QGIS/GDAL: abrir y comprobar CRS EPSG:25830."
+ },
+ "control_calidad": {
+  "catastro": {
+   "39900": {
+    "edificios": {
+     "leidos": 10753,
+     "incluidos": 10753
+    },
+    "partes": {
+     "leidos": 71360,
+     "incluidos": 71360,
+     "numberOfFloorsAboveGround": 71360
+    }
+   },
+   "39073": {
+    "edificios": {
+     "leidos": 2209,
+     "incluidos": 2209
+    },
+    "partes": {
+     "leidos": 17130,
+     "incluidos": 17130,
+     "numberOfFloorsAboveGround": 17130
+    }
+   },
+   "39052": {
+    "edificios": {
+     "leidos": 4913,
+     "incluidos": 2380,
+     "fuera": 2525,
+     "excluido_borde": 8
+    },
+    "partes": {
+     "leidos": 27643,
+     "incluidos": 17501,
+     "numberOfFloorsAboveGround": 17501,
+     "fuera": 10107,
+     "excluido_borde": 15,
+     "excluido_padre_fuera": 20
+    }
+   },
+   "39061": {
+    "edificios": {
+     "leidos": 2040,
+     "fuera": 893,
+     "incluidos": 1143,
+     "excluido_borde": 4
+    },
+    "partes": {
+     "leidos": 10176,
+     "excluido_padre_fuera": 3901,
+     "numberOfFloorsAboveGround": 6275,
+     "numberOfFloorsBelowGround": 6275,
+     "heightBelowGround": 6275,
+     "incluidos": 6275
+    }
+   },
+   "39016": {
+    "edificios": {
+     "leidos": 4524,
+     "incluidos": 4255,
+     "fuera": 268,
+     "excluido_borde": 1
+    },
+    "partes": {
+     "leidos": 24815,
+     "incluidos": 23752,
+     "fuera": 1062,
+     "excluido_borde": 1,
+     "excluido_padre_fuera": 0,
+     "numberOfFloorsAboveGround": 24815
+    }
+   },
+   "39040": {
+    "edificios": {
+     "leidos": 2139,
+     "incluidos": 2086,
+     "fuera": 52,
+     "excluido_borde": 1
+    },
+    "partes": {
+     "leidos": 8289,
+     "incluidos": 8139,
+     "fuera": 143,
+     "excluido_borde": 5,
+     "excluido_padre_fuera": 2,
+     "numberOfFloorsAboveGround": 8289
+    }
+   }
+  },
+  "osm": {
+   "multipoligonos_relaciones_no_ensambladas_en_extracto_regional": 6,
+   "relaciones_no_ensambladas_ids": [
+    1274532,
+    2401595,
+    2700765,
+    4011113,
+    13643770,
+    17869327
+   ],
+   "fecha_replica_osm": "2026-12-09T21:20:55Z"
+  },
+  "costa": {
+   "vias_fuente": 87,
+   "componentes_al_unir_extremos": 47,
+   "extremos_libres_interiores": 0,
+   "longitud_m_aproximada": 117749
+  },
+  "rasters": "Las 15 piezas de cada servicio cubren exactamente su cuadrícula sin huecos o dobles celdas. MDT05 contrastado, píxel a píxel, contra todas las respuestas WCS.",
+  "vectorial": "CRS y recuentos verificados con GDAL; geometría no vacía, válida y dentro del rectángulo, sin IDs repetidos dentro de cada capa.",
+  "cobertura_este_y_sur": {
+   "mdt05_continuo": {
+    "Somo": {
+     "valid_pct": 100.0,
+     "sample_min_max": [
+      0.0,
+      53.0
+     ]
+    },
+    "El Puntal": {
+     "valid_pct": 100.0,
+     "sample_min_max": [
+      0.0,
+      9.0
+     ]
+    },
+    "Parayas": {
+     "valid_pct": 100.0,
+     "sample_min_max": [
+      0.0,
+      24.0
+     ]
+    },
+    "Ría del Carmen": {
+     "valid_pct": 100.0,
+     "sample_min_max": [
+      0.0,
+      56.0
+     ]
+    }
+   },
+   "ortofoto_ref_continuo": {
+    "Somo": {
+     "valid_pct": 100.0,
+     "nonwhite_pct": 99.997
+    },
+    "El Puntal": {
+     "valid_pct": 100.0,
+     "nonwhite_pct": 100.0
+    },
+    "Parayas": {
+     "valid_pct": 100.0,
+     "nonwhite_pct": 99.949
+    },
+    "Ría del Carmen": {
+     "valid_pct": 100.0,
+     "nonwhite_pct": 99.853
+    }
+   },
+   "calles_osm": {
+    "in_site": {
+     "Somo": 265,
+     "El Puntal": 0,
+     "Parayas": 174,
+     "Ría del Carmen": 143
+    },
+    "within_250m": {
+     "Somo": 311,
+     "El Puntal": 0,
+     "Parayas": 539,
+     "Ría del Carmen": 555
+    }
+   },
+   "peatonal_osm": {
+    "in_site": {
+     "Somo": 156,
+     "El Puntal": 0,
+     "Parayas": 112,
+     "Ría del Carmen": 83
+    },
+    "within_250m": {
+     "Somo": 168,
+     "El Puntal": 1,
+     "Parayas": 219,
+     "Ría del Carmen": 403
+    }
+   },
+   "costa_osm": {
+    "in_site": {
+     "Somo": 4,
+     "El Puntal": 2,
+     "Parayas": 0,
+     "Ría del Carmen": 4
+    },
+    "within_250m": {
+     "Somo": 4,
+     "El Puntal": 2,
+     "Parayas": 1,
+     "Ría del Carmen": 11
+    }
+   },
+   "pois_comercios_osm": {
+    "in_site": {
+     "Somo": 300,
+     "El Puntal": 7,
+     "Parayas": 697,
+     "Ría del Carmen": 49
+    },
+    "within_250m": {
+     "Somo": 304,
+     "El Puntal": 7,
+     "Parayas": 964,
+     "Ría del Carmen": 126
+    }
+   }
+  }
+ },
+ "fuentes": {
+  "catastro": {
+   "autor": "Dirección General del Catastro, Ministerio de Hacienda",
+   "ficha": "https://www.catastro.hacienda.gob.es/webinspire/",
+   "atom_cantabria": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/ES.SDGC.BU.atom_39.xml",
+   "descargas": [
+    {
+     "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39052-PIELAGOS/A.ES.SDGC.BU.39052.zip",
+     "bytes": 3976746,
+     "sha256": "66bd7196259750d6694f25e1af4381aff69c823eeeb7aa09116a712dd68b4cf1",
+     "last_modified": "Fri, 21 Aug 2026 18:14:31 GMT"
+    },
+    {
+     "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39073-SANTA%20CRUZ%20DE%20BEZANA/A.ES.SDGC.BU.39073.zip",
+     "bytes": 2299101,
+     "sha256": "a3ec8d456213418a5bbc669906a294a61c6e267c22e2225a8c6d0c3a57b10d8d",
+     "last_modified": "Fri, 21 Aug 2026 18:24:16 GMT"
+    },
+    {
+     "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39900-SANTANDER/A.ES.SDGC.BU.39900.zip",
+     "bytes": 9978200,
+     "sha256": "131b38df7f69100cf04151a46cb371a0a739206c4d3e33ddcb9d7c262b2463cd",
+     "last_modified": "Fri, 21 Aug 2026 18:31:58 GMT"
+    },
+    {
+     "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39061-RIBAMONTAN%20AL%20MAR/A.ES.SDGC.BU.39061.zip",
+     "bytes": 1565886,
+     "sha256": "77b1830b1f46c36b148731c47d306522112dd1df1d97f3c8d73a50ecb1101963",
+     "fecha_atom": "2026-08-21"
+    },
+    {
+     "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39016-CAMARGO/A.ES.SDGC.BU.39016.zip",
+     "bytes": 3632145,
+     "sha256": "2e400d91d8412a7b5d172e6ef89b2ec8f556aa86fa988673e6d3e941ba769614",
+     "last_modified": "Fri, 21 Aug 2026 17:53:14 GMT"
+    },
+    {
+     "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/39/39040-MARINA%20DE%20CUDEYO/A.ES.SDGC.BU.39040.zip",
+     "bytes": 1272967,
+     "sha256": "f388d14fb324d1018ca23e12e94ac8592b8fbcf2d28a202fe2bb84b0d01d8621",
+     "last_modified": "Fri, 21 Aug 2026 18:07:19 GMT"
+    }
+   ],
+   "fecha_publicacion_en_atom": "2026-08-21"
+  },
+  "osm": {
+   "autor": "© colaboradores de OpenStreetMap",
+   "licencia": "ODbL 1.0",
+   "atribucion": "https://www.openstreetmap.org/copyright",
+   "pagina_descarga": "https://download.geofabrik.de/europe/spain/cantabria/",
+   "descarga": {
+    "url": "https://download.geofabrik.de/europe/spain/cantabria/cantabria-261209.osm.pbf",
+    "bytes": 35815667,
+    "sha256": "1424e68e3c960b3ecb086bcc17032ef1ac11b00397d98ff5ea645b687c42be1b",
+    "last_modified": "Thu, 10 Dec 2026 00:13:12 GMT"
+   },
+   "fecha_replica": "2026-12-09T21:20:55Z"
+  },
+  "ign_mdt05": {
+   "autor": "IGN / SCNE",
+   "licencia": "https://www.ign.es/web/politica-datos",
+   "ficha": "https://www.idee.es/csw-codsi-idee/srv/api/records/spaignwcs_mdt",
+   "servicio": "https://servicios.idee.es/wcs-inspire/mdt",
+   "peticiones": [
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28418000%2C423000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "257a4516d2afde60261d4319ba67d26a44e596b95fc1793239f5f3ac3cd9267a",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28418000%2C423000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "748112440d1dfd8fca4782e1ab763a9567b72e906c772753b67dfd57132669ba",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28418000%2C423000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
+     "bytes": 881336,
+     "sha256": "2d75bdb6f983a95e0c51c84081936fd7c96f0a5140567fb7b6bf5ef09c13c87f",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28423000%2C428000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "a1916b7731298e3c39f93ee3d40030b4f32f0686ed4557d5dd0d71fc792c1a5a",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28423000%2C428000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "8da7ef16f54d93e11b5f1ea1924be7e96d87c92937e5a7693eb27ba63b46132a",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28423000%2C428000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
+     "bytes": 881336,
+     "sha256": "75d1046bbbcf9b0af2f73c14b2660398bd26e13380f393224aca5ad81361d9dc",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28428000%2C433000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "6c86d7ed2fbccd13b95477a2c2bd02a15bc01f9222146bae87300b4734316baf",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28428000%2C433000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "edfdba4f393c780480787892db04e23bc058fa82309557ce5619750b107fe79a",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28428000%2C433000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
+     "bytes": 881336,
+     "sha256": "c523eb8e46644244a1e75c1027f22989578afbc95f42066a42622641e0e6952a",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28433000%2C438000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "a791594fe34838a5979b5f00b7de8c062f169baf7e01810698f41d5feee960d1",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28433000%2C438000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "70437a5e14eae4b120d46f20ca1e9177b1e3b976f95b1ff0a1b0a02d788c2d35",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28433000%2C438000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
+     "bytes": 881336,
+     "sha256": "88b51644e45f194c723790544e8fd5b7f68bbe891c17998b0f971febe2669d5a",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28438000%2C443000%29&subset=y%284805000%2C4810000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "f7eb6ab0e2dde22d0fe0a0e0cb402700dd344f7b653dd63ee1d2fc0cd6216db9",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28438000%2C443000%29&subset=y%284810000%2C4815000%29&format=image%2Ftiff",
+     "bytes": 2002456,
+     "sha256": "4459687f6537106ed56b1359f01b8b270fe1743fa87acd0fd40ffe18797cbaa8",
+     "last_modified": null
+    },
+    {
+     "url": "https://servicios.idee.es/wcs-inspire/mdt?service=WCS&version=2.0.1&request=GetCoverage&coverageId=Elevacion25830_5&subset=x%28438000%2C443000%29&subset=y%284815000%2C4817200%29&format=image%2Ftiff",
+     "bytes": 881336,
+     "sha256": "1ace4c55c80af06f442427af1c48396353ffbe9ee8fbf7c6d1108e7a6d4ce54b",
+     "last_modified": null
+    }
+   ]
+  },
+  "pnoa": {
+   "autor": "Obra derivada de PNOA Máxima Actualidad, IGN / SCNE",
+   "licencia": "https://www.ign.es/web/politica-datos",
+   "servicio": "https://www.ign.es/wms-inspire/pnoa-ma",
+   "peticiones": [
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=418000%2C4805000%2C424000%2C4811000&width=3000&height=3000&format=image%2Fjpeg",
+     "bytes": 1881142,
+     "sha256": "b7265e2043e0df8884706efc0c8d53b5d35042b491b7e66c1acf01639f50acd1",
+     "last_modified": "Thu, 10 Dec 2026 15:33:51 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=418000%2C4811000%2C424000%2C4817000&width=3000&height=3000&format=image%2Fjpeg",
+     "bytes": 699695,
+     "sha256": "92464da1c39028e6dc81fe558091b7e13fe701729dcfa80337e34f4288992c11",
+     "last_modified": "Thu, 10 Dec 2026 15:33:46 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=418000%2C4817000%2C424000%2C4817200&width=3000&height=100&format=image%2Fjpeg",
+     "bytes": 2257,
+     "sha256": "4057e77cceb3f64c2133b742a74299173c78d76c79d378b3c49906df2f789a22",
+     "last_modified": "Thu, 10 Dec 2026 15:33:42 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=424000%2C4805000%2C430000%2C4811000&width=3000&height=3000&format=image%2Fjpeg",
+     "bytes": 2020380,
+     "sha256": "584f1059ffd0119debc13feb6d8f37b5a0ea669a13c56c222c4d4c7c3dcdb9eb",
+     "last_modified": "Thu, 10 Dec 2026 15:33:50 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=424000%2C4811000%2C430000%2C4817000&width=3000&height=3000&format=image%2Fjpeg",
+     "bytes": 1249706,
+     "sha256": "686de4d2d4e5ab350fe79b3380bd29a346936a45770d849a6d4f019f04650c82",
+     "last_modified": "Thu, 10 Dec 2026 15:33:48 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=424000%2C4817000%2C430000%2C4817200&width=3000&height=100&format=image%2Fjpeg",
+     "bytes": 2257,
+     "sha256": "4057e77cceb3f64c2133b742a74299173c78d76c79d378b3c49906df2f789a22",
+     "last_modified": "Thu, 10 Dec 2026 15:33:43 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=430000%2C4805000%2C436000%2C4811000&width=3000&height=3000&format=image%2Fjpeg",
+     "bytes": 1937443,
+     "sha256": "a8cb0b3682a74de61dc98a8578c5bb2717a9990648931761349343ed96034d34",
+     "last_modified": "Thu, 10 Dec 2026 15:33:52 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=430000%2C4811000%2C436000%2C4817000&width=3000&height=3000&format=image%2Fjpeg",
+     "bytes": 1924385,
+     "sha256": "e5fa78b70aa9502bbeeafa6bb97c10c0d5d3ce25fb42527eabf930b2daef74d7",
+     "last_modified": "Thu, 10 Dec 2026 15:33:54 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=430000%2C4817000%2C436000%2C4817200&width=3000&height=100&format=image%2Fjpeg",
+     "bytes": 2257,
+     "sha256": "4057e77cceb3f64c2133b742a74299173c78d76c79d378b3c49906df2f789a22",
+     "last_modified": "Thu, 10 Dec 2026 15:33:50 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=436000%2C4805000%2C442000%2C4811000&width=3000&height=3000&format=image%2Fjpeg",
+     "bytes": 1732589,
+     "sha256": "24c50d69bb91660efa5835c792cfa63715df1981894e7691384ad1698f11c2f0",
+     "last_modified": "Thu, 10 Dec 2026 15:33:57 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=436000%2C4811000%2C442000%2C4817000&width=3000&height=3000&format=image%2Fjpeg",
+     "bytes": 1266448,
+     "sha256": "045ae6df61858c889aa620d1e44fdfe1f7e259ce7ac17c583f1146b9699936f0",
+     "last_modified": "Thu, 10 Dec 2026 15:33:56 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=436000%2C4817000%2C442000%2C4817200&width=3000&height=100&format=image%2Fjpeg",
+     "bytes": 2257,
+     "sha256": "4057e77cceb3f64c2133b742a74299173c78d76c79d378b3c49906df2f789a22",
+     "last_modified": "Thu, 10 Dec 2026 15:33:52 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=442000%2C4805000%2C443000%2C4811000&width=500&height=3000&format=image%2Fjpeg",
+     "bytes": 300296,
+     "sha256": "b54a1c8fa1c904ed5ad61a13c577ad7b715af6565878eecf5ba25e6a173be225",
+     "last_modified": "Thu, 10 Dec 2026 15:33:53 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=442000%2C4811000%2C443000%2C4817000&width=500&height=3000&format=image%2Fjpeg",
+     "bytes": 230145,
+     "sha256": "b994bac07a49a2f8876456994af7f88a9ad9cf4c7dfc43322ec9978d54ee5ed5",
+     "last_modified": "Thu, 10 Dec 2026 15:33:54 GMT"
+    },
+    {
+     "url": "https://www.ign.es/wms-inspire/pnoa-ma?service=WMS&version=1.3.0&request=GetMap&layers=OI.OrthoimageCoverage&styles=&crs=EPSG%3A25830&bbox=442000%2C4817000%2C443000%2C4817200&width=500&height=100&format=image%2Fjpeg",
+     "bytes": 619,
+     "sha256": "50069d61797079786cbddb0d9aba7d6bf810d5fbf4c667704b63868baa0da767",
+     "last_modified": "Thu, 10 Dec 2026 15:33:54 GMT"
+    }
+   ]
+  },
+  "comprobacion_hitos": [
+   "https://turismodecantabria.com/disfrutala/naturaleza/parque-natural-de-las-dunas-de-liencres/",
+   "https://turismo.santander.es/que-hacer/rutas-por-santander/cabo-mayor"
+  ],
+  "especificacion_geojson": "https://www.rfc-editor.org/info/rfc7946/"
+ },
+ "blueprint": {
+  "archivo": "island_blueprint.json",
+  "schema_version": "1.3.0",
+  "sha256": "28b75f03979ac11567e6bc4af55b0525fe4d1435d6f79731f3c531acc2d39dfb",
+  "canonico": true,
+  "origen_comun_e_n_m": [
+   435192,
+   4812440
+  ]
+ },
+ "nota_exclusion_39008": "Las capas Catastro de esta versión excluyen las entidades del municipio 39008 (El Astillero). La extensión del mundo jugable no se amplía hacia el sur."
 }
