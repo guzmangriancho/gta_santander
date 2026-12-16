@@ -138,6 +138,7 @@ const MAX_ASYNC_CHUNK_IO := 2
 const STARTUP_COLLISION_MARGIN_M := 100.0
 const HARDSCAPE_MID_EXTENSION_M := 250.0
 const MAX_ASYNC_AF_OCC := 1
+const AUTO_ROOF_BUILDER := preload("res://scripts/assets/AutoRoofBuilder.gd")
 
 var world_index: Dictionary = {}
 var _world_dir: String = ""
@@ -672,6 +673,7 @@ func _bg_af_occ_task(
 	need_af: bool,
 	need_occ: bool,
 	need_pois: bool,
+	need_roofs: bool,
 	excluded_refs: Dictionary,
 ) -> void:
 	var b_raw_v: Variant = WorldDataLoader.load_json(chunk_dir_s.path_join("buildings_and_pois.json"))
@@ -698,6 +700,12 @@ func _bg_af_occ_task(
 		occ_out = WorldChunk.compute_occluder_arrays(b_raw, terrain_heights, excluded_refs)
 		has_occ = true
 
+	var roof_out: Dictionary = {}
+	var has_roofs: bool = false
+	if need_roofs and b_cnt > 0 and not b_raw.is_empty():
+		roof_out = AUTO_ROOF_BUILDER.compute_chunk_roof_arrays(b_raw, excluded_refs)
+		has_roofs = true
+
 	_io_mutex.lock()
 	_af_occ_ready[key] = {
 		"has_pois": has_pois,
@@ -706,6 +714,8 @@ func _bg_af_occ_task(
 		"af": af_out,
 		"has_occ": has_occ,
 		"occ": occ_out,
+		"has_roofs": has_roofs,
+		"roofs": roof_out,
 	}
 	_io_mutex.unlock()
 
@@ -796,6 +806,8 @@ func update_streaming(
 	var occ_unload_sq := (_occluder_radius + 180.0) * (_occluder_radius + 180.0)
 	var af_rad_sq := _auto_facade_radius * _auto_facade_radius
 	var af_unload_sq := _auto_facade_unload_radius * _auto_facade_unload_radius
+	var roof_rad_sq := pow(maxf(_near_radius * 1.45, 1250.0), 2.0)
+	var roof_unload_sq := pow(maxf(_near_radius * 1.70, 1450.0), 2.0)
 	var af_enabled := auto_facade_system != null and auto_facade_system.enabled and bool(_layer_flags.get("buildings", true)) and bool(_layer_flags.get("auto_facades", true))
 
 	# 1. Disable distant colliders & unload distant chunks beyond hysteresis radius
@@ -970,6 +982,8 @@ func update_streaming(
 				ch.clear_auto_facades()
 			_auto_facade_queued_set.erase(key)
 			_auto_facade_queue.erase(key)
+		if ch.has_auto_roofs() and d_min > roof_unload_sq:
+			ch.clear_auto_roofs()
 
 		if not _occlusion_enabled or d_min > occ_unload_sq:
 			if ch.occluder_enabled:
@@ -1121,6 +1135,12 @@ func update_streaming(
 						occ_d.get("indices", PackedInt32Array()) as PackedInt32Array,
 						_occlusion_enabled and best_af_dmin <= occ_sq
 					)
+				if bool(best_af_item.get("has_roofs", false)) and bool(_layer_flags.get("buildings", true)) and best_af_dmin <= roof_unload_sq and not ch.has_auto_roofs():
+					ch.apply_precomputed_auto_roofs(
+						best_af_item.get("roofs", {}) as Dictionary,
+						_bldg_mats,
+						_layer_flags
+					)
 				ch.apply_lod(ch.lod_tier, _layer_flags)
 				ch.release_raw_buildings_data()
 				_profile_phase("facades+occlusion+POI", best_af_key)
@@ -1162,7 +1182,8 @@ func update_streaming(
 		var disp_af := false
 		var disp_occ := false
 		var disp_pois := false
-		var req_rad_sq := maxf(maxf(af_rad_sq, occ_sq), near_sq)
+		var disp_roofs := false
+		var req_rad_sq := maxf(maxf(af_rad_sq, occ_sq), maxf(near_sq, roof_rad_sq))
 		for k_v in _loaded_chunks:
 			var k: Vector2i = k_v as Vector2i
 			if _af_occ_tasks.has(k) or af_ready_keys.has(k):
@@ -1174,7 +1195,8 @@ func update_streaming(
 			var need_af := af_enabled and ch.building_count > 0 and d_min <= af_rad_sq and not ch.has_auto_facades()
 			var need_occ := _occlusion_enabled and d_min <= occ_sq and not ch.is_occluder_built()
 			var need_pois := ch.poi_count > 0 and d_min <= near_sq and not ch.is_pois_loaded()
-			if not need_af and not need_occ and not need_pois:
+			var need_roofs := bool(_layer_flags.get("buildings", true)) and ch.building_count > 0 and d_min <= roof_rad_sq and not ch.has_auto_roofs()
+			if not need_af and not need_occ and not need_pois and not need_roofs:
 				continue
 			var sc := _score_pos_fwd(ch.center_xz, cam_xz, predict_xz, fwd_norm, has_fwd, crit_sq)
 			if sc < disp_score:
@@ -1183,8 +1205,10 @@ func update_streaming(
 				disp_af = need_af
 				disp_occ = need_occ
 				disp_pois = need_pois
+				disp_roofs = need_roofs
 		if disp_key.x != -999999 and _loaded_chunks.has(disp_key):
 			var dch: WorldChunk = _loaded_chunks[disp_key] as WorldChunk
+			var ex_refs: Dictionary = auto_facade_system.get_excluded_catastro_refs() if auto_facade_system != null else WorldChunk.LANDMARK_EXCLUDED_REFS
 			var tid2: int = WorkerThreadPool.add_task(
 				Callable(self, "_bg_af_occ_task").bind(
 					disp_key,
@@ -1197,7 +1221,8 @@ func update_streaming(
 					disp_af,
 					disp_occ,
 					disp_pois,
-					WorldChunk.LANDMARK_EXCLUDED_REFS,
+					disp_roofs,
+					ex_refs,
 				)
 			)
 			_af_occ_tasks[disp_key] = tid2

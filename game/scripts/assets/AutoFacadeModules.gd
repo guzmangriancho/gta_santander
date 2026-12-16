@@ -47,12 +47,13 @@ static func _append_box(st: SurfaceTool, center: Vector3, size: Vector3) -> void
 
 
 static func _emit_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, nrm: Vector3) -> void:
+	# En Godot el frente visible con cull_back usa orden horario (CW) visto desde +nrm.
 	st.set_normal(nrm)
 	st.set_uv(Vector2(0.0, 0.0))
 	st.add_vertex(a)
 	st.set_normal(nrm)
-	st.set_uv(Vector2(1.0, 0.0))
-	st.add_vertex(b)
+	st.set_uv(Vector2(0.0, 1.0))
+	st.add_vertex(d)
 	st.set_normal(nrm)
 	st.set_uv(Vector2(1.0, 1.0))
 	st.add_vertex(c)
@@ -64,8 +65,8 @@ static func _emit_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: V
 	st.set_uv(Vector2(1.0, 1.0))
 	st.add_vertex(c)
 	st.set_normal(nrm)
-	st.set_uv(Vector2(0.0, 1.0))
-	st.add_vertex(d)
+	st.set_uv(Vector2(1.0, 0.0))
+	st.add_vertex(b)
 
 
 static func _build_multi_surface_mesh(parts: Array[Dictionary]) -> ArrayMesh:

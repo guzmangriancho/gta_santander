@@ -83,6 +83,10 @@ var _extra_window_families: Array[String] = []
 var _config_source: String = DEFAULT_CFG_RES
 
 
+func get_excluded_catastro_refs() -> Dictionary:
+	return _excluded_catastro_refs
+
+
 func reload(catalog: AssetCatalog, override_cfg_path: String = "") -> void:
 	_presets.clear()
 	_extra_presets.clear()
