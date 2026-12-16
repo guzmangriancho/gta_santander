@@ -57,3 +57,7 @@ Se abrieron todos los archivos incluidos y se comprobaron EPSG:25830, extensión
 ## Crear nuevas ubicaciones
 
 Consulta las [reglas de construcción y revisión](docs/CREAR_UBICACIONES.md) antes de añadir o editar un hito.
+
+## Santander Stories
+
+[Manual de producción, episodios y plantilla de cámara](docs/santander-stories/README.md).
