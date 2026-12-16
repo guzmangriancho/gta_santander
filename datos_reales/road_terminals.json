@@ -4008,6 +4008,59 @@
           "bank": "Autovía, enlace real"
         }
       ]
+    },
+    "363048246": {
+      "osm_id": 363048246,
+      "source_length_m": 282.62448,
+      "remove": [
+        {
+          "stations_m": [
+            118.70237,
+            192.47003
+          ],
+          "witness_e_n": [
+            [
+              427044.0770810113,
+              4809789.526725835
+            ],
+            [
+              427114.698,
+              4809810.84
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur, último cruce local"
+        }
+      ]
+    },
+    "547214708": {
+      "osm_id": 547214708,
+      "part_count": 2,
+      "parts": {
+        "0": {
+          "source_length_m": 55.76891,
+          "remove": [
+            {
+              "stations_m": [
+                28.26587,
+                52.72654
+              ],
+              "witness_e_n": [
+                [
+                  431586.146,
+                  4807254.972
+                ],
+                [
+                  431562.4920295417,
+                  4807248.741887839
+                ]
+              ],
+              "treatment": "last_junction",
+              "bank": "Canal sur, cruce de acceso existente"
+            }
+          ]
+        }
+      }
     }
   },
   "surface_ends": [

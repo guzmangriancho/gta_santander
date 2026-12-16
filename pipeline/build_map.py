@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from src.terminal_roads import load_road_terminals, trim_road_source
+from src.terminal_roads import load_road_terminals, trim_road_parts
 from shapely.geometry import LineString, Polygon, box, shape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,9 +121,7 @@ def build_roads() -> tuple[list, list[str]]:
         osm_id = str(p.get("osm_id"))
         bridge = bridge_masks.get(osm_id)
         if osm_id in road_terminals:
-            if g["type"] != "LineString":
-                raise ValueError(f"Unexpected multipart source for OSM {osm_id} with road terminal")
-            lines = trim_road_source(lines[0], road_terminals[osm_id])
+            lines = trim_road_parts(lines, road_terminals[osm_id])
         for line in lines:
             pts = [xz(c[0], c[1]) for c in line]
             if len(pts) < 2 or not any(inside(x, z) for x, z in pts):

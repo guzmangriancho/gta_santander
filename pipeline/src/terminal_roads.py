@@ -39,3 +39,22 @@ def trim_road_source(coords, edits):
     if cursor<source.length-.1:
         retained.append(list(substring(source,cursor,source.length).coords))
     return retained
+
+
+def trim_road_parts(lines, edits):
+    if 'parts' not in edits:
+        if len(lines) != 1:
+            raise ValueError(f"Unexpected multipart source for OSM {edits['osm_id']}")
+        return trim_road_source(lines[0], edits)
+    if len(lines) != edits['part_count']:
+        raise ValueError(f"Terminal source part count changed for OSM {edits['osm_id']}")
+    wanted = {int(k): v for k, v in edits['parts'].items()}
+    if any(i < 0 or i >= len(lines) for i in wanted):
+        raise ValueError(f"Invalid terminal source part for OSM {edits['osm_id']}")
+    kept = []
+    for i, coords in enumerate(lines):
+        if i in wanted:
+            kept.extend(trim_road_source(coords, dict(wanted[i], osm_id=edits['osm_id'])))
+        else:
+            kept.append(coords)
+    return kept

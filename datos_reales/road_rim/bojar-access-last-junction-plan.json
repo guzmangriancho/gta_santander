@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "363048246": {
+      "osm_id": 363048246,
+      "source_length_m": 282.62448,
+      "remove": [
+        {
+          "stations_m": [
+            118.70237,
+            192.47003
+          ],
+          "witness_e_n": [
+            [
+              427044.0770810113,
+              4809789.526725835
+            ],
+            [
+              427114.698,
+              4809810.84
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur, último cruce local"
+        }
+      ]
+    },
+    "547214708": {
+      "osm_id": 547214708,
+      "part_count": 2,
+      "parts": {
+        "0": {
+          "source_length_m": 55.76891,
+          "remove": [
+            {
+              "stations_m": [
+                28.26587,
+                52.72654
+              ],
+              "witness_e_n": [
+                [
+                  431586.146,
+                  4807254.972
+                ],
+                [
+                  431562.4920295417,
+                  4807248.741887839
+                ]
+              ],
+              "treatment": "last_junction",
+              "bank": "Canal sur, cruce de acceso existente"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_13_06_0039",
+      "chunk": "c_13_06",
+      "way": "363048246",
+      "highway": "trunk",
+      "name": "Barrio El Bojar",
+      "full_edge": true,
+      "cut_e_n": [
+        427068.614,
+        4809796.777
+      ],
+      "facing_e_n": [
+        -24.537000000011176,
+        -7.25
+      ],
+      "old_endpoint_e_n": [
+        427044.077,
+        4809789.527
+      ],
+      "stations_m": [
+        118.70237358431467,
+        144.28805061109705
+      ],
+      "bank_range_along_m": 25.585677142352793,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction"
+    },
+    {
+      "edge": "e_13_06_0040",
+      "chunk": "c_13_06",
+      "way": "363048246",
+      "highway": "trunk",
+      "name": "Barrio El Bojar",
+      "full_edge": true,
+      "cut_e_n": [
+        427114.698,
+        4809810.84
+      ],
+      "facing_e_n": [
+        -46.08399999997346,
+        -14.063000000081956
+      ],
+      "old_endpoint_e_n": [
+        427068.614,
+        4809796.777
+      ],
+      "stations_m": [
+        144.28805061109705,
+        192.47002882909737
+      ],
+      "bank_range_along_m": 48.18197822861081,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction"
+    },
+    {
+      "edge": "e_22_01_0070",
+      "chunk": "c_22_01",
+      "way": "547214708",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431586.146,
+        4807254.972
+      ],
+      "facing_e_n": [
+        -23.653999999980442,
+        -6.230000000447035
+      ],
+      "old_endpoint_e_n": [
+        431562.492,
+        4807248.742
+      ],
+      "stations_m": [
+        28.26586522823133,
+        52.726540116533
+      ],
+      "bank_range_along_m": 24.46,
+      "treatment": "last_junction"
+    }
+  ]
+}

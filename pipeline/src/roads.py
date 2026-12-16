@@ -26,7 +26,7 @@ from .coords import (
     ring_signed_area_xz,
 )
 from .island_mask import IslandMask
-from .terminal_roads import load_road_terminals, trim_road_source
+from .terminal_roads import load_road_terminals, trim_road_parts
 from .terrain import TerrainData
 try:
     from ..tunnels.portal_grade import tunnel_profiles
@@ -764,9 +764,7 @@ def prepare_global_road_network(
 
         lines = [geom["coordinates"]] if gtype == "LineString" else geom["coordinates"]
         if osm_id in road_terminals:
-            if gtype != "LineString":
-                raise ValueError(f"Unexpected multipart source for OSM {osm_id} with road terminal")
-            lines = trim_road_source(lines[0], road_terminals[osm_id])
+            lines = trim_road_parts(lines, road_terminals[osm_id])
         kept_any = False
         for line in lines:
             # Two surveyed CA-141 spans intentionally cross real water between the
