@@ -784,14 +784,25 @@ static func build_facade_dressing(
 
 	var z_plane: float = float(rule.get("offset_muro_m", wall_plane_push))
 	var min_opening_y: float = float(rule.get("min_opening_y", -1e6))
+	var is_auto: bool = bool(rule.get("auto_mode", false))
+	var is_exposed_medianera: bool = bool(rule.get("is_exposed_medianera", false))
+	var occ_fn: Callable = rule.get("_occlusion_fn", Callable()) as Callable
+
+	var ground_h: float = float(rule.get("altura_pb_m", clampf(3.9 if floors >= 2 else height_m - 0.35, 3.0, 4.5)))
+	var parapet_h: float = 0.50 if floors >= 2 else 0.35
+	var upper_h: float = clampf((height_m - parapet_h - ground_h) / float(maxi(1, floors - 1)), 2.65, 3.55) if floors >= 2 else clampf(height_m - parapet_h, 2.65, 4.2)
 
 	# 1. Planta baja (portal, tienda, bar, escaparate, porton)
 	var pb_v: Variant = rule.get("planta_baja", {})
 	var pb_cfg: Dictionary = (pb_v as Dictionary) if (pb_v is Dictionary) else {}
 	var pb_tipo: String = str(pb_cfg.get("tipo", ""))
-	if not pb_tipo.is_empty() and width_m >= 2.2:
+	var has_pb_bays: bool = rule.has("planta_baja_modulos") and (rule["planta_baja_modulos"] is Array) and not (rule["planta_baja_modulos"] as Array).is_empty()
+	if not pb_tipo.is_empty() and width_m >= 2.15 and not has_pb_bays:
 		var pb_y: float = clampf(float(height_sampler.call(mid_w.x, mid_w.y)) + 0.02, y_ground_min, y_ground_max + 0.12)
-		if pb_y >= min_opening_y - 0.15 and pb_y + 2.3 <= top_y:
+		var pb_ok: bool = pb_y >= min_opening_y - 0.15 and pb_y + 2.3 <= top_y
+		if pb_ok and occ_fn.is_valid():
+			pb_ok = not bool(occ_fn.call(mid_w, axis_x, axis_z, 0.9, pb_y + 0.15, pb_y + 2.25))
+		if pb_ok:
 			var door_id: String = str(pb_cfg.get("puerta_id", ""))
 			if door_id.is_empty():
 				match pb_tipo:
@@ -829,7 +840,7 @@ static func build_facade_dressing(
 						var bay_world: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * bay_u
 						var bay_ground: float = float(height_sampler.call(bay_world.x, bay_world.y))
 						var sill_y: float = bay_ground + 0.45
-						if sill_y + 1.5 <= top_y:
+						if sill_y + 1.5 <= top_y and (not occ_fn.is_valid() or not bool(occ_fn.call(bay_world, axis_x, axis_z, 0.9, sill_y, sill_y + 1.45))):
 							_place_window_unit(
 								catalog, out_instances,
 								Vector3(bay_world.x, sill_y, bay_world.y) + axis_z * z_plane,
@@ -838,26 +849,52 @@ static func build_facade_dressing(
 							)
 					bay_u += 2.6
 
-	# Extras de fachada: bajante lateral, placa de calle, rejilla en zocalo
+	# Extras de fachada: bajante lateral, placa de calle, rejilla en zocalo, imposta
 	if bool(rule.get("canalon", false)) and width_m >= 4.2 and height_m >= 5.5 and catalog.has_model_fast("canalon_bajante"):
-		var drain_u: float = clampf(u_right - 0.25, -0.5 * width_m + 0.2, 0.5 * width_m - 0.2)
+		var drain_u: float = clampf(u_right - 0.28, -0.5 * width_m + 0.25, 0.5 * width_m - 0.25)
+		var drain_w2: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * drain_u
 		var drain_seg_h: float = maxf(catalog.get_piece_size_fast("canalon_bajante").y, 1.0)
-		var d_y: float = y_right - 0.05
-		while d_y + drain_seg_h <= top_y + 0.25:
-			var d_pos: Vector3 = Vector3(mid_w.x, d_y, mid_w.y) + axis_x * drain_u + axis_z * (z_plane + 0.01)
-			_add_instance(out_instances, "canalon_bajante", Transform3D(wall_basis, d_pos))
-			d_y += drain_seg_h
+		var d_y: float = float(height_sampler.call(drain_w2.x, drain_w2.y)) - 0.05
+		if d_y >= min_opening_y - 2.0 and (not occ_fn.is_valid() or not bool(occ_fn.call(drain_w2, axis_x, axis_z, 0.25, d_y + 0.5, top_y - 0.4))):
+			while d_y + drain_seg_h <= top_y + 0.25:
+				var d_pos: Vector3 = Vector3(drain_w2.x, d_y, drain_w2.y) + axis_z * (z_plane + 0.01)
+				_add_instance(out_instances, "canalon_bajante", Transform3D(wall_basis, d_pos))
+				d_y += drain_seg_h
 
-	if bool(rule.get("placa_calle", false)) and width_m >= 5.0 and height_m >= 4.0 and catalog.has_model_fast("placa_calle_sin_texto"):
+	if bool(rule.get("imposta", false)) and floors >= 3 and width_m >= 4.0 and not is_exposed_medianera and catalog.has_model_fast("cornisa_imposta_2m"):
+		var imp_y: float = base_y + ground_h - 0.18
+		if imp_y >= min_opening_y and imp_y >= y_ground_max + 2.2 and imp_y + 0.25 < top_y:
+			var seg_w: float = 2.0
+			var span_w: float = width_m - 0.24
+			var n_imp: int = maxi(1, int(floor(span_w / seg_w)))
+			var rem_w: float = span_w - float(n_imp) * seg_w
+			var imp_start_u: float = -0.5 * span_w
+			for ii in range(n_imp):
+				var iu: float = imp_start_u + (float(ii) + 0.5) * seg_w
+				var iw2: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * iu
+				if occ_fn.is_valid() and bool(occ_fn.call(iw2, axis_x, axis_z, 0.9, imp_y, imp_y + 0.2)):
+					continue
+				_add_instance(out_instances, "cornisa_imposta_2m", Transform3D(wall_basis, Vector3(iw2.x, imp_y, iw2.y) + axis_z * z_plane))
+			if rem_w >= 0.45:
+				var ru: float = imp_start_u + float(n_imp) * seg_w + 0.5 * rem_w
+				var rw2: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * ru
+				if not occ_fn.is_valid() or not bool(occ_fn.call(rw2, axis_x, axis_z, 0.4 * rem_w, imp_y, imp_y + 0.2)):
+					var rbasis := wall_basis.scaled(Vector3(rem_w / seg_w, 1.0, 1.0))
+					_add_instance(out_instances, "cornisa_imposta_2m", Transform3D(rbasis, Vector3(rw2.x, imp_y, rw2.y) + axis_z * z_plane))
+
+	if bool(rule.get("placa_calle", false)) and width_m >= 5.0 and height_m >= 4.0 and not is_exposed_medianera and catalog.has_model_fast("placa_calle_sin_texto"):
 		var pl_u: float = clampf(u_left + 0.65, -0.5 * width_m + 0.45, 0.5 * width_m - 0.45)
-		var pl_y: float = clampf(y_left + 2.95, y_left + 2.35, top_y - 0.75)
-		if pl_y >= min_opening_y and pl_y < top_y - 0.5:
-			var pl_pos: Vector3 = Vector3(mid_w.x, pl_y, mid_w.y) + axis_x * pl_u + axis_z * (z_plane + 0.005)
+		var pl_w2: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * pl_u
+		var pl_g: float = float(height_sampler.call(pl_w2.x, pl_w2.y))
+		var pl_y: float = clampf(pl_g + 2.95, pl_g + 2.35, top_y - 0.75)
+		if pl_y >= min_opening_y and pl_y < top_y - 0.5 and (not occ_fn.is_valid() or not bool(occ_fn.call(pl_w2, axis_x, axis_z, 0.35, pl_y, pl_y + 0.4))):
+			var pl_pos: Vector3 = Vector3(pl_w2.x, pl_y, pl_w2.y) + axis_z * (z_plane + 0.005)
 			_add_instance(out_instances, "placa_calle_sin_texto", Transform3D(wall_basis, pl_pos))
 
-	if bool(rule.get("rejilla_muro", false)) and pb_tipo.is_empty() and width_m >= 4.5 and catalog.has_model_fast("rejilla_muro_sin_muro"):
-		var rg_y: float = clampf(float(height_sampler.call(mid_w.x, mid_w.y)) + 0.45, base_y + 0.2, top_y - 1.0)
-		if rg_y >= min_opening_y and rg_y < top_y - 0.8:
+	if bool(rule.get("rejilla_muro", false)) and pb_tipo.is_empty() and not has_pb_bays and width_m >= 4.5 and catalog.has_model_fast("rejilla_muro_sin_muro"):
+		var rg_g: float = float(height_sampler.call(mid_w.x, mid_w.y))
+		var rg_y: float = clampf(rg_g + 0.45, rg_g + 0.2, top_y - 1.0)
+		if rg_y >= min_opening_y and rg_y < top_y - 0.8 and (not occ_fn.is_valid() or not bool(occ_fn.call(mid_w, axis_x, axis_z, 0.35, rg_y, rg_y + 0.55))):
 			var rg_pos: Vector3 = Vector3(mid_w.x, rg_y, mid_w.y) + axis_z * z_plane
 			_add_instance(out_instances, "rejilla_muro_sin_muro", Transform3D(wall_basis, rg_pos))
 
@@ -898,57 +935,154 @@ static func build_facade_dressing(
 	if win_spec.is_empty():
 		return
 	var win_suffix: String = _resolve_window_suffix(win_spec, catalog)
+	var w_scale: Vector2 = _parse_vec2_scale(rule.get("escala_vano", [1.0, 1.0]))
 	var use_shutters: bool = bool(rule.get("contraventanas", false)) and win_suffix != "arco" and catalog.has_model_fast("contraventanas_vano_%s" % win_suffix)
-	var use_balcony: bool = bool(rule.get("balcon", false))
+	var use_balcony: bool = bool(rule.get("balcon", false)) and not is_exposed_medianera
 	var use_sill: bool = bool(rule.get("alfeizar", true))
 	var use_reja_pb: bool = bool(rule.get("reja_pb", false))
 	var use_macetero: bool = bool(rule.get("macetero", false))
 	var balcon_model: String = str(rule.get("balcon_modelo", "barandilla_balcon_sola"))
 	var balcony_step: int = maxi(1, int(rule.get("balcon_cada_pisos", 1)))
-	var bay_spacing: float = float(rule.get("separacion_vanos_m", 2.8 if win_suffix != "l" else 3.3))
-	if use_shutters:
-		bay_spacing = maxf(bay_spacing, 3.0)
-	var w_scale: Vector2 = _parse_vec2_scale(rule.get("escala_vano", [1.0, 1.0]))
+	var galeria_mode: String = str(rule.get("galeria_mode", ""))
+	if is_exposed_medianera or not catalog.has_model_fast("galeria_santander"):
+		galeria_mode = ""
 
-	var frame_half_w: float = 0.5 * catalog.get_piece_size_fast("marco_vano_%s" % win_suffix).x * w_scale.x
-	var side_margin: float = float(rule.get("margen_lateral_m", maxf(0.65 + frame_half_w, 1.35 if use_shutters else 0.9)))
-	var usable_w: float = width_m - 2.0 * side_margin
-	if usable_w < 0.0:
-		return
+	var corner_margin: float = float(rule.get("margen_lateral_m", 0.30 if (is_auto and width_m < 2.4) else (clampf(0.42 + 0.015 * width_m, 0.44, 0.72) if is_auto else 0.90)))
+	if is_auto:
+		if width_m < 2.25:
+			win_suffix = "s"
+			use_shutters = false
+			use_balcony = false
+			galeria_mode = ""
+		elif width_m < 3.25 and win_suffix in ["l", "arco"]:
+			win_suffix = "m"
+			use_shutters = use_shutters and catalog.has_model_fast("contraventanas_vano_m")
 
-	var num_bays: int = maxi(1, int(floor(usable_w / maxf(bay_spacing, 1.5))) + 1)
-	var total_span: float = float(num_bays - 1) * bay_spacing
-	if num_bays == 1:
-		total_span = 0.0
-	elif total_span > usable_w:
-		bay_spacing = usable_w / float(num_bays - 1)
-		total_span = usable_w
+	var frame_sz: Vector3 = catalog.get_piece_size_fast("marco_vano_%s" % win_suffix)
+	var frame_w: float = frame_sz.x * w_scale.x
+	var win_h: float = frame_sz.y * w_scale.y
+	var shut_w: float = catalog.get_piece_size_fast("contraventanas_vano_%s" % win_suffix).x * w_scale.x if use_shutters else 0.0
+	var balc_w: float = catalog.get_piece_size_fast(balcon_model).x * w_scale.x if (use_balcony and catalog.has_model_fast(balcon_model)) else 0.0
+	var gal_sz: Vector3 = catalog.get_piece_size_fast("galeria_santander") if not galeria_mode.is_empty() else Vector3.ZERO
 
-	var floor_h: float = float(rule.get("altura_planta_m", clampf(height_m / float(floors), 2.75, 3.65)))
+	if is_auto:
+		if use_shutters and shut_w > width_m - 2.0 * corner_margin:
+			use_shutters = false
+			shut_w = 0.0
+		if use_balcony and balc_w > width_m - 2.0 * corner_margin:
+			use_balcony = false
+			balc_w = 0.0
+		if not galeria_mode.is_empty() and gal_sz.x > width_m - 2.0 * corner_margin:
+			galeria_mode = ""
+
+	var elem_w: float = maxf(frame_w, maxf(shut_w, balc_w))
+	var bay_spacing: float = float(rule.get("separacion_vanos_m", 2.8 if win_suffix != "l" else 3.15))
+
+	var num_bays: int = 1
+	var total_span: float = 0.0
+	if rule.has("margen_lateral_m") and not is_auto:
+		var side_margin_m: float = float(rule["margen_lateral_m"])
+		var usable_m: float = width_m - 2.0 * side_margin_m
+		if usable_m < 0.0:
+			return
+		num_bays = maxi(1, int(floor(usable_m / maxf(bay_spacing, 1.5))) + 1)
+		total_span = float(num_bays - 1) * bay_spacing if num_bays > 1 else 0.0
+		if total_span > usable_m and num_bays > 1:
+			bay_spacing = usable_m / float(num_bays - 1)
+			total_span = usable_m
+	else:
+		var usable_span: float = width_m - 2.0 * corner_margin - elem_w
+		if usable_span < -0.04:
+			# Fallback con solo marco sin accesorios si aun cabe en fachada estrecha
+			use_shutters = false
+			use_balcony = false
+			galeria_mode = ""
+			elem_w = frame_w
+			usable_span = width_m - 2.0 * corner_margin - elem_w
+			if usable_span < -0.02:
+				return
+		if usable_span >= 0.15:
+			var min_spacing: float = maxf(elem_w + 0.42, 1.95 if win_suffix == "s" else 2.25)
+			var target_spacing: float = maxf(bay_spacing, min_spacing)
+			var ideal_bays: int = int(round(usable_span / target_spacing)) + 1
+			var max_bays: int = int(floor(usable_span / min_spacing)) + 1
+			num_bays = clampi(ideal_bays, 1, maxi(1, max_bays))
+			if num_bays > 1:
+				var actual_spacing: float = clampf(usable_span / float(num_bays - 1), min_spacing, target_spacing * 1.18)
+				bay_spacing = actual_spacing
+				total_span = float(num_bays - 1) * actual_spacing
+			else:
+				total_span = 0.0
+
+	if is_auto and num_bays >= 2:
+		var gal_ok: bool = (not galeria_mode.is_empty()) and (gal_sz.x <= bay_spacing - 0.25)
+		if not gal_ok:
+			galeria_mode = ""
+	elif is_auto:
+		galeria_mode = ""
+
+	var has_explicit_floor_h: bool = rule.has("altura_planta_m")
+	var explicit_floor_h: float = float(rule.get("altura_planta_m", 3.1))
 	var sill_h_above_floor: float = float(rule.get("altura_antepecho_m", 0.92))
-	var start_floor: int = int(rule.get("planta_inicial", 1 if (not pb_tipo.is_empty() or floors >= 2) else 0))
+	var start_floor: int = int(rule.get("planta_inicial", 1 if (not pb_tipo.is_empty() or has_pb_bays or floors >= 2) else 0))
+	if is_auto and not has_pb_bays and pb_tipo.is_empty() and not is_exposed_medianera and y_ground_min < base_y - 2.65:
+		start_floor = mini(start_floor, -1)
+	elif is_auto and not has_pb_bays and pb_tipo.is_empty() and not is_exposed_medianera and floors >= 2 and bool(rule.get("ventanas_pb_si_libre", false)):
+		start_floor = mini(start_floor, 0)
 
 	for fl in range(start_floor, floors):
-		var floor_y: float = base_y + float(fl) * floor_h
+		var floor_y: float
+		if has_explicit_floor_h:
+			floor_y = base_y + float(fl) * explicit_floor_h
+		elif fl < 0:
+			floor_y = base_y + float(fl) * upper_h
+		elif fl == 0:
+			floor_y = base_y
+		else:
+			floor_y = base_y + ground_h + float(fl - 1) * upper_h
+
 		var sill_y: float = floor_y + sill_h_above_floor
 		if sill_y < min_opening_y:
 			continue
-		if sill_y + 1.55 * w_scale.y > top_y:
+		if sill_y + win_h + 0.16 > top_y:
 			break
-		var put_balcony: bool = use_balcony and fl >= 1 and ((fl - maxi(start_floor, 1)) % balcony_step == 0)
+		var put_balcony_row: bool = use_balcony and fl >= 1 and ((fl - maxi(start_floor, 1)) % balcony_step == 0)
 
 		for b_i in range(num_bays):
 			var u: float = -0.5 * total_span + float(b_i) * bay_spacing
 			var w2: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * u
 			var g_here: float = float(height_sampler.call(w2.x, w2.y))
-			if sill_y < g_here + 0.35:
+			if sill_y < g_here + 0.45:
 				continue
+
+			var is_gal_bay: bool = false
+			if fl >= 1 and not galeria_mode.is_empty():
+				if galeria_mode == "center" and num_bays >= 3 and (num_bays % 2 == 1) and b_i == int(num_bays / 2):
+					is_gal_bay = true
+				elif galeria_mode == "edges" and num_bays >= 4 and (b_i == 0 or b_i == num_bays - 1):
+					is_gal_bay = true
+
+			if is_gal_bay:
+				var gal_y: float = floor_y + 0.12
+				if gal_y >= min_opening_y and gal_y >= g_here + 0.15 and gal_y + gal_sz.y <= top_y - 0.10:
+					if absf(u) + 0.5 * gal_sz.x <= 0.5 * width_m - corner_margin + 0.05:
+						if not occ_fn.is_valid() or not bool(occ_fn.call(w2, axis_x, axis_z, 0.5 * gal_sz.x, gal_y, gal_y + gal_sz.y)):
+							var gal_pos: Vector3 = Vector3(w2.x, gal_y, w2.y) + axis_z * z_plane
+							_add_instance(out_instances, "galeria_santander", Transform3D(wall_basis, gal_pos))
+							continue
+
+			var half_chk: float = 0.5 * (elem_w if put_balcony_row or use_shutters else frame_w)
+			if is_auto and absf(u) + half_chk > 0.5 * width_m - corner_margin + 0.04:
+				continue
+			if occ_fn.is_valid() and bool(occ_fn.call(w2, axis_x, axis_z, half_chk, sill_y - 0.06, sill_y + win_h + 0.10)):
+				continue
+
 			var pos: Vector3 = Vector3(w2.x, sill_y, w2.y) + axis_z * z_plane
-			var put_reja: bool = use_reja_pb and (fl == 0 or sill_y < g_here + 2.4) and not put_balcony
+			var put_reja: bool = use_reja_pb and (fl <= 0 or sill_y < g_here + 2.4) and not put_balcony_row
 			var put_planter: bool = use_macetero and ((b_i + fl) % 2 == 0)
 			_place_window_unit(
 				catalog, out_instances, pos, wall_basis, win_suffix,
-				use_shutters, use_sill and not put_balcony, put_balcony, w_scale,
+				use_shutters, use_sill and not put_balcony_row, put_balcony_row, w_scale,
 				put_reja, put_planter, balcon_model
 			)
 

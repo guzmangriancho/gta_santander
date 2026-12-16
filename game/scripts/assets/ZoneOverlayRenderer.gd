@@ -494,10 +494,10 @@ func _facade_model_tier(mid: String) -> int:
 	for p in ["alfeizar_", "aplique_", "canalon_", "placa_calle_", "numero_portal_", "rejilla_muro_", "macetero_"]:
 		if mid.begins_with(p):
 			return 0
-	for p in ["barandilla_balcon_", "solana_", "contraventanas_", "reja_"]:
+	for p in ["barandilla_balcon_", "solana_", "contraventanas_", "reja_", "cornisa_"]:
 		if mid.begins_with(p):
 			return 1
-	for p in ["marco_vano_", "vidrio_vano_", "puerta_", "porton_", "toldo_", "rotulo_"]:
+	for p in ["marco_vano_", "vidrio_vano_", "puerta_", "porton_", "toldo_", "rotulo_", "galeria_", "bajo_mod_", "bajo_comercial_"]:
 		if mid.begins_with(p):
 			return 2
 	return -1

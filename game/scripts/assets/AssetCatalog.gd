@@ -6,6 +6,7 @@ extends RefCounted
 ## al repositorio raiz, leyendo GLB/PNG desde buffers para funcionar en editor y export.
 
 const CATALOG_INDEX_REL := "assets/biblioteca/catalogo/indice.json"
+const MODULES := preload("res://scripts/assets/AutoFacadeModules.gd")
 
 const SURFACE_SHADER_SRC := """
 shader_type spatial;
@@ -134,6 +135,7 @@ func ensure_loaded() -> bool:
 	_load_material_specs()
 	_load_piece_metadata()
 	_load_railing_catalog()
+	MODULES.register_into_catalog(_mesh_cache, _mesh_aabb_cache, _piece_meta, _model_paths)
 	print(
 		"AssetCatalog: %d modelos, %d texturas, %d materiales, %d conjuntos ref (%s)."
 		% [_model_paths.size(), _texture_dirs.size(), _material_specs.size(), _conjunto_glb_paths.size(), idx_path]

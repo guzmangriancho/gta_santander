@@ -59,7 +59,7 @@ var detail_visibility_range_m: float = 260.0
 var medium_detail_visibility_range_m: float = 185.0
 var micro_detail_visibility_range_m: float = 110.0
 var wall_visibility_range_m: float = 900.0
-var min_opening_face_width_m: float = 2.3
+var min_opening_face_width_m: float = 1.55
 var min_wall_face_width_m: float = 0.55
 var skip_occluded_medianeras: bool = true
 var occlusion_probe_dist_m: float = 0.35
@@ -89,6 +89,8 @@ func reload(catalog: AssetCatalog, override_cfg_path: String = "") -> void:
 	_excluded_catastro_refs.clear()
 	for ex_ref in DEFAULT_EXCLUDED_REFS:
 		_excluded_catastro_refs[FacadeBuilder.clean_key(ex_ref)] = true
+	for ex_ref2 in WorldChunk.LANDMARK_EXCLUDED_REFS.keys():
+		_excluded_catastro_refs[FacadeBuilder.clean_key(str(ex_ref2))] = true
 	_extra_mat_ids.clear()
 	_extra_win_fams.clear()
 	_extra_window_families.clear()
@@ -102,7 +104,7 @@ func reload(catalog: AssetCatalog, override_cfg_path: String = "") -> void:
 	medium_detail_visibility_range_m = 185.0
 	micro_detail_visibility_range_m = 110.0
 	wall_visibility_range_m = 900.0
-	min_opening_face_width_m = 2.3
+	min_opening_face_width_m = 1.55
 	min_wall_face_width_m = 0.55
 	skip_occluded_medianeras = true
 	occlusion_probe_dist_m = 0.35
@@ -126,7 +128,7 @@ func reload(catalog: AssetCatalog, override_cfg_path: String = "") -> void:
 		medium_detail_visibility_range_m = clampf(float(cfg.get("medium_detail_visibility_range_m", 185.0)), 60.0, detail_visibility_range_m)
 		micro_detail_visibility_range_m = clampf(float(cfg.get("micro_detail_visibility_range_m", 110.0)), 40.0, medium_detail_visibility_range_m)
 		wall_visibility_range_m = maxf(detail_visibility_range_m, float(cfg.get("wall_visibility_range_m", 900.0)))
-		min_opening_face_width_m = maxf(1.5, float(cfg.get("min_opening_face_width_m", 2.3)))
+		min_opening_face_width_m = maxf(1.45, float(cfg.get("min_opening_face_width_m", 1.55)))
 		min_wall_face_width_m = clampf(float(cfg.get("min_wall_face_width_m", 0.55)), 0.15, 1.5)
 		skip_occluded_medianeras = bool(cfg.get("skip_occluded_medianeras", true))
 		occlusion_probe_dist_m = clampf(float(cfg.get("occlusion_probe_dist_m", 0.35)), 0.15, 0.85)
@@ -249,9 +251,11 @@ func _normalize_preset(raw: Dictionary) -> Dictionary:
 		"contraventanas": bool(raw.get("contraventanas", false)),
 		"contraventanas_prob": clampf(float(raw.get("contraventanas_prob", 0.5)), 0.0, 1.0),
 		"balcon": bool(raw.get("balcon", false)),
-		"balcon_prob": clampf(float(raw.get("balcon_prob", 0.5)), 0.0, 1.0),
+		"balcon_prob": clampf(float(raw.get("balcon_prob", 0.45)), 0.0, 1.0),
 		"balcon_cada_pisos": maxi(1, int(raw.get("balcon_cada_pisos", 1))),
 		"balcon_modelo": str(raw.get("balcon_modelo", "barandilla_balcon_sola")).strip_edges(),
+		"galeria_prob": clampf(float(raw.get("galeria_prob", 0.25)), 0.0, 1.0),
+		"imposta_prob": clampf(float(raw.get("imposta_prob", 0.35)), 0.0, 1.0),
 		"alfeizar": bool(raw.get("alfeizar", true)),
 		"reja_pb": bool(raw.get("reja_pb", false)),
 		"macetero": bool(raw.get("macetero", false)),
@@ -383,6 +387,7 @@ func compute_chunk_auto_facade_data(
 			continue
 
 		face["_auto_min_opening_y"] = float(occ["min_opening_y"])
+		face["_auto_exposed_medianera"] = bool(occ.get("exposed_medianera", false))
 		if not bldg_faces.has(b_key):
 			bldg_faces[b_key] = []
 			bldg_order.append(b_key)
@@ -457,9 +462,16 @@ func compute_chunk_auto_facade_data(
 		var wall_color: String = colors[int(posmod(b_seed >> 5, colors.size()))]
 		var win_fams: PackedStringArray = style["ventanas"] as PackedStringArray
 		var win_choice: String = _choose_window_family(b_seed, win_fams)
-		var use_shutters: bool = bool(style["contraventanas"]) and ((float((b_seed >> 9) & 0xFF) / 255.0) < float(style["contraventanas_prob"]))
-		var use_balcony: bool = bool(style["balcon"]) and max_floors >= 2 and ((float((b_seed >> 13) & 0xFF) / 255.0) < float(style["balcon_prob"]))
 		var is_ind: bool = _is_industrial_usage(usage)
+		var use_shutters: bool = (not is_ind) and bool(style["contraventanas"]) and ((float((b_seed >> 9) & 0xFF) / 255.0) < float(style["contraventanas_prob"]))
+		var use_galeria: bool = (not is_ind) and max_floors >= 3 and max_floors <= 8 and (year_built <= 0 or year_built <= 1988) and ((float((b_seed >> 17) & 0xFF) / 255.0) < float(style.get("galeria_prob", 0.25)))
+		var gal_mode: String = ("center" if ((b_seed >> 19) & 1) == 0 else "edges") if use_galeria else ""
+		var balc_chance: float = float(style["balcon_prob"]) * (0.65 if use_galeria else 1.0)
+		var use_balcony: bool = (not is_ind) and bool(style["balcon"]) and max_floors >= 2 and ((float((b_seed >> 13) & 0xFF) / 255.0) < balc_chance)
+		var use_imposta: bool = (not is_ind) and max_floors >= 3 and ((float((b_seed >> 21) & 0xFF) / 255.0) < float(style.get("imposta_prob", 0.35)))
+		var b_balcon_step: int = int(style["balcon_cada_pisos"])
+		if use_balcony and max_floors >= 4 and b_balcon_step == 1 and ((b_seed >> 23) & 3) == 0:
+			b_balcon_step = 2
 
 		for fv in f_arr:
 			var face: Dictionary = fv as Dictionary
@@ -467,40 +479,52 @@ func compute_chunk_auto_facade_data(
 			var fw: float = float(face["width_m"])
 			var f_seed: int = FacadeBuilder.fnv1a_32(fid)
 			var f_min_oy: float = float(face.get("_auto_min_opening_y", -1e6))
+			var f_exposed_med: bool = bool(face.get("_auto_exposed_medianera", false))
 
 			var rule: Dictionary = {
+				"auto_mode": true,
 				"skip_wall_quads": true,
 				"offset_muro_m": 0.014,
 				"material": mat_id,
 				"zocalo_material": zoc_id,
 				"color": wall_color,
 				"min_opening_y": f_min_oy,
+				"is_exposed_medianera": f_exposed_med,
 				"separacion_vanos_m": float(style["separacion_vanos_m"]),
-				"contraventanas": use_shutters,
-				"balcon": use_balcony,
-				"balcon_cada_pisos": int(style["balcon_cada_pisos"]),
+				"contraventanas": use_shutters and not f_exposed_med,
+				"balcon": use_balcony and not f_exposed_med,
+				"balcon_cada_pisos": b_balcon_step,
 				"balcon_modelo": str(style["balcon_modelo"]),
+				"galeria_mode": "" if f_exposed_med else gal_mode,
+				"imposta": use_imposta and not f_exposed_med,
+				"ventanas_pb_si_libre": (not is_ind) and (not f_exposed_med) and max_floors <= 3,
 				"alfeizar": bool(style["alfeizar"]),
-				"reja_pb": bool(style["reja_pb"]),
-				"macetero": bool(style["macetero"]),
+				"reja_pb": bool(style["reja_pb"]) and not f_exposed_med,
+				"macetero": bool(style["macetero"]) and not f_exposed_med,
 				"aplique": str(style["aplique"]),
-				"canalon": ((float((f_seed >> 3) & 0xFF) / 255.0) < float(style["canalon_prob"])),
-				"placa_calle": ((float((f_seed >> 11) & 0xFF) / 255.0) < float(style["placa_calle_prob"])),
-				"rejilla_muro": ((float((f_seed >> 17) & 0xFF) / 255.0) < float(style["rejilla_muro_prob"])),
+				"canalon": (not f_exposed_med) and ((float((f_seed >> 3) & 0xFF) / 255.0) < float(style["canalon_prob"])),
+				"placa_calle": (not f_exposed_med) and ((float((f_seed >> 11) & 0xFF) / 255.0) < float(style["placa_calle_prob"])),
+				"rejilla_muro": (not f_exposed_med) and ((float((f_seed >> 17) & 0xFF) / 255.0) < float(style["rejilla_muro_prob"])),
+				"_occlusion_fn": Callable(self, "_is_bay_occluded").bind(face, spatial_hash),
 			}
 
 			if fw >= min_opening_face_width_m:
-				rule["ventanas"] = win_choice
+				if f_exposed_med:
+					# Medianera vista: solo vanos pequenos discretos si queda suficiente altura libre
+					if float(face["base_y"]) + float(face["height_m"]) - maxf(f_min_oy, float(face["base_y"])) >= 3.2:
+						rule["ventanas"] = "s"
+				else:
+					rule["ventanas"] = win_choice
 				var f_pois: Array = face.get("pois", []) as Array
-				if not f_pois.is_empty():
+				if not f_exposed_med and not f_pois.is_empty():
 					rule["planta_baja"] = _build_poi_ground_rule(f_pois, f_seed, str(style["aplique"]))
-				elif fid == primary_portal_fid:
+				elif not f_exposed_med and fid == primary_portal_fid:
 					var g_tipo: String = "porton" if is_ind else "portal"
 					rule["planta_baja"] = {
 						"tipo": g_tipo,
 						"aplique": str(style["aplique"]),
 					}
-				elif is_commercial and fw >= 6.0 and f_min_oy < -1000.0 and ((f_seed & 3) == 0):
+				elif not f_exposed_med and is_commercial and fw >= 6.0 and f_min_oy < -1000.0 and ((f_seed & 3) == 0):
 					rule["planta_baja"] = {
 						"tipo": "escaparate",
 						"aplique": "aplique_moderno",
@@ -594,9 +618,10 @@ func _analyze_face_occlusion(face: Dictionary, spatial_hash: Dictionary) -> Dict
 
 	var full_hits: int = 0
 	var partial_hits: int = 0
+	var other_bldg_partial: int = 0
 	var max_partial_top: float = -1e6
 
-	for t in PackedFloat32Array([0.25, 0.50, 0.75]):
+	for t in PackedFloat32Array([0.14, 0.32, 0.50, 0.68, 0.86]):
 		var probe: Vector2 = a_w.lerp(b_w, t) + nrm * occlusion_probe_dist_m
 		var ck := Vector2i(int(floor(probe.x / HASH_CELL_M)), int(floor(probe.y / HASH_CELL_M)))
 		if not spatial_hash.has(ck):
@@ -604,6 +629,7 @@ func _analyze_face_occlusion(face: Dictionary, spatial_hash: Dictionary) -> Dict
 		var cands: Array = spatial_hash[ck] as Array
 		var probe_full: bool = false
 		var probe_partial: bool = false
+		var probe_other_bldg: bool = false
 		var probe_cover_top: float = -1e6
 		for cv in cands:
 			var other: Dictionary = cv as Dictionary
@@ -629,6 +655,8 @@ func _analyze_face_occlusion(face: Dictionary, spatial_hash: Dictionary) -> Dict
 				break
 			if o_top > f_base + 0.45:
 				probe_partial = true
+				if ob_key != b_key:
+					probe_other_bldg = true
 		if probe_full:
 			full_hits += 1
 			partial_hits += 1
@@ -636,15 +664,59 @@ func _analyze_face_occlusion(face: Dictionary, spatial_hash: Dictionary) -> Dict
 				max_partial_top = probe_cover_top
 		elif probe_partial:
 			partial_hits += 1
+			if probe_other_bldg:
+				other_bldg_partial += 1
 			if probe_cover_top > max_partial_top:
 				max_partial_top = probe_cover_top
 
-	if skip_occluded_medianeras and full_hits >= 2:
-		return {"skip": true, "min_opening_y": f_top}
+	if skip_occluded_medianeras and (full_hits >= 4 or (full_hits >= 3 and partial_hits >= 4)):
+		return {"skip": true, "min_opening_y": f_top, "exposed_medianera": true}
 	var min_opening_y: float = -1e6
-	if partial_hits >= 2 and max_partial_top > f_base + 0.45:
-		min_opening_y = max_partial_top + 0.25
-	return {"skip": false, "min_opening_y": min_opening_y}
+	var exposed_med: bool = false
+	if partial_hits >= 3 and max_partial_top > f_base + 0.45:
+		min_opening_y = max_partial_top + 0.35
+		if other_bldg_partial >= 3:
+			exposed_med = true
+	return {"skip": false, "min_opening_y": min_opening_y, "exposed_medianera": exposed_med}
+
+
+func _is_bay_occluded(
+	bay_world_xz: Vector2,
+	axis_x: Vector3,
+	axis_z: Vector3,
+	half_w: float,
+	y_bot: float,
+	y_top: float,
+	face: Dictionary,
+	spatial_hash: Dictionary
+) -> bool:
+	var b_key: String = str(face["building_key"])
+	var p_idx: int = int(face["part_index"])
+	var ax2 := Vector2(axis_x.x, axis_x.z)
+	var az2 := Vector2(axis_z.x, axis_z.z)
+	var lateral_offsets := PackedFloat32Array([-half_w * 0.85, 0.0, half_w * 0.85])
+	var depth_offsets := PackedFloat32Array([0.32, 0.85])
+	for doff in depth_offsets:
+		for loff in lateral_offsets:
+			var probe: Vector2 = bay_world_xz + ax2 * loff + az2 * doff
+			var ck := Vector2i(int(floor(probe.x / HASH_CELL_M)), int(floor(probe.y / HASH_CELL_M)))
+			if not spatial_hash.has(ck):
+				continue
+			for cv in (spatial_hash[ck] as Array):
+				var other: Dictionary = cv as Dictionary
+				if str(other["building_key"]) == b_key and int(other["part_index"]) == p_idx:
+					continue
+				if probe.x < float(other["min_x"]) or probe.x > float(other["max_x"]):
+					continue
+				if probe.y < float(other["min_z"]) or probe.y > float(other["max_z"]):
+					continue
+				var o_base: float = float(other["base_y"])
+				var o_top: float = float(other["top_y"])
+				if o_top <= y_bot + 0.08 or o_base >= y_top - 0.08:
+					continue
+				if Geometry2D.is_point_in_polygon(probe, other["poly"] as PackedVector2Array):
+					return true
+	return false
 
 
 func _choose_building_style(
@@ -714,9 +786,23 @@ func _usage_matches(usage_low: String, usages: PackedStringArray) -> bool:
 	if usages.has(""):
 		return true
 	if usage_low.is_empty():
-		return usages.has("residencial")
+		return usages.has("residencial") or usages.has("1_residential")
 	for u in usages:
-		if not u.is_empty() and usage_low.contains(u):
+		if u.is_empty():
+			continue
+		if usage_low.contains(u):
+			return true
+		if usage_low.contains("1_residential") and u in ["residencial", "vivienda"]:
+			return true
+		if usage_low.contains("4_2_retail") and u in ["comercial"]:
+			return true
+		if usage_low.contains("4_1_office") and u in ["oficinas"]:
+			return true
+		if usage_low.contains("4_3_publicservices") and u in ["cultural", "educativo", "sanitario", "hotel"]:
+			return true
+		if usage_low.contains("3_industrial") and u in ["industrial", "almacen"]:
+			return true
+		if usage_low.contains("2_agriculture") and u in ["agrario", "rural"]:
 			return true
 	return false
 
@@ -724,7 +810,7 @@ func _usage_matches(usage_low: String, usages: PackedStringArray) -> bool:
 func _is_industrial_usage(usage_low: String) -> bool:
 	if usage_low.is_empty():
 		return false
-	return usage_low.contains("industr") or usage_low.contains("almacen") or usage_low.contains("agrario") or usage_low.contains("transporte")
+	return usage_low.contains("3_industrial") or usage_low.contains("2_agriculture") or usage_low.contains("industr") or usage_low.contains("almacen") or usage_low.contains("agrario") or usage_low.contains("transporte")
 
 
 func _build_poi_ground_rule(f_pois: Array, f_seed: int, default_aplique: String) -> Dictionary:
