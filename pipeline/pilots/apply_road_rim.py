@@ -31,12 +31,15 @@ for C in idx['chunks']:
   xyz=np.array(e['spline_points_local'])+[cx,0.,cz];line=LineString(xyz[:,[0,2]]);
   if line.length<.09:continue
   all_lines.append(line);all_records.append((c,e,xyz))
-T=STRtree(all_lines); edits=defaultdict(dict); clips=[]; layered=[]; layouts=[]; caps=[]; label=lambda m:(m['chunk'],m['edge'])
+T=STRtree(all_lines); edits=defaultdict(dict); clips=[]; layered=[]; layouts=[]; caps=[]; legacy_bars=defaultdict(list); label=lambda m:(m['chunk'],m['edge'])
 for m in P['plan']:
  k=m['chunk'];g,base=registry[k];e=next(h for h in g['edges'] if h['id']==m['edge']);xyz=np.array(e['spline_points_local'])+base; ls=LineString(xyz[:,[0,2]]);p=Point(*world(*m['cut_e_n']));f=Point(*world(*m['old_endpoint_e_n'])); s=ls.project(p); start=Point(ls.coords[0]).distance(f)<Point(ls.coords[-1]).distance(f); w=float(e['width_m']);
  assert ls.distance(f)<.045 and (m["full_edge"] or ls.distance(p)<2.5),(m,p,ls.distance(p));
  if m['full_edge']:
   dropped=ls
+  if m.get('treatment')=='seam_tail':
+   anchor=xyz[0 if start else -1];delta=anchor[[0,2]]-np.array(ls.interpolate(3. if start else ls.length-3.).coords[0]);delta/=np.linalg.norm(delta)
+   legacy_bars[k].append((anchor,delta,w))
   clipping=dropped.buffer(w/2+2.2,cap_style='round',quad_segs=6)
   edits[k][e['id']]=dict(mask=None,full=True,e=e)
  else:
@@ -176,6 +179,17 @@ def maps_for_chunk(C):
   groups=read_chunks(f,magic)
   gclip=pedclip if magic==b'GTAP' else clip
   groups=[clip_street_faces(group,gclip) for group in groups]
+  if magic==b'GTAP' and legacy_bars.get(K):
+   # These narrowly matched red/white closure panels were built into GTAP,
+   # sometimes overlapping a protected path. Remove the panels, not the path.
+   col0=np.array([.86,.12,.10]);col1=np.array([.93,.93,.90]);clean=[]
+   for group in groups:
+    rgb=group[:,:,6:9];red=(np.abs(rgb-col0)<.005).all(axis=(1,2));white=(np.abs(rgb-col1)<.005).all(axis=(1,2));drop=np.zeros(len(group),bool)
+    for anchor,v0,w in legacy_bars[K]:
+     vv=group[:,:,[0,2]]+[cx,cz]-anchor[[0,2]];along=vv@v0;cross=vv@np.array([-v0[1],v0[0]])
+     drop|=(red|white)&(np.abs(along)<=2.2).all(axis=1)&(np.abs(cross)<=w*.60+.25).all(axis=1)&(np.abs(group[:,:,1]-anchor[1])<=1.7).all(axis=1)
+    print(K,'removed old closure panel faces',int(drop.sum()));clean.append(group[~drop])
+   groups=clean
   if magic==b'GTAR':groups=[clip_layered(group,cx,cz) for group in groups]
   encode_chunks(f,groups,magic,3 if magic==b'GTAR' else 2,np.zeros(3))
  f=p/'debug_logic_mesh.bin'

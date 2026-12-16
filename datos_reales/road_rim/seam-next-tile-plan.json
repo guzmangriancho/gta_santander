@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "654171573": {
+      "osm_id": 654171573,
+      "source_length_m": 104.21771,
+      "remove": [
+        {
+          "stations_m": [
+            71.20358,
+            87.20358
+          ],
+          "witness_e_n": [
+            [
+              425487.65336042107,
+              4809340.913144971
+            ],
+            [
+              425502.4113004301,
+              4809347.094019154
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_09_05_0002",
+      "chunk": "c_09_05",
+      "way": "654171573",
+      "name": "Avenida de la Libertad",
+      "highway": "tertiary",
+      "full_edge": true,
+      "cut_e_n": [
+        425500.0,
+        4809346.084
+      ],
+      "facing_e_n": [
+        -0.9339783977823739,
+        -0.35732947328182985
+      ],
+      "old_endpoint_e_n": [
+        425489.498,
+        4809341.686
+      ],
+      "stations_m": [
+        73.20357737249478,
+        84.58928805973837
+      ],
+      "bank_range_along_m": 11.385710717986225,
+      "treatment": "seam_tail"
+    },
+    {
+      "edge": "e_10_05_0015",
+      "chunk": "c_10_05",
+      "way": "654171573",
+      "name": "Avenida de la Libertad",
+      "highway": "tertiary",
+      "full_edge": false,
+      "cut_e_n": [
+        425502.41131301597,
+        4809347.093989103
+      ],
+      "facing_e_n": [
+        -0.9339783977823739,
+        -0.35732947328182985
+      ],
+      "old_endpoint_e_n": [
+        425500.0,
+        4809346.084
+      ],
+      "stations_m": [
+        71.20357737249478,
+        87.20357734036314
+      ],
+      "bank_range_along_m": 2.6142892820137753,
+      "treatment": "compact_stop",
+      "terminal_plane": true
+    }
+  ]
+}
