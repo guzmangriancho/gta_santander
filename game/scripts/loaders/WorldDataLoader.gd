@@ -57,6 +57,7 @@ static func load_terrain_mesh(
 	bin_path: String,
 	shared_indices: PackedInt32Array,
 	mat: Material = null,
+	use_grid_uv: bool = false,
 ) -> ArrayMesh:
 	var f := FileAccess.open(bin_path, FileAccess.READ)
 	if f == null:
@@ -80,6 +81,13 @@ static func load_terrain_mesh(
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_NORMAL] = norms
 	arrays[Mesh.ARRAY_INDEX] = shared_indices
+	if use_grid_uv:
+		var uv := PackedVector2Array()
+		uv.resize(vc)
+		for z in range(gh):
+			for x in range(gw):
+				uv[z * gw + x] = Vector2(float(x) / float(gw - 1), float(z) / float(gh - 1))
+		arrays[Mesh.ARRAY_TEX_UV] = uv
 
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

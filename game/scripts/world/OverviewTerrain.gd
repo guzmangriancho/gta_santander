@@ -726,7 +726,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(52000.0, 42000.0)
 	var sea_mat := StandardMaterial3D.new()
-	sea_mat.albedo_color = Color(0.06, 0.25, 0.40)
+	sea_mat.albedo_color = Color(0.058, 0.24, 0.315)
 	sea_mat.roughness = 0.22
 	sea_mat.metallic = 0.08
 	_sea_mi = MeshInstance3D.new()
@@ -741,6 +741,18 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_sea_mi.material_override = sea_mat
 	add_child(_sea_mi)
 	_mount_bahia_south_backdrop(world_dir)
+
+	var foam_mat := ShaderMaterial.new()
+	foam_mat.shader = preload("res://shaders/magdalena_foam.gdshader")
+	foam_mat.set_shader_parameter("sea_color", sea_mat.albedo_color)
+	foam_mat.set_shader_parameter("foam_enabled", false)
+	foam_mat.set_shader_parameter("water_lite", lite)
+	var slopes_path := "res://pilot_coastal_materials/santander-water-slopes.png"
+	var slopes := load(slopes_path) as Texture2D if ResourceLoader.exists(slopes_path, "Texture2D") else null
+	if slopes != null:
+		foam_mat.set_shader_parameter("water_slopes", slopes)
+		foam_mat.set_shader_parameter("use_water_slopes", true)
+	_sea_mi.material_override = foam_mat
 
 	if lite:
 		return _build_lite_terrain(world_dir, world_idx, grid_origin_world_xz, Vector2(wb[0], wb[1]), chunk_size)
@@ -760,11 +772,8 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	if world_idx.has("somo_bay_skyline_chunks") and ResourceLoader.exists(pedrena_path, "Texture2D"):
 		pedrena_golf = load(pedrena_path) as Texture2D
 	if foam_atlas != null:
-		var foam_mat := ShaderMaterial.new()
-		foam_mat.shader = preload("res://shaders/magdalena_foam.gdshader")
 		foam_mat.set_shader_parameter("shore_atlas", foam_atlas)
 		foam_mat.set_shader_parameter("foam_enabled", true)
-		foam_mat.set_shader_parameter("sea_color", sea_mat.albedo_color)
 		if rollout_atlas != null:
 			foam_mat.set_shader_parameter("coast_rollout_atlas", rollout_atlas)
 			foam_mat.set_shader_parameter("coast_rollout_bounds", rollout_bounds)
@@ -775,7 +784,6 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 			foam_mat.set_shader_parameter("ria_cubas_atlas", ria_atlas)
 			foam_mat.set_shader_parameter("ria_cubas_bounds", Vector4(2658, 1070, 3640, 2840))
 			foam_mat.set_shader_parameter("ria_cubas_enabled", true)
-		_sea_mi.material_override = foam_mat
 
 	var liencres := {}
 	for site: String in ["valdearenas", "canallave"]:
@@ -877,9 +885,14 @@ func _mount_bahia_south_backdrop(world_dir: String) -> void:
 		return
 	file.close()
 	var terrain_material := StandardMaterial3D.new()
-	terrain_material.albedo_color = Color(0.36, 0.43, 0.34)
+	var ortho_path := "res://pilot_coastal_materials/pena-cabarga-pnoa.jpg"
+	var ortho := load(ortho_path) as Texture2D if ResourceLoader.exists(ortho_path, "Texture2D") else null
+	terrain_material.albedo_color = Color(0.58, 0.69, 0.58) if ortho != null else Color(0.36, 0.43, 0.34)
+	terrain_material.albedo_texture = ortho
+	terrain_material.metallic_specular = 0.2
+	terrain_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	terrain_material.roughness = 1.0
-	var mesh := WorldDataLoader.load_terrain_mesh(path, WorldDataLoader.build_grid_indices(w, h), terrain_material)
+	var mesh := WorldDataLoader.load_terrain_mesh(path, WorldDataLoader.build_grid_indices(w, h), terrain_material, ortho != null)
 	if mesh == null:
 		return
 	var backdrop := MeshInstance3D.new()

@@ -21,6 +21,10 @@ uniform bool ria_cubas_enabled = false;
 uniform sampler2D ria_cubas_atlas : filter_linear, repeat_disable;
 uniform vec4 ria_cubas_bounds;
 
+// Tiny linear slope map, not a screen/depth/reflection texture.
+uniform sampler2D water_slopes : filter_linear_mipmap, repeat_enable;
+uniform bool use_water_slopes = false;
+uniform bool water_lite = false;
 uniform float frozen_phase = -1.0;
 varying vec2 world_xz;
 
@@ -52,6 +56,7 @@ vec4 sample_coast_pages(vec2 pos) {
 }
 
 void fragment() {
+	float phase = frozen_phase >= 0.0 ? frozen_phase : TIME;
 	float foam=0.0;
 	vec2 uv=(world_xz-vec2(2100.0,-1280.0))/vec2(990.0,950.0);
 	vec2 ext=(world_xz-coast_rollout_bounds.xy)/max(vec2(1.),coast_rollout_bounds.zw);
@@ -63,7 +68,6 @@ void fragment() {
 	if (foam_enabled && (mag || rollout || cov || coast_paged.b>.004)) {
 		vec2 shore=mag ? texture(shore_atlas,uv).rg : (rollout ? texture(coast_rollout_atlas,ext).rb : (cov ? texture(covachos_coast_atlas,cov_uv).rb : coast_paged.rb));
 		if (shore.g>.004) {
-			float phase=frozen_phase>=0.0 ? frozen_phase : TIME;
 			float d=10.0*shore.r;
 			float width=.44+.38*noise2(world_xz*.31);
 			float chop=noise2(world_xz*.63+vec2(.14,-.08)*phase);
@@ -88,7 +92,27 @@ void fragment() {
 			foam*=1.-estuary*.83;
 		}
 	}
-	ALBEDO=mix(base,vec3(.76,.82,.82),foam*.82);
-	ROUGHNESS=mix(mix(.22,.31,estuary),.89,foam);
-	METALLIC=.08*(1.0-foam);
+	// One mipmapped slope read in the visible foreground. The texture already
+	// contains the short ripples and the broad roll, so no second pass or map.
+	vec2 view_delta = abs(CAMERA_POSITION_WORLD.xz - world_xz);
+	float range_m = max(view_delta.x, view_delta.y);
+	float reach = water_lite ? 190.0 : 370.0;
+	float tone = 1.0;
+	if (use_water_slopes && range_m < reach) {
+		vec2 ripple_uv = world_xz * 0.072 + phase * vec2(-0.018, 0.009);
+		// The grazing footprint grows with distance squared / camera height.
+		// A conservative mip keeps the low, fast camera stable without derivatives.
+		float lod = clamp(log2(max(range_m * range_m * 0.019 / max(CAMERA_POSITION_WORLD.y, 1.3), 1.0)), 0.0, 8.0);
+		vec2 slope = textureLod(water_slopes, ripple_uv, lod).rg * 2.0 - 1.0;
+		float range_fade = 1.0 - smoothstep(reach * 0.33, reach, range_m);
+		slope *= range_fade * mix(0.22, 0.12, estuary) * (1.0 - 0.70 * foam);
+		NORMAL = normalize(mat3(VIEW_MATRIX) * vec3(-slope.x, 1.0, -slope.y));
+		tone += dot(slope, vec2(0.72, 0.35));
+	}
+	// Dielectric highlights use the existing sky. Far water stays at the
+	// original flat normal, with no image reads or additional draw pass.
+	ALBEDO = mix(base * vec3(0.86, 1.03, 0.90) * tone, vec3(0.76, 0.82, 0.82), foam * 0.82);
+	ROUGHNESS = mix(mix(0.29, 0.37, estuary), 0.89, foam);
+	METALLIC = 0.0;
+	SPECULAR = 0.43;
 }
