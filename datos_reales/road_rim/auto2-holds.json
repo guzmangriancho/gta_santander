@@ -1,0 +1,20 @@
+{
+ "e_05_07_0011": "CA-141 source has three terminal branches; the curved tail re-enters the cut buffer, needs a surveyed custom cut",
+ "e_06_06_0010": "Graph road has no physical surface in the base world (phantom); needs separate phantom-edge handling",
+ "e_06_06_0011": "Graph road has no physical surface in the base world (phantom); needs separate phantom-edge handling",
+ "e_12_06_0014": "Men\u00e9ndez Pelayo/S-10 interchange: parallel carriageway covers the corridor, treat with the carriageway cluster",
+ "e_12_06_0015": "Men\u00e9ndez Pelayo/S-10 interchange: parallel carriageway covers the corridor, treat with the carriageway cluster",
+ "e_23_00_0029": "S-10 Malia\u00f1o ramp area: retained surface gaps, treat with the carriageway cluster",
+ "e_10_05_0001": "El Ramo-Liencres: 12 m one-way stub whose junction sits 1.9 m from the edge; surface overlap with the crossing road needs a custom end",
+ "e_09_05_0002": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_15_05_0001": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_15_05_0002": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_16_04_0000": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_16_05_0013": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_20_01_0003": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_20_01_0000": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_21_01_0015": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_21_01_0020": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_23_00_0024": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified",
+ "e_10_05_0008": "Approach drove before the cut but failed after; needs individual review of the ending"
+}

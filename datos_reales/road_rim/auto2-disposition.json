@@ -1,0 +1,1434 @@
+{
+  "selected": [
+    {
+      "edge": "e_06_06_0004",
+      "chunk": "c_06_06",
+      "way": "56204615",
+      "highway": "residential",
+      "name": "Barrio El Pozo",
+      "full_edge": false,
+      "cut_e_n": [
+        423543.4115855478,
+        4809600.039464688
+      ],
+      "facing_e_n": [
+        -1.9587583221145906,
+        0.40406167320907116
+      ],
+      "old_endpoint_e_n": [
+        423513.6199592899,
+        4809602.101066369
+      ],
+      "stations_m": [
+        154.59625606042928,
+        192.09625606042928
+      ],
+      "bank_range_along_m": 30.0,
+      "terrain_grade_pct": -6.7,
+      "perpendicular_bank_clear_m": 6.6,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_06_06_0000",
+      "chunk": "c_06_06",
+      "way": "32633287",
+      "highway": "residential",
+      "name": "Barrio El Pozo",
+      "full_edge": false,
+      "cut_e_n": [
+        423574.0397241331,
+        4809587.079858528
+      ],
+      "facing_e_n": [
+        -1.9919364991947077,
+        0.17941288370639086
+      ],
+      "old_endpoint_e_n": [
+        423554.1203591409,
+        4809588.873987372
+      ],
+      "stations_m": [
+        223.73250825850295,
+        251.23250825850295
+      ],
+      "bank_range_along_m": 20.0,
+      "terrain_grade_pct": -6.2,
+      "perpendicular_bank_clear_m": 7.0,
+      "treatment": "setback",
+      "rule_note": "junction at 40 m loses frontage or usable branches (lost 1, usable branches 1) [relaxed dry-end]"
+    },
+    {
+      "edge": "e_06_06_0007",
+      "chunk": "c_06_06",
+      "way": "56204797",
+      "highway": "residential",
+      "name": "Barrio El Monte",
+      "full_edge": true,
+      "cut_e_n": [
+        423857.84452777856,
+        4809638.711966297
+      ],
+      "facing_e_n": [
+        1.6564631013316102,
+        -1.1207720525562763
+      ],
+      "old_endpoint_e_n": [
+        423904.64895994234,
+        4809562.50004356
+      ],
+      "stations_m": [
+        187.9935840979208,
+        291.5635840979208
+      ],
+      "bank_range_along_m": 96.07,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_10_05_0010",
+      "chunk": "c_10_05",
+      "way": "106148998",
+      "highway": "residential",
+      "name": "Avenida de la Libertad",
+      "full_edge": true,
+      "cut_e_n": [
+        425518.7709666529,
+        4809351.737109947
+      ],
+      "facing_e_n": [
+        -0.035281469055917114,
+        -1.9996887799352407
+      ],
+      "old_endpoint_e_n": [
+        425518.79916189716,
+        4809343.639969533
+      ],
+      "stations_m": [
+        0.001890347126165537,
+        15.601890347126165
+      ],
+      "bank_range_along_m": 8.1,
+      "terrain_grade_pct": 522.5,
+      "perpendicular_bank_clear_m": 8.0,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_10_05_0018",
+      "chunk": "c_10_05",
+      "way": "1363076410",
+      "highway": "tertiary",
+      "name": "Avenida de la Libertad",
+      "full_edge": true,
+      "cut_e_n": [
+        425609.1126144961,
+        4809370.267766322
+      ],
+      "facing_e_n": [
+        1.9721761784749106,
+        0.3324471693485975
+      ],
+      "old_endpoint_e_n": [
+        425633.65006094566,
+        4809374.4996594535
+      ],
+      "stations_m": [
+        92.35000158636237,
+        124.75000158636237
+      ],
+      "bank_range_along_m": 24.9,
+      "terrain_grade_pct": -5.8,
+      "perpendicular_bank_clear_m": 5.7,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_10_05_0012",
+      "chunk": "c_10_05",
+      "way": "306495675",
+      "highway": "tertiary",
+      "name": "Avenida de los Condes",
+      "full_edge": true,
+      "cut_e_n": [
+        425708.701,
+        4809436.646
+      ],
+      "facing_e_n": [
+        0.6754963123239577,
+        -1.8811570182442665
+      ],
+      "old_endpoint_e_n": [
+        425712.617508345,
+        4809425.739105283
+      ],
+      "stations_m": [
+        0.7569316933886494,
+        19.846931693388647
+      ],
+      "bank_range_along_m": 11.59,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_10_05_0014",
+      "chunk": "c_10_05",
+      "way": "306495691",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        425706.9332679129,
+        4809451.211525703
+      ],
+      "facing_e_n": [
+        1.6278087590471841,
+        -1.161997695453465
+      ],
+      "old_endpoint_e_n": [
+        425716.1977142455,
+        4809428.950164366
+      ],
+      "stations_m": [
+        3.5105214565386955,
+        36.9705214565387
+      ],
+      "bank_range_along_m": 25.96,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_10_06_0010",
+      "chunk": "c_10_06",
+      "way": "65619995",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        425749.91091030784,
+        4809520.30703015
+      ],
+      "facing_e_n": [
+        1.934012457029894,
+        0.5095054619014263
+      ],
+      "old_endpoint_e_n": [
+        425793.5700176484,
+        4809524.110073719
+      ],
+      "stations_m": [
+        11.167214201977604,
+        63.1972142019776
+      ],
+      "bank_range_along_m": 44.53,
+      "terrain_grade_pct": -0.7,
+      "perpendicular_bank_clear_m": 34.8,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_12_06_0020",
+      "chunk": "c_12_06",
+      "way": "65697075",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        426580.20357699186,
+        4809733.602036209
+      ],
+      "facing_e_n": [
+        -1.9980421194341034,
+        -0.08847200870513916
+      ],
+      "old_endpoint_e_n": [
+        426530.2211069512,
+        4809729.459975412
+      ],
+      "stations_m": [
+        65.52345123761154,
+        124.94345123761154
+      ],
+      "bank_range_along_m": 51.92,
+      "terrain_grade_pct": 3.9,
+      "perpendicular_bank_clear_m": 10.0,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_12_06_0016",
+      "chunk": "c_12_06",
+      "way": "65697071",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        426580.20335818507,
+        4809733.595327166
+      ],
+      "facing_e_n": [
+        0.10720186564140022,
+        -1.9971248740330338
+      ],
+      "old_endpoint_e_n": [
+        426580.74955169065,
+        4809723.4199759355
+      ],
+      "stations_m": [
+        0.006682440826963898,
+        17.69668244082696
+      ],
+      "bank_range_along_m": 10.19,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_12_06_0010",
+      "chunk": "c_12_06",
+      "way": "65697021",
+      "highway": "tertiary",
+      "name": "Avenida de Menéndez Pelayo",
+      "full_edge": true,
+      "cut_e_n": [
+        426601.3864019279,
+        4809724.687669733
+      ],
+      "facing_e_n": [
+        -0.6600162910763174,
+        -1.887921561487019
+      ],
+      "old_endpoint_e_n": [
+        426600.2052946308,
+        4809721.308150316
+      ],
+      "stations_m": [
+        66.02573511752381,
+        77.1057351175238
+      ],
+      "bank_range_along_m": 3.58,
+      "terrain_grade_pct": -48.7,
+      "perpendicular_bank_clear_m": 3.5,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_12_06_0030",
+      "chunk": "c_12_06",
+      "way": "363048176",
+      "highway": "residential",
+      "name": "Avenida de Menéndez Pelayo",
+      "full_edge": true,
+      "cut_e_n": [
+        426786.7549955563,
+        4809775.80607843
+      ],
+      "facing_e_n": [
+        -0.5161897704820149,
+        -1.9322350788861513
+      ],
+      "old_endpoint_e_n": [
+        426782.19758169056,
+        4809760.741415001
+      ],
+      "stations_m": [
+        32.06280016674695,
+        55.36280016674695
+      ],
+      "bank_range_along_m": 15.8,
+      "terrain_grade_pct": 2.6,
+      "perpendicular_bank_clear_m": 12.0,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_12_06_0033",
+      "chunk": "c_12_06",
+      "way": "363048290",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        426786.755,
+        4809775.806
+      ],
+      "facing_e_n": [
+        1.9345331794465892,
+        -0.4969783714041114
+      ],
+      "old_endpoint_e_n": [
+        426804.76151707966,
+        4809770.233537135
+      ],
+      "stations_m": [
+        -0.0026502249843716186,
+        26.397349775015627
+      ],
+      "bank_range_along_m": 18.9,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_13_06_0056",
+      "chunk": "c_13_06",
+      "way": "1361389992",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        427032.948,
+        4809794.897
+      ],
+      "facing_e_n": [
+        0.4932885658927262,
+        -1.9377818638458848
+      ],
+      "old_endpoint_e_n": [
+        427034.33432707004,
+        4809789.4511015145
+      ],
+      "stations_m": [
+        -0.00041700302252500876,
+        8.309832068406129
+      ],
+      "bank_range_along_m": 5.62,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_13_06_0044",
+      "chunk": "c_13_06",
+      "way": "363048284",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        427068.61780175456,
+        4809796.773604658
+      ],
+      "facing_e_n": [
+        1.4916963569703512,
+        -1.33223195374012
+      ],
+      "old_endpoint_e_n": [
+        427076.48650003754,
+        4809789.746081102
+      ],
+      "stations_m": [
+        0.005097223099632231,
+        18.055097223099633
+      ],
+      "bank_range_along_m": 10.55,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_13_06_0029",
+      "chunk": "c_13_06",
+      "way": "299278089",
+      "highway": "residential",
+      "name": "Barrio El Bojar",
+      "full_edge": false,
+      "cut_e_n": [
+        427116.99011488387,
+        4809797.74049166
+      ],
+      "facing_e_n": [
+        0.3447170212166384,
+        -1.9700685711577535
+      ],
+      "old_endpoint_e_n": [
+        427118.57150939706,
+        4809789.900334168
+      ],
+      "stations_m": [
+        137.0664305681455,
+        152.5664305681455
+      ],
+      "bank_range_along_m": 8.0,
+      "terrain_grade_pct": 7.4,
+      "perpendicular_bank_clear_m": 7.8,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_13_06_0059",
+      "chunk": "c_13_06",
+      "way": "1361389995",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        427199.352,
+        4809820.033
+      ],
+      "facing_e_n": [
+        0.027043341426178813,
+        -1.9973105294629931
+      ],
+      "old_endpoint_e_n": [
+        427166.183,
+        4809789.902
+      ],
+      "stations_m": [
+        -0.002506396773625852,
+        59.44749360322638
+      ],
+      "bank_range_along_m": 59.45,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_13_06_0070",
+      "chunk": "c_13_06",
+      "way": "1462284705",
+      "highway": "service",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        427372.2203553521,
+        4809795.146813946
+      ],
+      "facing_e_n": [
+        0.043115783540997654,
+        -1.998779454268515
+      ],
+      "old_endpoint_e_n": [
+        427371.57413776923,
+        4809787.238907258
+      ],
+      "stations_m": [
+        22.58922374988146,
+        38.089223749881455
+      ],
+      "bank_range_along_m": 8.0,
+      "terrain_grade_pct": 11.0,
+      "perpendicular_bank_clear_m": 7.9,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_16_05_0012",
+      "chunk": "c_16_05",
+      "way": "1065072374",
+      "highway": "tertiary",
+      "name": "Barrio Tiendas",
+      "full_edge": true,
+      "cut_e_n": [
+        428987.405,
+        4809105.991
+      ],
+      "facing_e_n": [
+        -1.8298541292897426,
+        -0.8021224485710263
+      ],
+      "old_endpoint_e_n": [
+        428811.16105607833,
+        4809025.667894094
+      ],
+      "stations_m": [
+        103.1389652690247,
+        304.3489652690247
+      ],
+      "bank_range_along_m": 193.71,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_17_03_0002",
+      "chunk": "c_17_03",
+      "way": "186115633",
+      "highway": "unclassified",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        429380.6131736033,
+        4808473.125480983
+      ],
+      "facing_e_n": [
+        1.0154478775803,
+        -1.7230396419763565
+      ],
+      "old_endpoint_e_n": [
+        429387.7351322907,
+        4808454.6994639775
+      ],
+      "stations_m": [
+        84.67238153939377,
+        112.17238153939377
+      ],
+      "bank_range_along_m": 20.0,
+      "terrain_grade_pct": 0.7,
+      "perpendicular_bank_clear_m": 6.3,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_19_02_0000",
+      "chunk": "c_19_02",
+      "way": "61737895",
+      "highway": "residential",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        430162.123713975,
+        4807936.256294161
+      ],
+      "facing_e_n": [
+        -0.18316500063519925,
+        -1.991594985127449
+      ],
+      "old_endpoint_e_n": [
+        430160.98957019806,
+        4807928.350089741
+      ],
+      "stations_m": [
+        96.13689493792069,
+        111.63689493792069
+      ],
+      "bank_range_along_m": 8.0,
+      "terrain_grade_pct": -11.9,
+      "perpendicular_bank_clear_m": 6.4,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_20_01_0004",
+      "chunk": "c_20_01",
+      "way": "425725641",
+      "highway": "residential",
+      "name": "Calle de Santa María",
+      "full_edge": true,
+      "cut_e_n": [
+        430841.35964194563,
+        4807388.826107776
+      ],
+      "facing_e_n": [
+        -1.997914310602937,
+        0.09131488110870123
+      ],
+      "old_endpoint_e_n": [
+        430831.4200182504,
+        4807389.280399309
+      ],
+      "stations_m": [
+        27.403417093985546,
+        44.85341709398554
+      ],
+      "bank_range_along_m": 9.95,
+      "terrain_grade_pct": -5.0,
+      "perpendicular_bank_clear_m": 4.0,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_20_01_0006",
+      "chunk": "c_20_01",
+      "way": "1464097797",
+      "highway": "service",
+      "name": "Calle de Santa María",
+      "full_edge": true,
+      "cut_e_n": [
+        430841.3616688006,
+        4807388.82093585
+      ],
+      "facing_e_n": [
+        -0.13052274176152423,
+        -1.9957364089787006
+      ],
+      "old_endpoint_e_n": [
+        430841.0758239961,
+        4807384.450273114
+      ],
+      "stations_m": [
+        0.005074969466145163,
+        11.885074969466146
+      ],
+      "bank_range_along_m": 4.38,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_21_01_0024",
+      "chunk": "c_21_01",
+      "way": "23220911",
+      "highway": "residential",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        431158.5504556207,
+        4807270.211357905
+      ],
+      "facing_e_n": [
+        0.5323799216421321,
+        -1.927841180935502
+      ],
+      "old_endpoint_e_n": [
+        431160.67997530714,
+        4807262.499993181
+      ],
+      "stations_m": [
+        20.434936152938278,
+        35.93493615293828
+      ],
+      "bank_range_along_m": 8.0,
+      "terrain_grade_pct": -1.9,
+      "perpendicular_bank_clear_m": 7.7,
+      "treatment": "setback",
+      "rule_note": "junction at 28 m loses frontage or usable branches (lost 1, usable branches 1) [relaxed dry-end]"
+    },
+    {
+      "edge": "e_21_01_0023",
+      "chunk": "c_21_01",
+      "way": "23220910",
+      "highway": "residential",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431230.691,
+        4807342.775
+      ],
+      "facing_e_n": [
+        1.1618536881287582,
+        -1.6245420295745134
+      ],
+      "old_endpoint_e_n": [
+        431256.3634565745,
+        4807284.171126248
+      ],
+      "stations_m": [
+        -0.0027416792511587573,
+        71.89725832074885
+      ],
+      "bank_range_along_m": 64.4,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_21_01_0022",
+      "chunk": "c_21_01",
+      "way": "23220905",
+      "highway": "residential",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431342.2285253183,
+        4807344.803906958
+      ],
+      "facing_e_n": [
+        1.9641510749352165,
+        0.3769449554383755
+      ],
+      "old_endpoint_e_n": [
+        431422.0812714793,
+        4807307.340283376
+      ],
+      "stations_m": [
+        25.5626591125031,
+        154.5326591125031
+      ],
+      "bank_range_along_m": 121.47,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_22_01_0065",
+      "chunk": "c_22_01",
+      "way": "547214703",
+      "highway": "primary",
+      "name": "Avenida de Bilbao",
+      "full_edge": true,
+      "cut_e_n": [
+        431631.49743164564,
+        4807220.013272982
+      ],
+      "facing_e_n": [
+        0.4849562409799546,
+        -1.9403137490153313
+      ],
+      "old_endpoint_e_n": [
+        431632.5328132201,
+        4807215.870703128
+      ],
+      "stations_m": [
+        12.77888854468262,
+        24.54888854468262
+      ],
+      "bank_range_along_m": 4.27,
+      "terrain_grade_pct": -10.7,
+      "perpendicular_bank_clear_m": 3.6,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_22_01_0083",
+      "chunk": "c_22_01",
+      "way": "1443047007",
+      "highway": "service",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        431936.3864350519,
+        4807197.493215964
+      ],
+      "facing_e_n": [
+        -0.586118746898137,
+        -1.9121884880587459
+      ],
+      "old_endpoint_e_n": [
+        431932.8697626417,
+        4807186.020072753
+      ],
+      "stations_m": [
+        62.472858861622385,
+        81.97285886162238
+      ],
+      "bank_range_along_m": 12.0,
+      "terrain_grade_pct": -2.4,
+      "perpendicular_bank_clear_m": 11.9,
+      "treatment": "setback",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_22_01_0088",
+      "chunk": "c_22_01",
+      "way": "1443047009",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431954.1938386595,
+        4807177.267534876
+      ],
+      "facing_e_n": [
+        -1.6554851766559295,
+        -1.1222160356119275
+      ],
+      "old_endpoint_e_n": [
+        431952.2569210028,
+        4807175.954542115
+      ],
+      "stations_m": [
+        26.77954864771243,
+        36.619548647712435
+      ],
+      "bank_range_along_m": 2.34,
+      "terrain_grade_pct": -13.2,
+      "perpendicular_bank_clear_m": 2.1,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_22_01_0084",
+      "chunk": "c_22_01",
+      "way": "1443047007",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431954.1993133465,
+        4807177.264285302
+      ],
+      "facing_e_n": [
+        1.1499642419512384,
+        -1.6363319475203753
+      ],
+      "old_endpoint_e_n": [
+        431956.8097321757,
+        4807173.549811781
+      ],
+      "stations_m": [
+        269.1790342022517,
+        281.21903420225175
+      ],
+      "bank_range_along_m": 4.54,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": "junction at 52 m is mid-edge (edge 5 m), not a native junction [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_23_00_0016",
+      "chunk": "c_23_00",
+      "way": "71292559",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432272.3013918684,
+        4806950.721520796
+      ],
+      "facing_e_n": [
+        -1.5708956033922732,
+        -1.2378558088093996
+      ],
+      "old_endpoint_e_n": [
+        432266.6618766523,
+        4806946.277618443
+      ],
+      "stations_m": [
+        54.64928675199745,
+        69.32928675199744
+      ],
+      "bank_range_along_m": 7.18,
+      "terrain_grade_pct": -3.9,
+      "perpendicular_bank_clear_m": 7.1,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_23_01_0006",
+      "chunk": "c_23_01",
+      "way": "23085690",
+      "highway": "unclassified",
+      "name": "Avenida de Cantabria",
+      "full_edge": true,
+      "cut_e_n": [
+        432000.89456603845,
+        4807210.830875127
+      ],
+      "facing_e_n": [
+        1.2313349446631037,
+        -1.5760119743645191
+      ],
+      "old_endpoint_e_n": [
+        432089.428352662,
+        4807086.649049473
+      ],
+      "stations_m": [
+        152.70453096670008,
+        312.77453096670007
+      ],
+      "bank_range_along_m": 152.57,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_22_01_0070",
+      "chunk": "c_22_01",
+      "way": "547214708",
+      "highway": "service",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        431562.492,
+        4807248.742
+      ],
+      "facing_e_n": [
+        -0.9670034169188633,
+        -0.25474997016564815
+      ],
+      "old_endpoint_e_n": [
+        431562.492,
+        4807248.742
+      ],
+      "stations_m": null,
+      "bank_range_along_m": 0.8,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "cap_here",
+      "rule_note": "source/native mismatch: deliberate end at current end"
+    }
+  ],
+  "excluded": [
+    {
+      "edge": "e_37_09_0000",
+      "chunk": "c_37_09",
+      "name": "Puente de Somo",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_38_08_0000",
+      "chunk": "c_38_08",
+      "name": "Calle El Ribero",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_39_07_0000",
+      "chunk": "c_39_07",
+      "name": "Calle La Cotera",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_39_07_0002",
+      "chunk": "c_39_07",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_39_07_0005",
+      "chunk": "c_39_07",
+      "name": "Barrio Mojante",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_41_08_0023",
+      "chunk": "c_41_08",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_41_08_0022",
+      "chunk": "c_41_08",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_41_08_0000",
+      "chunk": "c_41_08",
+      "name": "Barrio Mojante",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_41_11_0004",
+      "chunk": "c_41_11",
+      "name": "Calle Los Lloros",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_41_11_0003",
+      "chunk": "c_41_11",
+      "name": "Calle Los Lloros",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_08_0000",
+      "chunk": "c_42_08",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_10_0012",
+      "chunk": "c_42_10",
+      "name": "Barrio Latas",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_09_0018",
+      "chunk": "c_42_09",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_10_0003",
+      "chunk": "c_42_10",
+      "name": "Barrio Latas",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_09_0016",
+      "chunk": "c_42_09",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_09_0022",
+      "chunk": "c_42_09",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_10_0010",
+      "chunk": "c_42_10",
+      "name": "Loredo-Galizano",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_09_0027",
+      "chunk": "c_42_09",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_09_0020",
+      "chunk": "c_42_09",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_09_0024",
+      "chunk": "c_42_09",
+      "name": null,
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_09_0002",
+      "chunk": "c_42_09",
+      "name": "El Astillero-Santoña",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_42_10_0004",
+      "chunk": "c_42_10",
+      "name": "Loredo-Galizano",
+      "reason": "Somo: separate rebuilt perimeter"
+    },
+    {
+      "edge": "e_05_07_0006",
+      "chunk": "c_05_07",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_05_07_0005",
+      "chunk": "c_05_07",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_05_06_0006",
+      "chunk": "c_05_06",
+      "name": "Santander-Liencres-Puente Arce",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_05_06_0005",
+      "chunk": "c_05_06",
+      "name": "Santander-Liencres-Puente Arce",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_05_06_0004",
+      "chunk": "c_05_06",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_06_06_0001",
+      "chunk": "c_06_06",
+      "name": "Barrio El Pozo",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_06_06_0005",
+      "chunk": "c_06_06",
+      "name": "Barrio El Pozo",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_07_06_0001",
+      "chunk": "c_07_06",
+      "name": "Barrio El Monte",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_08_06_0001",
+      "chunk": "c_08_06",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_13_06_0039",
+      "chunk": "c_13_06",
+      "name": "Barrio El Bojar",
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_14_06_0053",
+      "chunk": "c_14_06",
+      "name": "Barrio La Esprilla",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_14_06_0014",
+      "chunk": "c_14_06",
+      "name": "Barrio La Esprilla",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_15_06_0005",
+      "chunk": "c_15_06",
+      "name": "Barrio El Cabildo",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_15_05_0000",
+      "chunk": "c_15_05",
+      "name": "Barrio Las Canteras",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_17_04_0000",
+      "chunk": "c_17_04",
+      "name": "Las Portillonas-Santa Cruz de Bezana",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_17_04_0004",
+      "chunk": "c_17_04",
+      "name": "Revilla de Camargo-Igollo",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_17_03_0000",
+      "chunk": "c_17_03",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_17_03_0001",
+      "chunk": "c_17_03",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_17_03_0003",
+      "chunk": "c_17_03",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_19_03_0005",
+      "chunk": "c_19_03",
+      "name": "Barrio Herrera",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_19_02_0007",
+      "chunk": "c_19_02",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_19_02_0010",
+      "chunk": "c_19_02",
+      "name": "Avenida de Burgos",
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_21_01_0018",
+      "chunk": "c_21_01",
+      "name": "Calle de San Antonio",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_21_01_0035",
+      "chunk": "c_21_01",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_22_01_0078",
+      "chunk": "c_22_01",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_22_01_0075",
+      "chunk": "c_22_01",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_22_01_0077",
+      "chunk": "c_22_01",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_23_00_0021",
+      "chunk": "c_23_00",
+      "name": null,
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_23_00_0009",
+      "chunk": "c_23_00",
+      "name": null,
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_24_00_0006",
+      "chunk": "c_24_00",
+      "name": null,
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_24_00_0020",
+      "chunk": "c_24_00",
+      "name": null,
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_24_00_0001",
+      "chunk": "c_24_00",
+      "name": "Avenida La Cerrada",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_24_00_0019",
+      "chunk": "c_24_00",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_24_00_0018",
+      "chunk": "c_24_00",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_24_00_0017",
+      "chunk": "c_24_00",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_24_00_0015",
+      "chunk": "c_24_00",
+      "name": "Avenida de Juan Carlos I",
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_10_06_0006",
+      "chunk": "c_10_06",
+      "name": null,
+      "reason": "Pilot: separate verified cut"
+    },
+    {
+      "edge": "e_11_06_0001",
+      "chunk": "c_11_06",
+      "name": "Autovía Cantabria - Meseta",
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_11_06_0002",
+      "chunk": "c_11_06",
+      "name": "Autovía Cantabria - Meseta",
+      "reason": "Main carriageway or ramp: directional routing review"
+    },
+    {
+      "edge": "e_05_07_0011",
+      "chunk": "c_05_07",
+      "name": "Santander-Liencres-Puente Arce",
+      "reason": "CA-141 source has three terminal branches; the curved tail re-enters the cut buffer, needs a surveyed custom cut"
+    },
+    {
+      "edge": "e_06_06_0010",
+      "chunk": "c_06_06",
+      "name": null,
+      "reason": "Graph road has no physical surface in the base world (phantom); needs separate phantom-edge handling"
+    },
+    {
+      "edge": "e_06_06_0011",
+      "chunk": "c_06_06",
+      "name": null,
+      "reason": "Graph road has no physical surface in the base world (phantom); needs separate phantom-edge handling"
+    },
+    {
+      "edge": "e_09_05_0002",
+      "chunk": "c_09_05",
+      "name": "Avenida de la Libertad",
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_10_05_0001",
+      "chunk": "c_10_05",
+      "name": "El Ramo-Liencres",
+      "reason": "El Ramo-Liencres: 12 m one-way stub whose junction sits 1.9 m from the edge; surface overlap with the crossing road needs a custom end"
+    },
+    {
+      "edge": "e_10_05_0008",
+      "chunk": "c_10_05",
+      "name": null,
+      "reason": "Approach drove before the cut but failed after; needs individual review of the ending"
+    },
+    {
+      "edge": "e_12_06_0014",
+      "chunk": "c_12_06",
+      "name": null,
+      "reason": "Menéndez Pelayo/S-10 interchange: parallel carriageway covers the corridor, treat with the carriageway cluster"
+    },
+    {
+      "edge": "e_12_06_0015",
+      "chunk": "c_12_06",
+      "name": "Avenida de Menéndez Pelayo",
+      "reason": "Menéndez Pelayo/S-10 interchange: parallel carriageway covers the corridor, treat with the carriageway cluster"
+    },
+    {
+      "edge": "e_15_05_0001",
+      "chunk": "c_15_05",
+      "name": null,
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_15_05_0002",
+      "chunk": "c_15_05",
+      "name": "Barrio Las Escuelas",
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_16_04_0000",
+      "chunk": "c_16_04",
+      "name": null,
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_16_05_0013",
+      "chunk": "c_16_05",
+      "name": "Barrio Las Escuelas",
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_20_01_0003",
+      "chunk": "c_20_01",
+      "name": null,
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_20_01_0000",
+      "chunk": "c_20_01",
+      "name": "Calle de Santa María",
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_21_01_0015",
+      "chunk": "c_21_01",
+      "name": "Avenida de la Libertad",
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_21_01_0020",
+      "chunk": "c_21_01",
+      "name": null,
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    },
+    {
+      "edge": "e_23_00_0029",
+      "chunk": "c_23_00",
+      "name": null,
+      "reason": "S-10 Maliaño ramp area: retained surface gaps, treat with the carriageway cluster"
+    },
+    {
+      "edge": "e_23_00_0024",
+      "chunk": "c_23_00",
+      "name": null,
+      "reason": "Road is not drivable in the current world even before any cut (car cannot complete the approach); needs surface repair before an ending can be verified"
+    }
+  ]
+}

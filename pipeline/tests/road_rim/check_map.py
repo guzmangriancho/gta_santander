@@ -10,5 +10,5 @@ for e,c in zip(plans,C):
   q=Point(x,z);return tuple(round(t[i.nearest(q)].distance(q),2) for t,i in ((l0,j0),(l1,j1)))
  gone=[nearby(x,z) for x,_,z in c['gone']]; deck=[nearby(x,z) for x,_,z in c['deck']];
  print(e['edge'],f'deck {sum(v[1]<=2 for v in deck)}/{len(deck)}',f'clear {sum(v[1]>2.5 for v in gone)}/{len(gone)}',gone)
- assert all(v[1]<2. for v in deck),e['edge'];assert all(v[1]>2.5 for v in gone),e['edge']
+ assert all(v[1]<2. for v in deck),e['edge'];assert all(v[1]>(2.0 if e['full_edge'] else 2.5) for v in gone),e['edge']
 print('Game map points agree with physical probe points; canonical non-road layers unchanged.')

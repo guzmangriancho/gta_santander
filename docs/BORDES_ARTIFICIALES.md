@@ -38,3 +38,9 @@ python3 pipeline/tests/road_rim/check_map.py "$qa" "$qa/world" "$base"
 ```
 
 Las pruebas de Godot usan `test-rays.json` y `test-routes.json` como las del piloto. Los descartes de `auto-qa-holds.json` corresponden a esta revisión del terreno o a un acceso que falló en el juego. El primer pase aceptado aplica 13 finales cortos (12 vías OSM); el registro `auto-disposition.json` indica qué quedó fuera y por qué. No se ha recortado ninguna autovía ni se ha cambiado el terreno. `auto-plan.json` fija las posiciones para reconstruir la entrega verificada; no hace falta volver a decidirlas para cargarla.
+
+## Segundo pase automático (reglas ampliadas)
+
+El mismo programa clasifica ahora los casos que el primer pase aplazaba: finales en cruce real (sin exigir margen al cruce, que ya existía), retirada de tramos aislados cortos cuando el cruce de origen conserva continuidad, finales cortos relajados donde el terreno es estrecho, y cierre deliberado en el sitio cuando cortar más dejaría casas sin acceso (`cap_here`, retira 0,8 m y la barrera). El grafo de cada vía recortada se poda por distancia recorrida, no solo por el polígono, para que una curva no reentre en el recorte; las mallas de las demás vías se protegen una a una. Las rutas de conducción se corrigen con la altura real de la malla (`mesh_route_heights.gd`).
+
+`auto2-plan.json` (32 finales) y `auto2-disposition.json` recogen la decisión de cada candidato; `auto2-holds.json` los que aun así quedaron fuera: calzadas y ramales de autovía (10), áreas ligadas a esos ramales (Maliaño S-10, Menéndez Pelayo, El Bojar), vías sin superficie física transitable ya antes del cambio (11, incluidas dos fantasma sin malla), el caso CA-141 de tres terminales, El Ramo-Liencres y un servicio cuyo final empeoró al cortar.

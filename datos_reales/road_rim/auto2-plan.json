@@ -1,0 +1,1697 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "56204615": {
+      "osm_id": 56204615,
+      "source_length_m": 438.02078,
+      "remove": [
+        {
+          "stations_m": [
+            154.59626,
+            192.09626
+          ],
+          "witness_e_n": [
+            [
+              423506.1254187027,
+              4809601.814952078
+            ],
+            [
+              423543.4115855478,
+              4809600.039464688
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "32633287": {
+      "osm_id": 32633287,
+      "source_length_m": 464.04101,
+      "remove": [
+        {
+          "stations_m": [
+            223.73251,
+            251.23251
+          ],
+          "witness_e_n": [
+            [
+              423546.63868789875,
+              4809589.369096082
+            ],
+            [
+              423574.0397241331,
+              4809587.079858528
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "56204797": {
+      "osm_id": 56204797,
+      "source_length_m": 430.22126,
+      "remove": [
+        {
+          "stations_m": [
+            187.99358,
+            291.56358
+          ],
+          "witness_e_n": [
+            [
+              423904.3351203072,
+              4809555.006612791
+            ],
+            [
+              423857.84452777856,
+              4809638.711966297
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "106148998": {
+      "osm_id": 106148998,
+      "source_length_m": 444.27421,
+      "remove": [
+        {
+          "stations_m": [
+            0.00189,
+            15.60189
+          ],
+          "witness_e_n": [
+            [
+              425518.7709666529,
+              4809351.737109947
+            ],
+            [
+              425518.81675608153,
+              4809336.145466277
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "1363076410": {
+      "osm_id": 1363076410,
+      "source_length_m": 138.54416,
+      "remove": [
+        {
+          "stations_m": [
+            92.35,
+            124.75
+          ],
+          "witness_e_n": [
+            [
+              425609.1126144961,
+              4809370.267766322
+            ],
+            [
+              425641.0327655695,
+              4809375.820898431
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "306495675": {
+      "osm_id": 306495675,
+      "source_length_m": 19.84569,
+      "remove": [
+        {
+          "stations_m": [
+            0.75693,
+            19.84693
+          ],
+          "witness_e_n": [
+            [
+              425715.1521892882,
+              4809418.680394882
+            ],
+            [
+              425708.701,
+              4809436.646
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "306495691": {
+      "osm_id": 306495691,
+      "source_length_m": 36.97822,
+      "remove": [
+        {
+          "stations_m": [
+            3.51052,
+            36.97052
+          ],
+          "witness_e_n": [
+            [
+              425715.65978723957,
+              4809421.4694802705
+            ],
+            [
+              425706.9332679129,
+              4809451.211525703
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "65619995": {
+      "osm_id": 65619995,
+      "source_length_m": 63.20126,
+      "remove": [
+        {
+          "stations_m": [
+            11.16721,
+            63.19721
+          ],
+          "witness_e_n": [
+            [
+              425800.7971474494,
+              4809522.1774754515
+            ],
+            [
+              425749.91091030784,
+              4809520.30703015
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "65697075": {
+      "osm_id": 65697075,
+      "source_length_m": 152.55476,
+      "remove": [
+        {
+          "stations_m": [
+            65.52345,
+            124.94345
+          ],
+          "witness_e_n": [
+            [
+              426530.05455364333,
+              4809721.961824973
+            ],
+            [
+              426580.20357699186,
+              4809733.602036209
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "65697071": {
+      "osm_id": 65697071,
+      "source_length_m": 83.15893,
+      "remove": [
+        {
+          "stations_m": [
+            0.00668,
+            17.69668
+          ],
+          "witness_e_n": [
+            [
+              426580.20335818507,
+              4809733.595327166
+            ],
+            [
+              426581.1515586869,
+              4809715.93075766
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "65697021": {
+      "osm_id": 65697021,
+      "source_length_m": 78.67395,
+      "remove": [
+        {
+          "stations_m": [
+            66.02574,
+            77.10574
+          ],
+          "witness_e_n": [
+            [
+              426601.3864019279,
+              4809724.687669733
+            ],
+            [
+              426597.59269224654,
+              4809714.278788547
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "363048176": {
+      "osm_id": 363048176,
+      "source_length_m": 102.51244,
+      "remove": [
+        {
+          "stations_m": [
+            32.0628,
+            55.3628
+          ],
+          "witness_e_n": [
+            [
+              426786.7549955563,
+              4809775.80607843
+            ],
+            [
+              426778.40992302785,
+              4809754.268112764
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "363048290": {
+      "osm_id": 363048290,
+      "source_length_m": 76.39419,
+      "remove": [
+        {
+          "stations_m": [
+            -0.00265,
+            26.39735
+          ],
+          "witness_e_n": [
+            [
+              426840.7561321374,
+              4809729.5835040985
+            ],
+            [
+              426811.65428254614,
+              4809767.277224529
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "1361389992": {
+      "osm_id": 1361389992,
+      "source_length_m": 8.30983,
+      "remove": [
+        {
+          "stations_m": [
+            -0.00042,
+            8.30983
+          ],
+          "witness_e_n": [
+            [
+              427034.9978971272,
+              4809786.844404114
+            ],
+            [
+              427034.998,
+              4809786.844
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "363048284": {
+      "osm_id": 363048284,
+      "source_length_m": 59.912,
+      "remove": [
+        {
+          "stations_m": [
+            0.0051,
+            18.0551
+          ],
+          "witness_e_n": [
+            [
+              427068.61780175456,
+              4809796.773604658
+            ],
+            [
+              427082.0803613761,
+              4809784.750211275
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "299278089": {
+      "osm_id": 299278089,
+      "source_length_m": 165.86496,
+      "remove": [
+        {
+          "stations_m": [
+            137.06643,
+            152.56643
+          ],
+          "witness_e_n": [
+            [
+              427120.1411624467,
+              4809782.566743607
+            ],
+            [
+              427116.99011488387,
+              4809797.74049166
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "1361389995": {
+      "osm_id": 1361389995,
+      "source_length_m": 59.44749,
+      "remove": [
+        {
+          "stations_m": [
+            -0.00251,
+            59.44749
+          ],
+          "witness_e_n": [
+            [
+              427166.18548407714,
+              4809789.902333745
+            ],
+            [
+              427166.183,
+              4809789.902
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "1462284705": {
+      "osm_id": 1462284705,
+      "source_length_m": 82.69582,
+      "remove": [
+        {
+          "stations_m": [
+            22.58922,
+            38.08922
+          ],
+          "witness_e_n": [
+            [
+              427372.2203553521,
+              4809795.146813946
+            ],
+            [
+              427369.65911939926,
+              4809779.987513968
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "1065072374": {
+      "osm_id": 1065072374,
+      "source_length_m": 304.34691,
+      "remove": [
+        {
+          "stations_m": [
+            103.13897,
+            304.34897
+          ],
+          "witness_e_n": [
+            [
+              428804.48706354236,
+              4809022.254547561
+            ],
+            [
+              428987.405,
+              4809105.991
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "186115633": {
+      "osm_id": 186115633,
+      "source_length_m": 436.78183,
+      "remove": [
+        {
+          "stations_m": [
+            84.67238,
+            112.17238
+          ],
+          "witness_e_n": [
+            [
+              429388.3962285318,
+              4808447.231926926
+            ],
+            [
+              429380.6131736033,
+              4808473.125480983
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "61737895": {
+      "osm_id": 61737895,
+      "source_length_m": 270.87968,
+      "remove": [
+        {
+          "stations_m": [
+            96.13689,
+            111.63689
+          ],
+          "witness_e_n": [
+            [
+              430162.123713975,
+              4807936.256294161
+            ],
+            [
+              430159.456651376,
+              4807921.008416915
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "425725641": {
+      "osm_id": 425725641,
+      "source_length_m": 44.85578,
+      "remove": [
+        {
+          "stations_m": [
+            27.40342,
+            44.85342
+          ],
+          "witness_e_n": [
+            [
+              430823.9278395857,
+              4807389.622830113
+            ],
+            [
+              430841.35964194563,
+              4807388.826107776
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "1464097797": {
+      "osm_id": 1464097797,
+      "source_length_m": 40.74386,
+      "remove": [
+        {
+          "stations_m": [
+            0.00507,
+            11.88507
+          ],
+          "witness_e_n": [
+            [
+              430841.3616688006,
+              4807388.82093585
+            ],
+            [
+              430840.58636371454,
+              4807376.966261581
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "23220911": {
+      "osm_id": 23220911,
+      "source_length_m": 407.17134,
+      "remove": [
+        {
+          "stations_m": [
+            20.43494,
+            35.93494
+          ],
+          "witness_e_n": [
+            [
+              431158.5504556207,
+              4807270.211357905
+            ],
+            [
+              431162.6764000132,
+              4807255.270588752
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "23220910": {
+      "osm_id": 23220910,
+      "source_length_m": 121.12632,
+      "remove": [
+        {
+          "stations_m": [
+            -0.00274,
+            71.89726
+          ],
+          "witness_e_n": [
+            [
+              431273.93715063354,
+              4807230.235606795
+            ],
+            [
+              431258.68694086926,
+              4807277.040108036
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "23220905": {
+      "osm_id": 23220905,
+      "source_length_m": 155.24511,
+      "remove": [
+        {
+          "stations_m": [
+            25.56266,
+            154.53266
+          ],
+          "witness_e_n": [
+            [
+              431342.2285253183,
+              4807344.803906958
+            ],
+            [
+              431423.7145591007,
+              4807300.020285709
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "547214703": {
+      "osm_id": 547214703,
+      "source_length_m": 24.55067,
+      "remove": [
+        {
+          "stations_m": [
+            12.77889,
+            24.54889
+          ],
+          "witness_e_n": [
+            [
+              431634.3513991238,
+              4807208.594526569
+            ],
+            [
+              431631.49743164564,
+              4807220.013272982
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "1443047007": {
+      "osm_id": 1443047007,
+      "source_length_m": 338.73624,
+      "remove": [
+        {
+          "stations_m": [
+            62.47286,
+            81.97286
+          ],
+          "witness_e_n": [
+            [
+              431936.3864350519,
+              4807197.493215964
+            ],
+            [
+              431930.6724019705,
+              4807178.849186777
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        },
+        {
+          "stations_m": [
+            269.17903,
+            281.21903
+          ],
+          "witness_e_n": [
+            [
+              431961.1232933001,
+              4807167.414407544
+            ],
+            [
+              431954.1993133465,
+              4807177.264285302
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "1443047009": {
+      "osm_id": 1443047009,
+      "source_length_m": 36.62216,
+      "remove": [
+        {
+          "stations_m": [
+            26.77955,
+            36.61955
+          ],
+          "witness_e_n": [
+            [
+              431946.04885159037,
+              4807171.7462319825
+            ],
+            [
+              431954.1938386595,
+              4807177.267534876
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "71292559": {
+      "osm_id": 71292559,
+      "source_length_m": 91.90403,
+      "remove": [
+        {
+          "stations_m": [
+            54.64929,
+            69.32929
+          ],
+          "witness_e_n": [
+            [
+              432260.7710181396,
+              4806941.63565916
+            ],
+            [
+              432272.3013918684,
+              4806950.721520796
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "23085690": {
+      "osm_id": 23085690,
+      "source_length_m": 658.36581,
+      "remove": [
+        {
+          "stations_m": [
+            152.70453,
+            312.77453
+          ],
+          "witness_e_n": [
+            [
+              432000.89456603845,
+              4807210.830875127
+            ],
+            [
+              432093.17668440705,
+              4807080.152896063
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_06_06_0004",
+      "chunk": "c_06_06",
+      "way": "56204615",
+      "highway": "residential",
+      "name": "Barrio El Pozo",
+      "full_edge": false,
+      "cut_e_n": [
+        423543.4115855478,
+        4809600.039464688
+      ],
+      "facing_e_n": [
+        -1.9587583221145906,
+        0.40406167320907116
+      ],
+      "old_endpoint_e_n": [
+        423513.6199592899,
+        4809602.101066369
+      ],
+      "stations_m": [
+        154.59625606042928,
+        192.09625606042928
+      ],
+      "bank_range_along_m": 30.0,
+      "terrain_grade_pct": -6.7,
+      "perpendicular_bank_clear_m": 6.6,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_06_06_0000",
+      "chunk": "c_06_06",
+      "way": "32633287",
+      "highway": "residential",
+      "name": "Barrio El Pozo",
+      "full_edge": false,
+      "cut_e_n": [
+        423574.0397241331,
+        4809587.079858528
+      ],
+      "facing_e_n": [
+        -1.9919364991947077,
+        0.17941288370639086
+      ],
+      "old_endpoint_e_n": [
+        423554.1203591409,
+        4809588.873987372
+      ],
+      "stations_m": [
+        223.73250825850295,
+        251.23250825850295
+      ],
+      "bank_range_along_m": 20.0,
+      "terrain_grade_pct": -6.2,
+      "perpendicular_bank_clear_m": 7.0,
+      "treatment": "setback",
+      "rule_note": "junction at 40 m loses frontage or usable branches (lost 1, usable branches 1) [relaxed dry-end]"
+    },
+    {
+      "edge": "e_06_06_0007",
+      "chunk": "c_06_06",
+      "way": "56204797",
+      "highway": "residential",
+      "name": "Barrio El Monte",
+      "full_edge": true,
+      "cut_e_n": [
+        423857.84452777856,
+        4809638.711966297
+      ],
+      "facing_e_n": [
+        1.6564631013316102,
+        -1.1207720525562763
+      ],
+      "old_endpoint_e_n": [
+        423904.64895994234,
+        4809562.50004356
+      ],
+      "stations_m": [
+        187.9935840979208,
+        291.5635840979208
+      ],
+      "bank_range_along_m": 96.07,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_10_05_0010",
+      "chunk": "c_10_05",
+      "way": "106148998",
+      "highway": "residential",
+      "name": "Avenida de la Libertad",
+      "full_edge": true,
+      "cut_e_n": [
+        425518.7709666529,
+        4809351.737109947
+      ],
+      "facing_e_n": [
+        -0.035281469055917114,
+        -1.9996887799352407
+      ],
+      "old_endpoint_e_n": [
+        425518.79916189716,
+        4809343.639969533
+      ],
+      "stations_m": [
+        0.001890347126165537,
+        15.601890347126165
+      ],
+      "bank_range_along_m": 8.1,
+      "terrain_grade_pct": 522.5,
+      "perpendicular_bank_clear_m": 8.0,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_10_05_0018",
+      "chunk": "c_10_05",
+      "way": "1363076410",
+      "highway": "tertiary",
+      "name": "Avenida de la Libertad",
+      "full_edge": true,
+      "cut_e_n": [
+        425609.1126144961,
+        4809370.267766322
+      ],
+      "facing_e_n": [
+        1.9721761784749106,
+        0.3324471693485975
+      ],
+      "old_endpoint_e_n": [
+        425633.65006094566,
+        4809374.4996594535
+      ],
+      "stations_m": [
+        92.35000158636237,
+        124.75000158636237
+      ],
+      "bank_range_along_m": 24.9,
+      "terrain_grade_pct": -5.8,
+      "perpendicular_bank_clear_m": 5.7,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_10_05_0012",
+      "chunk": "c_10_05",
+      "way": "306495675",
+      "highway": "tertiary",
+      "name": "Avenida de los Condes",
+      "full_edge": true,
+      "cut_e_n": [
+        425708.701,
+        4809436.646
+      ],
+      "facing_e_n": [
+        0.6754963123239577,
+        -1.8811570182442665
+      ],
+      "old_endpoint_e_n": [
+        425712.617508345,
+        4809425.739105283
+      ],
+      "stations_m": [
+        0.7569316933886494,
+        19.846931693388647
+      ],
+      "bank_range_along_m": 11.59,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_10_05_0014",
+      "chunk": "c_10_05",
+      "way": "306495691",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        425706.9332679129,
+        4809451.211525703
+      ],
+      "facing_e_n": [
+        1.6278087590471841,
+        -1.161997695453465
+      ],
+      "old_endpoint_e_n": [
+        425716.1977142455,
+        4809428.950164366
+      ],
+      "stations_m": [
+        3.5105214565386955,
+        36.9705214565387
+      ],
+      "bank_range_along_m": 25.96,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_10_06_0010",
+      "chunk": "c_10_06",
+      "way": "65619995",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        425749.91091030784,
+        4809520.30703015
+      ],
+      "facing_e_n": [
+        1.934012457029894,
+        0.5095054619014263
+      ],
+      "old_endpoint_e_n": [
+        425793.5700176484,
+        4809524.110073719
+      ],
+      "stations_m": [
+        11.167214201977604,
+        63.1972142019776
+      ],
+      "bank_range_along_m": 44.53,
+      "terrain_grade_pct": -0.7,
+      "perpendicular_bank_clear_m": 34.8,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_12_06_0020",
+      "chunk": "c_12_06",
+      "way": "65697075",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        426580.20357699186,
+        4809733.602036209
+      ],
+      "facing_e_n": [
+        -1.9980421194341034,
+        -0.08847200870513916
+      ],
+      "old_endpoint_e_n": [
+        426530.2211069512,
+        4809729.459975412
+      ],
+      "stations_m": [
+        65.52345123761154,
+        124.94345123761154
+      ],
+      "bank_range_along_m": 51.92,
+      "terrain_grade_pct": 3.9,
+      "perpendicular_bank_clear_m": 10.0,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_12_06_0016",
+      "chunk": "c_12_06",
+      "way": "65697071",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        426580.20335818507,
+        4809733.595327166
+      ],
+      "facing_e_n": [
+        0.10720186564140022,
+        -1.9971248740330338
+      ],
+      "old_endpoint_e_n": [
+        426580.74955169065,
+        4809723.4199759355
+      ],
+      "stations_m": [
+        0.006682440826963898,
+        17.69668244082696
+      ],
+      "bank_range_along_m": 10.19,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_12_06_0010",
+      "chunk": "c_12_06",
+      "way": "65697021",
+      "highway": "tertiary",
+      "name": "Avenida de Menéndez Pelayo",
+      "full_edge": true,
+      "cut_e_n": [
+        426601.3864019279,
+        4809724.687669733
+      ],
+      "facing_e_n": [
+        -0.6600162910763174,
+        -1.887921561487019
+      ],
+      "old_endpoint_e_n": [
+        426600.2052946308,
+        4809721.308150316
+      ],
+      "stations_m": [
+        66.02573511752381,
+        77.1057351175238
+      ],
+      "bank_range_along_m": 3.58,
+      "terrain_grade_pct": -48.7,
+      "perpendicular_bank_clear_m": 3.5,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_12_06_0030",
+      "chunk": "c_12_06",
+      "way": "363048176",
+      "highway": "residential",
+      "name": "Avenida de Menéndez Pelayo",
+      "full_edge": true,
+      "cut_e_n": [
+        426786.7549955563,
+        4809775.80607843
+      ],
+      "facing_e_n": [
+        -0.5161897704820149,
+        -1.9322350788861513
+      ],
+      "old_endpoint_e_n": [
+        426782.19758169056,
+        4809760.741415001
+      ],
+      "stations_m": [
+        32.06280016674695,
+        55.36280016674695
+      ],
+      "bank_range_along_m": 15.8,
+      "terrain_grade_pct": 2.6,
+      "perpendicular_bank_clear_m": 12.0,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_12_06_0033",
+      "chunk": "c_12_06",
+      "way": "363048290",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        426786.755,
+        4809775.806
+      ],
+      "facing_e_n": [
+        1.9345331794465892,
+        -0.4969783714041114
+      ],
+      "old_endpoint_e_n": [
+        426804.76151707966,
+        4809770.233537135
+      ],
+      "stations_m": [
+        -0.0026502249843716186,
+        26.397349775015627
+      ],
+      "bank_range_along_m": 18.9,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_13_06_0056",
+      "chunk": "c_13_06",
+      "way": "1361389992",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        427032.948,
+        4809794.897
+      ],
+      "facing_e_n": [
+        0.4932885658927262,
+        -1.9377818638458848
+      ],
+      "old_endpoint_e_n": [
+        427034.33432707004,
+        4809789.4511015145
+      ],
+      "stations_m": [
+        -0.00041700302252500876,
+        8.309832068406129
+      ],
+      "bank_range_along_m": 5.62,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_13_06_0044",
+      "chunk": "c_13_06",
+      "way": "363048284",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        427068.61780175456,
+        4809796.773604658
+      ],
+      "facing_e_n": [
+        1.4916963569703512,
+        -1.33223195374012
+      ],
+      "old_endpoint_e_n": [
+        427076.48650003754,
+        4809789.746081102
+      ],
+      "stations_m": [
+        0.005097223099632231,
+        18.055097223099633
+      ],
+      "bank_range_along_m": 10.55,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_13_06_0029",
+      "chunk": "c_13_06",
+      "way": "299278089",
+      "highway": "residential",
+      "name": "Barrio El Bojar",
+      "full_edge": false,
+      "cut_e_n": [
+        427116.99011488387,
+        4809797.74049166
+      ],
+      "facing_e_n": [
+        0.3447170212166384,
+        -1.9700685711577535
+      ],
+      "old_endpoint_e_n": [
+        427118.57150939706,
+        4809789.900334168
+      ],
+      "stations_m": [
+        137.0664305681455,
+        152.5664305681455
+      ],
+      "bank_range_along_m": 8.0,
+      "terrain_grade_pct": 7.4,
+      "perpendicular_bank_clear_m": 7.8,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_13_06_0059",
+      "chunk": "c_13_06",
+      "way": "1361389995",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        427199.352,
+        4809820.033
+      ],
+      "facing_e_n": [
+        0.027043341426178813,
+        -1.9973105294629931
+      ],
+      "old_endpoint_e_n": [
+        427166.183,
+        4809789.902
+      ],
+      "stations_m": [
+        -0.002506396773625852,
+        59.44749360322638
+      ],
+      "bank_range_along_m": 59.45,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_13_06_0070",
+      "chunk": "c_13_06",
+      "way": "1462284705",
+      "highway": "service",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        427372.2203553521,
+        4809795.146813946
+      ],
+      "facing_e_n": [
+        0.043115783540997654,
+        -1.998779454268515
+      ],
+      "old_endpoint_e_n": [
+        427371.57413776923,
+        4809787.238907258
+      ],
+      "stations_m": [
+        22.58922374988146,
+        38.089223749881455
+      ],
+      "bank_range_along_m": 8.0,
+      "terrain_grade_pct": 11.0,
+      "perpendicular_bank_clear_m": 7.9,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_16_05_0012",
+      "chunk": "c_16_05",
+      "way": "1065072374",
+      "highway": "tertiary",
+      "name": "Barrio Tiendas",
+      "full_edge": true,
+      "cut_e_n": [
+        428987.405,
+        4809105.991
+      ],
+      "facing_e_n": [
+        -1.8298541292897426,
+        -0.8021224485710263
+      ],
+      "old_endpoint_e_n": [
+        428811.16105607833,
+        4809025.667894094
+      ],
+      "stations_m": [
+        103.1389652690247,
+        304.3489652690247
+      ],
+      "bank_range_along_m": 193.71,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_17_03_0002",
+      "chunk": "c_17_03",
+      "way": "186115633",
+      "highway": "unclassified",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        429380.6131736033,
+        4808473.125480983
+      ],
+      "facing_e_n": [
+        1.0154478775803,
+        -1.7230396419763565
+      ],
+      "old_endpoint_e_n": [
+        429387.7351322907,
+        4808454.6994639775
+      ],
+      "stations_m": [
+        84.67238153939377,
+        112.17238153939377
+      ],
+      "bank_range_along_m": 20.0,
+      "terrain_grade_pct": 0.7,
+      "perpendicular_bank_clear_m": 6.3,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_19_02_0000",
+      "chunk": "c_19_02",
+      "way": "61737895",
+      "highway": "residential",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        430162.123713975,
+        4807936.256294161
+      ],
+      "facing_e_n": [
+        -0.18316500063519925,
+        -1.991594985127449
+      ],
+      "old_endpoint_e_n": [
+        430160.98957019806,
+        4807928.350089741
+      ],
+      "stations_m": [
+        96.13689493792069,
+        111.63689493792069
+      ],
+      "bank_range_along_m": 8.0,
+      "terrain_grade_pct": -11.9,
+      "perpendicular_bank_clear_m": 6.4,
+      "treatment": "setback",
+      "rule_note": " [relaxed dry-end]"
+    },
+    {
+      "edge": "e_20_01_0004",
+      "chunk": "c_20_01",
+      "way": "425725641",
+      "highway": "residential",
+      "name": "Calle de Santa María",
+      "full_edge": true,
+      "cut_e_n": [
+        430841.35964194563,
+        4807388.826107776
+      ],
+      "facing_e_n": [
+        -1.997914310602937,
+        0.09131488110870123
+      ],
+      "old_endpoint_e_n": [
+        430831.4200182504,
+        4807389.280399309
+      ],
+      "stations_m": [
+        27.403417093985546,
+        44.85341709398554
+      ],
+      "bank_range_along_m": 9.95,
+      "terrain_grade_pct": -5.0,
+      "perpendicular_bank_clear_m": 4.0,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_20_01_0006",
+      "chunk": "c_20_01",
+      "way": "1464097797",
+      "highway": "service",
+      "name": "Calle de Santa María",
+      "full_edge": true,
+      "cut_e_n": [
+        430841.3616688006,
+        4807388.82093585
+      ],
+      "facing_e_n": [
+        -0.13052274176152423,
+        -1.9957364089787006
+      ],
+      "old_endpoint_e_n": [
+        430841.0758239961,
+        4807384.450273114
+      ],
+      "stations_m": [
+        0.005074969466145163,
+        11.885074969466146
+      ],
+      "bank_range_along_m": 4.38,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_21_01_0024",
+      "chunk": "c_21_01",
+      "way": "23220911",
+      "highway": "residential",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        431158.5504556207,
+        4807270.211357905
+      ],
+      "facing_e_n": [
+        0.5323799216421321,
+        -1.927841180935502
+      ],
+      "old_endpoint_e_n": [
+        431160.67997530714,
+        4807262.499993181
+      ],
+      "stations_m": [
+        20.434936152938278,
+        35.93493615293828
+      ],
+      "bank_range_along_m": 8.0,
+      "terrain_grade_pct": -1.9,
+      "perpendicular_bank_clear_m": 7.7,
+      "treatment": "setback",
+      "rule_note": "junction at 28 m loses frontage or usable branches (lost 1, usable branches 1) [relaxed dry-end]"
+    },
+    {
+      "edge": "e_21_01_0023",
+      "chunk": "c_21_01",
+      "way": "23220910",
+      "highway": "residential",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431230.691,
+        4807342.775
+      ],
+      "facing_e_n": [
+        1.1618536881287582,
+        -1.6245420295745134
+      ],
+      "old_endpoint_e_n": [
+        431256.3634565745,
+        4807284.171126248
+      ],
+      "stations_m": [
+        -0.0027416792511587573,
+        71.89725832074885
+      ],
+      "bank_range_along_m": 64.4,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_21_01_0022",
+      "chunk": "c_21_01",
+      "way": "23220905",
+      "highway": "residential",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431342.2285253183,
+        4807344.803906958
+      ],
+      "facing_e_n": [
+        1.9641510749352165,
+        0.3769449554383755
+      ],
+      "old_endpoint_e_n": [
+        431422.0812714793,
+        4807307.340283376
+      ],
+      "stations_m": [
+        25.5626591125031,
+        154.5326591125031
+      ],
+      "bank_range_along_m": 121.47,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_22_01_0065",
+      "chunk": "c_22_01",
+      "way": "547214703",
+      "highway": "primary",
+      "name": "Avenida de Bilbao",
+      "full_edge": true,
+      "cut_e_n": [
+        431631.49743164564,
+        4807220.013272982
+      ],
+      "facing_e_n": [
+        0.4849562409799546,
+        -1.9403137490153313
+      ],
+      "old_endpoint_e_n": [
+        431632.5328132201,
+        4807215.870703128
+      ],
+      "stations_m": [
+        12.77888854468262,
+        24.54888854468262
+      ],
+      "bank_range_along_m": 4.27,
+      "terrain_grade_pct": -10.7,
+      "perpendicular_bank_clear_m": 3.6,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_22_01_0083",
+      "chunk": "c_22_01",
+      "way": "1443047007",
+      "highway": "service",
+      "name": null,
+      "full_edge": false,
+      "cut_e_n": [
+        431936.3864350519,
+        4807197.493215964
+      ],
+      "facing_e_n": [
+        -0.586118746898137,
+        -1.9121884880587459
+      ],
+      "old_endpoint_e_n": [
+        431932.8697626417,
+        4807186.020072753
+      ],
+      "stations_m": [
+        62.472858861622385,
+        81.97285886162238
+      ],
+      "bank_range_along_m": 12.0,
+      "terrain_grade_pct": -2.4,
+      "perpendicular_bank_clear_m": 11.9,
+      "treatment": "setback",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_22_01_0088",
+      "chunk": "c_22_01",
+      "way": "1443047009",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431954.1938386595,
+        4807177.267534876
+      ],
+      "facing_e_n": [
+        -1.6554851766559295,
+        -1.1222160356119275
+      ],
+      "old_endpoint_e_n": [
+        431952.2569210028,
+        4807175.954542115
+      ],
+      "stations_m": [
+        26.77954864771243,
+        36.619548647712435
+      ],
+      "bank_range_along_m": 2.34,
+      "terrain_grade_pct": -13.2,
+      "perpendicular_bank_clear_m": 2.1,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_22_01_0084",
+      "chunk": "c_22_01",
+      "way": "1443047007",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431954.1993133465,
+        4807177.264285302
+      ],
+      "facing_e_n": [
+        1.1499642419512384,
+        -1.6363319475203753
+      ],
+      "old_endpoint_e_n": [
+        431956.8097321757,
+        4807173.549811781
+      ],
+      "stations_m": [
+        269.1790342022517,
+        281.21903420225175
+      ],
+      "bank_range_along_m": 4.54,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": "junction at 52 m is mid-edge (edge 5 m), not a native junction [isolated stub to origin junction]"
+    },
+    {
+      "edge": "e_23_00_0016",
+      "chunk": "c_23_00",
+      "way": "71292559",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432272.3013918684,
+        4806950.721520796
+      ],
+      "facing_e_n": [
+        -1.5708956033922732,
+        -1.2378558088093996
+      ],
+      "old_endpoint_e_n": [
+        432266.6618766523,
+        4806946.277618443
+      ],
+      "stations_m": [
+        54.64928675199745,
+        69.32928675199744
+      ],
+      "bank_range_along_m": 7.18,
+      "terrain_grade_pct": -3.9,
+      "perpendicular_bank_clear_m": 7.1,
+      "treatment": "last_junction",
+      "rule_note": ""
+    },
+    {
+      "edge": "e_23_01_0006",
+      "chunk": "c_23_01",
+      "way": "23085690",
+      "highway": "unclassified",
+      "name": "Avenida de Cantabria",
+      "full_edge": true,
+      "cut_e_n": [
+        432000.89456603845,
+        4807210.830875127
+      ],
+      "facing_e_n": [
+        1.2313349446631037,
+        -1.5760119743645191
+      ],
+      "old_endpoint_e_n": [
+        432089.428352662,
+        4807086.649049473
+      ],
+      "stations_m": [
+        152.70453096670008,
+        312.77453096670007
+      ],
+      "bank_range_along_m": 152.57,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction",
+      "rule_note": " [isolated stub to origin junction]"
+    }
+  ]
+}
