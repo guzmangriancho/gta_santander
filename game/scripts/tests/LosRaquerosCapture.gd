@@ -65,6 +65,9 @@ func _run() -> void:
 	wm._unload_radius = 750.0
 	wm._layer_flags["pois"] = false
 	var views := [
+		["tramo", Vector3(232, 110, 18), Vector3(232, 4, 18)],
+		["oeste", Vector3(188, 5.65, 19.5), Vector3(208, 4.85, 19)],
+		["este", Vector3(279, 5.65, 13.7), Vector3(259, 4.64, 14.7)],
 		["aerea", Vector3(235,50,20), Vector3(235,4,20)],
 		["paseo", Vector3(227,5.65,17.8), Vector3(234,4.55,22.35)],
 		["muelle", Vector3(240.7,5.55,19.5), Vector3(235,4.54,22.05)],
@@ -92,9 +95,10 @@ func _run() -> void:
 		if only != "" and not ("," + only + ",").contains("," + name + ","):
 			continue
 		camera.position = view[1]
-		if name == "aerea" or name == "planta":
+		if name in ["aerea", "planta", "tramo"]:
 			camera.keep_aspect = Camera3D.KEEP_HEIGHT
-			camera.set_orthogonal(33.4 if name == "planta" else 17.9, 0.05, 12000.0)
+			var shot_height := {"aerea": 17.9, "planta": 33.4, "tramo": 66.0}
+			camera.set_orthogonal(shot_height[name], 0.05, 12000.0)
 			camera.look_at(view[2], Vector3.FORWARD)
 			sun.shadow_enabled = false
 		else:
@@ -102,7 +106,7 @@ func _run() -> void:
 			camera.fov = 68.0
 			camera.near = 0.3
 			camera.look_at(view[2])
-			sun.shadow_enabled = not arg[0].contains("f1")
+			sun.shadow_enabled = not arg[0].contains("f1") and name not in ["oeste", "este"]
 		camera.reset_physics_interpolation()
 		for k in range(1):
 			await process_frame
