@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "71292559": {
+      "osm_id": 71292559,
+      "source_length_m": 91.90403,
+      "remove": [
+        {
+          "stations_m": [
+            69.33006,
+            91.90403
+          ],
+          "witness_e_n": [
+            [
+              432272.302,
+              4806950.722
+            ],
+            [
+              432288.999,
+              4806964.593
+            ]
+          ],
+          "treatment": "orphan",
+          "bank": "Isolated unconnected shore service component"
+        }
+      ]
+    },
+    "865401714": {
+      "osm_id": 865401714,
+      "source_length_m": 75.06919,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            22.61923
+          ],
+          "witness_e_n": [
+            [
+              432272.302,
+              4806950.722
+            ],
+            [
+              432255.5779476362,
+              4806956.2990567805
+            ]
+          ],
+          "treatment": "orphan",
+          "bank": "Isolated unconnected shore service component"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_23_00_0017",
+      "way": "71292559",
+      "chunk": "c_23_00",
+      "name": null,
+      "highway": "service",
+      "full_edge": true,
+      "cut_e_n": [
+        432272.302,
+        4806950.722
+      ],
+      "old_endpoint_e_n": [
+        432288.999,
+        4806964.593
+      ],
+      "facing_e_n": [
+        16.696999999985565,
+        13.871000000275671
+      ],
+      "bank_range_along_m": 22.57396429756258,
+      "stations_m": [
+        69.33006100030882,
+        91.90402529798507
+      ],
+      "treatment": "orphan"
+    },
+    {
+      "edge": "e_23_00_0029",
+      "way": "865401714",
+      "chunk": "c_23_00",
+      "name": null,
+      "highway": "service",
+      "full_edge": true,
+      "cut_e_n": [
+        432272.302,
+        4806950.722
+      ],
+      "old_endpoint_e_n": [
+        432255.578,
+        4806956.299
+      ],
+      "facing_e_n": [
+        -16.724000000045635,
+        5.5769999995827675
+      ],
+      "bank_range_along_m": 22.619229163373955,
+      "stations_m": [
+        0.0,
+        22.61922915605134
+      ],
+      "treatment": "orphan"
+    }
+  ]
+}

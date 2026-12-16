@@ -2008,6 +2008,24 @@
           ],
           "treatment": "last_junction",
           "bank": "Canal sur (pase automático)"
+        },
+        {
+          "stations_m": [
+            69.33006,
+            91.90403
+          ],
+          "witness_e_n": [
+            [
+              432272.302,
+              4806950.722
+            ],
+            [
+              432288.999,
+              4806964.593
+            ]
+          ],
+          "treatment": "orphan",
+          "bank": "Isolated unconnected shore service component"
         }
       ]
     },
@@ -4341,6 +4359,30 @@
           ],
           "treatment": "compact_stop",
           "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    },
+    "865401714": {
+      "osm_id": 865401714,
+      "source_length_m": 75.06919,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            22.61923
+          ],
+          "witness_e_n": [
+            [
+              432272.302,
+              4806950.722
+            ],
+            [
+              432255.5779476362,
+              4806956.2990567805
+            ]
+          ],
+          "treatment": "orphan",
+          "bank": "Isolated unconnected shore service component"
         }
       ]
     }
