@@ -3,7 +3,46 @@
     {
       "id": "pereda_mediana_pombo_remate_oeste",
       "description": "Preserve the existing landscaped median nose east of the Pombo roundabout. Not a redesign or a replacement surface.",
-      "boundary_xz": [[-80, 10], [-59, 10], [-59, 37], [-80, 37]]
+      "boundary_xz": [
+        [
+          -80,
+          10
+        ],
+        [
+          -59,
+          10
+        ],
+        [
+          -59,
+          37
+        ],
+        [
+          -80,
+          37
+        ]
+      ]
+    },
+    {
+      "id": "mupac_native_collision_bounds",
+      "description": "Conservative bounds of the MUPAC authored collision asset; preserve the existing approach apron over its native edge.",
+      "boundary_xz": [
+        [
+          368.02,
+          -247.13
+        ],
+        [
+          441.06,
+          -247.13
+        ],
+        [
+          441.06,
+          -162.69
+        ],
+        [
+          368.02,
+          -162.69
+        ]
+      ]
     }
   ]
 }
