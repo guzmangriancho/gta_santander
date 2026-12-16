@@ -1,0 +1,51 @@
+{
+  "id": "otero_s20",
+  "name": "Paso inferior del Polígono de Otero bajo la S-20",
+  "chunks": [
+    "c_14_08",
+    "c_15_08"
+  ],
+  "covered_axes": [
+    [
+      [
+        "c_14_08",
+        "0004"
+      ]
+    ]
+  ],
+  "west_receivers": [
+    [
+      [
+        "c_14_08",
+        "0005"
+      ]
+    ]
+  ],
+  "east_receivers": [
+    [
+      [
+        "c_15_08",
+        "0005"
+      ],
+      [
+        "c_15_08",
+        "0001"
+      ]
+    ]
+  ],
+  "ramps_m": [
+    15.0,
+    14.0
+  ],
+  "clear_width_m": 4.0,
+  "tie_half_width_m": [
+    2.6,
+    2.6
+  ],
+  "clearance_m": 3.3,
+  "floor_m": [
+    29.71,
+    28.88
+  ],
+  "status": "Eje OSM 31054150 (tunnel=yes, layer=-1) verificado en vivo. Vano cubierto solo en c_14_08_0004 (27,2 m): la loma del terraplén de la S-20 (MDT05: 34 m) lo envuelve; el portal este queda en el borde de chunk, al pie del terraplén, y el tramo hasta el nudo de 4359388 va en rampa abierta con muros. El generador hundía los extremos del eje 4,5 m (artefacto tunnel_layer_offset_m): delantales medidos en la malla 29,71 (nudo oeste) y 28,88 (borde); el ramal 4359388 subía a 31,77 sobre el terraplén (corregido a 29,44 en grafo). Gálibo 3,3 m estimado para el juego."
+}

@@ -1415,7 +1415,11 @@
    "calle_burgos_c_26_11": "assets/biblioteca/local/tuneles/calle_burgos_c_26_11/estructura.glb",
    "calle_burgos_c_26_11_colision": "assets/biblioteca/local/tuneles/calle_burgos_c_26_11/colision.glb",
    "calle_burgos_c_27_11": "assets/biblioteca/local/tuneles/calle_burgos_c_27_11/estructura.glb",
-   "calle_burgos_c_27_11_colision": "assets/biblioteca/local/tuneles/calle_burgos_c_27_11/colision.glb"
+   "calle_burgos_c_27_11_colision": "assets/biblioteca/local/tuneles/calle_burgos_c_27_11/colision.glb",
+   "otero_s20_c_14_08": "assets/biblioteca/local/tuneles/otero_s20_c_14_08/estructura.glb",
+   "otero_s20_c_14_08_colision": "assets/biblioteca/local/tuneles/otero_s20_c_14_08/colision.glb",
+   "otero_s20_c_15_08": "assets/biblioteca/local/tuneles/otero_s20_c_15_08/estructura.glb",
+   "otero_s20_c_15_08_colision": "assets/biblioteca/local/tuneles/otero_s20_c_15_08/colision.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",

@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "otero_s20_c_14_08",
+      "asset_id": "otero_s20_c_14_08",
+      "collision_asset_id": "otero_s20_c_14_08_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -7442.0,
+        1690.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    },
+    {
+      "id": "otero_s20_c_15_08",
+      "asset_id": "otero_s20_c_15_08",
+      "collision_asset_id": "otero_s20_c_15_08_colision",
+      "collision_layer": 1,
+      "pos_xz": [
+        -6942.0,
+        1690.0
+      ],
+      "y_offset": 0.0,
+      "snap_to_ground": false,
+      "rot_deg": 0.0,
+      "scale": 1.0
+    }
+  ]
+}
