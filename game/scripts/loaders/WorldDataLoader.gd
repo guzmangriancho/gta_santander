@@ -440,7 +440,17 @@ static func _split_road_deck_indices(colors: PackedColorArray, indices: PackedIn
 static func _is_finished_road_deck(color: Color, group: int) -> bool:
 	if group == 2:
 		return _same_bake_color(color, Color(0.73, 0.71, 0.67))
-	return _same_bake_color(color, Color(0.20, 0.21, 0.24)) or _same_bake_color(color, Color(0.26, 0.27, 0.30))
+	# The structuring colors in GTAR identify paved tops, not different asphalt.
+	# Procedural tunnels use roads._asphalt_rgba; authored single/twin bores
+	# use their own deck palettes. Share the native surface-road material for
+	# all three, without touching skirts, raised paths, dirt or paint.
+	return (
+		_same_bake_color(color, Color(0.20, 0.21, 0.24))
+		or _same_bake_color(color, Color(0.26, 0.27, 0.30))
+		or _same_bake_color(color, Color(0.28, 0.24, 0.34))
+		or _same_bake_color(color, Color(0.225, 0.23, 0.245))
+		or _same_bake_color(color, Color(0.24, 0.245, 0.255))
+	)
 
 
 static func _same_bake_color(a: Color, b: Color) -> bool:
