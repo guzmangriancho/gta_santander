@@ -41,7 +41,8 @@ void fragment() {
 
 	vec3 alb = texture(albedo_tex, uv).rgb * tint_color.rgb;
 	float w_noise = sin(v_world_pos.x * 0.17 + v_world_pos.z * 0.23) * cos(v_world_pos.y * 0.31 - v_world_pos.x * 0.09);
-	alb *= (1.0 + w_noise * weathering_strength);
+	float dir_shade = 1.0 + v_world_nrm.x * 0.035 - v_world_nrm.z * 0.026;
+	alb *= (1.0 + w_noise * weathering_strength) * dir_shade;
 
 	// Normales OpenGL +Y nativas de Godot (nunca invertir el canal verde).
 	vec3 nrm = texture(normal_tex, uv).rgb;
@@ -66,21 +67,30 @@ uniform float normal_strength : hint_range(0.0, 2.0) = 0.85;
 uniform int roof_mode = 0;
 
 varying vec3 v_world_pos;
+varying vec3 v_world_nrm;
 
 void vertex() {
 	TANGENT = vec3(1.0, 0.0, 0.0);
 	BINORMAL = vec3(0.0, 0.0, 1.0);
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
 void fragment() {
-	vec2 uv_m = v_world_pos.xz;
+	vec2 horiz_nrm = v_world_nrm.xz;
+	float horiz_len = length(horiz_nrm);
+	float is_sloped = smoothstep(0.06, 0.16, horiz_len);
+	vec2 slope_dir = horiz_len > 0.001 ? (horiz_nrm / horiz_len) : vec2(0.0, 1.0);
+	vec2 eave_dir = vec2(-slope_dir.y, slope_dir.x);
+	vec2 uv_slope = vec2(dot(v_world_pos.xz, eave_dir), dot(v_world_pos.xz, slope_dir));
+	vec2 uv_m = mix(v_world_pos.xz, uv_slope, is_sloped);
 	vec2 tex_uv = uv_m / max(tile_size_m, vec2(0.01));
 	vec3 base_alb = texture(albedo_tex, tex_uv).rgb;
 	vec3 base_nrm = texture(normal_tex, tex_uv).rgb;
 
-	float macro = sin(uv_m.x * 0.13 + uv_m.y * 0.19) * cos(uv_m.y * 0.11 - uv_m.x * 0.17);
-	vec3 col = base_alb * tint_color.rgb;
+	float macro = sin(v_world_pos.x * 0.13 + v_world_pos.z * 0.19) * cos(v_world_pos.z * 0.11 - v_world_pos.x * 0.17);
+	float facet_shade = 1.0 + is_sloped * (slope_dir.x * 0.045 - slope_dir.y * 0.035);
+	vec3 col = base_alb * tint_color.rgb * facet_shade;
 	vec3 final_nrm = base_nrm;
 
 	if (roof_mode == 0) {
@@ -96,7 +106,7 @@ void fragment() {
 		// Suppress sub-pixel procedural detail before it becomes aerial moire.
 		float visible_detail = 1.0 - smoothstep(0.15, 0.65, max(fwidth(rib_phase), fwidth(course_phase)));
 		float tile_var = (fract(sin(dot(vec2(rib_id, course_id), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * visible_detail;
-		vec3 tile_tint = tint_color.rgb * (1.0 + tile_var * 0.10 + macro * 0.12);
+		vec3 tile_tint = tint_color.rgb * facet_shade * (1.0 + tile_var * 0.10 + macro * 0.11);
 		float tex_luma = dot(base_alb, vec3(0.299, 0.587, 0.114));
 		col = tile_tint * mix(0.84, 1.12, tex_luma);
 		col *= mix(0.91, (0.86 + 0.14 * (0.5 + 0.5 * rib_wave)) * (0.82 + 0.18 * course_lip), visible_detail);
@@ -106,14 +116,14 @@ void fragment() {
 	} else {
 		// Las cubiertas planas siguen siendo mates; donde hay inclinación,
 		// se lee una pizarra de piezas solapadas en lugar de paneles grandes.
-		float roof_slope = 1.0 - abs((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y);
+		float roof_slope = 1.0 - abs(v_world_nrm.y);
 		vec2 piece = uv_m / vec2(0.28, 0.34);
 		piece.x += mod(floor(piece.y), 2.0) * 0.5;
 		vec2 cell = fract(piece);
 		float joint = max(1.0 - smoothstep(0.0, 0.12, cell.y), 1.0 - smoothstep(0.0, 0.08, cell.x));
 		float visual_pitch = smoothstep(0.025, 0.16, roof_slope);
 		visual_pitch *= 1.0 - smoothstep(0.18, 0.70, max(fwidth(piece.x), fwidth(piece.y)));
-		col *= (1.0 - joint * 0.13 * visual_pitch) * (1.0 + macro * 0.08);
+		col *= (1.0 - joint * 0.13 * visual_pitch) * (1.0 + macro * 0.06);
 	}
 
 	ALBEDO = col;
@@ -422,16 +432,16 @@ func _init_building_materials() -> void:
 		_bldg_roof_shader.code = BUILDING_ROOF_SHADER_SRC
 
 	var wall_specs: Array[Array] = [
-		["tex_revoco_arena", Color(0.955, 0.925, 0.855), 0.86, 0.85, 0.035],
-		["tex_revoco", Color(0.905, 0.830, 0.715), 0.86, 0.85, 0.040],
-		["tex_revoco", Color(0.900, 0.895, 0.870), 0.82, 0.75, 0.030],
-		["tex_revoco", Color(0.885, 0.770, 0.680), 0.86, 0.85, 0.040],
-		["tex_silleria_crema", Color(0.925, 0.895, 0.845), 0.88, 0.95, 0.045],
-		["tex_piedra", Color(0.845, 0.795, 0.720), 0.90, 1.00, 0.050],
-		["tex_ladrillo", Color(0.960, 0.918, 0.880), 0.85, 0.95, 0.040],
-		["tex_ladrillo_apagado", Color(0.96, 0.95, 0.94), 0.87, 0.95, 0.045],
-		["tex_revoco", Color(0.810, 0.835, 0.855), 0.88, 0.75, 0.040],
-		["tex_piedra", Color(0.785, 0.760, 0.720), 0.92, 1.00, 0.050],
+		["tex_revoco_arena", Color(0.945, 0.910, 0.835), 0.86, 0.88, 0.035],
+		["tex_revoco", Color(0.895, 0.815, 0.695), 0.86, 0.88, 0.040],
+		["tex_revoco", Color(0.885, 0.880, 0.855), 0.83, 0.78, 0.030],
+		["tex_revoco", Color(0.870, 0.745, 0.645), 0.86, 0.88, 0.040],
+		["tex_silleria_crema", Color(0.915, 0.882, 0.825), 0.88, 0.98, 0.045],
+		["tex_piedra", Color(0.825, 0.775, 0.698), 0.90, 1.02, 0.050],
+		["tex_ladrillo", Color(0.945, 0.900, 0.860), 0.85, 0.98, 0.040],
+		["tex_ladrillo_apagado", Color(0.935, 0.918, 0.905), 0.87, 0.98, 0.045],
+		["tex_revoco", Color(0.790, 0.815, 0.835), 0.88, 0.78, 0.040],
+		["tex_piedra", Color(0.760, 0.735, 0.695), 0.92, 1.02, 0.050],
 	]
 	var next_mats: Array[Material] = []
 	for i in range(wall_specs.size()):
@@ -439,8 +449,8 @@ func _init_building_materials() -> void:
 		next_mats.append(
 			_make_or_update_wall_mat(i, str(sp[0]), sp[1] as Color, float(sp[2]), float(sp[3]), float(sp[4]))
 		)
-	next_mats.append(_make_or_update_roof_mat(10, "tex_teja_atlantica", Color(0.72, 0.39, 0.26), 0.88, 0.67, 0))
-	next_mats.append(_make_or_update_roof_mat(11, "tex_pizarra_grafito", Color(0.69, 0.72, 0.76), 0.91, 0.55, 1))
+	next_mats.append(_make_or_update_roof_mat(10, "tex_teja_atlantica", Color(0.75, 0.40, 0.25), 0.86, 0.72, 0))
+	next_mats.append(_make_or_update_roof_mat(11, "tex_pizarra_grafito", Color(0.56, 0.60, 0.65), 0.90, 0.58, 1))
 	_bldg_mats = next_mats
 
 

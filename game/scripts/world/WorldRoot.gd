@@ -520,6 +520,7 @@ func _setup_environment() -> void:
 	_sun.name = "SunLight"
 	_sun.rotation_degrees = DAYLIGHT.SUN_ROTATION
 	_sun.light_energy = DAYLIGHT.SUN_ENERGY
+	_sun.light_color = DAYLIGHT.SUN_COLOR
 	_sun.shadow_enabled = true
 	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	_sun.directional_shadow_max_distance = 320.0
