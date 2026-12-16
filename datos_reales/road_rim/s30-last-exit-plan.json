@@ -1,0 +1,2675 @@
+{
+  "schema_version": 1,
+  "plan": [
+    {
+      "edge": "e_17_03_0000",
+      "chunk": "c_17_03",
+      "way": "34633229",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429398.129,
+        4808500.0
+      ],
+      "facing_e_n": [
+        26.028999999980442,
+        -91.83100000023842
+      ],
+      "old_endpoint_e_n": [
+        429424.158,
+        4808408.169
+      ],
+      "stations_m": [
+        147.37558061961633,
+        242.85874407733468
+      ],
+      "bank_range_along_m": 95.48,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_03_0001",
+      "chunk": "c_17_03",
+      "way": "110363024",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429448.887,
+        4808384.445
+      ],
+      "facing_e_n": [
+        -30.70199999999022,
+        115.55499999970198
+      ],
+      "old_endpoint_e_n": [
+        429418.185,
+        4808500.0
+      ],
+      "stations_m": [
+        157.93586620622895,
+        277.5637993790219
+      ],
+      "bank_range_along_m": 119.63,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_04_0005",
+      "chunk": "c_17_04",
+      "way": "34633229",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429343.807,
+        4808636.955
+      ],
+      "facing_e_n": [
+        54.32200000004377,
+        -136.9550000000745
+      ],
+      "old_endpoint_e_n": [
+        429398.129,
+        4808500.0
+      ],
+      "stations_m": [
+        0.0,
+        147.37558061961633
+      ],
+      "bank_range_along_m": 147.38,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_04_0006",
+      "chunk": "c_17_04",
+      "way": "34633230",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429355.044,
+        4808658.74
+      ],
+      "facing_e_n": [
+        -95.55999999999767,
+        221.7409999994561
+      ],
+      "old_endpoint_e_n": [
+        429259.484,
+        4808880.481
+      ],
+      "stations_m": [
+        0.0,
+        241.45613641174464
+      ],
+      "bank_range_along_m": 241.46,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_04_0007",
+      "chunk": "c_17_04",
+      "way": "34633253",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429187.644,
+        4809000.0
+      ],
+      "facing_e_n": [
+        156.16300000000047,
+        -363.0449999999255
+      ],
+      "old_endpoint_e_n": [
+        429343.807,
+        4808636.955
+      ],
+      "stations_m": [
+        206.69794405882988,
+        601.9059268933534
+      ],
+      "bank_range_along_m": 395.21,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_04_0008",
+      "chunk": "c_17_04",
+      "way": "110363024",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429418.185,
+        4808500.0
+      ],
+      "facing_e_n": [
+        -63.14100000000326,
+        158.74000000022352
+      ],
+      "old_endpoint_e_n": [
+        429355.044,
+        4808658.74
+      ],
+      "stations_m": [
+        277.5637993790219,
+        448.46640217150343
+      ],
+      "bank_range_along_m": 170.9,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_04_0018",
+      "chunk": "c_17_04",
+      "way": "403117672",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429259.484,
+        4808880.481
+      ],
+      "facing_e_n": [
+        -51.21700000000419,
+        119.51900000032037
+      ],
+      "old_endpoint_e_n": [
+        429208.267,
+        4809000.0
+      ],
+      "stations_m": [
+        0.0,
+        130.03112930302987
+      ],
+      "bank_range_along_m": 130.03,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0000",
+      "chunk": "c_17_05",
+      "way": "26005286",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429076.862,
+        4809500.0
+      ],
+      "facing_e_n": [
+        35.00299999996787,
+        -275.55200000014156
+      ],
+      "old_endpoint_e_n": [
+        429111.865,
+        4809224.448
+      ],
+      "stations_m": [
+        169.4078205407667,
+        447.71848268473934
+      ],
+      "bank_range_along_m": 278.31,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0001",
+      "chunk": "c_17_05",
+      "way": "34633250",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429111.865,
+        4809224.448
+      ],
+      "facing_e_n": [
+        7.402999999991152,
+        -29.57799999974668
+      ],
+      "old_endpoint_e_n": [
+        429119.268,
+        4809194.87
+      ],
+      "stations_m": [
+        0.0,
+        30.490803669792655
+      ],
+      "bank_range_along_m": 30.49,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0002",
+      "chunk": "c_17_05",
+      "way": "34633251",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429130.412,
+        4809229.351
+      ],
+      "facing_e_n": [
+        -34.73100000002887,
+        270.6490000002086
+      ],
+      "old_endpoint_e_n": [
+        429095.681,
+        4809500.0
+      ],
+      "stations_m": [
+        0.0,
+        273.41210093965617
+      ],
+      "bank_range_along_m": 273.41,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0003",
+      "chunk": "c_17_05",
+      "way": "34633252",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429138.13,
+        4809198.97
+      ],
+      "facing_e_n": [
+        -7.717999999993481,
+        30.381000000052154
+      ],
+      "old_endpoint_e_n": [
+        429130.412,
+        4809229.351
+      ],
+      "stations_m": [
+        0.0,
+        31.34615431788083
+      ],
+      "bank_range_along_m": 31.35,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0004",
+      "chunk": "c_17_05",
+      "way": "34633253",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429119.268,
+        4809194.87
+      ],
+      "facing_e_n": [
+        24.59299999999348,
+        -81.41700000036508
+      ],
+      "old_endpoint_e_n": [
+        429143.861,
+        4809113.453
+      ],
+      "stations_m": [
+        0.0,
+        85.05998403300676
+      ],
+      "bank_range_along_m": 85.06,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0005",
+      "chunk": "c_17_05",
+      "way": "34633253",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429143.861,
+        4809113.453
+      ],
+      "facing_e_n": [
+        43.78299999999581,
+        -113.45299999974668
+      ],
+      "old_endpoint_e_n": [
+        429187.644,
+        4809000.0
+      ],
+      "stations_m": [
+        85.05998403300676,
+        206.69794405882988
+      ],
+      "bank_range_along_m": 121.64,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0007",
+      "chunk": "c_17_05",
+      "way": "53511827",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429066.542,
+        4809500.0
+      ],
+      "facing_e_n": [
+        14.101999999955297,
+        -134.74299999978393
+      ],
+      "old_endpoint_e_n": [
+        429080.644,
+        4809365.257
+      ],
+      "stations_m": [
+        214.63834629759359,
+        350.22972274515683
+      ],
+      "bank_range_along_m": 135.59,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0008",
+      "chunk": "c_17_05",
+      "way": "53511829",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429062.497,
+        4809500.0
+      ],
+      "facing_e_n": [
+        18.146999999997206,
+        -134.74299999978393
+      ],
+      "old_endpoint_e_n": [
+        429080.644,
+        4809365.257
+      ],
+      "stations_m": [
+        66.36243158340379,
+        202.37864453967447
+      ],
+      "bank_range_along_m": 136.02,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0009",
+      "chunk": "c_17_05",
+      "way": "111655609",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429192.547,
+        4809037.592
+      ],
+      "facing_e_n": [
+        -47.24800000002142,
+        163.37999999988824
+      ],
+      "old_endpoint_e_n": [
+        429145.299,
+        4809200.972
+      ],
+      "stations_m": [
+        0.0,
+        170.1345704426128
+      ],
+      "bank_range_along_m": 170.13,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0010",
+      "chunk": "c_17_05",
+      "way": "140065208",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429108.284,
+        4809461.286
+      ],
+      "facing_e_n": [
+        1.0050000000046566,
+        38.713999999687076
+      ],
+      "old_endpoint_e_n": [
+        429109.289,
+        4809500.0
+      ],
+      "stations_m": [
+        0.0,
+        38.72704182574989
+      ],
+      "bank_range_along_m": 38.73,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0021",
+      "chunk": "c_17_05",
+      "way": "186115640",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429080.644,
+        4809365.257
+      ],
+      "facing_e_n": [
+        9.962000000057742,
+        -64.125
+      ],
+      "old_endpoint_e_n": [
+        429090.606,
+        4809301.132
+      ],
+      "stations_m": [
+        0.0,
+        64.90732781163126
+      ],
+      "bank_range_along_m": 64.91,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0024",
+      "chunk": "c_17_05",
+      "way": "309711006",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429192.547,
+        4809037.592
+      ],
+      "facing_e_n": [
+        -54.41700000001583,
+        161.37799999956042
+      ],
+      "old_endpoint_e_n": [
+        429138.13,
+        4809198.97
+      ],
+      "stations_m": [
+        0.0,
+        170.42258208189088
+      ],
+      "bank_range_along_m": 170.42,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0038",
+      "chunk": "c_17_05",
+      "way": "309711021",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429139.08,
+        4809231.548
+      ],
+      "facing_e_n": [
+        -10.735000000044238,
+        59.92399999964982
+      ],
+      "old_endpoint_e_n": [
+        429128.345,
+        4809291.472
+      ],
+      "stations_m": [
+        0.0,
+        60.877959894850136
+      ],
+      "bank_range_along_m": 60.88,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0039",
+      "chunk": "c_17_05",
+      "way": "309711022",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429145.299,
+        4809200.972
+      ],
+      "facing_e_n": [
+        -6.2189999999827705,
+        30.576000000350177
+      ],
+      "old_endpoint_e_n": [
+        429139.08,
+        4809231.548
+      ],
+      "stations_m": [
+        0.0,
+        31.202047000496613
+      ],
+      "bank_range_along_m": 31.2,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0040",
+      "chunk": "c_17_05",
+      "way": "309711023",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429128.345,
+        4809291.472
+      ],
+      "facing_e_n": [
+        -20.06099999998696,
+        169.81400000024587
+      ],
+      "old_endpoint_e_n": [
+        429108.284,
+        4809461.286
+      ],
+      "stations_m": [
+        0.0,
+        171.1272465849235
+      ],
+      "bank_range_along_m": 171.13,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0041",
+      "chunk": "c_17_05",
+      "way": "309711024",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429108.284,
+        4809461.286
+      ],
+      "facing_e_n": [
+        -1.165999999968335,
+        38.713999999687076
+      ],
+      "old_endpoint_e_n": [
+        429107.118,
+        4809500.0
+      ],
+      "stations_m": [
+        0.0,
+        38.733912525178255
+      ],
+      "bank_range_along_m": 38.73,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0048",
+      "chunk": "c_17_05",
+      "way": "309711033",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429090.606,
+        4809301.132
+      ],
+      "facing_e_n": [
+        16.732999999949243,
+        -77.53600000031292
+      ],
+      "old_endpoint_e_n": [
+        429107.339,
+        4809223.596
+      ],
+      "stations_m": [
+        0.0,
+        79.33964713066607
+      ],
+      "bank_range_along_m": 79.34,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0049",
+      "chunk": "c_17_05",
+      "way": "403117672",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429208.267,
+        4809000.0
+      ],
+      "facing_e_n": [
+        -15.71999999997206,
+        37.592000000178814
+      ],
+      "old_endpoint_e_n": [
+        429192.547,
+        4809037.592
+      ],
+      "stations_m": [
+        130.03112930302987,
+        170.7781725858666
+      ],
+      "bank_range_along_m": 40.75,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0058",
+      "chunk": "c_17_05",
+      "way": "697801844",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429115.866,
+        4809193.873
+      ],
+      "facing_e_n": [
+        27.994999999995343,
+        -80.4199999999255
+      ],
+      "old_endpoint_e_n": [
+        429143.861,
+        4809113.453
+      ],
+      "stations_m": [
+        0.0,
+        85.16890451221616
+      ],
+      "bank_range_along_m": 85.17,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_05_0059",
+      "chunk": "c_17_05",
+      "way": "697801845",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429107.339,
+        4809223.596
+      ],
+      "facing_e_n": [
+        8.527000000001863,
+        -29.723000000230968
+      ],
+      "old_endpoint_e_n": [
+        429115.866,
+        4809193.873
+      ],
+      "stations_m": [
+        0.0,
+        30.921941368771815
+      ],
+      "bank_range_along_m": 30.92,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_16_06_0015",
+      "chunk": "c_16_06",
+      "way": "53511812",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        428728.532,
+        4809789.002
+      ],
+      "facing_e_n": [
+        213.5449999999837,
+        -124.4300000006333
+      ],
+      "old_endpoint_e_n": [
+        428942.077,
+        4809664.572
+      ],
+      "stations_m": [
+        0.0,
+        258.4776426128188
+      ],
+      "bank_range_along_m": 258.48,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_16_06_0016",
+      "chunk": "c_16_06",
+      "way": "53511822",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429000.0,
+        4809724.145
+      ],
+      "facing_e_n": [
+        -15.14100000000326,
+        -33.55599999986589
+      ],
+      "old_endpoint_e_n": [
+        428984.859,
+        4809690.589
+      ],
+      "stations_m": [
+        10.119415514379849,
+        47.04413044290079
+      ],
+      "bank_range_along_m": 36.92,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_16_06_0017",
+      "chunk": "c_16_06",
+      "way": "53511827",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        428984.859,
+        4809690.589
+      ],
+      "facing_e_n": [
+        15.14100000000326,
+        -83.04899999964982
+      ],
+      "old_endpoint_e_n": [
+        429000.0,
+        4809607.54
+      ],
+      "stations_m": [
+        0.0,
+        87.05104226154197
+      ],
+      "bank_range_along_m": 87.05,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_16_06_0036",
+      "chunk": "c_16_06",
+      "way": "140065212",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        428942.077,
+        4809664.572
+      ],
+      "facing_e_n": [
+        57.92300000000978,
+        -69.27999999932945
+      ],
+      "old_endpoint_e_n": [
+        429000.0,
+        4809595.292
+      ],
+      "stations_m": [
+        0.0,
+        91.18766642202826
+      ],
+      "bank_range_along_m": 91.19,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0002",
+      "chunk": "c_17_06",
+      "way": "26005285",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429102.375,
+        4809663.051
+      ],
+      "facing_e_n": [
+        4.043000000005122,
+        43.45299999974668
+      ],
+      "old_endpoint_e_n": [
+        429106.418,
+        4809706.504
+      ],
+      "stations_m": [
+        0.0,
+        43.64068122724514
+      ],
+      "bank_range_along_m": 43.64,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0003",
+      "chunk": "c_17_06",
+      "way": "26005286",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429083.961,
+        4809669.165
+      ],
+      "facing_e_n": [
+        -7.098999999987427,
+        -169.16500000003725
+      ],
+      "old_endpoint_e_n": [
+        429076.862,
+        4809500.0
+      ],
+      "stations_m": [
+        0.0,
+        169.4078205407667
+      ],
+      "bank_range_along_m": 169.41,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0004",
+      "chunk": "c_17_06",
+      "way": "26005287",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429087.567,
+        4809712.622
+      ],
+      "facing_e_n": [
+        -3.6059999999706633,
+        -43.45700000040233
+      ],
+      "old_endpoint_e_n": [
+        429083.961,
+        4809669.165
+      ],
+      "stations_m": [
+        0.0,
+        43.60635372322199
+      ],
+      "bank_range_along_m": 43.61,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0005",
+      "chunk": "c_17_06",
+      "way": "26005288",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429106.418,
+        4809706.504
+      ],
+      "facing_e_n": [
+        25.35899999999674,
+        293.49600000027567
+      ],
+      "old_endpoint_e_n": [
+        429131.777,
+        4810000.0
+      ],
+      "stations_m": [
+        0.0,
+        294.5955008395696
+      ],
+      "bank_range_along_m": 294.6,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0006",
+      "chunk": "c_17_06",
+      "way": "26005289",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429113.742,
+        4810000.0
+      ],
+      "facing_e_n": [
+        -26.175000000046566,
+        -287.3779999995604
+      ],
+      "old_endpoint_e_n": [
+        429087.567,
+        4809712.622
+      ],
+      "stations_m": [
+        348.53743534504173,
+        637.1072050327614
+      ],
+      "bank_range_along_m": 288.57,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0008",
+      "chunk": "c_17_06",
+      "way": "34633251",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429095.681,
+        4809500.0
+      ],
+      "facing_e_n": [
+        6.694000000017695,
+        163.05099999997765
+      ],
+      "old_endpoint_e_n": [
+        429102.375,
+        4809663.051
+      ],
+      "stations_m": [
+        273.41210093965617,
+        436.68278552090237
+      ],
+      "bank_range_along_m": 163.27,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0012",
+      "chunk": "c_17_06",
+      "way": "53511822",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429005.472,
+        4809732.656
+      ],
+      "facing_e_n": [
+        -5.472000000008848,
+        -8.511000000871718
+      ],
+      "old_endpoint_e_n": [
+        429000.0,
+        4809724.145
+      ],
+      "stations_m": [
+        0.0,
+        10.119415514379849
+      ],
+      "bank_range_along_m": 10.12,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0013",
+      "chunk": "c_17_06",
+      "way": "53511827",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429000.0,
+        4809607.54
+      ],
+      "facing_e_n": [
+        66.54200000001583,
+        -107.54000000003725
+      ],
+      "old_endpoint_e_n": [
+        429066.542,
+        4809500.0
+      ],
+      "stations_m": [
+        87.05104226154197,
+        214.63834629759359
+      ],
+      "bank_range_along_m": 127.59,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0014",
+      "chunk": "c_17_06",
+      "way": "53511829",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429032.584,
+        4809558.613
+      ],
+      "facing_e_n": [
+        29.913000000000466,
+        -58.61299999989569
+      ],
+      "old_endpoint_e_n": [
+        429062.497,
+        4809500.0
+      ],
+      "stations_m": [
+        0.0,
+        66.36243158340379
+      ],
+      "bank_range_along_m": 66.36,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0015",
+      "chunk": "c_17_06",
+      "way": "57376153",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429265.809,
+        4809722.001
+      ],
+      "facing_e_n": [
+        -120.99300000001676,
+        76.33100000023842
+      ],
+      "old_endpoint_e_n": [
+        429144.816,
+        4809798.332
+      ],
+      "stations_m": [
+        0.0,
+        148.32466020188315
+      ],
+      "bank_range_along_m": 148.32,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0016",
+      "chunk": "c_17_06",
+      "way": "57376154",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429066.246,
+        4809784.764
+      ],
+      "facing_e_n": [
+        -60.773999999975786,
+        -52.10800000000745
+      ],
+      "old_endpoint_e_n": [
+        429005.472,
+        4809732.656
+      ],
+      "stations_m": [
+        0.0,
+        81.29910978628763
+      ],
+      "bank_range_along_m": 81.3,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0019",
+      "chunk": "c_17_06",
+      "way": "140065206",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429116.928,
+        4809703.839
+      ],
+      "facing_e_n": [
+        -96.98700000002282,
+        12.438000000081956
+      ],
+      "old_endpoint_e_n": [
+        429019.941,
+        4809716.277
+      ],
+      "stations_m": [
+        0.0,
+        403.46495813343654
+      ],
+      "bank_range_along_m": 403.46,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0020",
+      "chunk": "c_17_06",
+      "way": "140065208",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429109.289,
+        4809500.0
+      ],
+      "facing_e_n": [
+        390.71100000001024,
+        121.83700000029057
+      ],
+      "old_endpoint_e_n": [
+        429500.0,
+        4809621.837
+      ],
+      "stations_m": [
+        38.72704182574989,
+        523.7942529780879
+      ],
+      "bank_range_along_m": 485.07,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0021",
+      "chunk": "c_17_06",
+      "way": "140065209",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429112.749,
+        4809660.488
+      ],
+      "facing_e_n": [
+        4.179000000003725,
+        43.350999999791384
+      ],
+      "old_endpoint_e_n": [
+        429116.928,
+        4809703.839
+      ],
+      "stations_m": [
+        0.0,
+        43.551960254183086
+      ],
+      "bank_range_along_m": 43.55,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0023",
+      "chunk": "c_17_06",
+      "way": "140065212",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429000.0,
+        4809595.292
+      ],
+      "facing_e_n": [
+        32.58399999997346,
+        -36.67900000046939
+      ],
+      "old_endpoint_e_n": [
+        429032.584,
+        4809558.613
+      ],
+      "stations_m": [
+        91.18766642202826,
+        140.30857111599525
+      ],
+      "bank_range_along_m": 49.12,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0029",
+      "chunk": "c_17_06",
+      "way": "309711024",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429107.118,
+        4809500.0
+      ],
+      "facing_e_n": [
+        5.630999999993946,
+        160.4879999998957
+      ],
+      "old_endpoint_e_n": [
+        429112.749,
+        4809660.488
+      ],
+      "stations_m": [
+        38.733912525178255,
+        199.39940199440335
+      ],
+      "bank_range_along_m": 160.67,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0030",
+      "chunk": "c_17_06",
+      "way": "310771273",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429390.571,
+        4809642.001
+      ],
+      "facing_e_n": [
+        -124.76199999998789,
+        80.0
+      ],
+      "old_endpoint_e_n": [
+        429265.809,
+        4809722.001
+      ],
+      "stations_m": [
+        0.0,
+        152.48028568781402
+      ],
+      "bank_range_along_m": 152.48,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_06_0045",
+      "chunk": "c_17_06",
+      "way": "698098206",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429144.816,
+        4809798.332
+      ],
+      "facing_e_n": [
+        -78.57000000000698,
+        -13.567999999970198
+      ],
+      "old_endpoint_e_n": [
+        429066.246,
+        4809784.764
+      ],
+      "stations_m": [
+        0.0,
+        80.46168131603315
+      ],
+      "bank_range_along_m": 80.46,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_18_06_0013",
+      "chunk": "c_18_06",
+      "way": "140065208",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        429500.0,
+        4809621.837
+      ],
+      "facing_e_n": [
+        28.027999999991152,
+        6.120000000111759
+      ],
+      "old_endpoint_e_n": [
+        429528.028,
+        4809627.957
+      ],
+      "stations_m": [
+        523.7942529780879,
+        552.4826336207145
+      ],
+      "bank_range_along_m": 28.69,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_16_07_0080",
+      "chunk": "c_16_07",
+      "way": "403117677",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        428990.095,
+        4810500.0
+      ],
+      "facing_e_n": [
+        9.90500000002794,
+        -14.907999999821186
+      ],
+      "old_endpoint_e_n": [
+        429000.0,
+        4810485.092
+      ],
+      "stations_m": [
+        196.12994622226464,
+        214.02935217131696
+      ],
+      "bank_range_along_m": 17.9,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_07_0014",
+      "chunk": "c_17_07",
+      "way": "26005288",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429131.777,
+        4810000.0
+      ],
+      "facing_e_n": [
+        -44.255999999993946,
+        349.26400000043213
+      ],
+      "old_endpoint_e_n": [
+        429087.521,
+        4810349.264
+      ],
+      "stations_m": [
+        294.5955008395696,
+        649.682417088569
+      ],
+      "bank_range_along_m": 355.09,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_07_0015",
+      "chunk": "c_17_07",
+      "way": "26005289",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429071.857,
+        4810342.82
+      ],
+      "facing_e_n": [
+        41.88500000000931,
+        -342.820000000298
+      ],
+      "old_endpoint_e_n": [
+        429113.742,
+        4810000.0
+      ],
+      "stations_m": [
+        0.0,
+        348.53743534504173
+      ],
+      "bank_range_along_m": 348.54,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_07_0016",
+      "chunk": "c_17_07",
+      "way": "26005291",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429087.521,
+        4810349.264
+      ],
+      "facing_e_n": [
+        -42.19199999998091,
+        92.8429999994114
+      ],
+      "old_endpoint_e_n": [
+        429045.329,
+        4810442.107
+      ],
+      "stations_m": [
+        0.0,
+        102.06553302189371
+      ],
+      "bank_range_along_m": 102.07,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_07_0017",
+      "chunk": "c_17_07",
+      "way": "26005292",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429029.563,
+        4810435.809
+      ],
+      "facing_e_n": [
+        42.29399999999441,
+        -92.9890000000596
+      ],
+      "old_endpoint_e_n": [
+        429071.857,
+        4810342.82
+      ],
+      "stations_m": [
+        0.0,
+        102.24261135841653
+      ],
+      "bank_range_along_m": 102.24,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_07_0018",
+      "chunk": "c_17_07",
+      "way": "26005293",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429045.329,
+        4810442.107
+      ],
+      "facing_e_n": [
+        -34.76600000000326,
+        57.89300000015646
+      ],
+      "old_endpoint_e_n": [
+        429010.563,
+        4810500.0
+      ],
+      "stations_m": [
+        0.0,
+        67.5534589474742
+      ],
+      "bank_range_along_m": 67.55,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_07_0059",
+      "chunk": "c_17_07",
+      "way": "403117677",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429000.0,
+        4810485.092
+      ],
+      "facing_e_n": [
+        29.56300000002375,
+        -49.282999999821186
+      ],
+      "old_endpoint_e_n": [
+        429029.563,
+        4810435.809
+      ],
+      "stations_m": [
+        214.02935217131696,
+        271.5123219937302
+      ],
+      "bank_range_along_m": 57.48,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_16_08_0001",
+      "chunk": "c_16_08",
+      "way": "26005293",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429000.0,
+        4810515.395
+      ],
+      "facing_e_n": [
+        -193.09600000001956,
+        213.33200000040233
+      ],
+      "old_endpoint_e_n": [
+        428806.904,
+        4810728.727
+      ],
+      "stations_m": [
+        86.22397056247765,
+        374.44705973795016
+      ],
+      "bank_range_along_m": 288.22,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_16_08_0005",
+      "chunk": "c_16_08",
+      "way": "32389132",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        428677.371,
+        4810797.993
+      ],
+      "facing_e_n": [
+        181.73100000002887,
+        -152.8089999994263
+      ],
+      "old_endpoint_e_n": [
+        428859.102,
+        4810645.184
+      ],
+      "stations_m": [
+        0.0,
+        238.4578988184779
+      ],
+      "bank_range_along_m": 238.46,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_16_08_0030",
+      "chunk": "c_16_08",
+      "way": "403117677",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        428859.102,
+        4810645.184
+      ],
+      "facing_e_n": [
+        130.99299999995856,
+        -145.18400000035763
+      ],
+      "old_endpoint_e_n": [
+        428990.095,
+        4810500.0
+      ],
+      "stations_m": [
+        0.0,
+        196.12994622226464
+      ],
+      "bank_range_along_m": 196.13,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_17_08_0003",
+      "chunk": "c_17_08",
+      "way": "26005293",
+      "highway": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "full_edge": true,
+      "cut_e_n": [
+        429010.563,
+        4810500.0
+      ],
+      "facing_e_n": [
+        -10.563000000023749,
+        15.394999999552965
+      ],
+      "old_endpoint_e_n": [
+        429000.0,
+        4810515.395
+      ],
+      "stations_m": [
+        67.5534589474742,
+        86.22397056247765
+      ],
+      "bank_range_along_m": 18.67,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    }
+  ],
+  "ways": {
+    "34633229": {
+      "osm_id": 34633229,
+      "source_length_m": 294.44466,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            242.85874
+          ],
+          "witness_e_n": [
+            [
+              429343.807,
+              4808636.955
+            ],
+            [
+              429424.15835044556,
+              4808408.169086021
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "110363024": {
+      "osm_id": 110363024,
+      "source_length_m": 448.4664,
+      "remove": [
+        {
+          "stations_m": [
+            157.93587,
+            448.4664
+          ],
+          "witness_e_n": [
+            [
+              429448.88744422817,
+              4808384.4450959265
+            ],
+            [
+              429355.044,
+              4808658.74
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "34633230": {
+      "osm_id": 34633230,
+      "source_length_m": 241.45614,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            241.45614
+          ],
+          "witness_e_n": [
+            [
+              429355.044,
+              4808658.74
+            ],
+            [
+              429259.484,
+              4808880.481
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "34633253": {
+      "osm_id": 34633253,
+      "source_length_m": 601.90593,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            601.90593
+          ],
+          "witness_e_n": [
+            [
+              429119.268,
+              4809194.87
+            ],
+            [
+              429343.807,
+              4808636.955
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403117672": {
+      "osm_id": 403117672,
+      "source_length_m": 170.77817,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            170.77817
+          ],
+          "witness_e_n": [
+            [
+              429259.484,
+              4808880.481
+            ],
+            [
+              429192.547,
+              4809037.592
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "26005286": {
+      "osm_id": 26005286,
+      "source_length_m": 447.71848,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            447.71848
+          ],
+          "witness_e_n": [
+            [
+              429083.961,
+              4809669.165
+            ],
+            [
+              429111.865,
+              4809224.448
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "34633250": {
+      "osm_id": 34633250,
+      "source_length_m": 30.4908,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            30.4908
+          ],
+          "witness_e_n": [
+            [
+              429111.865,
+              4809224.448
+            ],
+            [
+              429119.268,
+              4809194.87
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "34633251": {
+      "osm_id": 34633251,
+      "source_length_m": 436.68279,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            436.68279
+          ],
+          "witness_e_n": [
+            [
+              429130.412,
+              4809229.351
+            ],
+            [
+              429102.375,
+              4809663.051
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "34633252": {
+      "osm_id": 34633252,
+      "source_length_m": 31.34615,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            31.34615
+          ],
+          "witness_e_n": [
+            [
+              429138.13,
+              4809198.97
+            ],
+            [
+              429130.412,
+              4809229.351
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "53511827": {
+      "osm_id": 53511827,
+      "source_length_m": 350.22972,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            350.22972
+          ],
+          "witness_e_n": [
+            [
+              428984.859,
+              4809690.589
+            ],
+            [
+              429080.644,
+              4809365.257
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "53511829": {
+      "osm_id": 53511829,
+      "source_length_m": 202.37864,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            202.37864
+          ],
+          "witness_e_n": [
+            [
+              429032.584,
+              4809558.613
+            ],
+            [
+              429080.644,
+              4809365.257
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "111655609": {
+      "osm_id": 111655609,
+      "source_length_m": 170.13457,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            170.13457
+          ],
+          "witness_e_n": [
+            [
+              429192.547,
+              4809037.592
+            ],
+            [
+              429145.299,
+              4809200.972
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "140065208": {
+      "osm_id": 140065208,
+      "source_length_m": 552.48263,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            552.48263
+          ],
+          "witness_e_n": [
+            [
+              429108.284,
+              4809461.286
+            ],
+            [
+              429528.028,
+              4809627.957
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "186115640": {
+      "osm_id": 186115640,
+      "source_length_m": 64.90733,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            64.90733
+          ],
+          "witness_e_n": [
+            [
+              429080.644,
+              4809365.257
+            ],
+            [
+              429090.606,
+              4809301.132
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "309711006": {
+      "osm_id": 309711006,
+      "source_length_m": 170.42258,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            170.42258
+          ],
+          "witness_e_n": [
+            [
+              429192.547,
+              4809037.592
+            ],
+            [
+              429138.13,
+              4809198.97
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "309711021": {
+      "osm_id": 309711021,
+      "source_length_m": 60.87796,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            60.87796
+          ],
+          "witness_e_n": [
+            [
+              429139.08,
+              4809231.548
+            ],
+            [
+              429128.345,
+              4809291.472
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "309711022": {
+      "osm_id": 309711022,
+      "source_length_m": 31.20205,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            31.20205
+          ],
+          "witness_e_n": [
+            [
+              429145.299,
+              4809200.972
+            ],
+            [
+              429139.08,
+              4809231.548
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "309711023": {
+      "osm_id": 309711023,
+      "source_length_m": 171.12725,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            171.12725
+          ],
+          "witness_e_n": [
+            [
+              429128.345,
+              4809291.472
+            ],
+            [
+              429108.284,
+              4809461.286
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "309711024": {
+      "osm_id": 309711024,
+      "source_length_m": 199.3994,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            199.3994
+          ],
+          "witness_e_n": [
+            [
+              429108.284,
+              4809461.286
+            ],
+            [
+              429112.749,
+              4809660.488
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "309711033": {
+      "osm_id": 309711033,
+      "source_length_m": 79.33965,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            79.33965
+          ],
+          "witness_e_n": [
+            [
+              429090.606,
+              4809301.132
+            ],
+            [
+              429107.339,
+              4809223.596
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "697801844": {
+      "osm_id": 697801844,
+      "source_length_m": 85.1689,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            85.1689
+          ],
+          "witness_e_n": [
+            [
+              429115.866,
+              4809193.873
+            ],
+            [
+              429143.861,
+              4809113.453
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "697801845": {
+      "osm_id": 697801845,
+      "source_length_m": 30.92194,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            30.92194
+          ],
+          "witness_e_n": [
+            [
+              429107.339,
+              4809223.596
+            ],
+            [
+              429115.866,
+              4809193.873
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "53511812": {
+      "osm_id": 53511812,
+      "source_length_m": 258.47764,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            258.47764
+          ],
+          "witness_e_n": [
+            [
+              428728.532,
+              4809789.002
+            ],
+            [
+              428942.077,
+              4809664.572
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "53511822": {
+      "osm_id": 53511822,
+      "source_length_m": 47.04413,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            47.04413
+          ],
+          "witness_e_n": [
+            [
+              429005.472,
+              4809732.656
+            ],
+            [
+              428984.859,
+              4809690.589
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "140065212": {
+      "osm_id": 140065212,
+      "source_length_m": 140.30857,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            140.30857
+          ],
+          "witness_e_n": [
+            [
+              428942.077,
+              4809664.572
+            ],
+            [
+              429032.584,
+              4809558.613
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "26005285": {
+      "osm_id": 26005285,
+      "source_length_m": 43.64068,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            43.64068
+          ],
+          "witness_e_n": [
+            [
+              429102.375,
+              4809663.051
+            ],
+            [
+              429106.418,
+              4809706.504
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "26005287": {
+      "osm_id": 26005287,
+      "source_length_m": 43.60635,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            43.60635
+          ],
+          "witness_e_n": [
+            [
+              429087.567,
+              4809712.622
+            ],
+            [
+              429083.961,
+              4809669.165
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "26005288": {
+      "osm_id": 26005288,
+      "source_length_m": 649.68242,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            649.68242
+          ],
+          "witness_e_n": [
+            [
+              429106.418,
+              4809706.504
+            ],
+            [
+              429087.521,
+              4810349.264
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "26005289": {
+      "osm_id": 26005289,
+      "source_length_m": 637.10721,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            637.10721
+          ],
+          "witness_e_n": [
+            [
+              429071.857,
+              4810342.82
+            ],
+            [
+              429087.567,
+              4809712.622
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "57376153": {
+      "osm_id": 57376153,
+      "source_length_m": 148.32466,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            148.32466
+          ],
+          "witness_e_n": [
+            [
+              429265.809,
+              4809722.001
+            ],
+            [
+              429144.816,
+              4809798.332
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "57376154": {
+      "osm_id": 57376154,
+      "source_length_m": 81.29911,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            81.29911
+          ],
+          "witness_e_n": [
+            [
+              429066.246,
+              4809784.764
+            ],
+            [
+              429005.472,
+              4809732.656
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "140065206": {
+      "osm_id": 140065206,
+      "source_length_m": 403.46496,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            403.46496
+          ],
+          "witness_e_n": [
+            [
+              429116.928,
+              4809703.839
+            ],
+            [
+              429019.941,
+              4809716.277
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "140065209": {
+      "osm_id": 140065209,
+      "source_length_m": 43.55196,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            43.55196
+          ],
+          "witness_e_n": [
+            [
+              429112.749,
+              4809660.488
+            ],
+            [
+              429116.928,
+              4809703.839
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "310771273": {
+      "osm_id": 310771273,
+      "source_length_m": 152.48029,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            152.48029
+          ],
+          "witness_e_n": [
+            [
+              429390.571,
+              4809642.001
+            ],
+            [
+              429265.809,
+              4809722.001
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "698098206": {
+      "osm_id": 698098206,
+      "source_length_m": 80.46168,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            80.46168
+          ],
+          "witness_e_n": [
+            [
+              429144.816,
+              4809798.332
+            ],
+            [
+              429066.246,
+              4809784.764
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403117677": {
+      "osm_id": 403117677,
+      "source_length_m": 271.51232,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            271.51232
+          ],
+          "witness_e_n": [
+            [
+              428859.102,
+              4810645.184
+            ],
+            [
+              429029.563,
+              4810435.809
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "26005291": {
+      "osm_id": 26005291,
+      "source_length_m": 102.06553,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            102.06553
+          ],
+          "witness_e_n": [
+            [
+              429087.521,
+              4810349.264
+            ],
+            [
+              429045.329,
+              4810442.107
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "26005292": {
+      "osm_id": 26005292,
+      "source_length_m": 102.24261,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            102.24261
+          ],
+          "witness_e_n": [
+            [
+              429029.563,
+              4810435.809
+            ],
+            [
+              429071.857,
+              4810342.82
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "26005293": {
+      "osm_id": 26005293,
+      "source_length_m": 374.44706,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            374.44706
+          ],
+          "witness_e_n": [
+            [
+              429045.329,
+              4810442.107
+            ],
+            [
+              428806.904,
+              4810728.727
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "32389132": {
+      "osm_id": 32389132,
+      "source_length_m": 238.4579,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            238.4579
+          ],
+          "witness_e_n": [
+            [
+              428677.371,
+              4810797.993
+            ],
+            [
+              428859.102,
+              4810645.184
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    }
+  }
+}

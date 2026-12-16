@@ -1,0 +1,1512 @@
+{
+  "removed": [
+    {
+      "chunk": "c_17_03",
+      "edge": "e_17_03_0000",
+      "way": "34633229",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 95.48,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_03",
+      "edge": "e_17_03_0001",
+      "way": "110363024",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 119.63,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_04",
+      "edge": "e_17_04_0005",
+      "way": "34633229",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 147.38,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_04",
+      "edge": "e_17_04_0006",
+      "way": "34633230",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 241.46,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_04",
+      "edge": "e_17_04_0007",
+      "way": "34633253",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 395.21,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_04",
+      "edge": "e_17_04_0008",
+      "way": "110363024",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 170.9,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_04",
+      "edge": "e_17_04_0018",
+      "way": "403117672",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 130.03,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0000",
+      "way": "26005286",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 278.31,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0001",
+      "way": "34633250",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 30.49,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0002",
+      "way": "34633251",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 273.41,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0003",
+      "way": "34633252",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 31.35,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0004",
+      "way": "34633253",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 85.06,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0005",
+      "way": "34633253",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 121.64,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0007",
+      "way": "53511827",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 135.59,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0008",
+      "way": "53511829",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 136.02,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0009",
+      "way": "111655609",
+      "type": "motorway_link",
+      "name": null,
+      "ref": "S-30",
+      "length": 170.13,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0010",
+      "way": "140065208",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 38.73,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0021",
+      "way": "186115640",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 64.91,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0024",
+      "way": "309711006",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 170.42,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0038",
+      "way": "309711021",
+      "type": "motorway_link",
+      "name": null,
+      "ref": "S-30",
+      "length": 60.88,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0039",
+      "way": "309711022",
+      "type": "motorway_link",
+      "name": null,
+      "ref": "S-30",
+      "length": 31.2,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0040",
+      "way": "309711023",
+      "type": "motorway_link",
+      "name": null,
+      "ref": "S-30",
+      "length": 171.13,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0041",
+      "way": "309711024",
+      "type": "motorway_link",
+      "name": null,
+      "ref": "S-30",
+      "length": 38.73,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0048",
+      "way": "309711033",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 79.34,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0049",
+      "way": "403117672",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 40.75,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0058",
+      "way": "697801844",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 85.17,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_05",
+      "edge": "e_17_05_0059",
+      "way": "697801845",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 30.92,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_16_06",
+      "edge": "e_16_06_0015",
+      "way": "53511812",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 258.48,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_16_06",
+      "edge": "e_16_06_0016",
+      "way": "53511822",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 36.92,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_16_06",
+      "edge": "e_16_06_0017",
+      "way": "53511827",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 87.05,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_16_06",
+      "edge": "e_16_06_0036",
+      "way": "140065212",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 91.19,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0002",
+      "way": "26005285",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 43.64,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0003",
+      "way": "26005286",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 169.41,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0004",
+      "way": "26005287",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 43.61,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0005",
+      "way": "26005288",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 294.6,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0006",
+      "way": "26005289",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 288.57,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0008",
+      "way": "34633251",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 163.27,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0012",
+      "way": "53511822",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 10.12,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0013",
+      "way": "53511827",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 127.59,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0014",
+      "way": "53511829",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 66.36,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0015",
+      "way": "57376153",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 148.32,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0016",
+      "way": "57376154",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 81.3,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0019",
+      "way": "140065206",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 403.46,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0020",
+      "way": "140065208",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 485.07,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0021",
+      "way": "140065209",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 43.55,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0023",
+      "way": "140065212",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 49.12,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0029",
+      "way": "309711024",
+      "type": "motorway_link",
+      "name": null,
+      "ref": "S-30",
+      "length": 160.67,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0030",
+      "way": "310771273",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 152.48,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_06",
+      "edge": "e_17_06_0045",
+      "way": "698098206",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 80.46,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_18_06",
+      "edge": "e_18_06_0013",
+      "way": "140065208",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 28.69,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_16_07",
+      "edge": "e_16_07_0080",
+      "way": "403117677",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 17.9,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_07",
+      "edge": "e_17_07_0014",
+      "way": "26005288",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 355.09,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_07",
+      "edge": "e_17_07_0015",
+      "way": "26005289",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 348.54,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_07",
+      "edge": "e_17_07_0016",
+      "way": "26005291",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 102.07,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_07",
+      "edge": "e_17_07_0017",
+      "way": "26005292",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 102.24,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_07",
+      "edge": "e_17_07_0018",
+      "way": "26005293",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 67.55,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_17_07",
+      "edge": "e_17_07_0059",
+      "way": "403117677",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 57.48,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_16_08",
+      "edge": "e_16_08_0001",
+      "way": "26005293",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 288.22,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    },
+    {
+      "chunk": "c_16_08",
+      "edge": "e_16_08_0005",
+      "way": "32389132",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 238.46,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_16_08",
+      "edge": "e_16_08_0030",
+      "way": "403117677",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 196.13,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0000"
+      ]
+    },
+    {
+      "chunk": "c_17_08",
+      "edge": "e_17_08_0003",
+      "way": "26005293",
+      "type": "motorway",
+      "name": "Autovía Ronda de la Bahía de Santander",
+      "ref": "S-30",
+      "length": 18.67,
+      "direction": 1,
+      "candidate_ids": [
+        "e_17_03_0001"
+      ]
+    }
+  ],
+  "frontier": [
+    {
+      "removed": {
+        "chunk": "c_16_08",
+        "edge": "e_16_08_0001",
+        "way": "26005293",
+        "type": "motorway",
+        "name": "Autovía Ronda de la Bahía de Santander",
+        "ref": "S-30",
+        "length": 288.22,
+        "direction": 1
+      },
+      "sense": "in",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0010",
+            "way": "68235441",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 161.67,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0009",
+            "way": "68235441",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 102.66,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_08",
+            "edge": "e_17_08_0008",
+            "way": "68235441",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 83.29,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_07",
+            "edge": "e_17_07_0031",
+            "way": "68235441",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 56.48,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_07",
+            "edge": "e_17_07_0052",
+            "way": "276221186",
+            "type": "trunk",
+            "name": null,
+            "ref": "N-611",
+            "length": 5.47,
+            "direction": 1
+          }
+        ]
+      ]
+    },
+    {
+      "removed": {
+        "chunk": "c_17_06",
+        "edge": "e_17_06_0019",
+        "way": "140065206",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 403.46,
+        "direction": 1
+      },
+      "sense": "in",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0001",
+            "way": "4400341",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 491.84,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0000",
+            "way": "4400341",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 79.44,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0027",
+            "way": "403117669",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 165.68,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0001",
+            "way": "23369487",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 14.07,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0007",
+            "way": "37594146",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 258.44,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_06",
+            "edge": "e_19_06_0024",
+            "way": "37594146",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 98.66,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_06",
+            "edge": "e_19_06_0013",
+            "way": "25487165",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 299.75,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_06",
+            "edge": "e_19_06_0063",
+            "way": "403117678",
+            "type": "trunk",
+            "name": "Avenida Primero de Mayo",
+            "ref": "N-623",
+            "length": 37.37,
+            "direction": 1
+          }
+        ]
+      ]
+    },
+    {
+      "removed": {
+        "chunk": "c_18_06",
+        "edge": "e_18_06_0013",
+        "way": "140065208",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 28.69,
+        "direction": 1
+      },
+      "sense": "in",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0005",
+            "way": "37594145",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 28.45,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0010",
+            "way": "37594145",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 324.55,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0033",
+            "way": "377847108",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 190.32,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_06",
+            "edge": "e_16_06_0047",
+            "way": "377847108",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 44.61,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0032",
+            "way": "377847108",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 115.8,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0011",
+            "way": "53511814",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 43.88,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0025",
+            "way": "140065214",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 283.32,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0009",
+            "way": "37594144",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 2.4,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_07",
+            "edge": "e_17_07_0030",
+            "way": "37594144",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 98.61,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_07",
+            "edge": "e_17_07_0029",
+            "way": "37594144",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 248.0,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_07",
+            "edge": "e_17_07_0055",
+            "way": "276221187",
+            "type": "trunk",
+            "name": null,
+            "ref": "N-611",
+            "length": 3.59,
+            "direction": 1
+          }
+        ]
+      ]
+    },
+    {
+      "removed": {
+        "chunk": "c_16_06",
+        "edge": "e_16_06_0015",
+        "way": "53511812",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 258.48,
+        "direction": 1
+      },
+      "sense": "out",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_16_06",
+            "edge": "e_16_06_0046",
+            "way": "356614999",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 282.83,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0031",
+            "way": "356614999",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 188.0,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0010",
+            "way": "37594145",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 324.55,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0005",
+            "way": "37594145",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 28.45,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0006",
+            "way": "37594145",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 215.24,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0002",
+            "way": "23369489",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 14.41,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_06",
+            "edge": "e_18_06_0028",
+            "way": "403117670",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 259.46,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_06",
+            "edge": "e_19_06_0062",
+            "way": "403117670",
+            "type": "motorway",
+            "name": "Autovía Cantabria - Meseta",
+            "ref": "A-67",
+            "length": 51.54,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_06",
+            "edge": "e_19_06_0014",
+            "way": "25487166",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 315.4,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_06",
+            "edge": "e_19_06_0034",
+            "way": "240673602",
+            "type": "trunk",
+            "name": "Avenida Primero de Mayo",
+            "ref": "N-623",
+            "length": 51.0,
+            "direction": 1
+          }
+        ]
+      ]
+    },
+    {
+      "removed": {
+        "chunk": "c_17_06",
+        "edge": "e_17_06_0030",
+        "way": "310771273",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 152.48,
+        "direction": 1
+      },
+      "sense": "out",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_17_06",
+            "edge": "e_17_06_0017",
+            "way": "130518346",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 466.86,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_07",
+            "edge": "e_17_07_0032",
+            "way": "130518346",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 523.96,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_08",
+            "edge": "e_17_08_0018",
+            "way": "130518346",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 39.63,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0012",
+            "way": "130518346",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 114.11,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0010",
+            "way": "68235441",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 161.67,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0015",
+            "way": "178947675",
+            "type": "motorway",
+            "name": "Autovía Ronda de la Bahía de Santander",
+            "ref": "S-30",
+            "length": 102.85,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0006",
+            "way": "32389135",
+            "type": "motorway",
+            "name": "Autovía Ronda de la Bahía de Santander",
+            "ref": "S-30",
+            "length": 37.0,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0029",
+            "way": "403117673",
+            "type": "motorway",
+            "name": "Autovía Ronda de la Bahía de Santander",
+            "ref": "S-30",
+            "length": 148.19,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_09",
+            "edge": "e_16_09_0033",
+            "way": "403117673",
+            "type": "motorway",
+            "name": "Autovía Ronda de la Bahía de Santander",
+            "ref": "S-30",
+            "length": 51.11,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_09",
+            "edge": "e_16_09_0002",
+            "way": "32389134",
+            "type": "motorway",
+            "name": "Autovía Ronda de la Bahía de Santander",
+            "ref": "S-30",
+            "length": 372.22,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_09",
+            "edge": "e_17_09_0005",
+            "way": "32389134",
+            "type": "motorway",
+            "name": "Autovía Ronda de la Bahía de Santander",
+            "ref": "S-30",
+            "length": 59.53,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_09",
+            "edge": "e_17_09_0104",
+            "way": "403117666",
+            "type": "motorway",
+            "name": "Autopista Santander-Torrelavega",
+            "ref": "S-20",
+            "length": 126.66,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_09",
+            "edge": "e_17_09_0004",
+            "way": "32389129",
+            "type": "motorway",
+            "name": "Autopista Santander-Torrelavega",
+            "ref": "S-20",
+            "length": 162.71,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_10",
+            "edge": "e_17_10_0005",
+            "way": "32389129",
+            "type": "motorway",
+            "name": "Autopista Santander-Torrelavega",
+            "ref": "S-20",
+            "length": 229.71,
+            "direction": 1
+          },
+          {
+            "chunk": "c_18_10",
+            "edge": "e_18_10_0016",
+            "way": "32389129",
+            "type": "motorway",
+            "name": "Autopista Santander-Torrelavega",
+            "ref": "S-20",
+            "length": 573.98,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_10",
+            "edge": "e_19_10_0082",
+            "way": "32389129",
+            "type": "motorway",
+            "name": "Autopista Santander-Torrelavega",
+            "ref": "S-20",
+            "length": 150.08,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_11",
+            "edge": "e_19_11_0021",
+            "way": "32389129",
+            "type": "motorway",
+            "name": "Autopista Santander-Torrelavega",
+            "ref": "S-20",
+            "length": 49.71,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_11",
+            "edge": "e_19_11_0022",
+            "way": "41688525",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 181.34,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_11",
+            "edge": "e_19_11_0066",
+            "way": "310771921",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 82.49,
+            "direction": 1
+          },
+          {
+            "chunk": "c_19_11",
+            "edge": "e_19_11_0059",
+            "way": "307769911",
+            "type": "primary",
+            "name": null,
+            "ref": null,
+            "length": 17.61,
+            "direction": 1
+          }
+        ]
+      ]
+    },
+    {
+      "removed": {
+        "chunk": "c_16_08",
+        "edge": "e_16_08_0005",
+        "way": "32389132",
+        "type": "motorway",
+        "name": "Autovía Ronda de la Bahía de Santander",
+        "ref": "S-30",
+        "length": 238.46,
+        "direction": 1
+      },
+      "sense": "out",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0013",
+            "way": "140065207",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 329.94,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_08",
+            "edge": "e_16_08_0014",
+            "way": "140065215",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 88.86,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_07",
+            "edge": "e_16_07_0040",
+            "way": "140065215",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 83.59,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_07",
+            "edge": "e_17_07_0038",
+            "way": "140065215",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 12.83,
+            "direction": 1
+          },
+          {
+            "chunk": "c_17_07",
+            "edge": "e_17_07_0058",
+            "way": "309711041",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 57.3,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_07",
+            "edge": "e_16_07_0075",
+            "way": "309711041",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 2.15,
+            "direction": 1
+          },
+          {
+            "chunk": "c_16_07",
+            "edge": "e_16_07_0069",
+            "way": "276221183",
+            "type": "trunk",
+            "name": null,
+            "ref": "N-611",
+            "length": 17.35,
+            "direction": 1
+          }
+        ]
+      ]
+    }
+  ],
+  "gaps": []
+}
