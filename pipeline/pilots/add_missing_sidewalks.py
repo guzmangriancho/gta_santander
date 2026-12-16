@@ -128,7 +128,7 @@ def run_chunk(world, out, source, locks, tunnel):
 
     for e in g['edges']:
         if e['highway'] not in SCOPE and not (e['highway'] == 'service' and e.get('name')):
-            continue  # named service ways are real streets; unnamed ones are aisles and driveways
+            continue  # unnamed service ways need a separate access and topology review
         if e.get('structure') != 'ground':
             stats['skip: structure'] += 1; continue
         hint = e.get('sidewalk_hint') or {}
