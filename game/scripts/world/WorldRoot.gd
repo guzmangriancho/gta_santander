@@ -10,6 +10,7 @@ enum ControlMode {
 }
 
 const Sardinero := preload("res://scripts/world/SardineroStadium.gd")
+const DAYLIGHT := preload("res://scripts/world/SantanderDaylight.gd")
 
 const TELEPORT_SPOTS: Array[Dictionary] = [
 	{"name": "[1] Paseo de Pereda / Centro", "pos": Vector3(68.5, 4.01, 16.1), "dir": Vector2(7.23, -0.89)},
@@ -513,8 +514,8 @@ func _set_notice(msg: String, duration_s: float) -> void:
 func _setup_environment() -> void:
 	_sun = DirectionalLight3D.new()
 	_sun.name = "SunLight"
-	_sun.rotation_degrees = Vector3(-48.0, -35.0, 0.0)
-	_sun.light_energy = 1.35
+	_sun.rotation_degrees = DAYLIGHT.SUN_ROTATION
+	_sun.light_energy = DAYLIGHT.SUN_ENERGY
 	_sun.shadow_enabled = true
 	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	_sun.directional_shadow_max_distance = 320.0
@@ -525,27 +526,9 @@ func _setup_environment() -> void:
 	_sun.directional_shadow_blend_splits = false
 	add_child(_sun)
 
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.28, 0.52, 0.82)
-	sky_mat.sky_horizon_color = Color(0.68, 0.80, 0.90)
-	sky_mat.ground_bottom_color = Color(0.18, 0.25, 0.30)
-	var sky := Sky.new()
-	sky.sky_material = sky_mat
-
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.65
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.fog_enabled = true
-	env.fog_light_color = Color(0.72, 0.82, 0.90)
-	env.fog_density = 0.000045
-	env.fog_sky_affect = 0.15
-
 	var we := WorldEnvironment.new()
 	we.name = "WorldEnvironment"
-	we.environment = env
+	we.environment = DAYLIGHT.make_environment()
 	add_child(we)
 
 

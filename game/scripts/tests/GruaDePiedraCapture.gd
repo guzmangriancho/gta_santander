@@ -1,5 +1,8 @@
 extends SceneTree
-## CAPTURE_DIR=/downloads godot --path game --rendering-method gl_compatibility --script res://scripts/tests/GruaDePiedraCapture.gd -- sitio normal
+## CAPTURE_DIR=/downloads godot --path game --script res://scripts/tests/GruaDePiedraCapture.gd -- santander normal postal
+const DAYLIGHT := preload("res://scripts/world/SantanderDaylight.gd")
+
+
 func _initialize() -> void:
 	call_deferred("_run")
 
@@ -16,7 +19,8 @@ func _run() -> void:
 	var wm := WorldManager.new()
 	var stage := Node3D.new()
 	var shot := SubViewport.new()
-	shot.size = Vector2i(960, 960)
+	var postcard := arg.size() > 2 and arg[2] == "postal"
+	shot.size = Vector2i(1600, 900) if postcard else Vector2i(960, 960)
 	shot.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	shot.own_world_3d = true
 	root.add_child(shot)
@@ -29,8 +33,11 @@ func _run() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48.0, -39.0, 0.0) if not arg[0].contains("f1") else Vector3(-47.0, 133.0, 0.0)
 	sun.light_energy = 0.72
+	if postcard:
+		sun.rotation_degrees = DAYLIGHT.SUN_ROTATION
+		sun.light_energy = DAYLIGHT.SUN_ENERGY
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 128.0
+	sun.directional_shadow_max_distance = 320.0 if postcard else 128.0
 	stage.add_child(sun)
 	var lighting := WorldEnvironment.new()
 	var env := Environment.new()
@@ -45,7 +52,7 @@ func _run() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.79, 0.79, 0.77)
 	env.ambient_light_energy = 0.54
-	lighting.environment = env
+	lighting.environment = DAYLIGHT.make_environment() if postcard else env
 	stage.add_child(lighting)
 	var camera := Camera3D.new()
 	camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -65,6 +72,7 @@ func _run() -> void:
 	wm._unload_radius = 90.0
 	wm._layer_flags["pois"] = false
 	var views := [
+		["postal", Vector3(-164,10.6,116), Vector3(1360,235,5600)],
 		["aerea", Vector3(-152,200,142), Vector3(-152,3,142)],
 		["paseo", Vector3(-180,6.3,111), Vector3(-152,9.2,140)],
 		["muelle", Vector3(-132,6.0,111), Vector3(-151,9.4,138)],
@@ -76,7 +84,7 @@ func _run() -> void:
 	for i in range(10):
 		wm.update_streaming(focus, false, Vector3.ZERO, Vector2(0.44, -0.90))
 		await process_frame
-	shot.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED if postcard else SubViewport.UPDATE_ALWAYS
 	var only := ""
 	if arg.size() > 2:
 		only = arg[2]
@@ -87,6 +95,8 @@ func _run() -> void:
 		wm.toggle_layer("buildings")
 	for view: Array in views:
 		var name := str(view[0])
+		if name == "postal" and not postcard:
+			continue
 		if only != "" and not ("," + only + ",").contains("," + name + ","):
 			continue
 		camera.position = view[1]
@@ -97,16 +107,17 @@ func _run() -> void:
 			sun.shadow_enabled = false
 		else:
 			camera.projection = Camera3D.PROJECTION_PERSPECTIVE
-			camera.fov = 68.0
+			camera.fov = 55.0 if name == "postal" else 68.0
 			camera.near = 0.3
 			camera.look_at(view[2])
 			sun.shadow_enabled = not arg[0].contains("f1")
 		camera.reset_physics_interpolation()
-		for k in range(1):
-			await process_frame
-			await RenderingServer.frame_post_draw
+		if postcard:
+			shot.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await process_frame
+		await process_frame
 		var image := shot.get_texture().get_image()
-		if name != "aerea":
+		if not name in ["aerea", "postal"]:
 			image = image.get_region(Rect2i(0, 185, 960, 590))
 		image.save_png(out_dir.path_join(arg[0] + "-" + name + ".png"))
 		print("saved ", name, ": ", image.get_width(), "x", image.get_height())
