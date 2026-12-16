@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "1545955588": {
+      "osm_id": 1545955588,
+      "source_length_m": 80.57287,
+      "remove": [
+        {
+          "stations_m": [
+            69.51558,
+            80.57287
+          ],
+          "witness_e_n": [
+            [
+              428845.9180411357,
+              4808921.383921651
+            ],
+            [
+              428855.708,
+              4808926.524
+            ]
+          ],
+          "treatment": "orphan",
+          "bank": "Isolated fragment at artificial shore"
+        }
+      ]
+    },
+    "1280109841": {
+      "osm_id": 1280109841,
+      "source_length_m": 187.05122,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            9.0022
+          ],
+          "witness_e_n": [
+            [
+              428662.708,
+              4809271.935
+            ],
+            [
+              428654.3248775312,
+              4809275.215687056
+            ]
+          ],
+          "treatment": "orphan",
+          "bank": "Isolated fragment at artificial shore"
+        }
+      ]
+    },
+    "465637881": {
+      "osm_id": 465637881,
+      "source_length_m": 46.34955,
+      "remove": [
+        {
+          "stations_m": [
+            31.06678,
+            46.34955
+          ],
+          "witness_e_n": [
+            [
+              432397.10698703834,
+              4806793.455326342
+            ],
+            [
+              432407.776,
+              4806783.683
+            ]
+          ],
+          "treatment": "orphan",
+          "bank": "Isolated fragment at artificial shore"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_16_04_0000",
+      "way": "1545955588",
+      "chunk": "c_16_04",
+      "name": null,
+      "highway": "service",
+      "full_edge": true,
+      "cut_e_n": [
+        428855.708,
+        4808926.524
+      ],
+      "old_endpoint_e_n": [
+        428845.92,
+        4808921.38
+      ],
+      "facing_e_n": [
+        -9.788000000000466,
+        -5.144000000320375
+      ],
+      "bank_range_along_m": 11.06,
+      "stations_m": [
+        69.51557759926668,
+        80.57286931097829
+      ],
+      "treatment": "orphan"
+    },
+    {
+      "edge": "e_16_05_0013",
+      "way": "1280109841",
+      "chunk": "c_16_05",
+      "name": "Barrio Las Escuelas",
+      "highway": "residential",
+      "full_edge": true,
+      "cut_e_n": [
+        428662.708,
+        4809271.935
+      ],
+      "old_endpoint_e_n": [
+        428654.32,
+        4809275.22
+      ],
+      "facing_e_n": [
+        -8.387999999977183,
+        3.2850000001490116
+      ],
+      "bank_range_along_m": 9.0,
+      "stations_m": [
+        0.0,
+        9.002202502132112
+      ],
+      "treatment": "orphan"
+    },
+    {
+      "edge": "e_23_00_0024",
+      "way": "465637881",
+      "chunk": "c_23_00",
+      "name": null,
+      "highway": "service",
+      "full_edge": true,
+      "cut_e_n": [
+        432407.776,
+        4806783.683
+      ],
+      "old_endpoint_e_n": [
+        432397.11,
+        4806793.46
+      ],
+      "facing_e_n": [
+        -10.666000000026543,
+        9.776999999769032
+      ],
+      "bank_range_along_m": 15.28,
+      "stations_m": [
+        31.066778425630815,
+        46.34955187014262
+      ],
+      "treatment": "orphan"
+    }
+  ]
+}
