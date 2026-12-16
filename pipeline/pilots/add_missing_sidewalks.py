@@ -127,8 +127,8 @@ def run_chunk(world, out, source, locks, tunnel):
         return True
 
     for e in g['edges']:
-        if e['highway'] not in SCOPE:
-            continue
+        if e['highway'] not in SCOPE and not (e['highway'] == 'service' and e.get('name')):
+            continue  # named service ways are real streets; unnamed ones are aisles and driveways
         if e.get('structure') != 'ground':
             stats['skip: structure'] += 1; continue
         hint = e.get('sidewalk_hint') or {}
@@ -189,6 +189,7 @@ def main():
     P = argparse.ArgumentParser(description=__doc__)
     P.add_argument('world', type=Path); P.add_argument('output', type=Path)
     P.add_argument('--root', type=Path, default=ROOT)
+    P.add_argument('--only', type=Path, help='JSON list of chunk ids')
     P.add_argument('--shard', type=int, default=0); P.add_argument('--shards', type=int, default=1)
     cfg = P.parse_args()
     world = cfg.world.resolve(); out = cfg.output.resolve()
@@ -197,6 +198,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     idxj = json.loads((world/'world_index.json').read_text())
     chunks = idxj['chunks'][cfg.shard::cfg.shards]
+    if cfg.only:
+        keep = set(json.loads(cfg.only.read_text())); chunks = [c for c in chunks if c['id'] in keep]
     locks = load_boundary_locks(cfg.root.resolve())
     dry = world/'tunnel_dry_areas.json'
     tunnel = union_all([Polygon(r).buffer(0) for areas in json.loads(dry.read_text()).get('sites', {}).values()
