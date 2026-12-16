@@ -4385,6 +4385,102 @@
           "bank": "Isolated unconnected shore service component"
         }
       ]
+    },
+    "23400266": {
+      "osm_id": 23400266,
+      "source_length_m": 30.44425,
+      "remove": [
+        {
+          "stations_m": [
+            8.98589,
+            20.92488
+          ],
+          "witness_e_n": [
+            [
+              425692.603,
+              4809411.821
+            ],
+            [
+              425684.2733126976,
+              4809403.436818151
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "El Ramo, mouth of retained local crossing"
+        }
+      ]
+    },
+    "65619987": {
+      "osm_id": 65619987,
+      "source_length_m": 18.46096,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            17.5326
+          ],
+          "witness_e_n": [
+            [
+              425676.126,
+              4809418.656
+            ],
+            [
+              425682.8239196478,
+              4809402.458962677
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "El Ramo, mouth of retained local crossing"
+        }
+      ]
+    },
+    "65697040": {
+      "osm_id": 65697040,
+      "source_length_m": 38.86623,
+      "remove": [
+        {
+          "stations_m": [
+            24.63204,
+            38.86623
+          ],
+          "witness_e_n": [
+            [
+              426603.65025641903,
+              4809720.989914828
+            ],
+            [
+              426606.674,
+              4809734.757
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur, último cruce local"
+        }
+      ]
+    },
+    "65697060": {
+      "osm_id": 65697060,
+      "source_length_m": 100.25904,
+      "remove": [
+        {
+          "stations_m": [
+            37.60366,
+            100.25904
+          ],
+          "witness_e_n": [
+            [
+              426606.91587651044,
+              4809720.818044159
+            ],
+            [
+              426655.405,
+              4809757.641
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur, último cruce local"
+        }
+      ]
     }
   },
   "surface_ends": [
@@ -4537,6 +4633,32 @@
         -1.830003585666418
       ],
       "setback_along_m": 44
+    }
+  ],
+  "map_ties": [
+    {
+      "name": "El Ramo-Liencres",
+      "left_name": "Avenida de los Condes",
+      "right_name": "El Ramo-Liencres",
+      "points_xz": [
+        [
+          -9490,
+          3022
+        ],
+        [
+          -9491,
+          3025
+        ],
+        [
+          -9494,
+          3026
+        ],
+        [
+          -9496,
+          3027
+        ]
+      ],
+      "reason": "Playable crossing reinstated on the original common OSM vertex; the dry-land map mask breaks the 8 m joint."
     }
   ]
 }

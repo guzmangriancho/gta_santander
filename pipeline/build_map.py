@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from src.terminal_roads import load_road_terminals, trim_road_parts
+from src.terminal_roads import RELATIVE_PATH, trim_road_parts
 from shapely.geometry import LineString, Polygon, box, shape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,8 +95,9 @@ def build_roads() -> tuple[list, list[str]]:
     roads = []
     bridge_masks = baked_bridge_masks()
     preview_manifest = os.environ.get("MAP_ROAD_TERMINALS")
-    road_terminals = (json.loads(Path(preview_manifest).read_text(encoding="utf8"))["ways"]
-                      if preview_manifest else load_road_terminals(ROOT))
+    manifest_path = Path(preview_manifest) if preview_manifest else ROOT / RELATIVE_PATH
+    manifest = json.loads(manifest_path.read_text(encoding="utf8")) if manifest_path.exists() else {}
+    road_terminals = manifest.get("ways", {})
     for f in data["features"]:
         p = f["properties"]
         cls = ROAD_CLASS.get(p.get("highway") or "")
@@ -143,6 +144,20 @@ def build_roads() -> tuple[list, list[str]]:
                 fl = flat(part.coords)
                 if len({tuple(fl[i:i+2]) for i in range(0, len(fl), 2)}) >= 2:
                     roads.append([cls, ni, fl])
+    # A surveyed, baked local deck may deliberately span a gap in the map's
+    # separate dry-land mask. Fail if either named source endpoint has moved.
+    for tie in manifest.get("map_ties", []):
+        points = tie["points_xz"]
+        if LineString(points).length > 12 or len(points) < 2:
+            raise ValueError(f"Expected a short map tie: {tie['name']}")
+        classes = []
+        for name, endpoint in ((tie["left_name"], points[0]), (tie["right_name"], points[-1])):
+            idx = name_idx[name]
+            styles = {cls for cls, ni, coords in roads if ni == idx and endpoint in (coords[:2], coords[-2:])}
+            if len(styles) != 1:
+                raise ValueError(f"Map tie endpoint moved: {name}, {endpoint}")
+            classes.extend(styles)
+        roads.append([min(classes), name_idx[tie["name"]], flat(points)])
     # Draw order: minor first so major roads overlay them
     roads.sort(key=lambda r: -r[0])
     return roads, names

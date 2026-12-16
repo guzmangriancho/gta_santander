@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "23400266": {
+      "osm_id": 23400266,
+      "source_length_m": 30.44425,
+      "remove": [
+        {
+          "stations_m": [
+            8.98589,
+            20.92488
+          ],
+          "witness_e_n": [
+            [
+              425692.603,
+              4809411.821
+            ],
+            [
+              425684.2733126976,
+              4809403.436818151
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "El Ramo, mouth of retained local crossing"
+        }
+      ]
+    },
+    "65619987": {
+      "osm_id": 65619987,
+      "source_length_m": 18.46096,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            17.5326
+          ],
+          "witness_e_n": [
+            [
+              425676.126,
+              4809418.656
+            ],
+            [
+              425682.8239196478,
+              4809402.458962677
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "El Ramo, mouth of retained local crossing"
+        }
+      ]
+    },
+    "65697040": {
+      "osm_id": 65697040,
+      "source_length_m": 38.86623,
+      "remove": [
+        {
+          "stations_m": [
+            24.63204,
+            38.86623
+          ],
+          "witness_e_n": [
+            [
+              426603.65025641903,
+              4809720.989914828
+            ],
+            [
+              426606.674,
+              4809734.757
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur, último cruce local"
+        }
+      ]
+    },
+    "65697060": {
+      "osm_id": 65697060,
+      "source_length_m": 100.25904,
+      "remove": [
+        {
+          "stations_m": [
+            37.60366,
+            100.25904
+          ],
+          "witness_e_n": [
+            [
+              426606.91587651044,
+              4809720.818044159
+            ],
+            [
+              426655.405,
+              4809757.641
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Canal sur, último cruce local"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_10_05_0001",
+      "way": "23400266",
+      "chunk": "c_10_05",
+      "name": "El Ramo-Liencres",
+      "highway": "tertiary",
+      "full_edge": true,
+      "cut_e_n": [
+        425692.603,
+        4809411.821
+      ],
+      "old_endpoint_e_n": [
+        425684.273,
+        4809403.437
+      ],
+      "facing_e_n": [
+        -8.330000000016298,
+        -8.384000000543892
+      ],
+      "bank_range_along_m": 11.94,
+      "stations_m": [
+        8.985894887645099,
+        20.924881530572396
+      ],
+      "treatment": "last_junction"
+    },
+    {
+      "edge": "e_10_05_0006",
+      "way": "65619987",
+      "chunk": "c_10_05",
+      "name": null,
+      "highway": "residential",
+      "full_edge": true,
+      "cut_e_n": [
+        425676.126,
+        4809418.656
+      ],
+      "old_endpoint_e_n": [
+        425682.824,
+        4809402.459
+      ],
+      "facing_e_n": [
+        6.698000000033062,
+        -16.19700000062585
+      ],
+      "bank_range_along_m": 17.53,
+      "stations_m": [
+        0.0,
+        17.532600207686617
+      ],
+      "treatment": "last_junction"
+    },
+    {
+      "edge": "e_12_06_0014",
+      "chunk": "c_12_06",
+      "way": "65697040",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        426606.674,
+        4809734.757
+      ],
+      "facing_e_n": [
+        -3.0239999999757856,
+        -13.76699999999255
+      ],
+      "old_endpoint_e_n": [
+        426603.65,
+        4809720.99
+      ],
+      "stations_m": [
+        24.63204218076046,
+        38.86622670908699
+      ],
+      "bank_range_along_m": 14.234184670834583,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction"
+    },
+    {
+      "edge": "e_12_06_0015",
+      "chunk": "c_12_06",
+      "way": "65697060",
+      "highway": "tertiary",
+      "name": "Avenida de Menéndez Pelayo",
+      "full_edge": true,
+      "cut_e_n": [
+        426655.405,
+        4809757.641
+      ],
+      "facing_e_n": [
+        -48.4890000000014,
+        -36.82299999985844
+      ],
+      "old_endpoint_e_n": [
+        426606.916,
+        4809720.818
+      ],
+      "stations_m": [
+        37.60366334087814,
+        100.25904393261783
+      ],
+      "bank_range_along_m": 62.655380790901035,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction"
+    }
+  ],
+  "local_direction_changes": {
+    "El Ramo": {
+      "west_only_outbound": [
+        "e_10_05_0004",
+        "e_10_06_0007"
+      ],
+      "meters": 129.06,
+      "passage_ramp_m": 52.5,
+      "entrance_transition_m": 9.24,
+      "camino_walk_m": 55.1,
+      "camino_max_offset_m": 8.36
+    },
+    "Menéndez Pelayo": {
+      "two_way": [
+        "e_12_06_0007",
+        "e_12_06_0008"
+      ],
+      "two_way_m": 54.65,
+      "outbound_only": [
+        "e_12_06_0009"
+      ],
+      "outbound_only_m": 11.38
+    }
+  }
+}
