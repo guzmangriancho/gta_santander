@@ -4199,6 +4199,30 @@
           "bank": "Isolated fragment at artificial shore"
         }
       ]
+    },
+    "55625328": {
+      "osm_id": 55625328,
+      "source_length_m": 231.10528,
+      "remove": [
+        {
+          "stations_m": [
+            65.21499,
+            70.21499
+          ],
+          "witness_e_n": [
+            [
+              428361.861341381,
+              4809483.851092423
+            ],
+            [
+              428361.9969019228,
+              4809488.848652597
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
     }
   },
   "surface_ends": [

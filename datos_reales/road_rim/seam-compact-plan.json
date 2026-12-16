@@ -1,0 +1,58 @@
+{
+  "ways": {
+    "55625328": {
+      "osm_id": 55625328,
+      "source_length_m": 231.10528,
+      "remove": [
+        {
+          "stations_m": [
+            65.21499,
+            70.21499
+          ],
+          "witness_e_n": [
+            [
+              428361.861341381,
+              4809483.851092423
+            ],
+            [
+              428361.9969019228,
+              4809488.848652597
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    }
+  },
+  "schema_version": 1,
+  "plan": [
+    {
+      "edge": "e_15_05_0001",
+      "chunk": "c_15_05",
+      "way": "55625328",
+      "name": null,
+      "highway": "unclassified",
+      "full_edge": false,
+      "cut_e_n": [
+        428361.9971139971,
+        4809488.848646242
+      ],
+      "facing_e_n": [
+        -0.02993665427764738,
+        -0.9995517979227794
+      ],
+      "old_endpoint_e_n": [
+        428361.907,
+        4809485.85
+      ],
+      "stations_m": [
+        65.21498578780741,
+        70.21498574674038
+      ],
+      "bank_range_along_m": 3,
+      "treatment": "compact_stop",
+      "approach_edge": "e_15_06_0004"
+    }
+  ]
+}
