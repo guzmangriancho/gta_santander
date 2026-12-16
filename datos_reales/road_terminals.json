@@ -4247,6 +4247,30 @@
           "bank": "Canal sur, acceso conservado"
         }
       ]
+    },
+    "224861582": {
+      "osm_id": 224861582,
+      "source_length_m": 189.62801,
+      "remove": [
+        {
+          "stations_m": [
+            179.26228,
+            183.76228
+          ],
+          "witness_e_n": [
+            [
+              430708.126210767,
+              4807450.664494124
+            ],
+            [
+              430707.5370145774,
+              4807446.203233333
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
     }
   },
   "surface_ends": [

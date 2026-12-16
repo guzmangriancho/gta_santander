@@ -4,12 +4,20 @@ extends SceneTree
 class TestCar extends CarController:
 	var target := Vector3.ZERO
 	var terminal_mode := true
+	var speed_integral := 0.0
+	var hold_neutral := false
+	var hill_assist := false
 	var stop_point := Vector3.ZERO
 	func _ready() -> void:
 		super._ready()
 		contact_monitor = true
 		max_contacts_reported = 12
 	func _read_inputs() -> void:
+		if hold_neutral:
+			_throttle_in = 0.
+			_brake_in = 0.
+			_steer_in = 0.
+			return
 		var dir := target-global_position
 		var f := -global_basis.z
 		var angle := Vector2(f.x,f.z).angle_to(Vector2(dir.x,dir.z))
@@ -18,9 +26,16 @@ class TestCar extends CarController:
 		if terminal_mode:
 			var approach := flat_dist(global_position, stop_point)
 			var target_speed := clampf((approach-.55)*1.0,0.,5.4)
-			_throttle_in = clampf((target_speed-speed)*.50,0.,.62)
+			var speed_error := target_speed - speed
+			if hill_assist and approach > .83:
+				speed_integral = clampf(speed_integral + speed_error / 60.0, 0.0, .48)
+			else:
+				speed_integral = 0.0
+			_throttle_in = clampf(speed_error*.50 + speed_integral*.65,0.,.62)
 			_brake_in = clampf((speed-target_speed)*.75,0.,1.)
-			if approach <= .83: _brake_in = 1.
+			if approach <= .83:
+				if hill_assist: _throttle_in = 0.
+				_brake_in = 1.
 			return
 		_throttle_in = clampf((11.-speed)*.55,0.,.78)
 		_brake_in = clampf((speed-11.)*.24,0.,.7)
@@ -60,6 +75,7 @@ func drive(route: Dictionary) -> void:
 	for tick in range(3): await physics_frame
 	var car := TestCar.new()
 	root.add_child(car)
+	car.hill_assist = route.get("hill_assist",false)
 	car.stop_point=endp
 	car.global_position=Vector3(p.x,h.position.y+.51,p.z)
 	car.rotation.y=atan2(-direction.x,-direction.z)
@@ -91,6 +107,8 @@ func drive(route: Dictionary) -> void:
 		await physics_frame
 	if index<path.size():
 		print("CONTACTS ",car.get_colliding_bodies()," rotation=",car.rotation," target=",car.target," steer=",car._steer_in," throttle=",car._throttle_in," grounded=",car._wheel_grounded)
+	## The player releases reverse/brake once the uphill stop is reached.
+	if car.hill_assist and index==path.size(): car.hold_neutral = true
 	for step in range(90): await physics_frame
 	check(Vector2(car.position.x-endp.x,car.position.z-endp.z).length()<1.35 and car.linear_velocity.length()<.22, route.id+" brakes before the end")
 	print("DRIVE ",route.id," target ",index,"/",path.size()," minY=",ymin," final=",car.position," target=",path[mini(index,path.size()-1)]," min_wheels=",lowest_wheels)
