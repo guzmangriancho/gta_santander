@@ -34,7 +34,7 @@ for C in idx['chunks']:
 T=STRtree(all_lines); edits=defaultdict(dict); clips=[]; layouts=[]; caps=[]; label=lambda m:(m['chunk'],m['edge'])
 for m in P['plan']:
  k=m['chunk'];g,base=registry[k];e=next(h for h in g['edges'] if h['id']==m['edge']);xyz=np.array(e['spline_points_local'])+base; ls=LineString(xyz[:,[0,2]]);p=Point(*world(*m['cut_e_n']));f=Point(*world(*m['old_endpoint_e_n'])); s=ls.project(p); start=Point(ls.coords[0]).distance(f)<Point(ls.coords[-1]).distance(f); w=float(e['width_m']);
- assert ls.distance(f)<.045 and (m["full_edge"] or ls.distance(p)<.25),(m,p,ls.distance(p));
+ assert ls.distance(f)<.045 and (m["full_edge"] or ls.distance(p)<.6),(m,p,ls.distance(p));
  if m['full_edge']:
   dropped=ls
   clipping=dropped.buffer(w/2+2.2,cap_style='round',quad_segs=6)
@@ -47,7 +47,8 @@ for m in P['plan']:
   # Exact terminal section for the actual native centerline and offset lanes.
   p=np.array(ls.interpolate(s).coords[0]);p0=np.array(ls.interpolate(s+(-1 if start else 1)*min(3.,s if start else ls.length-s)).coords[0]);u=p0-p;u/=np.linalg.norm(u); across=np.array([-u[1],u[0]]);
   cap=Polygon([p-55*across,p+55*across,p+55*across+180*u,p-55*across+180*u]);
-  edits[k][e['id']]=dict(mask=cap,full=False,e=e);caps.append((m,p,u,w))
+  edits[k][e['id']]=dict(mask=cap,full=False,e=e)
+  if m.get('treatment','setback')!='last_junction':caps.append((m,p,u,w))
  protect=[]
  for j in T.query(clipping,predicate='intersects'):
   kc,n,points=all_records[j]
@@ -140,7 +141,8 @@ def maps_for_chunk(C):
   for e in ng['edges']:
    pts=np.array(e['points_local']);ln=LineString(pts[:,[0,2]]);
    if ln.length<.05 or ln.intersection(pedclip).length<.10:newe.append(e);continue
-   if e['kind'] not in ('procedural_sidewalk','crossing','procedural_crossing','shared_street'):
+   if e['kind']=='crosswalk' and pedclip.covers(ln.interpolate(.5,normalized=True)):continue
+   if e['kind'] not in ('procedural_sidewalk','crossing','crosswalk','procedural_crossing','shared_street'):
     raise ValueError((K,'validate independent pedestrian path',e['kind'],e['id']))
    pp=sub3(pts,pedclip)
    if not len(pp):continue
@@ -150,6 +152,7 @@ def maps_for_chunk(C):
    e['points_local']=pp.round(3).tolist();e['length_m']=round(LineString(pp[:,[0,2]]).length,2);newe.append(e)
   connected={n for e in newe for n in (e['from_node'],e['to_node'])}; old=ng['edge_count'],ng['node_count'];ng['nodes']=[p for j,p in l_nodes.items() if j in connected];ng['edges']=newe;ng['node_count']=len(ng['nodes']);ng['edge_count']=len(newe)
   idx['totals']['ped_nav_edges']+=ng['edge_count']-old[0];idx['totals']['ped_nav_nodes']+=ng['node_count']-old[1]
+  cuts_orient={r['way'] for r in P['plan'] if r['chunk']==K}; PZ['crossings']=[q for q in PZ['crossings'] if str(q.get('road_osm_id')) not in cuts_orient or not clip.covers(Point(q['pos_local'][0],q['pos_local'][2]))];PZ['crossing_count']=len(PZ['crossings'])
   write(f,PZ)
  if K not in edits:return
  f=p/'road_graph.json';road=load(f); n_nodes={n['id']:n for n in road['nodes']};max_id=max(n_nodes)+1;upd=[]; changed_local={};

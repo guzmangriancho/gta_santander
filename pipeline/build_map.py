@@ -94,7 +94,9 @@ def build_roads() -> tuple[list, list[str]]:
     name_idx: dict[str, int] = {}
     roads = []
     bridge_masks = baked_bridge_masks()
-    road_terminals = load_road_terminals(ROOT)
+    preview_manifest = os.environ.get("MAP_ROAD_TERMINALS")
+    road_terminals = (json.loads(Path(preview_manifest).read_text(encoding="utf8"))["ways"]
+                      if preview_manifest else load_road_terminals(ROOT))
     for f in data["features"]:
         p = f["properties"]
         cls = ROAD_CLASS.get(p.get("highway") or "")

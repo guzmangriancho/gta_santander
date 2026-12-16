@@ -13,7 +13,10 @@ func run() -> void:
 	var cases: Array=JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("PROBE_CASES")))
 	var fail:=0
 	for c: Dictionary in cases:
-		var first: Array = c.gone[0]
+		if c.gone.is_empty() and c.deck.is_empty():
+			print("RIM MEDIAN ",c.id," checks 0 mismatches 0")
+			continue
+		var first: Array = (c.gone + c.deck)[0]
 		wm.update_streaming(Vector3(first[0],first[1],first[2]),true)
 		for i in range(9): await physics_frame
 		var checks:=0

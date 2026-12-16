@@ -708,6 +708,312 @@
           "bank": "Canal sur occidental"
         }
       ]
+    },
+    "224510471": {
+      "osm_id": 224510471,
+      "source_length_m": 631.16915,
+      "remove": [
+        {
+          "stations_m": [
+            284.41577,
+            311.91577
+          ],
+          "witness_e_n": [
+            [
+              423180.22635505756,
+              4809794.083553894
+            ],
+            [
+              423159.0862530502,
+              4809811.6034085415
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        },
+        {
+          "stations_m": [
+            6.36485,
+            43.86485
+          ],
+          "witness_e_n": [
+            [
+              423323.80100072286,
+              4809566.621088892
+            ],
+            [
+              423312.8065045347,
+              4809602.469975587
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "32633287": {
+      "osm_id": 32633287,
+      "source_length_m": 464.04101,
+      "remove": [
+        {
+          "stations_m": [
+            366.61346,
+            404.11346
+          ],
+          "witness_e_n": [
+            [
+              423687.5792968295,
+              4809567.209115019
+            ],
+            [
+              423723.2828397673,
+              4809555.918875836
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "56204615": {
+      "osm_id": 56204615,
+      "source_length_m": 438.02078,
+      "remove": [
+        {
+          "stations_m": [
+            360.67596,
+            406.17596
+          ],
+          "witness_e_n": [
+            [
+              423708.24924227945,
+              4809570.496716567
+            ],
+            [
+              423751.5860121579,
+              4809557.832660099
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "65619972": {
+      "osm_id": 65619972,
+      "source_length_m": 282.86657,
+      "remove": [
+        {
+          "stations_m": [
+            159.05829,
+            186.55829
+          ],
+          "witness_e_n": [
+            [
+              425802.3644691881,
+              4809564.842593566
+            ],
+            [
+              425827.3422681634,
+              4809576.347355986
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "747898024": {
+      "osm_id": 747898024,
+      "source_length_m": 217.79964,
+      "remove": [
+        {
+          "stations_m": [
+            91.12383,
+            112.62383
+          ],
+          "witness_e_n": [
+            [
+              427684.1600378037,
+              4809796.893102058
+            ],
+            [
+              427687.7420430117,
+              4809775.694651282
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "123860970": {
+      "osm_id": 123860970,
+      "source_length_m": 375.05935,
+      "remove": [
+        {
+          "stations_m": [
+            83.47965,
+            104.97965
+          ],
+          "witness_e_n": [
+            [
+              427962.60163241846,
+              4809678.581406469
+            ],
+            [
+              427965.81585667224,
+              4809699.49852784
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "55625327": {
+      "osm_id": 55625327,
+      "source_length_m": 240.95434,
+      "remove": [
+        {
+          "stations_m": [
+            80.36709,
+            101.86709
+          ],
+          "witness_e_n": [
+            [
+              428410.21177566156,
+              4809447.873362202
+            ],
+            [
+              428427.9940941874,
+              4809459.9065175075
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "61741416": {
+      "osm_id": 61741416,
+      "source_length_m": 271.61361,
+      "remove": [
+        {
+          "stations_m": [
+            36.63429,
+            82.13429
+          ],
+          "witness_e_n": [
+            [
+              428199.33104580594,
+              4809563.2489629835
+            ],
+            [
+              428241.8845744128,
+              4809576.632725589
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "36739386": {
+      "osm_id": 36739386,
+      "source_length_m": 125.84555,
+      "remove": [
+        {
+          "stations_m": [
+            21.66897,
+            43.16897
+          ],
+          "witness_e_n": [
+            [
+              430004.08194063156,
+              4808051.254493202
+            ],
+            [
+              430017.9521026697,
+              4808067.679861627
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "23220899": {
+      "osm_id": 23220899,
+      "source_length_m": 102.37865,
+      "remove": [
+        {
+          "stations_m": [
+            63.31806,
+            94.81806
+          ],
+          "witness_e_n": [
+            [
+              431461.4986989125,
+              4807309.804048824
+            ],
+            [
+              431431.15464674437,
+              4807301.348961716
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "547214705": {
+      "osm_id": 547214705,
+      "source_length_m": 203.83536,
+      "remove": [
+        {
+          "stations_m": [
+            157.02429,
+            184.52429
+          ],
+          "witness_e_n": [
+            [
+              431481.1442230827,
+              4807300.799472018
+            ],
+            [
+              431454.5464864921,
+              4807293.813027411
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
+    },
+    "307543808": {
+      "osm_id": 307543808,
+      "source_length_m": 1428.09636,
+      "remove": [
+        {
+          "stations_m": [
+            255.108,
+            292.608
+          ],
+          "witness_e_n": [
+            [
+              432929.3937990189,
+              4806854.929867387
+            ],
+            [
+              432942.20587512746,
+              4806890.142963036
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (pase automático)"
+        }
+      ]
     }
   },
   "surface_ends": [

@@ -1,0 +1,5017 @@
+[
+  {
+    "chunk": "c_37_09",
+    "edge": "e_37_09_0000",
+    "osm": "27809581",
+    "name": "Puente de Somo",
+    "highway": "primary",
+    "structure": "ground",
+    "endpoint": [
+      4108.5,
+      3.46,
+      1412.56
+    ],
+    "towards_edge": [
+      -0.912,
+      0.409
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3199.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      4.0,
+      4.0,
+      4.0,
+      5.0
+    ],
+    "terrain_m": [
+      3.06,
+      1.83,
+      -1.85,
+      -5.94,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 7610.0,
+    "branch_behind": [
+      406.2,
+      4477.85,
+      1243.51,
+      [
+        "El Astillero-Santoña",
+        "Calle de las Peñas Blancas"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_38_08",
+    "edge": "e_38_08_0000",
+    "osm": "118302901",
+    "name": "Calle El Ribero",
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      4743.36,
+      44.27,
+      1764.48
+    ],
+    "towards_edge": [
+      -0.505,
+      0.863
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2564.6,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      47.0,
+      47.0,
+      48.0,
+      48.0
+    ],
+    "terrain_m": [
+      40.67,
+      30.78,
+      13.7,
+      -5.13,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 7974.6,
+    "branch_behind": [
+      172.7,
+      4830.58,
+      1615.88,
+      [
+        "Calle El Ribero",
+        "Calle el Ribero"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_39_07",
+    "edge": "e_39_07_0000",
+    "osm": "231746824",
+    "name": "Calle La Cotera",
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      5058.16,
+      30.7,
+      2023.04
+    ],
+    "towards_edge": [
+      -0.797,
+      0.604
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2249.8,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      31.0,
+      33.0,
+      34.0,
+      34.0
+    ],
+    "terrain_m": [
+      29.7,
+      23.01,
+      8.35,
+      -5.58,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 8136.1,
+    "branch_behind": [
+      91.8,
+      5145.94,
+      2008.92,
+      [
+        "232667101",
+        "232775288"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_39_07",
+    "edge": "e_39_07_0002",
+    "osm": "232667101",
+    "name": null,
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      5179.76,
+      22.37,
+      2086.02
+    ],
+    "towards_edge": [
+      0.447,
+      0.895
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2128.2,
+    "source_continues_outside_to_m": 45.0,
+    "native_m": [
+      31.0,
+      30.0,
+      30.0,
+      30.0
+    ],
+    "terrain_m": [
+      16.9,
+      6.82,
+      11.27,
+      0.23,
+      -5.97,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 8218.7,
+    "branch_behind": [
+      84.4,
+      5145.94,
+      2008.92,
+      [
+        "Calle La Cotera",
+        "232775288"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_39_07",
+    "edge": "e_39_07_0005",
+    "osm": "1098585795",
+    "name": "Barrio Mojante",
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      5299.39,
+      17.75,
+      2114.97
+    ],
+    "towards_edge": [
+      -0.918,
+      0.397
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2008.6,
+    "source_continues_outside_to_m": 90.0,
+    "native_m": [
+      26.0,
+      27.0,
+      26.0,
+      28.0
+    ],
+    "terrain_m": [
+      13.44,
+      13.38,
+      16.76,
+      7.31,
+      -4.65,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 8315.1,
+    "branch_behind": [
+      333.7,
+      5589.88,
+      1986.76,
+      [
+        "Barrio Mojante",
+        "Barrio Mojante",
+        "Barrio Mojante"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_41_08",
+    "edge": "e_41_08_0023",
+    "osm": "118302907",
+    "name": null,
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      5919.05,
+      2.72,
+      1936.93
+    ],
+    "towards_edge": [
+      0.975,
+      0.221
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1388.9,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      4.0,
+      4.0,
+      2.0,
+      1.0
+    ],
+    "terrain_m": [
+      1.56,
+      -1.69,
+      -4.68,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 8953.1,
+    "branch_behind": [],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_41_08",
+    "edge": "e_41_08_0022",
+    "osm": "118302052",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      5947.0,
+      8.14,
+      1889.9
+    ],
+    "towards_edge": [
+      0.12,
+      0.993
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1361.0,
+    "source_continues_outside_to_m": 10.0,
+    "native_m": [
+      8.0,
+      7.0,
+      5.0,
+      2.0
+    ],
+    "terrain_m": [
+      7.68,
+      5.02,
+      -0.06,
+      -4.85,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 8997.8,
+    "branch_behind": [
+      29.6,
+      5944.79,
+      1860.39,
+      [
+        "118302044",
+        "118302047"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_41_08",
+    "edge": "e_41_08_0000",
+    "osm": "19074393",
+    "name": "Barrio Mojante",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      6064.67,
+      7.27,
+      1763.94
+    ],
+    "towards_edge": [
+      0.763,
+      0.646
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1243.3,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      8.0,
+      7.0,
+      7.0,
+      10.0
+    ],
+    "terrain_m": [
+      5.9,
+      2.7,
+      -2.98,
+      -5.99,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9157.0,
+    "branch_behind": [
+      88.4,
+      5987.98,
+      1720.72,
+      [
+        "Barrio Mojante",
+        "118302047"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_41_11",
+    "edge": "e_41_11_0004",
+    "osm": "230827872",
+    "name": "Calle Los Lloros",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      6275.85,
+      10.56,
+      276.93
+    ],
+    "towards_edge": [
+      0.976,
+      -0.217
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1032.1,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      11.0,
+      12.0,
+      12.0,
+      16.0
+    ],
+    "terrain_m": [
+      9.7,
+      5.24,
+      -2.85,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 10048.2,
+    "branch_behind": [
+      89.2,
+      6205.24,
+      322.8,
+      [
+        "Calle Los Lloros",
+        "Calle Los Lloros"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_41_11",
+    "edge": "e_41_11_0003",
+    "osm": "230827872",
+    "name": "Calle Los Lloros",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      6303.78,
+      5.47,
+      425.99
+    ],
+    "towards_edge": [
+      1.0,
+      -0.011
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1004.2,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      6.0,
+      6.0,
+      6.0,
+      7.0
+    ],
+    "terrain_m": [
+      4.42,
+      1.73,
+      -3.74,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9994.3,
+    "branch_behind": [
+      179.9,
+      6205.24,
+      322.8,
+      [
+        "Calle Los Lloros",
+        "Calle Los Lloros"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_08",
+    "edge": "e_42_08_0000",
+    "osm": "301513678",
+    "name": null,
+    "highway": "track",
+    "structure": "ground",
+    "endpoint": [
+      6387.34,
+      13.76,
+      1458.29
+    ],
+    "towards_edge": [
+      0.956,
+      0.294
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 920.7,
+    "source_continues_outside_to_m": 30.0,
+    "native_m": [
+      13.0,
+      13.0,
+      13.0,
+      13.0
+    ],
+    "terrain_m": [
+      12.86,
+      9.29,
+      0.45,
+      -5.95,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9578.8,
+    "branch_behind": [],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_10",
+    "edge": "e_42_10_0012",
+    "osm": "259229239",
+    "name": "Barrio Latas",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      6387.51,
+      13.87,
+      626.61
+    ],
+    "towards_edge": [
+      0.797,
+      -0.603
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 920.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      14.0,
+      12.0,
+      12.0,
+      11.0
+    ],
+    "terrain_m": [
+      12.99,
+      8.37,
+      -0.86,
+      -5.98,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9964.9,
+    "branch_behind": [
+      7.2,
+      6381.78,
+      630.94,
+      [
+        "Barrio Latas",
+        "Barrio Latas"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_09",
+    "edge": "e_42_09_0018",
+    "osm": "232705111",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      6440.61,
+      15.01,
+      1345.59
+    ],
+    "towards_edge": [
+      0.943,
+      0.334
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 867.4,
+    "source_continues_outside_to_m": 20.0,
+    "native_m": [
+      15.0,
+      15.0,
+      14.0,
+      14.0
+    ],
+    "terrain_m": [
+      14.13,
+      8.88,
+      -1.35,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9675.7,
+    "branch_behind": [],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_10",
+    "edge": "e_42_10_0003",
+    "osm": "68425889",
+    "name": "Barrio Latas",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      6442.94,
+      11.76,
+      695.41
+    ],
+    "towards_edge": [
+      0.975,
+      -0.221
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 865.1,
+    "source_continues_outside_to_m": 65.0,
+    "native_m": [
+      14.0,
+      13.0,
+      12.0,
+      10.0
+    ],
+    "terrain_m": [
+      10.32,
+      6.61,
+      -0.35,
+      -5.92,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9979.2,
+    "branch_behind": [
+      27.2,
+      6416.39,
+      701.44,
+      [
+        "Barrio Latas",
+        "Barrio Latas"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_09",
+    "edge": "e_42_09_0016",
+    "osm": "232705102",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      6458.29,
+      16.08,
+      1292.16
+    ],
+    "towards_edge": [
+      0.836,
+      0.549
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 849.7,
+    "source_continues_outside_to_m": 20.0,
+    "native_m": [
+      16.0,
+      16.0,
+      15.0,
+      14.0
+    ],
+    "terrain_m": [
+      15.58,
+      11.22,
+      1.06,
+      -5.98,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9715.0,
+    "branch_behind": [],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_09",
+    "edge": "e_42_09_0022",
+    "osm": "539814592",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      6503.46,
+      18.84,
+      1169.63
+    ],
+    "towards_edge": [
+      0.986,
+      -0.169
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 804.5,
+    "source_continues_outside_to_m": 25.0,
+    "native_m": [
+      19.0,
+      19.0,
+      19.0,
+      18.0
+    ],
+    "terrain_m": [
+      17.54,
+      12.31,
+      5.07,
+      -5.16,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9810.0,
+    "branch_behind": [
+      9.2,
+      6494.36,
+      1171.19,
+      [
+        "c/ Barrio el Llano",
+        "c/ Barrio el Llano"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_10",
+    "edge": "e_42_10_0010",
+    "osm": "170091894",
+    "name": "Loredo-Galizano",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      6513.12,
+      12.14,
+      776.5
+    ],
+    "towards_edge": [
+      -0.028,
+      -1.0
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 794.9,
+    "source_continues_outside_to_m": 95.0,
+    "native_m": [
+      13.0,
+      12.0,
+      11.0,
+      11.0
+    ],
+    "terrain_m": [
+      10.88,
+      8.44,
+      3.28,
+      -4.27,
+      -5.94,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 10001.3,
+    "branch_behind": [
+      15.3,
+      6513.56,
+      791.81,
+      [
+        "Loredo-Galizano",
+        "Barrio Latas"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_09",
+    "edge": "e_42_09_0027",
+    "osm": "539814598",
+    "name": null,
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      6544.12,
+      18.09,
+      1077.47
+    ],
+    "towards_edge": [
+      0.997,
+      0.082
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 763.9,
+    "source_continues_outside_to_m": 95.0,
+    "native_m": [
+      22.0,
+      22.0,
+      20.0,
+      19.0
+    ],
+    "terrain_m": [
+      12.16,
+      2.35,
+      -2.4,
+      -5.99,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9888.0,
+    "branch_behind": [
+      45.4,
+      6498.97,
+      1073.61,
+      [
+        "c/ Barrio el Llano",
+        "c/ Barrio el Llano"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_09",
+    "edge": "e_42_09_0020",
+    "osm": "232707460",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      6551.05,
+      21.59,
+      1059.95
+    ],
+    "towards_edge": [
+      0.99,
+      -0.142
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 756.9,
+    "source_continues_outside_to_m": 45.0,
+    "native_m": [
+      22.0,
+      22.0,
+      21.0,
+      20.0
+    ],
+    "terrain_m": [
+      20.46,
+      14.35,
+      3.67,
+      -4.95,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9902.1,
+    "branch_behind": [
+      45.7,
+      6505.68,
+      1065.43,
+      [
+        "232707460",
+        "539814597"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_09",
+    "edge": "e_42_09_0024",
+    "osm": "539814597",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      6556.71,
+      22.07,
+      1044.11
+    ],
+    "towards_edge": [
+      0.983,
+      0.182
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 751.3,
+    "source_continues_outside_to_m": 35.0,
+    "native_m": [
+      22.0,
+      21.0,
+      20.0,
+      19.0
+    ],
+    "terrain_m": [
+      21.53,
+      17.39,
+      5.75,
+      -5.64,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9914.4,
+    "branch_behind": [
+      20.6,
+      6536.6,
+      1039.62,
+      [
+        "539814597",
+        "539814597"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_09",
+    "edge": "e_42_09_0002",
+    "osm": "19206977",
+    "name": "El Astillero-Santoña",
+    "highway": "primary",
+    "structure": "ground",
+    "endpoint": [
+      6571.87,
+      18.58,
+      975.35
+    ],
+    "towards_edge": [
+      0.329,
+      0.945
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 736.1,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      20.0,
+      20.0,
+      21.0,
+      20.0
+    ],
+    "terrain_m": [
+      15.67,
+      14.23,
+      13.12,
+      6.49,
+      -3.17,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9959.4,
+    "branch_behind": [
+      18.8,
+      6568.99,
+      957.22,
+      [
+        "El Astillero-Santoña",
+        "El Astillero-Santoña"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_42_10",
+    "edge": "e_42_10_0004",
+    "osm": "70542635",
+    "name": "Loredo-Galizano",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      6573.23,
+      18.64,
+      928.54
+    ],
+    "towards_edge": [
+      0.906,
+      0.423
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 734.8,
+    "source_continues_outside_to_m": 20.0,
+    "native_m": [
+      19.0,
+      19.0,
+      18.0,
+      17.0
+    ],
+    "terrain_m": [
+      18.2,
+      15.06,
+      5.23,
+      -5.39,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 9982.4,
+    "branch_behind": [
+      5.7,
+      6568.1,
+      926.15,
+      [
+        "Loredo-Galizano",
+        "Loredo-Galizano"
+      ]
+    ],
+    "sector": "Somo"
+  },
+  {
+    "chunk": "c_05_07",
+    "edge": "e_05_07_0006",
+    "osm": "100536129",
+    "name": null,
+    "highway": "track",
+    "structure": "ground",
+    "endpoint": [
+      -12087.06,
+      34.42,
+      2292.09
+    ],
+    "towards_edge": [
+      0.325,
+      0.946
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2604.9,
+    "source_continues_outside_to_m": 40.0,
+    "native_m": [
+      33.0,
+      34.0,
+      33.0,
+      44.0
+    ],
+    "terrain_m": [
+      0.79,
+      -0.46,
+      -0.83,
+      -1.95,
+      -2.31,
+      -0.39,
+      37.7
+    ],
+    "legacy_barrier_within_m": 127.3,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_05_07",
+    "edge": "e_05_07_0005",
+    "osm": "100536129",
+    "name": null,
+    "highway": "track",
+    "structure": "ground",
+    "endpoint": [
+      -12065.01,
+      33.33,
+      2328.49
+    ],
+    "towards_edge": [
+      -0.97,
+      -0.244
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2627.0,
+    "source_continues_outside_to_m": 40.0,
+    "native_m": [
+      36.0,
+      31.0,
+      25.0,
+      18.0
+    ],
+    "terrain_m": [
+      -0.13,
+      -0.71,
+      -3.51,
+      -5.75,
+      -6.0,
+      -6.0,
+      -5.91
+    ],
+    "legacy_barrier_within_m": 85.8,
+    "branch_behind": [
+      156.4,
+      -12001.59,
+      2306.59,
+      [
+        "100535334",
+        "100535643"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_05_07",
+    "edge": "e_05_07_0011",
+    "osm": "224510471",
+    "name": "Santander-Liencres-Puente Arce",
+    "highway": "secondary",
+    "structure": "ground",
+    "endpoint": [
+      -12041.98,
+      55.39,
+      2411.17
+    ],
+    "towards_edge": [
+      -0.506,
+      0.863
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2650.0,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      55.0,
+      53.0,
+      52.0,
+      49.0
+    ],
+    "terrain_m": [
+      54.77,
+      49.84,
+      38.57,
+      16.3,
+      -5.74,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      81.7,
+      -12002.3,
+      2339.78,
+      [
+        "100535334",
+        "Santander-Liencres-Puente Arce"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_05_06",
+    "edge": "e_05_06_0006",
+    "osm": "224510471",
+    "name": "Santander-Liencres-Puente Arce",
+    "highway": "secondary",
+    "structure": "ground",
+    "endpoint": [
+      -12027.5,
+      39.63,
+      2633.56
+    ],
+    "towards_edge": [
+      -0.786,
+      -0.618
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2664.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      39.0,
+      41.0,
+      42.0,
+      44.0
+    ],
+    "terrain_m": [
+      39.29,
+      35.78,
+      25.21,
+      5.87,
+      -5.89,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      173.1,
+      -11910.04,
+      2755.67,
+      [
+        "Santander-Liencres-Puente Arce",
+        "973605121"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_05_06",
+    "edge": "e_05_06_0005",
+    "osm": "224510471",
+    "name": "Santander-Liencres-Puente Arce",
+    "highway": "secondary",
+    "structure": "ground",
+    "endpoint": [
+      -11870.37,
+      22.08,
+      2866.2
+    ],
+    "towards_edge": [
+      0.289,
+      0.957
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2821.6,
+    "source_continues_outside_to_m": 10.0,
+    "native_m": [
+      23.0,
+      21.0,
+      21.0,
+      19.0
+    ],
+    "terrain_m": [
+      20.08,
+      15.07,
+      3.41,
+      -5.98,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      117.5,
+      -11910.04,
+      2755.67,
+      [
+        "Santander-Liencres-Puente Arce",
+        "973605121"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_05_06",
+    "edge": "e_05_06_0004",
+    "osm": "56204621",
+    "name": null,
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      -11837.99,
+      26.13,
+      2851.28
+    ],
+    "towards_edge": [
+      0.26,
+      0.966
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2854.0,
+    "source_continues_outside_to_m": 20.0,
+    "native_m": [
+      25.0,
+      24.0,
+      24.0,
+      21.0
+    ],
+    "terrain_m": [
+      25.28,
+      20.66,
+      8.15,
+      -5.64,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      387.3,
+      -11993.77,
+      2525.95,
+      [
+        "56204612",
+        "56204613"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_06_06",
+    "edge": "e_06_06_0004",
+    "osm": "56204615",
+    "name": "Barrio El Pozo",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -11678.38,
+      32.8,
+      2837.9
+    ],
+    "towards_edge": [
+      -0.999,
+      0.038
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3013.6,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      34.0,
+      35.0,
+      33.0,
+      30.0
+    ],
+    "terrain_m": [
+      31.48,
+      30.65,
+      21.59,
+      -1.19,
+      -1.84,
+      -2.2,
+      -2.06
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      140.6,
+      -11539.07,
+      2853.76,
+      [
+        "Barrio El Pozo",
+        "56204620"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_06_06",
+    "edge": "e_06_06_0000",
+    "osm": "32633287",
+    "name": "Barrio El Pozo",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -11637.88,
+      36.91,
+      2851.13
+    ],
+    "towards_edge": [
+      -0.996,
+      -0.09
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3054.1,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      36.0,
+      35.0,
+      33.0,
+      33.0
+    ],
+    "terrain_m": [
+      36.01,
+      34.65,
+      31.22,
+      27.08,
+      21.19,
+      -3.27,
+      -2.86
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_06_06",
+    "edge": "e_06_06_0010",
+    "osm": "1278748485",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -11578.14,
+      38.67,
+      2886.3
+    ],
+    "towards_edge": [
+      -0.169,
+      0.986
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3053.7,
+    "source_continues_outside_to_m": 15.0,
+    "native_m": [
+      37.0,
+      37.0,
+      31.0,
+      28.0
+    ],
+    "terrain_m": [
+      7.23,
+      3.37,
+      -3.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_06_06",
+    "edge": "e_06_06_0011",
+    "osm": "1278748486",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -11545.54,
+      18.89,
+      2900.8
+    ],
+    "towards_edge": [
+      -0.193,
+      0.981
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3039.2,
+    "source_continues_outside_to_m": 5.0,
+    "native_m": [
+      38.0,
+      37.0,
+      31.0,
+      28.0
+    ],
+    "terrain_m": [
+      0.76,
+      -1.53,
+      -4.6,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_06_06",
+    "edge": "e_06_06_0001",
+    "osm": "32633287",
+    "name": "Barrio El Pozo",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -11475.71,
+      43.52,
+      2881.37
+    ],
+    "towards_edge": [
+      0.948,
+      0.318
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3058.6,
+    "source_continues_outside_to_m": 65.0,
+    "native_m": [
+      43.0,
+      41.0,
+      40.0,
+      41.0
+    ],
+    "terrain_m": [
+      42.46,
+      40.74,
+      33.81,
+      17.92,
+      9.37,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_06_06",
+    "edge": "e_06_06_0005",
+    "osm": "56204615",
+    "name": "Barrio El Pozo",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -11447.12,
+      40.51,
+      2878.81
+    ],
+    "towards_edge": [
+      0.943,
+      0.332
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3061.2,
+    "source_continues_outside_to_m": 40.0,
+    "native_m": [
+      41.0,
+      40.0,
+      42.0,
+      44.0
+    ],
+    "terrain_m": [
+      35.22,
+      29.31,
+      30.44,
+      -2.86,
+      -4.96,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      95.9,
+      -11539.07,
+      2853.76,
+      [
+        "Barrio El Pozo",
+        "56204620"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_06_06",
+    "edge": "e_06_06_0007",
+    "osm": "56204797",
+    "name": "Barrio El Monte",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -11287.35,
+      59.67,
+      2877.5
+    ],
+    "towards_edge": [
+      0.063,
+      0.998
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3062.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      58.0,
+      54.0,
+      49.0,
+      44.0
+    ],
+    "terrain_m": [
+      57.48,
+      47.51,
+      23.29,
+      -3.62,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      96.1,
+      -11334.16,
+      2801.29,
+      [
+        "Barrio El Monte",
+        "Barrio El Monte"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_07_06",
+    "edge": "e_07_06_0001",
+    "osm": "56199399",
+    "name": "Barrio El Monte",
+    "highway": "track",
+    "structure": "ground",
+    "endpoint": [
+      -10919.65,
+      74.6,
+      2877.5
+    ],
+    "towards_edge": [
+      -0.748,
+      0.664
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3062.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      65.0,
+      61.0,
+      58.0,
+      53.0
+    ],
+    "terrain_m": [
+      73.27,
+      66.39,
+      50.06,
+      19.78,
+      -3.09,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 367.7,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_08_06",
+    "edge": "e_08_06_0001",
+    "osm": "195098479",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -10535.99,
+      57.01,
+      2877.62
+    ],
+    "towards_edge": [
+      -0.258,
+      0.966
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3062.4,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      49.0,
+      48.0,
+      47.0,
+      46.0
+    ],
+    "terrain_m": [
+      56.06,
+      47.04,
+      24.05,
+      -3.01,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      107.4,
+      -10455.86,
+      2815.71,
+      [
+        "195098479",
+        "1203080808"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_09_05",
+    "edge": "e_09_05_0002",
+    "osm": "654171573",
+    "name": "Avenida de la Libertad",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -9702.5,
+      57.84,
+      3098.31
+    ],
+    "towards_edge": [
+      -0.922,
+      0.386
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2841.7,
+    "source_continues_outside_to_m": 70.0,
+    "native_m": [
+      62.0,
+      63.0,
+      63.0,
+      63.0
+    ],
+    "terrain_m": [
+      53.55,
+      49.05,
+      50.0,
+      40.94,
+      25.17,
+      -5.39,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      31.0,
+      -9673.23,
+      3088.26,
+      [
+        "Avenida de la Libertad",
+        "Avenida de la Libertad"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_10_05",
+    "edge": "e_10_05_0010",
+    "osm": "106148998",
+    "name": "Avenida de la Libertad",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -9673.2,
+      62.01,
+      3096.36
+    ],
+    "towards_edge": [
+      0.003,
+      1.0
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2843.6,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      62.0,
+      63.0,
+      64.0,
+      64.0
+    ],
+    "terrain_m": [
+      61.32,
+      52.83,
+      28.36,
+      -2.58,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      8.1,
+      -9673.23,
+      3088.26,
+      [
+        "Avenida de la Libertad",
+        "Avenida de la Libertad"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_10_05",
+    "edge": "e_10_05_0018",
+    "osm": "1363076410",
+    "name": "Avenida de la Libertad",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -9558.35,
+      57.1,
+      3065.5
+    ],
+    "towards_edge": [
+      0.984,
+      -0.176
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2874.5,
+    "source_continues_outside_to_m": 20.0,
+    "native_m": [
+      61.0,
+      61.0,
+      61.0,
+      63.0
+    ],
+    "terrain_m": [
+      52.4,
+      50.62,
+      51.8,
+      48.0,
+      31.32,
+      2.72,
+      -5.93
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      24.9,
+      -9582.89,
+      3069.73,
+      [
+        "1362884238",
+        "Avenida de la Libertad"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_10_05",
+    "edge": "e_10_05_0001",
+    "osm": "23400266",
+    "name": "El Ramo-Liencres",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -9507.73,
+      58.43,
+      3036.56
+    ],
+    "towards_edge": [
+      -0.652,
+      0.758
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2903.4,
+    "source_continues_outside_to_m": 10.0,
+    "native_m": [
+      60.0,
+      61.0,
+      61.0,
+      64.0
+    ],
+    "terrain_m": [
+      53.74,
+      53.97,
+      51.83,
+      48.26,
+      33.3,
+      5.43,
+      -5.91
+    ],
+    "legacy_barrier_within_m": 36.1,
+    "branch_behind": [
+      11.9,
+      -9499.4,
+      3028.18,
+      [
+        "El Ramo-Liencres",
+        "65620009"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_10_05",
+    "edge": "e_10_05_0012",
+    "osm": "306495675",
+    "name": "Avenida de los Condes",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -9479.38,
+      54.79,
+      3014.26
+    ],
+    "towards_edge": [
+      0.338,
+      0.941
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2925.7,
+    "source_continues_outside_to_m": 5.0,
+    "native_m": [
+      60.0,
+      61.0,
+      61.0,
+      62.0
+    ],
+    "terrain_m": [
+      47.65,
+      38.9,
+      19.46,
+      -2.8,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      11.6,
+      -9483.3,
+      3003.35,
+      [
+        "Avenida de los Condes",
+        "Avenida de los Condes"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_10_05",
+    "edge": "e_10_05_0014",
+    "osm": "306495691",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -9475.8,
+      60.0,
+      3011.05
+    ],
+    "towards_edge": [
+      0.037,
+      0.999
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2929.0,
+    "source_continues_outside_to_m": 10.0,
+    "native_m": [
+      60.0,
+      61.0,
+      63.0,
+      62.0
+    ],
+    "terrain_m": [
+      45.73,
+      38.58,
+      26.43,
+      4.73,
+      -5.88,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      26.0,
+      -9485.07,
+      2988.78,
+      [
+        "Avenida de los Condes",
+        "Avenida de los Condes"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_10_05",
+    "edge": "e_10_05_0008",
+    "osm": "65620002",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -9458.78,
+      61.92,
+      2994.81
+    ],
+    "towards_edge": [
+      0.412,
+      0.911
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2945.2,
+    "source_continues_outside_to_m": 0.0,
+    "native_m": [
+      60.0,
+      60.0,
+      61.0,
+      62.0
+    ],
+    "terrain_m": [
+      60.39,
+      51.61,
+      30.8,
+      -0.07,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      60.0,
+      -9459.15,
+      2937.17,
+      [
+        "65619999",
+        "65619999"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_10_06",
+    "edge": "e_10_06_0010",
+    "osm": "65619995",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -9398.43,
+      66.1,
+      2915.89
+    ],
+    "towards_edge": [
+      0.981,
+      0.192
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3024.1,
+    "source_continues_outside_to_m": 15.0,
+    "native_m": [
+      59.0,
+      60.0,
+      60.0,
+      59.0
+    ],
+    "terrain_m": [
+      65.5,
+      57.54,
+      36.59,
+      3.83,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      44.5,
+      -9442.09,
+      2919.69,
+      [
+        "65619999",
+        "65619999"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_12_06",
+    "edge": "e_12_06_0020",
+    "osm": "65697075",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -8661.78,
+      41.74,
+      2710.54
+    ],
+    "towards_edge": [
+      -0.984,
+      0.176
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3229.5,
+    "source_continues_outside_to_m": 0.0,
+    "native_m": [
+      43.0,
+      40.0,
+      41.0,
+      44.0
+    ],
+    "terrain_m": [
+      40.43,
+      36.93,
+      34.6,
+      31.79,
+      26.99,
+      17.61,
+      8.05
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      51.9,
+      -8611.8,
+      2706.4,
+      [
+        "65697071",
+        "65697075",
+        "65697117"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_12_06",
+    "edge": "e_12_06_0016",
+    "osm": "65697071",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -8611.25,
+      42.06,
+      2716.58
+    ],
+    "towards_edge": [
+      0.054,
+      0.999
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3223.4,
+    "source_continues_outside_to_m": 70.0,
+    "native_m": [
+      42.0,
+      42.0,
+      42.0,
+      42.0
+    ],
+    "terrain_m": [
+      41.11,
+      34.1,
+      15.44,
+      -4.72,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      10.2,
+      -8611.8,
+      2706.4,
+      [
+        "65697075",
+        "65697075",
+        "65697117"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_12_06",
+    "edge": "e_12_06_0010",
+    "osm": "65697021",
+    "name": "Avenida de Menéndez Pelayo",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -8591.8,
+      39.69,
+      2718.69
+    ],
+    "towards_edge": [
+      -0.33,
+      0.944
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3221.3,
+    "source_continues_outside_to_m": 10.0,
+    "native_m": [
+      41.0,
+      41.0,
+      42.0,
+      42.0
+    ],
+    "terrain_m": [
+      35.66,
+      24.27,
+      6.42,
+      -5.54,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 19.6,
+    "branch_behind": [
+      3.6,
+      -8590.62,
+      2715.32,
+      [
+        "Avenida de Menéndez Pelayo",
+        "65697075"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_12_06",
+    "edge": "e_12_06_0014",
+    "osm": "65697040",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -8588.35,
+      39.42,
+      2719.01
+    ],
+    "towards_edge": [
+      -0.295,
+      0.956
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3221.0,
+    "source_continues_outside_to_m": 20.0,
+    "native_m": [
+      41.0,
+      41.0,
+      42.0,
+      42.0
+    ],
+    "terrain_m": [
+      37.18,
+      26.24,
+      7.7,
+      -5.75,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 23.0,
+    "branch_behind": [
+      14.2,
+      -8585.33,
+      2705.24,
+      [
+        "Avenida de Menéndez Pelayo",
+        "Avenida de Menéndez Pelayo",
+        "65697120"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_12_06",
+    "edge": "e_12_06_0015",
+    "osm": "65697060",
+    "name": "Avenida de Menéndez Pelayo",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -8585.08,
+      39.55,
+      2719.18
+    ],
+    "towards_edge": [
+      -0.486,
+      0.874
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3220.8,
+    "source_continues_outside_to_m": 35.0,
+    "native_m": [
+      41.0,
+      41.0,
+      42.0,
+      42.0
+    ],
+    "terrain_m": [
+      37.43,
+      28.02,
+      10.09,
+      -5.38,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 26.3,
+    "branch_behind": [
+      62.7,
+      -8536.59,
+      2682.36,
+      [
+        "Avenida de Menéndez Pelayo",
+        "Avenida de Menéndez Pelayo"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_12_06",
+    "edge": "e_12_06_0030",
+    "osm": "363048176",
+    "name": "Avenida de Menéndez Pelayo",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -8409.8,
+      38.19,
+      2679.26
+    ],
+    "towards_edge": [
+      -0.314,
+      0.949
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3260.7,
+    "source_continues_outside_to_m": 55.0,
+    "native_m": [
+      38.0,
+      38.0,
+      37.0,
+      37.0
+    ],
+    "terrain_m": [
+      37.69,
+      34.28,
+      23.29,
+      4.73,
+      -5.59,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      15.8,
+      -8405.25,
+      2664.19,
+      [
+        "Avenida de Menéndez Pelayo",
+        "363048290"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_12_06",
+    "edge": "e_12_06_0033",
+    "osm": "363048290",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -8387.24,
+      37.34,
+      2669.77
+    ],
+    "towards_edge": [
+      0.948,
+      0.32
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3270.2,
+    "source_continues_outside_to_m": 55.0,
+    "native_m": [
+      37.0,
+      37.0,
+      36.0,
+      36.0
+    ],
+    "terrain_m": [
+      37.11,
+      34.24,
+      27.06,
+      8.68,
+      -4.05,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      18.9,
+      -8405.25,
+      2664.19,
+      [
+        "Avenida de Menéndez Pelayo",
+        "Avenida de Menéndez Pelayo"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_13_06",
+    "edge": "e_13_06_0056",
+    "osm": "1361389992",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -8157.67,
+      36.83,
+      2650.55
+    ],
+    "towards_edge": [
+      0.247,
+      0.969
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3289.5,
+    "source_continues_outside_to_m": 0.0,
+    "native_m": [
+      37.0,
+      38.0,
+      42.0,
+      49.0
+    ],
+    "terrain_m": [
+      36.58,
+      31.28,
+      15.55,
+      -4.43,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      13.9,
+      -8161.09,
+      2637.05,
+      [
+        "1361389991",
+        "1361389991"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_13_06",
+    "edge": "e_13_06_0039",
+    "osm": "363048246",
+    "name": "Barrio El Bojar",
+    "highway": "trunk",
+    "structure": "ground",
+    "endpoint": [
+      -8147.92,
+      36.82,
+      2650.47
+    ],
+    "towards_edge": [
+      -0.959,
+      0.283
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3289.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      37.0,
+      37.0,
+      37.0,
+      37.0
+    ],
+    "terrain_m": [
+      36.57,
+      35.85,
+      34.88,
+      30.37,
+      22.74,
+      8.12,
+      -2.58
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      25.6,
+      -8123.39,
+      2643.22,
+      [
+        "Barrio El Bojar",
+        "363048284"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_13_06",
+    "edge": "e_13_06_0044",
+    "osm": "363048284",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -8115.51,
+      37.42,
+      2650.25
+    ],
+    "towards_edge": [
+      0.746,
+      0.666
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3289.7,
+    "source_continues_outside_to_m": 50.0,
+    "native_m": [
+      38.0,
+      39.0,
+      39.0,
+      47.0
+    ],
+    "terrain_m": [
+      36.88,
+      35.06,
+      27.13,
+      9.58,
+      -4.7,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      10.6,
+      -8123.39,
+      2643.22,
+      [
+        "Barrio El Bojar",
+        "Barrio El Bojar"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_13_06",
+    "edge": "e_13_06_0029",
+    "osm": "299278089",
+    "name": "Barrio El Bojar",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -8073.43,
+      37.94,
+      2650.1
+    ],
+    "towards_edge": [
+      0.192,
+      0.981
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3289.9,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      38.0,
+      41.0,
+      45.0,
+      50.0
+    ],
+    "terrain_m": [
+      37.72,
+      32.71,
+      16.9,
+      -4.16,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      21.3,
+      -8077.3,
+      2629.16,
+      [
+        "Barrio El Bojar",
+        "Barrio El Bojar",
+        "1361389994"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_13_06",
+    "edge": "e_13_06_0059",
+    "osm": "1361389995",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -8025.82,
+      36.27,
+      2650.1
+    ],
+    "towards_edge": [
+      -0.991,
+      0.133
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3289.9,
+    "source_continues_outside_to_m": 0.0,
+    "native_m": [
+      35.0,
+      39.0,
+      40.0,
+      39.0
+    ],
+    "terrain_m": [
+      35.55,
+      36.47,
+      37.11,
+      36.94,
+      34.9,
+      31.01,
+      24.28
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      65.0,
+      -7992.77,
+      2614.37,
+      [
+        "Barrio El Bojar",
+        "Barrio El Bojar"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_13_06",
+    "edge": "e_13_06_0070",
+    "osm": "1462284705",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -7820.43,
+      36.84,
+      2652.76
+    ],
+    "towards_edge": [
+      -0.035,
+      0.999
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3287.2,
+    "source_continues_outside_to_m": 50.0,
+    "native_m": [
+      38.0,
+      41.0,
+      44.0,
+      50.0
+    ],
+    "terrain_m": [
+      36.03,
+      28.07,
+      9.94,
+      -5.45,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      30.6,
+      -7825.15,
+      2623.27,
+      [
+        "Barrio El Bojar",
+        "Barrio El Bojar"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_14_06",
+    "edge": "e_14_06_0053",
+    "osm": "747898024",
+    "name": "Barrio La Esprilla",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -7505.56,
+      42.56,
+      2656.92
+    ],
+    "towards_edge": [
+      0.163,
+      0.987
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3283.1,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      43.0,
+      43.0,
+      44.0,
+      45.0
+    ],
+    "terrain_m": [
+      41.68,
+      34.91,
+      16.2,
+      -4.47,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      105.1,
+      -7535.9,
+      2557.1,
+      [
+        "Barrio La Esprilla",
+        "Barrio La Esprilla"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_14_06",
+    "edge": "e_14_06_0014",
+    "osm": "123860970",
+    "name": "Barrio La Esprilla",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -7226.93,
+      39.03,
+      2754.46
+    ],
+    "towards_edge": [
+      -0.088,
+      0.996
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3185.5,
+    "source_continues_outside_to_m": 90.0,
+    "native_m": [
+      45.0,
+      46.0,
+      49.0,
+      53.0
+    ],
+    "terrain_m": [
+      31.96,
+      21.27,
+      4.52,
+      -5.81,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      284.1,
+      -7111.97,
+      2528.52,
+      [
+        "1079985626",
+        "Barrio La Esprilla"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_15_06",
+    "edge": "e_15_06_0005",
+    "osm": "61741416",
+    "name": "Barrio El Cabildo",
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      -6986.82,
+      57.65,
+      2872.18
+    ],
+    "towards_edge": [
+      -0.918,
+      0.396
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3067.8,
+    "source_continues_outside_to_m": 40.0,
+    "native_m": [
+      65.0,
+      66.0,
+      67.0,
+      67.0
+    ],
+    "terrain_m": [
+      49.31,
+      39.97,
+      26.27,
+      1.76,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      172.1,
+      -6837.46,
+      2792.9,
+      [
+        "55625328",
+        "Barrio El Cabildo"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_15_05",
+    "edge": "e_15_05_0001",
+    "osm": "55625328",
+    "name": null,
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      -6830.09,
+      60.95,
+      2954.15
+    ],
+    "towards_edge": [
+      -0.03,
+      1.0
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2985.8,
+    "source_continues_outside_to_m": 65.0,
+    "native_m": [
+      61.0,
+      59.0,
+      57.0,
+      51.0
+    ],
+    "terrain_m": [
+      59.51,
+      52.57,
+      35.05,
+      3.48,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      163.9,
+      -6837.46,
+      2792.9,
+      [
+        "Barrio El Cabildo",
+        "Barrio El Cabildo"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_15_05",
+    "edge": "e_15_05_0000",
+    "osm": "55625327",
+    "name": "Barrio Las Canteras",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -6775.48,
+      54.29,
+      2988.07
+    ],
+    "towards_edge": [
+      -0.841,
+      0.541
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2951.9,
+    "source_continues_outside_to_m": 85.0,
+    "native_m": [
+      56.0,
+      55.0,
+      53.0,
+      50.0
+    ],
+    "terrain_m": [
+      50.11,
+      42.98,
+      25.74,
+      -2.27,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      153.1,
+      -6648.42,
+      2903.17,
+      [
+        "Barrio Las Escuelas",
+        "Barrio Las Escuelas"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_15_05",
+    "edge": "e_15_05_0002",
+    "osm": "123860974",
+    "name": "Barrio Las Escuelas",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -6694.44,
+      34.72,
+      3042.1
+    ],
+    "towards_edge": [
+      -0.203,
+      0.979
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2897.9,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      34.0,
+      32.0,
+      31.0,
+      29.0
+    ],
+    "terrain_m": [
+      33.12,
+      27.47,
+      13.68,
+      -4.38,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      97.3,
+      -6663.98,
+      2949.85,
+      [
+        "Barrio Las Escuelas",
+        "Barrio Las Escuelas"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_16_05",
+    "edge": "e_16_05_0013",
+    "osm": "1280109841",
+    "name": "Barrio Las Escuelas",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -6537.68,
+      23.69,
+      3164.78
+    ],
+    "towards_edge": [
+      -0.931,
+      -0.364
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2775.2,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      24.0,
+      24.0,
+      24.0,
+      25.0
+    ],
+    "terrain_m": [
+      23.48,
+      22.63,
+      20.34,
+      -0.19,
+      -3.38,
+      -5.9,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_16_05",
+    "edge": "e_16_05_0012",
+    "osm": "1065072374",
+    "name": "Barrio Tiendas",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -6380.84,
+      14.23,
+      3414.33
+    ],
+    "towards_edge": [
+      -0.894,
+      0.448
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2525.7,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      15.0,
+      15.0,
+      15.0,
+      15.0
+    ],
+    "terrain_m": [
+      11.67,
+      5.8,
+      -2.35,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      193.7,
+      -6204.6,
+      3334.01,
+      [
+        "Barrio Rebollar",
+        "Barrio Las Tiendas",
+        "Barrio Rebollar"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_16_04",
+    "edge": "e_16_04_0000",
+    "osm": "1545955588",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -6346.08,
+      13.08,
+      3518.62
+    ],
+    "towards_edge": [
+      -0.885,
+      0.465
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2421.4,
+    "source_continues_outside_to_m": 65.0,
+    "native_m": [
+      14.0,
+      14.0,
+      14.0,
+      15.0
+    ],
+    "terrain_m": [
+      -0.43,
+      -1.87,
+      -4.54,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_17_04",
+    "edge": "e_17_04_0000",
+    "osm": "23370039",
+    "name": "Las Portillonas-Santa Cruz de Bezana",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -6155.06,
+      11.66,
+      3685.02
+    ],
+    "towards_edge": [
+      -0.99,
+      -0.14
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2255.0,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      12.0,
+      12.0,
+      12.0,
+      12.0
+    ],
+    "terrain_m": [
+      10.97,
+      9.31,
+      8.06,
+      -1.04,
+      -5.64,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      74.7,
+      -6081.75,
+      3699.37,
+      [
+        "Las Portillonas-Santa Cruz de Bezana",
+        "Revilla de Camargo-Igollo",
+        "Barrio Las Tiendas"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_17_04",
+    "edge": "e_17_04_0004",
+    "osm": "23402449",
+    "name": "Revilla de Camargo-Igollo",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -6066.7,
+      10.37,
+      3743.93
+    ],
+    "towards_edge": [
+      0.32,
+      0.947
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 2196.1,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      11.0,
+      11.0,
+      11.0,
+      11.0
+    ],
+    "terrain_m": [
+      9.25,
+      7.3,
+      3.08,
+      -3.32,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      47.0,
+      -6081.75,
+      3699.37,
+      [
+        "Las Portillonas-Santa Cruz de Bezana",
+        "Las Portillonas-Santa Cruz de Bezana",
+        "Barrio Las Tiendas"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_17_03",
+    "edge": "e_17_03_0002",
+    "osm": "186115633",
+    "name": null,
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      -5804.26,
+      8.65,
+      3985.3
+    ],
+    "towards_edge": [
+      0.224,
+      0.975
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1954.7,
+    "source_continues_outside_to_m": 90.0,
+    "native_m": [
+      8.0,
+      9.0,
+      10.0,
+      10.0
+    ],
+    "terrain_m": [
+      8.2,
+      7.11,
+      4.64,
+      -1.26,
+      -4.59,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      170.7,
+      -5864.76,
+      3826.75,
+      [
+        "186115633",
+        "412947462"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_17_03",
+    "edge": "e_17_03_0000",
+    "osm": "34633229",
+    "name": "Autovía Ronda de la Bahía de Santander",
+    "highway": "motorway",
+    "structure": "ground",
+    "endpoint": [
+      -5767.84,
+      8.95,
+      4031.83
+    ],
+    "towards_edge": [
+      0.238,
+      0.971
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1908.2,
+    "source_continues_outside_to_m": 50.0,
+    "native_m": [
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "terrain_m": [
+      6.27,
+      3.39,
+      6.71,
+      4.31,
+      -4.37,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_17_03",
+    "edge": "e_17_03_0001",
+    "osm": "110363024",
+    "name": "Autovía Ronda de la Bahía de Santander",
+    "highway": "motorway",
+    "structure": "ground",
+    "endpoint": [
+      -5743.11,
+      9.97,
+      4055.56
+    ],
+    "towards_edge": [
+      0.211,
+      0.977
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1884.4,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      10.0,
+      11.0,
+      10.0,
+      10.0
+    ],
+    "terrain_m": [
+      8.45,
+      4.48,
+      -2.75,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_17_03",
+    "edge": "e_17_03_0003",
+    "osm": "186115639",
+    "name": null,
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      -5712.37,
+      8.02,
+      4053.21
+    ],
+    "towards_edge": [
+      -0.228,
+      0.974
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1886.8,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      8.0,
+      8.0,
+      9.0,
+      10.0
+    ],
+    "terrain_m": [
+      7.21,
+      2.94,
+      -4.07,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      27.9,
+      -5699.58,
+      4030.59,
+      [
+        "287958112",
+        "287958132"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_19_03",
+    "edge": "e_19_03_0005",
+    "osm": "36739386",
+    "name": "Barrio Herrera",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -5183.1,
+      14.33,
+      4383.0
+    ],
+    "towards_edge": [
+      -0.646,
+      0.763
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1557.0,
+    "source_continues_outside_to_m": 25.0,
+    "native_m": [
+      14.0,
+      13.0,
+      11.0,
+      10.0
+    ],
+    "terrain_m": [
+      13.04,
+      8.04,
+      -1.3,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      96.7,
+      -5120.94,
+      4308.96,
+      [
+        "Barrio Herrera",
+        "Calle Bolado",
+        "Calle de San Roque"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_19_02",
+    "edge": "e_19_02_0000",
+    "osm": "61737895",
+    "name": null,
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -5031.01,
+      13.84,
+      4511.65
+    ],
+    "towards_edge": [
+      -0.129,
+      0.992
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1428.4,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      14.0,
+      13.0,
+      12.0,
+      11.0
+    ],
+    "terrain_m": [
+      11.52,
+      6.4,
+      -0.23,
+      -5.4,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      104.1,
+      -5048.73,
+      4410.52,
+      [
+        "Calle Bolado",
+        "Calle Bolado"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_19_02",
+    "edge": "e_19_02_0007",
+    "osm": "107998464",
+    "name": null,
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -4794.91,
+      13.9,
+      4776.52
+    ],
+    "towards_edge": [
+      -0.749,
+      0.662
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1163.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      13.0,
+      12.0,
+      11.0,
+      9.0
+    ],
+    "terrain_m": [
+      12.71,
+      8.77,
+      0.2,
+      -5.99,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      135.4,
+      -4697.4,
+      4688.41,
+      [
+        "Avenida de Burgos",
+        "Avenida de Burgos"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_19_02",
+    "edge": "e_19_02_0010",
+    "osm": "273949873",
+    "name": "Avenida de Burgos",
+    "highway": "trunk",
+    "structure": "ground",
+    "endpoint": [
+      -4716.96,
+      13.4,
+      4870.06
+    ],
+    "towards_edge": [
+      -0.107,
+      0.994
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 1069.9,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      13.0,
+      12.0,
+      12.0,
+      10.0
+    ],
+    "terrain_m": [
+      11.98,
+      8.4,
+      3.96,
+      -4.22,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      182.7,
+      -4697.4,
+      4688.41,
+      [
+        "107998464",
+        "Avenida de Burgos"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_20_01",
+    "edge": "e_20_01_0003",
+    "osm": "224861582",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -4484.2,
+      26.51,
+      4991.81
+    ],
+    "towards_edge": [
+      -0.165,
+      0.986
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 948.2,
+    "source_continues_outside_to_m": 5.0,
+    "native_m": [
+      16.0,
+      14.0,
+      13.0,
+      12.0
+    ],
+    "terrain_m": [
+      25.94,
+      20.78,
+      6.92,
+      -5.65,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      23.8,
+      -4479.96,
+      4968.43,
+      [
+        "224861582",
+        "1457996571"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_20_01",
+    "edge": "e_20_01_0000",
+    "osm": "23220833",
+    "name": "Calle de Santa María",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -4397.69,
+      18.05,
+      5032.17
+    ],
+    "towards_edge": [
+      0.161,
+      0.987
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 907.8,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      18.0,
+      17.0,
+      17.0,
+      16.0
+    ],
+    "terrain_m": [
+      17.25,
+      13.44,
+      5.22,
+      -4.24,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      32.3,
+      -4402.9,
+      5000.28,
+      [
+        "Calle de Santa María",
+        "1457996571"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_20_01",
+    "edge": "e_20_01_0004",
+    "osm": "425725641",
+    "name": "Calle de Santa María",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -4360.58,
+      14.98,
+      5050.72
+    ],
+    "towards_edge": [
+      -0.999,
+      -0.046
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 889.3,
+    "source_continues_outside_to_m": 30.0,
+    "native_m": [
+      16.0,
+      17.0,
+      18.0,
+      17.0
+    ],
+    "terrain_m": [
+      13.48,
+      12.47,
+      15.9,
+      8.77,
+      -0.67,
+      -5.87,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      10.0,
+      -4350.64,
+      5051.17,
+      [
+        "Calle de Santa María",
+        "1464097798"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_20_01",
+    "edge": "e_20_01_0006",
+    "osm": "1464097797",
+    "name": "Calle de Santa María",
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -4350.92,
+      15.45,
+      5055.55
+    ],
+    "towards_edge": [
+      -0.065,
+      0.998
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 884.5,
+    "source_continues_outside_to_m": 35.0,
+    "native_m": [
+      15.0,
+      15.0,
+      15.0,
+      14.0
+    ],
+    "terrain_m": [
+      14.75,
+      10.52,
+      0.79,
+      -5.97,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      4.4,
+      -4350.64,
+      5051.17,
+      [
+        "Calle de Santa María",
+        "1464097798"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_21_01",
+    "edge": "e_21_01_0015",
+    "osm": "23220880",
+    "name": "Avenida de la Libertad",
+    "highway": "tertiary",
+    "structure": "ground",
+    "endpoint": [
+      -4093.78,
+      15.94,
+      5171.03
+    ],
+    "towards_edge": [
+      -0.905,
+      0.426
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 769.0,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      16.0,
+      16.0,
+      17.0,
+      16.0
+    ],
+    "terrain_m": [
+      15.29,
+      12.22,
+      6.72,
+      -2.64,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      57.2,
+      -4040.33,
+      5150.66,
+      [
+        "Avenida de la Libertad",
+        "23220911"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_21_01",
+    "edge": "e_21_01_0024",
+    "osm": "23220911",
+    "name": null,
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -4031.32,
+      13.25,
+      5177.5
+    ],
+    "towards_edge": [
+      0.266,
+      0.964
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 762.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      13.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "terrain_m": [
+      12.53,
+      7.93,
+      -1.56,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      28.4,
+      -4040.33,
+      5150.66,
+      [
+        "Avenida de la Libertad",
+        "Avenida de la Libertad"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_21_01",
+    "edge": "e_21_01_0023",
+    "osm": "23220910",
+    "name": null,
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -3935.64,
+      12.92,
+      5155.83
+    ],
+    "towards_edge": [
+      0.31,
+      0.951
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 784.2,
+    "source_continues_outside_to_m": 55.0,
+    "native_m": [
+      12.0,
+      12.0,
+      11.0,
+      10.0
+    ],
+    "terrain_m": [
+      12.48,
+      8.95,
+      0.05,
+      -5.95,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      64.4,
+      -3961.31,
+      5097.23,
+      [
+        "Avenida de la Libertad",
+        "Avenida de la Libertad"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_21_01",
+    "edge": "e_21_01_0020",
+    "osm": "23220901",
+    "name": null,
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -3866.17,
+      11.52,
+      5133.96
+    ],
+    "towards_edge": [
+      0.253,
+      0.968
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 806.0,
+    "source_continues_outside_to_m": 25.0,
+    "native_m": [
+      13.0,
+      12.0,
+      11.0,
+      9.0
+    ],
+    "terrain_m": [
+      8.72,
+      3.88,
+      -3.6,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      33.8,
+      -3874.6,
+      5101.26,
+      [
+        "23220901",
+        "23220905"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_21_01",
+    "edge": "e_21_01_0022",
+    "osm": "23220905",
+    "name": null,
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -3769.92,
+      8.04,
+      5132.66
+    ],
+    "towards_edge": [
+      0.218,
+      0.976
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 807.3,
+    "source_continues_outside_to_m": 5.0,
+    "native_m": [
+      8.0,
+      6.0,
+      6.0,
+      5.0
+    ],
+    "terrain_m": [
+      7.26,
+      3.4,
+      -3.06,
+      -5.98,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      121.5,
+      -3849.77,
+      5095.2,
+      [
+        "23220905",
+        "23220916"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_21_01",
+    "edge": "e_21_01_0018",
+    "osm": "23220899",
+    "name": "Calle de San Antonio",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -3753.62,
+      8.0,
+      5136.64
+    ],
+    "towards_edge": [
+      -0.963,
+      0.268
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 803.4,
+    "source_continues_outside_to_m": 15.0,
+    "native_m": [
+      8.0,
+      7.0,
+      8.0,
+      10.0
+    ],
+    "terrain_m": [
+      7.42,
+      5.3,
+      2.77,
+      -0.85,
+      -5.27,
+      -5.99,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      87.3,
+      -3669.3,
+      5113.97,
+      [
+        "Calle José María Cosío",
+        "Calle de San Antonio"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_21_01",
+    "edge": "e_21_01_0035",
+    "osm": "547214705",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -3730.2,
+      7.82,
+      5144.28
+    ],
+    "towards_edge": [
+      -0.967,
+      0.254
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 795.7,
+    "source_continues_outside_to_m": 25.0,
+    "native_m": [
+      7.0,
+      7.0,
+      7.0,
+      8.0
+    ],
+    "terrain_m": [
+      7.23,
+      6.08,
+      2.35,
+      -2.7,
+      -5.87,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      160.5,
+      -3610.89,
+      5166.2,
+      [
+        "547214705",
+        "547214706"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_22_01",
+    "edge": "e_22_01_0070",
+    "osm": "547214708",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -3629.51,
+      7.08,
+      5191.26
+    ],
+    "towards_edge": [
+      -0.967,
+      0.255
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 748.7,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      7.0,
+      7.0,
+      7.0,
+      7.0
+    ],
+    "terrain_m": [
+      6.51,
+      4.6,
+      0.72,
+      -4.83,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      24.5,
+      -3605.85,
+      5185.03,
+      [
+        "547214706",
+        "547214708"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_22_01",
+    "edge": "e_22_01_0065",
+    "osm": "547214703",
+    "name": "Avenida de Bilbao",
+    "highway": "primary",
+    "structure": "ground",
+    "endpoint": [
+      -3559.47,
+      5.72,
+      5224.13
+    ],
+    "towards_edge": [
+      0.243,
+      0.97
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 715.9,
+    "source_continues_outside_to_m": 20.0,
+    "native_m": [
+      6.0,
+      6.0,
+      5.0,
+      5.0
+    ],
+    "terrain_m": [
+      4.2,
+      0.63,
+      -3.67,
+      -5.97,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      4.3,
+      -3560.5,
+      5219.98,
+      [
+        "Avenida de Bilbao",
+        "Avenida de Bilbao"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_22_01",
+    "edge": "e_22_01_0078",
+    "osm": "924121630",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -3539.36,
+      2.66,
+      5230.83
+    ],
+    "towards_edge": [
+      0.263,
+      0.965
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 709.2,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "terrain_m": [
+      1.99,
+      -1.33,
+      -3.62,
+      -5.97,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      154.5,
+      -3444.77,
+      5156.02,
+      [
+        "924121628",
+        "924121628",
+        "924121630"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_22_01",
+    "edge": "e_22_01_0075",
+    "osm": "924121628",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -3424.95,
+      3.61,
+      5234.66
+    ],
+    "towards_edge": [
+      0.244,
+      0.97
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 705.3,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      2.0,
+      2.0,
+      2.0,
+      3.0
+    ],
+    "terrain_m": [
+      2.81,
+      -0.9,
+      -3.72,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      81.1,
+      -3444.77,
+      5156.02,
+      [
+        "924121628",
+        "924121630",
+        "924121630"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_22_01",
+    "edge": "e_22_01_0077",
+    "osm": "924121630",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -3358.01,
+      2.53,
+      5228.37
+    ],
+    "towards_edge": [
+      0.077,
+      0.997
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 711.6,
+    "source_continues_outside_to_m": 0.0,
+    "native_m": [
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "terrain_m": [
+      -0.21,
+      -1.98,
+      -5.24,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      168.8,
+      -3444.77,
+      5156.02,
+      [
+        "924121628",
+        "924121628",
+        "924121630"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_22_01",
+    "edge": "e_22_01_0083",
+    "osm": "1443047007",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -3259.13,
+      2.67,
+      5253.98
+    ],
+    "towards_edge": [
+      -0.293,
+      0.956
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 686.0,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+    ],
+    "terrain_m": [
+      1.25,
+      -2.1,
+      -4.75,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 27.0,
+    "branch_behind": [
+      74.5,
+      -3213.85,
+      5199.43,
+      [
+        "Avenida de Cantabria",
+        "Avenida de Cantabria"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_22_01",
+    "edge": "e_22_01_0088",
+    "osm": "1443047009",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -3239.74,
+      2.48,
+      5264.05
+    ],
+    "towards_edge": [
+      -0.828,
+      0.561
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 676.0,
+    "source_continues_outside_to_m": 30.0,
+    "native_m": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+    ],
+    "terrain_m": [
+      1.07,
+      -1.43,
+      -4.23,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 5.1,
+    "branch_behind": [
+      2.3,
+      -3237.8,
+      5262.73,
+      [
+        "1443047007",
+        "1443047007"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_22_01",
+    "edge": "e_22_01_0084",
+    "osm": "1443047007",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -3235.19,
+      2.67,
+      5266.45
+    ],
+    "towards_edge": [
+      0.575,
+      0.818
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 673.6,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+    ],
+    "terrain_m": [
+      1.65,
+      1.21,
+      -0.4,
+      -2.56,
+      -4.99,
+      -5.98,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      4.5,
+      -3237.8,
+      5262.73,
+      [
+        "1443047007",
+        "1443047009"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_23_01",
+    "edge": "e_23_01_0006",
+    "osm": "23085690",
+    "name": "Avenida de Cantabria",
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      -3102.57,
+      3.74,
+      5353.35
+    ],
+    "towards_edge": [
+      0.5,
+      0.866
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 586.7,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "terrain_m": [
+      2.95,
+      1.74,
+      1.01,
+      -0.84,
+      -3.95,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      152.6,
+      -3191.1,
+      5229.17,
+      [
+        "1443047007",
+        "Avenida de Cantabria",
+        "1443047007",
+        "1443047007"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_23_00",
+    "edge": "e_23_00_0021",
+    "osm": "307285193",
+    "name": null,
+    "highway": "motorway_link",
+    "structure": "ground",
+    "endpoint": [
+      -2958.95,
+      6.85,
+      5464.39
+    ],
+    "towards_edge": [
+      -0.779,
+      0.626
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 475.6,
+    "source_continues_outside_to_m": 80.0,
+    "native_m": [
+      9.0,
+      9.0,
+      5.0,
+      4.0
+    ],
+    "terrain_m": [
+      5.44,
+      1.37,
+      -4.37,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      24.4,
+      -2941.53,
+      5447.52,
+      [
+        "307285193",
+        "753668034"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_23_00",
+    "edge": "e_23_00_0009",
+    "osm": "32389524",
+    "name": null,
+    "highway": "motorway_link",
+    "structure": "ground",
+    "endpoint": [
+      -2953.55,
+      7.57,
+      5468.76
+    ],
+    "towards_edge": [
+      -0.941,
+      0.339
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 471.2,
+    "source_continues_outside_to_m": 55.0,
+    "native_m": [
+      9.0,
+      9.0,
+      5.0,
+      4.0
+    ],
+    "terrain_m": [
+      6.36,
+      2.2,
+      -3.28,
+      -5.93,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      54.0,
+      -2903.0,
+      5475.41,
+      [
+        "32389524",
+        "71292559"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_23_00",
+    "edge": "e_23_00_0029",
+    "osm": "865401714",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -2936.42,
+      9.02,
+      5483.7
+    ],
+    "towards_edge": [
+      -0.975,
+      0.224
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 456.3,
+    "source_continues_outside_to_m": 50.0,
+    "native_m": [
+      9.0,
+      9.0,
+      7.0,
+      4.0
+    ],
+    "terrain_m": [
+      8.31,
+      5.72,
+      -0.8,
+      -5.93,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      22.6,
+      -2919.7,
+      5489.28,
+      [
+        "71292559",
+        "71292559"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_23_00",
+    "edge": "e_23_00_0016",
+    "osm": "71292559",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -2925.34,
+      8.8,
+      5493.72
+    ],
+    "towards_edge": [
+      -0.785,
+      0.619
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 446.3,
+    "source_continues_outside_to_m": 60.0,
+    "native_m": [
+      9.0,
+      9.0,
+      7.0,
+      5.0
+    ],
+    "terrain_m": [
+      7.87,
+      2.76,
+      -4.26,
+      -6.0,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      7.2,
+      -2919.7,
+      5489.28,
+      [
+        "71292559",
+        "865401714"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_23_00",
+    "edge": "e_23_00_0024",
+    "osm": "465637881",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -2794.89,
+      9.6,
+      5646.54
+    ],
+    "towards_edge": [
+      -0.804,
+      -0.594
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 293.5,
+    "source_continues_outside_to_m": 0.0,
+    "native_m": [
+      9.0,
+      14.0,
+      12.0,
+      11.0
+    ],
+    "terrain_m": [
+      8.76,
+      8.67,
+      8.2,
+      8.07,
+      0.7,
+      -3.02,
+      -5.05
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_24_00",
+    "edge": "e_24_00_0006",
+    "osm": "24982111",
+    "name": null,
+    "highway": "motorway",
+    "structure": "ground",
+    "endpoint": [
+      -2608.41,
+      4.93,
+      5852.5
+    ],
+    "towards_edge": [
+      0.801,
+      0.599
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 87.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "terrain_m": [
+      4.43,
+      2.74,
+      -0.59,
+      -4.96,
+      -5.99,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      377.9,
+      -2839.13,
+      5556.03,
+      [
+        "32389524",
+        "403054791"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_24_00",
+    "edge": "e_24_00_0020",
+    "osm": "403055639",
+    "name": null,
+    "highway": "motorway",
+    "structure": "ground",
+    "endpoint": [
+      -2591.17,
+      4.73,
+      5852.5
+    ],
+    "towards_edge": [
+      0.792,
+      0.611
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 87.5,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      4.0,
+      4.0,
+      5.0,
+      5.0
+    ],
+    "terrain_m": [
+      4.02,
+      2.71,
+      0.02,
+      -4.86,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      361.3,
+      -2815.5,
+      5572.62,
+      [
+        "23085713",
+        "403054790"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_24_00",
+    "edge": "e_24_00_0001",
+    "osm": "23140308",
+    "name": "Avenida La Cerrada",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -2568.77,
+      5.85,
+      5852.5
+    ],
+    "towards_edge": [
+      0.807,
+      0.591
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 87.5,
+    "source_continues_outside_to_m": 25.0,
+    "native_m": [
+      6.0,
+      6.0,
+      5.0,
+      4.0
+    ],
+    "terrain_m": [
+      5.35,
+      3.78,
+      0.46,
+      -4.66,
+      -5.99,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      166.1,
+      -2630.02,
+      5739.62,
+      [
+        "Avenida La Cerrada",
+        "Avenida La Cerrada"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_24_00",
+    "edge": "e_24_00_0019",
+    "osm": "307543846",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -2473.95,
+      1.83,
+      5810.87
+    ],
+    "towards_edge": [
+      0.403,
+      -0.915
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 129.1,
+    "source_continues_outside_to_m": 50.0,
+    "native_m": [
+      6.0,
+      7.0,
+      7.0,
+      8.0
+    ],
+    "terrain_m": [
+      -0.77,
+      0.63,
+      0.74,
+      2.54,
+      7.27,
+      7.79,
+      2.16
+    ],
+    "legacy_barrier_within_m": 50.6,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_24_00",
+    "edge": "e_24_00_0018",
+    "osm": "307543846",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -2447.16,
+      6.48,
+      5767.99
+    ],
+    "towards_edge": [
+      -0.53,
+      0.848
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 172.0,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      8.0,
+      7.0,
+      7.0,
+      6.0
+    ],
+    "terrain_m": [
+      4.98,
+      6.15,
+      2.78,
+      -0.9,
+      -0.01,
+      -0.3,
+      5.5
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      4.7,
+      -2444.69,
+      5764.04,
+      [
+        "Avenida La Cerrada",
+        "Avenida La Cerrada",
+        "Avenida La Cerrada"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_24_00",
+    "edge": "e_24_00_0017",
+    "osm": "307543841",
+    "name": null,
+    "highway": "service",
+    "structure": "ground",
+    "endpoint": [
+      -2348.1,
+      4.91,
+      5665.76
+    ],
+    "towards_edge": [
+      0.973,
+      0.232
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 274.2,
+    "source_continues_outside_to_m": 55.0,
+    "native_m": [
+      6.0,
+      5.0,
+      4.0,
+      2.0
+    ],
+    "terrain_m": [
+      0.23,
+      -2.05,
+      -4.44,
+      -5.99,
+      -6.0,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_24_00",
+    "edge": "e_24_00_0015",
+    "osm": "307543808",
+    "name": "Avenida de Juan Carlos I",
+    "highway": "residential",
+    "structure": "ground",
+    "endpoint": [
+      -2260.28,
+      3.38,
+      5577.94
+    ],
+    "towards_edge": [
+      -0.325,
+      0.946
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 362.1,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+    ],
+    "terrain_m": [
+      2.78,
+      2.0,
+      -1.45,
+      -3.92,
+      -5.71,
+      -6.0,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      149.7,
+      -2186.36,
+      5448.82,
+      [
+        "Avenida de Juan Carlos I",
+        "702110268"
+      ]
+    ],
+    "sector": "canal sur"
+  },
+  {
+    "chunk": "c_10_06",
+    "edge": "e_10_06_0006",
+    "osm": "65619972",
+    "name": null,
+    "highway": "unclassified",
+    "structure": "ground",
+    "endpoint": [
+      -9371.47,
+      55.76,
+      2866.79
+    ],
+    "towards_edge": [
+      0.908,
+      -0.418
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3073.2,
+    "source_continues_outside_to_m": 100.0,
+    "native_m": [
+      55.0,
+      55.0,
+      55.0,
+      55.0
+    ],
+    "terrain_m": [
+      54.99,
+      51.35,
+      43.47,
+      25.59,
+      -0.67,
+      -5.97,
+      -6.0
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [
+      92.3,
+      -9455.41,
+      2903.62,
+      [
+        "65619972",
+        "65620004"
+      ]
+    ],
+    "sector": "otro borde"
+  },
+  {
+    "chunk": "c_11_06",
+    "edge": "e_11_06_0001",
+    "osm": "65689264",
+    "name": "Autovía Cantabria - Meseta",
+    "highway": "motorway",
+    "structure": "ground",
+    "endpoint": [
+      -8878.86,
+      44.06,
+      2733.04
+    ],
+    "towards_edge": [
+      -0.908,
+      0.418
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3207.0,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      46.0,
+      47.0,
+      47.0,
+      48.0
+    ],
+    "terrain_m": [
+      41.45,
+      40.81,
+      43.57,
+      42.42,
+      37.23,
+      24.05,
+      6.6
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "otro borde"
+  },
+  {
+    "chunk": "c_11_06",
+    "edge": "e_11_06_0002",
+    "osm": "307434319",
+    "name": "Autovía Cantabria - Meseta",
+    "highway": "motorway",
+    "structure": "ground",
+    "endpoint": [
+      -8754.01,
+      42.86,
+      2707.63
+    ],
+    "towards_edge": [
+      -0.979,
+      0.202
+    ],
+    "meters_to_mask": 0.0,
+    "meters_to_grid": 3232.4,
+    "source_continues_outside_to_m": 105.0,
+    "native_m": [
+      43.0,
+      43.0,
+      44.0,
+      45.0
+    ],
+    "terrain_m": [
+      41.11,
+      40.28,
+      40.25,
+      39.47,
+      40.51,
+      43.27,
+      44.39
+    ],
+    "legacy_barrier_within_m": 0.0,
+    "branch_behind": [],
+    "sector": "otro borde"
+  }
+]

@@ -16,3 +16,25 @@ MAP_WORLD=/tmp/mundo-pruebas python3 pipeline/build_map.py
 ```
 
 Pruebas Godot en `pipeline/tests/road_rim/`, con `TEST_WORLD` y `PROBE_CASES`. Las rutas de coche en `canal-occidental-01-routes.json` usan `pipeline/tests/somo/terminal-drive.gd` y `DRIVE_ROUTE`. Referencia cartográfica: [IGN PNOA](https://www.ign.es/wms-inspire/pnoa-ma) y geometría de las vías OSM del repositorio. Las demás zonas van en tandas aparte.
+
+## Pase automático para el mapa completo
+
+`audit-priority.json` recoge las 112 entradas del inventario original. Se evalúan todas, pero el pase no imprime una solución forzada. Somo y el primer piloto tienen su propia comprobación. Las calzadas separadas, los sentidos únicos sin alternativa comprobada, los accesos a edificios y el terreno sin margen suficiente quedan fuera del recorte. Para aceptar un cruce, quedan dos ramales utilizables y no terminan en el mismo borde. Si no, el programa busca el primer final corto que deje anchura de giro, pendiente moderada y un acceso de coche continuo. La salida registra por separado cada candidato aplazado.
+
+Desde el mundo anterior al pase (no sobre el resultado ya recortado):
+
+```sh
+base=/ruta/al/mundo-base
+qa=/tmp/fin-vias
+mkdir -p "$qa"
+audit=datos_reales/road_rim/audit-priority.json
+python3 pipeline/pilots/survey_road_rim.py "$base" "$audit" "$qa/survey.json"
+python3 pipeline/pilots/plan_road_rim.py "$base" "$audit" "$qa/survey.json" "$qa" --rejected datos_reales/road_rim/auto-qa-holds.json
+python3 pipeline/pilots/apply_road_rim.py "$base" "$qa/batch.json" "$qa/world"
+python3 pipeline/pilots/merge_rim_terminals.py /ruta/al/road_terminals-base.json "$qa/batch.json" "$qa/manifest.json"
+MAP_ROAD_TERMINALS="$qa/manifest.json" MAP_WORLD="$qa/world" python3 pipeline/build_map.py
+python3 pipeline/tests/road_rim/prepare_probes.py "$qa/batch.json" "$qa/world" "$qa" "$base"
+python3 pipeline/tests/road_rim/check_map.py "$qa" "$qa/world" "$base"
+```
+
+Las pruebas de Godot usan `test-rays.json` y `test-routes.json` como las del piloto. Los descartes de `auto-qa-holds.json` corresponden a esta revisión del terreno o a un acceso que falló en el juego. El primer pase aceptado aplica 13 finales cortos (12 vías OSM); el registro `auto-disposition.json` indica qué quedó fuera y por qué. No se ha recortado ninguna autovía ni se ha cambiado el terreno. `auto-plan.json` fija las posiciones para reconstruir la entrega verificada; no hace falta volver a decidirlas para cargarla.
