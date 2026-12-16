@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "224510471": {
+      "osm_id": 224510471,
+      "source_length_m": 631.16915,
+      "remove": [
+        {
+          "stations_m": [
+            547.42759,
+            557.42759
+          ],
+          "witness_e_n": [
+            [
+              423149.010026804,
+              4810027.10791723
+            ],
+            [
+              423154.0674867622,
+              4810035.734741383
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    },
+    "65620002": {
+      "osm_id": 65620002,
+      "source_length_m": 62.5267,
+      "remove": [
+        {
+          "stations_m": [
+            0.52958,
+            15.52958
+          ],
+          "witness_e_n": [
+            [
+              425734.31216785865,
+              4809443.512887561
+            ],
+            [
+              425728.00346434664,
+              4809457.025589287
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    },
+    "23220833": {
+      "osm_id": 23220833,
+      "source_length_m": 655.42198,
+      "remove": [
+        {
+          "stations_m": [
+            133.2094,
+            140.2094
+          ],
+          "witness_e_n": [
+            [
+              430794.6351429835,
+              4807405.860277968
+            ],
+            [
+              430793.5048625888,
+              4807412.768422827
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_05_07_0011",
+      "chunk": "c_05_07",
+      "way": "224510471",
+      "name": "Santander-Liencres-Puente Arce",
+      "highway": "secondary",
+      "full_edge": false,
+      "cut_e_n": [
+        423154.06746040087,
+        4810035.734756838
+      ],
+      "facing_e_n": [
+        -0.5058192194862704,
+        -0.8626395059341417
+      ],
+      "old_endpoint_e_n": [
+        423150.022,
+        4810028.833
+      ],
+      "stations_m": [
+        547.4275853876453,
+        557.4275851975985
+      ],
+      "bank_range_along_m": 8.0,
+      "treatment": "compact_stop"
+    },
+    {
+      "edge": "e_10_05_0008",
+      "chunk": "c_10_05",
+      "way": "65620002",
+      "name": null,
+      "highway": "service",
+      "full_edge": false,
+      "cut_e_n": [
+        425728.00346434664,
+        4809457.025589287
+      ],
+      "facing_e_n": [
+        0.37083858394874236,
+        -0.9286973374867034
+      ],
+      "old_endpoint_e_n": [
+        425733.221,
+        4809445.189
+      ],
+      "stations_m": [
+        0.5295849054581088,
+        15.529584701588167
+      ],
+      "bank_range_along_m": 13.0,
+      "treatment": "compact_stop"
+    },
+    {
+      "edge": "e_20_01_0000",
+      "chunk": "c_20_01",
+      "way": "23220833",
+      "name": "Calle de Santa María",
+      "highway": "residential",
+      "full_edge": false,
+      "cut_e_n": [
+        430793.5047673107,
+        4807412.768407238
+      ],
+      "facing_e_n": [
+        0.16141397596264792,
+        -0.9868867859911439
+      ],
+      "old_endpoint_e_n": [
+        430794.312,
+        4807407.834
+      ],
+      "stations_m": [
+        133.2093954742735,
+        140.20939541344728
+      ],
+      "bank_range_along_m": 5.0,
+      "treatment": "compact_stop"
+    }
+  ]
+}

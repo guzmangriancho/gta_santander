@@ -70,3 +70,7 @@ Los seis movimientos de prueba se completaron con cuatro ruedas; 488 rayos de v�
 ## El Bojar y acceso de Maliaño
 
 En El Bojar se eliminan 74 m de la cola de la vía troncal hasta el cruce existente, conservando los dos accesos laterales. El barrido también retira 24 m de un vial de servicio en Maliaño hasta su cruce existente. Su OSM de origen contiene dos componentes: la manifestación por componente comprueba longitud y coordenadas, y conserva intacto el otro componente. Los dos recorridos por los accesos retenidos pasan; 8 sondas de retirada sin restos de firme ni traza en el mapa. Ninguna carretera nueva.
+
+## Finales compactos con acceso conservado
+
+`plan_compact_rim.py` prueba cierres estrechos cuando no cabe una zona de giro completa. Exige que la huella de la valla quede en seco y sin edificios, comprueba la rasante y no recorta por delante del último acceso registrado. El primer pase válido recorta 8 m de CA-141, 13 m de un vial de servicio y 5 m en Santa María. El carril y el mapa acaban en el mismo sitio. Pasan las 156 sondas de firme y los tres recorridos completos; el vial empinado registra dos ruedas durante un instante tanto en el mundo anterior como después. El servicio que no acabó su recorrido de prueba no se instaló.

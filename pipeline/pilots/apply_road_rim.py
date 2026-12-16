@@ -239,6 +239,16 @@ for c in idx['chunks']:
 B=Bake(W)
 for m,p,u,w in caps:
  d=np.array([-u[1],u[0]]);q=p+max(2.9,w*.66)*u
+ if m.get('treatment')=='compact_stop':
+  # Existing approaches with frontage do not have room for a full pad.
+  # Use a fence seated on dry ground just past the retained asphalt lip.
+  q=p+.60*u
+  for k in (-.47,0.,.47):
+   x=q+w*k*d;e0=utm(x-.13*d);e1=utm(x+.13*d); y=B.ground(*utm(x))
+   B.box(*e0,*e1,.22,y+.94,y+.94,1.0,'timber')
+  a,b=utm(q-w*.50*d),utm(q+w*.50*d)
+  for h in (.40,.72):B.box(*a,*b,.15,B.ground(*a)+h,B.ground(*b)+h,.16,'timber')
+  continue
  # Terrain-tessellated turnaround seats onto steep native approaches, rather
  # than floating a single flat polygon across a sloping road.
  s0=max(2.9,w*.66); cap_len=s0+.65; across=np.linspace(-1.,1.,9)
