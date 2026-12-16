@@ -5,6 +5,7 @@ submerged and the far east/west flanks taper to water beyond the intended views.
 """
 from __future__ import annotations
 import argparse
+import json
 from pathlib import Path
 import struct
 import numpy as np
@@ -12,14 +13,20 @@ import rasterio
 from scipy.ndimage import map_coordinates
 
 
-def build(source: Path, output: Path) -> None:
+def build(source: Path, output: Path, world_index: Path) -> None:
     with rasterio.open(source) as dem:
         if dem.crs.to_epsg() != 25830:
             raise ValueError("IGN DEM must be ETRS89 / UTM 30N")
         bx, by = np.meshgrid(np.arange(427550., 448451., 50.), np.arange(4809600., 4798550., -50.))
         u, v = (~dem.transform) * (bx, by)
         h = map_coordinates(dem.read(1).astype(np.float32), [v-.5,u-.5], order=1, mode="nearest")
-    north = np.clip((4809600. - by) / 490., 0., 1.)
+    # Clear the entire playable rectangle, including roads and the synthetic
+    # water, rather than starting the decorative MDT inside the old canal.
+    # Two cells of clearance also keep triangles spanning the rim submerged.
+    world = json.loads(world_index.read_text())
+    north_origin = float(world['origin_e_n_m'][1])
+    playable_south = north_origin - float(world['world_bounds_xz'][3])
+    north = np.clip((playable_south - 100. - by) / 490., 0., 1.)
     flanks = np.minimum(np.clip((bx - 427550.) / 1350., 0., 1.), np.clip((448450. - bx) / 1350., 0., 1.))
     # Keep the natural height (including Pico Llen) in the viewing area.
     taper = np.minimum(north, flanks)
@@ -44,5 +51,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("source", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--world-index", type=Path, default=Path(__file__).resolve().parents[2] / "data/processed/world/world_index.json")
     args = p.parse_args()
-    build(args.source, args.output)
+    build(args.source, args.output, args.world_index)

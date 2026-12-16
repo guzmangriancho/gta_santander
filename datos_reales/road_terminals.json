@@ -2064,6 +2064,30 @@
           "bank": "Canal sur (fantasma)"
         }
       ]
+    },
+    "273949873": {
+      "osm_id": 273949873,
+      "source_length_m": 1046.77003,
+      "remove": [
+        {
+          "stations_m": [
+            306.93295,
+            334.43295
+          ],
+          "witness_e_n": [
+            [
+              430474.2337902283,
+              4807562.483456878
+            ],
+            [
+              430477.17863489094,
+              4807589.825327515
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (individual)"
+        }
+      ]
     }
   },
   "surface_ends": [

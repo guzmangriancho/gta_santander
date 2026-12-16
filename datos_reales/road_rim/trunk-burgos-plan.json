@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "273949873": {
+      "osm_id": 273949873,
+      "source_length_m": 1046.77003,
+      "remove": [
+        {
+          "stations_m": [
+            306.93295,
+            334.43295
+          ],
+          "witness_e_n": [
+            [
+              430474.2337902283,
+              4807562.483456878
+            ],
+            [
+              430477.17863489094,
+              4807589.825327515
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Canal sur (individual)"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_19_02_0010",
+      "chunk": "c_19_02",
+      "way": "273949873",
+      "highway": "trunk",
+      "name": "Avenida de Burgos",
+      "full_edge": false,
+      "cut_e_n": [
+        430477.17863489094,
+        4807589.825327515
+      ],
+      "facing_e_n": [
+        -0.21417052089236677,
+        -1.9884996833279729
+      ],
+      "old_endpoint_e_n": [
+        430475.0369296818,
+        4807569.940330688
+      ],
+      "stations_m": [
+        306.9329483320789,
+        334.4329483320789
+      ],
+      "bank_range_along_m": 20.0,
+      "terrain_grade_pct": -7.0,
+      "perpendicular_bank_clear_m": 14.4,
+      "treatment": "setback"
+    }
+  ]
+}
