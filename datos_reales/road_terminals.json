@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "232676599": {
+      "osm_id": 232676599,
+      "source_length_m": 604.6208,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            42.5327
+          ],
+          "witness_e_n": [
+            [
+              439927.346,
+              4809904.293
+            ],
+            [
+              439927.4538,
+              4809870.4083
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "1251290412": {
+      "osm_id": 1251290412,
+      "source_length_m": 247.9875,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            32.2307
+          ],
+          "witness_e_n": [
+            [
+              439927.346,
+              4809904.293
+            ],
+            [
+              439908.5935,
+              4809879.0523
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "725786203": {
+      "osm_id": 725786203,
+      "source_length_m": 199.9381,
+      "remove": [
+        {
+          "stations_m": [
+            134.1627,
+            199.9381
+          ],
+          "witness_e_n": [
+            [
+              439732.4371,
+              4810028.3975
+            ],
+            [
+              439769.829,
+              4810080.983
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "232662233": {
+      "osm_id": 232662233,
+      "source_length_m": 242.8599,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            20.8467
+          ],
+          "witness_e_n": [
+            [
+              439732.687,
+              4810054.382
+            ],
+            [
+              439724.1479,
+              4810035.3644
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "232667094": {
+      "osm_id": 232667094,
+      "source_length_m": 135.413,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            23.7107
+          ],
+          "witness_e_n": [
+            [
+              439732.687,
+              4810054.382
+            ],
+            [
+              439709.1733,
+              4810051.3322
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "19074393": {
+      "osm_id": 19074393,
+      "source_length_m": 1114.1592,
+      "remove": [
+        {
+          "stations_m": [
+            371.7446,
+            404.9576
+          ],
+          "witness_e_n": [
+            [
+              441489.0409,
+              4810471.2433
+            ],
+            [
+              441463.889,
+              4810492.934
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "19206974": {
+      "osm_id": 19206974,
+      "source_length_m": 697.121,
+      "remove": [
+        {
+          "stations_m": [
+            335.4049,
+            407.1594
+          ],
+          "witness_e_n": [
+            [
+              441668.334,
+              4810591.8194
+            ],
+            [
+              441651.481,
+              4810661.416
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "231754158": {
+      "osm_id": 231754158,
+      "source_length_m": 389.9461,
+      "remove": [
+        {
+          "stations_m": [
+            67.8239,
+            116.8239
+          ],
+          "witness_e_n": [
+            [
+              441717.5887,
+              4810711.1209
+            ],
+            [
+              441765.8936,
+              4810703.2759
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "232705082": {
+      "osm_id": 232705082,
+      "source_length_m": 697.1793,
+      "remove": [
+        {
+          "stations_m": [
+            514.3146,
+            553.9377
+          ],
+          "witness_e_n": [
+            [
+              442177.665,
+              4811476.181
+            ],
+            [
+              442217.0363,
+              4811473.3072
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "70542862": {
+      "osm_id": 70542862,
+      "source_length_m": 365.4469,
+      "remove": [
+        {
+          "stations_m": [
+            244.1506,
+            293.1506
+          ],
+          "witness_e_n": [
+            [
+              442272.5395,
+              4811645.2791
+            ],
+            [
+              442318.6705,
+              4811661.7995
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "548692639": {
+      "osm_id": 548692639,
+      "source_length_m": 174.1137,
+      "remove": [
+        {
+          "stations_m": [
+            56.7177,
+            105.7177
+          ],
+          "witness_e_n": [
+            [
+              442278.1455,
+              4812085.6253
+            ],
+            [
+              442230.981,
+              4812072.9211
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "70542651": {
+      "osm_id": 70542651,
+      "source_length_m": 308.0591,
+      "remove": [
+        {
+          "stations_m": [
+            193.3318,
+            231.3318
+          ],
+          "witness_e_n": [
+            [
+              442167.83,
+              4812369.1384
+            ],
+            [
+              442202.8613,
+              4812354.9148
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "1391346782": {
+      "osm_id": 1391346782,
+      "source_length_m": 44.3004,
+      "remove": [
+        {
+          "stations_m": [
+            12.3964,
+            44.3004
+          ],
+          "witness_e_n": [
+            [
+              442155.1157,
+              4812411.6785
+            ],
+            [
+              442140.655,
+              4812383.418
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "233679004": {
+      "osm_id": 233679004,
+      "source_length_m": 148.0901,
+      "remove": [
+        {
+          "stations_m": [
+            3.946,
+            33.946
+          ],
+          "witness_e_n": [
+            [
+              442153.558,
+              4812426.2439
+            ],
+            [
+              442126.6191,
+              4812439.2115
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "301513670": {
+      "osm_id": 301513670,
+      "source_length_m": 474.6697,
+      "remove": [
+        {
+          "stations_m": [
+            122.3426,
+            170.8024
+          ],
+          "witness_e_n": [
+            [
+              442073.11,
+              4812562.215
+            ],
+            [
+              442096.7072,
+              4812604.5414
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "301444493": {
+      "osm_id": 301444493,
+      "source_length_m": 123.5975,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            30.1053
+          ],
+          "witness_e_n": [
+            [
+              442043.989,
+              4812665.035
+            ],
+            [
+              442053.4929,
+              4812693.455
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "301442339": {
+      "osm_id": 301442339,
+      "source_length_m": 367.3948,
+      "remove": [
+        {
+          "stations_m": [
+            48.5055,
+            78.5055
+          ],
+          "witness_e_n": [
+            [
+              442008.6516,
+              4812789.6506
+            ],
+            [
+              441978.7182,
+              4812791.6469
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "40627670": {
+      "osm_id": 40627670,
+      "source_length_m": 1527.8166,
+      "remove": [
+        {
+          "stations_m": [
+            37.3449,
+            77.3449
+          ],
+          "witness_e_n": [
+            [
+              441771.684,
+              4813317.6539
+            ],
+            [
+              441802.0367,
+              4813343.706
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Somo"
+        },
+        {
+          "stations_m": [
+            1354.0613,
+            1394.0613
+          ],
+          "witness_e_n": [
+            [
+              441941.2254,
+              4813182.8574
+            ],
+            [
+              441912.8157,
+              4813154.699
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Somo"
+        }
+      ]
+    },
+    "231466112": {
+      "osm_id": 231466112,
+      "source_length_m": 221.6302,
+      "remove": [
+        {
+          "stations_m": [
+            200.5144,
+            221.6302
+          ],
+          "witness_e_n": [
+            [
+              437883.3765,
+              4809248.8138
+            ],
+            [
+              437866.693,
+              4809261.753
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Pedreña"
+        }
+      ]
+    },
+    "440387483": {
+      "osm_id": 440387483,
+      "source_length_m": 168.262,
+      "remove": [
+        {
+          "stations_m": [
+            36.9706,
+            60.9706
+          ],
+          "witness_e_n": [
+            [
+              437584.335,
+              4809227.97
+            ],
+            [
+              437592.1175,
+              4809205.2768
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Pedreña"
+        }
+      ]
+    },
+    "231466122": {
+      "osm_id": 231466122,
+      "source_length_m": 387.6039,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            23.9327
+          ],
+          "witness_e_n": [
+            [
+              437866.693,
+              4809261.753
+            ],
+            [
+              437890.5169,
+              4809259.5132
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Pedreña"
+        }
+      ]
+    },
+    "231466132": {
+      "osm_id": 231466132,
+      "source_length_m": 204.7682,
+      "remove": [
+        {
+          "stations_m": [
+            161.7051,
+            204.7682
+          ],
+          "witness_e_n": [
+            [
+              438149.1169,
+              4809362.4474
+            ],
+            [
+              438129.138,
+              4809399.995
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Pedreña"
+        }
+      ]
+    },
+    "232571198": {
+      "osm_id": 232571198,
+      "source_length_m": 305.954,
+      "remove": [
+        {
+          "stations_m": [
+            252.4288,
+            305.954
+          ],
+          "witness_e_n": [
+            [
+              437485.2457,
+              4809209.4568
+            ],
+            [
+              437525.734,
+              4809244.466
+            ]
+          ],
+          "treatment": "last_junction",
+          "bank": "Pedreña"
+        }
+      ]
+    },
+    "71900752": {
+      "osm_id": 71900752,
+      "source_length_m": 713.281,
+      "remove": [
+        {
+          "stations_m": [
+            389.0587,
+            441.0587
+          ],
+          "witness_e_n": [
+            [
+              437062.4843,
+              4809348.657
+            ],
+            [
+              437083.4637,
+              4809396.2371
+            ]
+          ],
+          "treatment": "setback",
+          "bank": "Pedreña"
+        }
+      ]
+    }
+  },
+  "surface_ends": [
+    {
+      "osm_id": 231754158,
+      "bank": "Somo",
+      "road": "track",
+      "name": null,
+      "terminal_e_n": [
+        441717.5886798932,
+        4810711.120940144
+      ],
+      "outward_e_n": [
+        1.9915703423903324,
+        -0.18343274295330048
+      ],
+      "setback_along_m": 41
+    },
+    {
+      "osm_id": 70542862,
+      "bank": "Somo",
+      "road": "primary",
+      "name": "El Astillero-Santoña",
+      "terminal_e_n": [
+        442272.53946482483,
+        4811645.27913218
+      ],
+      "outward_e_n": [
+        1.8829011789057404,
+        0.6743019726127386
+      ],
+      "setback_along_m": 41
+    },
+    {
+      "osm_id": 548692639,
+      "bank": "Somo",
+      "road": "track",
+      "name": null,
+      "terminal_e_n": [
+        442230.9810133674,
+        4812072.921081549
+      ],
+      "outward_e_n": [
+        1.8816547768656164,
+        0.6777723077684641
+      ],
+      "setback_along_m": 41
+    },
+    {
+      "osm_id": 70542651,
+      "bank": "Somo",
+      "road": "residential",
+      "name": "Calle Cagigal",
+      "terminal_e_n": [
+        442167.83001192485,
+        4812369.138367579
+      ],
+      "outward_e_n": [
+        1.9162283832556568,
+        -0.5727728893980384
+      ],
+      "setback_along_m": 30
+    },
+    {
+      "osm_id": 233679004,
+      "bank": "Somo",
+      "road": "residential",
+      "name": "Calle Cagigal",
+      "terminal_e_n": [
+        442126.619131847,
+        4812439.211472785
+      ],
+      "outward_e_n": [
+        1.843956810014788,
+        -0.7744825910776854
+      ],
+      "setback_along_m": 22
+    },
+    {
+      "osm_id": 301442339,
+      "bank": "Somo",
+      "road": "track",
+      "name": null,
+      "terminal_e_n": [
+        441978.71815080947,
+        4812791.646915132
+      ],
+      "outward_e_n": [
+        1.9956268233363517,
+        -0.13218767754733562
+      ],
+      "setback_along_m": 22
+    },
+    {
+      "osm_id": 40627670,
+      "bank": "Somo",
+      "road": "residential",
+      "name": "Barrio El Bosque",
+      "terminal_e_n": [
+        441771.6840103497,
+        4813317.653867241
+      ],
+      "outward_e_n": [
+        1.5176357892923988,
+        1.3026057006791234
+      ],
+      "setback_along_m": 32
+    },
+    {
+      "osm_id": 40627670,
+      "bank": "Somo",
+      "road": "residential",
+      "name": "Barrio El Bosque",
+      "terminal_e_n": [
+        441912.8157474861,
+        4813154.699042389
+      ],
+      "outward_e_n": [
+        1.420386806013994,
+        1.4080132534727454
+      ],
+      "setback_along_m": 32
+    },
+    {
+      "osm_id": 440387483,
+      "bank": "Pedreña",
+      "road": "track",
+      "name": null,
+      "terminal_e_n": [
+        437584.33504338266,
+        4809227.970032182
+      ],
+      "outward_e_n": [
+        0.7106950989109464,
+        -1.8694685008376837
+      ],
+      "setback_along_m": 16
+    },
+    {
+      "osm_id": 71900752,
+      "bank": "Pedreña",
+      "road": "unclassified",
+      "name": "Calle Severiano Ballesteros Sota",
+      "terminal_e_n": [
+        437083.4636622815,
+        4809396.237133194
+      ],
+      "outward_e_n": [
+        -0.806899543676991,
+        -1.830003585666418
+      ],
+      "setback_along_m": 44
+    }
+  ]
+}

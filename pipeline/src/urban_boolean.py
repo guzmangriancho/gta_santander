@@ -2066,8 +2066,9 @@ def bake_boolean_urban_meshes(
                             }
                         )
 
-        c0_glob = cx * 100
-        r0_glob = (proj.grid_ny - 1 - cy) * 100
+        lattice_x, lattice_z = terrain.mesh_origin_xz or (proj.world_xmin, proj.world_zmin)
+        c0_glob = round((cxmin - lattice_x) / terrain.mesh_cell_m)
+        r0_glob = round((czmin - lattice_z) / terrain.mesh_cell_m)
         hm_101 = mvz[r0_glob : r0_glob + 101, c0_glob : c0_glob + 101].copy()
 
         chunk_jard_excl = None

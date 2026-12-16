@@ -36,6 +36,7 @@ class TerrainData:
     stats: dict[str, Any]
     mesh_vertex_z: np.ndarray | None = None  # float32 (2001, 4401) exact chunk vertex lattice
     mesh_cell_m: float = 5.0
+    mesh_origin_xz: tuple[float, float] | None = None
 
     def sample_utm_batch(self, pts_utm: np.ndarray) -> np.ndarray:
         """Vectorized bilinear sample of elevation (m) at (N, 2) UTM coordinates."""
@@ -84,8 +85,9 @@ class TerrainData:
 
         mvz = self.mesh_vertex_z
         mh, mw = mvz.shape
-        fc = np.clip((arr[:, 0] - self.projection.world_xmin) / self.mesh_cell_m, 0.0, float(mw - 1) - 1e-5)
-        fr = np.clip((arr[:, 1] - self.projection.world_zmin) / self.mesh_cell_m, 0.0, float(mh - 1) - 1e-5)
+        xmin, zmin = self.mesh_origin_xz or (self.projection.world_xmin, self.projection.world_zmin)
+        fc = np.clip((arr[:, 0] - xmin) / self.mesh_cell_m, 0.0, float(mw - 1) - 1e-5)
+        fr = np.clip((arr[:, 1] - zmin) / self.mesh_cell_m, 0.0, float(mh - 1) - 1e-5)
 
         c0 = np.floor(fc).astype(np.int32)
         r0 = np.floor(fr).astype(np.int32)
@@ -497,6 +499,43 @@ def build_continuous_terrain(
     )
     z_final = np.where(land_mask, z_land, z_outside).astype(np.float32)
 
+    # The ría has separate high-water limits, intertidal flats and a mapped
+    # channel. Use soft slopes instead of stamping a trench or a road causeway
+    # through the whole water polygon. These are game depths, not soundings.
+    estuary_override = np.zeros_like(land_mask)
+    bp = json.loads((repo_root / params["world"]["blueprint_file"]).read_text(encoding="utf-8"))
+    estuary = bp.get("somo_island", {}).get("estuary")
+    if estuary:
+        def paint(geom):
+            mask = np.zeros_like(land_mask, dtype=np.uint8)
+            parts = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
+            for outer, *inner in parts:
+                if len(outer) >= 4:
+                    _fill_poly_subpixel(mask, np.asarray(outer), 1, x0, y_top, px)
+                for hole in inner:
+                    if len(hole) >= 4:
+                        _fill_poly_subpixel(mask, np.asarray(hole), 0, x0, y_top, px)
+            return mask > 0
+
+        rim = paint(estuary["outer"])
+        flats = paint(estuary["intertidal"])
+        spine = np.zeros_like(land_mask, dtype=np.uint8)
+        center = _utm_to_dem_px_float(np.asarray(estuary["thalweg"]["coordinates"]), x0, y_top, px)
+        cv2.polylines(spine, [np.rint(center).astype(np.int32)], False, 1, 1)
+        to_spine = distance_transform_edt(spine == 0).astype(np.float32) * px
+        to_flats = distance_transform_edt(~flats).astype(np.float32) * px
+        rim_distance = distance_transform_edt(~rim).astype(np.float32) * px
+        blend = np.clip(1.0 - rim_distance / 36.0, 0.0, 1.0)
+        blend = np.maximum(blend, np.clip(1.0 - to_flats / 18.0, 0.0, 1.0))
+        blend = np.where(land_mask, 0.0, blend).astype(np.float32)
+        blend *= blend * (3.0 - 2.0 * blend)
+        water = -3.65 + 2.95 * np.clip(to_spine / 52.0, 0.0, 1.0)
+        exposed = np.clip(0.10 + mdt_raw * 0.22, -0.15, 0.48)
+        flat_blend = np.clip(1.0 - to_flats / 17.0, 0.0, 1.0) * np.clip((to_spine - 23.0) / 23.0, 0.0, 1.0)
+        bed = water * (1.0 - flat_blend) + exposed * flat_blend
+        z_final = (z_final * (1.0 - blend) + bed * blend).astype(np.float32)
+        estuary_override = blend > 0.08
+
     # 6. Compute seamless global surface normals on DEM
     dz_dr, dz_dc = np.gradient(z_final, px)
     nx_raw = -dz_dc
@@ -510,10 +549,14 @@ def build_continuous_terrain(
     # 7. Build exact chunk lattice `mesh_vertex_z` (2001 x 4401) enforcing sharp sea boundary
     chunk_cell = float(t_cfg.get("cell_size_m", 5.0))
     steps_per_chunk = int(round(proj.chunk_size_m / chunk_cell))  # 100
-    lat_w = proj.grid_nx * steps_per_chunk + 1  # 4401
-    lat_h = proj.grid_ny * steps_per_chunk + 1  # 2001
-    lat_e = proj.grid_origin_e + np.arange(lat_w, dtype=np.float64) * chunk_cell
-    lat_n = (proj.grid_origin_n + proj.grid_ny * proj.chunk_size_m) - np.arange(lat_h, dtype=np.float64) * chunk_cell
+    cx0, cx1, cy0, cy1 = 0, proj.grid_nx - 1, 0, proj.grid_ny - 1
+    if t_cfg.get("regional_lattice") and island_mask.active_chunks:
+        ax, ay = zip(*island_mask.active_chunks)
+        cx0, cx1, cy0, cy1 = min(ax), max(ax), min(ay), max(ay)
+    lat_w = (cx1 - cx0 + 1) * steps_per_chunk + 1
+    lat_h = (cy1 - cy0 + 1) * steps_per_chunk + 1
+    lat_e = proj.grid_origin_e + cx0 * proj.chunk_size_m + np.arange(lat_w, dtype=np.float64) * chunk_cell
+    lat_n = proj.grid_origin_n + (cy1 + 1) * proj.chunk_size_m - np.arange(lat_h, dtype=np.float64) * chunk_cell
     lee, lnn = np.meshgrid(lat_e, lat_n)
 
     def _bilerp_lat(arr: np.ndarray) -> np.ndarray:
@@ -534,7 +577,7 @@ def build_continuous_terrain(
     lat_land = land_mask[lat_rr, lat_rc]
     lat_edge_z = edge_z[lat_rr, lat_rc]
     mesh_vertex_z = np.where(lat_land, np.maximum(mesh_vertex_z, min_coast), mesh_vertex_z)
-    mesh_vertex_z = np.where((~lat_land) & (lat_edge_z <= 2.5), np.minimum(mesh_vertex_z, -1.50), mesh_vertex_z).astype(np.float32)
+    mesh_vertex_z = np.where((~lat_land) & (lat_edge_z <= 2.5) & (~estuary_override[lat_rr, lat_rc]), np.minimum(mesh_vertex_z, -1.50), mesh_vertex_z).astype(np.float32)
 
     # Apply bespoke Centro Botin / Jardines de Pereda bay shoreline cutout if present
     pereda_water_mask = np.zeros_like(lat_land, dtype=bool)
@@ -542,8 +585,8 @@ def build_continuous_terrain(
     if pereda_cut_path.exists():
         p_cut = json.loads(pereda_cut_path.read_text(encoding="utf-8"))
         for wx_c, wz_c, tgt_y in p_cut.get("terrain_cutout_world_xzy", []):
-            ic = int(round((float(wx_c) - proj.world_xmin) / chunk_cell))
-            ir = int(round((float(wz_c) - proj.world_zmin) / chunk_cell))
+            ic = int(round((float(wx_c) + proj.origin_x - lat_e[0]) / chunk_cell))
+            ir = int(round((float(wz_c) - proj.origin_y + lat_n[0]) / chunk_cell))
             if 0 <= ic < lat_w and 0 <= ir < lat_h:
                 mesh_vertex_z[ir, ic] = min(mesh_vertex_z[ir, ic], np.float32(tgt_y))
                 if float(tgt_y) < min_coast:
@@ -584,7 +627,7 @@ def build_continuous_terrain(
     ov_edge_z = edge_z[ov_rr, ov_rc]
     # Tuck only inland high hills slightly (-0.08m); keep low land >= +0.30m and water <= -1.55m
     oz = np.where(ov_land, np.where(oz > 4.0, oz - 0.08, np.maximum(oz, 0.30)), oz)
-    oz = np.where((~ov_land) & (ov_edge_z <= 2.5), np.minimum(oz, -1.55), oz)
+    oz = np.where((~ov_land) & (ov_edge_z <= 2.5) & (~estuary_override[ov_rr, ov_rc]), np.minimum(oz, -1.55), oz)
 
     onx = _bilerp_ov(nx_grid)
     ony = _bilerp_ov(ny_grid)
@@ -615,8 +658,8 @@ def build_continuous_terrain(
     lx_grid, lz_grid = np.meshgrid(local_offs, local_offs)
 
     for cx, cy in island_mask.active_chunks:
-        c0 = cx * steps_per_chunk
-        r0 = (proj.grid_ny - 1 - cy) * steps_per_chunk
+        c0 = (cx - cx0) * steps_per_chunk
+        r0 = (cy1 - cy) * steps_per_chunk
         cz = mesh_vertex_z[r0 : r0 + c_gw, c0 : c0 + c_gw]
         cnx = lat_nx[r0 : r0 + c_gw, c0 : c0 + c_gw]
         cny = lat_ny[r0 : r0 + c_gw, c0 : c0 + c_gw]
@@ -656,8 +699,8 @@ def build_continuous_terrain(
         "overview_land_min_m": round(float(oz[ov_land].min()), 3),
         "overview_water_low_max_m": round(float(oz[(~ov_land) & (ov_edge_z <= 2.5)].max()), 3),
         "runway_target_elev_m": runway_elev,
-        "runway_min_m": round(float(z_final[runway_mask].min()), 3),
-        "runway_max_m": round(float(z_final[runway_mask].max()), 3),
+        "runway_min_m": round(float(z_final[runway_mask].min()), 3) if runway_mask.any() else None,
+        "runway_max_m": round(float(z_final[runway_mask].max()), 3) if runway_mask.any() else None,
         "brazo_ficticio_z_minmax_m": [round(brazo_min, 3), round(brazo_max, 3)],
         "somo_channel_z_minmax_m": [round(somo_ch_min, 3), round(somo_ch_max, 3)],
         "far_outside_max_z_m": round(far_outside_max, 3),
@@ -677,4 +720,5 @@ def build_continuous_terrain(
         stats=terrain_stats,
         mesh_vertex_z=mesh_vertex_z,
         mesh_cell_m=chunk_cell,
+        mesh_origin_xz=(float(lat_e[0] - proj.origin_x), float(proj.origin_y - lat_n[0])),
     )

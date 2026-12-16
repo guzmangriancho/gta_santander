@@ -72,6 +72,11 @@ uniform bool liencres_valdearenas_enabled = false;
 uniform sampler2D liencres_valdearenas : filter_linear, repeat_disable;
 uniform bool liencres_canallave_enabled = false;
 uniform sampler2D liencres_canallave : filter_linear, repeat_disable;
+uniform bool ria_land_enabled = false;
+uniform sampler2D ria_land_atlas : filter_linear, repeat_disable;
+uniform bool pedrena_golf_enabled = false;
+uniform sampler2D pedrena_golf_atlas : filter_linear, repeat_disable;
+
 uniform bool puntal_sand_enabled = false;
 uniform sampler2D puntal_sand : filter_linear, repeat_disable;
 uniform bool somo_e_enabled = false;
@@ -243,6 +248,29 @@ void fragment() {
 	float rock_t = smoothstep(0.20, 0.44, slope);
 	if (y > -0.5) {
 		col = mix(col, col_cliff, rock_t);
+	}
+
+	if (ria_land_enabled && y > -.2 && y < 4.5) {
+		vec2 ruv=(v_world_pos.xz-vec2(2658.,1070.))/vec2(3640.,2840.);
+		if (min(ruv.x,ruv.y)>0. && max(ruv.x,ruv.y)<1.) {
+			vec3 est=texture(ria_land_atlas,ruv).rgb;
+			float crisp=coast_noise(v_world_pos.xz*.31);
+			vec3 silt=vec3(.38,.33,.235)*(.91+crisp*.17);
+			vec3 marsh=vec3(.24,.37,.195)*(.86+crisp*.21);
+			col=mix(col,mix(silt,marsh,smoothstep(.04,1.27,y+crisp*.45)),smoothstep(.13,.63,est.b)*(1.-smoothstep(2.4,4.5,y)));
+		}
+	}
+	if (pedrena_golf_enabled) {
+		vec2 guv=(v_world_pos.xz-vec2(2798.,1570.))/vec2(860.,970.);
+		if (min(guv.x,guv.y)>0. && max(guv.x,guv.y)<1.) {
+			vec4 g=texture(pedrena_golf_atlas,guv);
+			float stripes=sin(dot(v_world_pos.xz,vec2(.25,.11)))*.014;
+			float grain=coast_noise(v_world_pos.xz*.16)*.08;
+			col=mix(col,vec3(.272,.48,.205)+stripes+grain,g.r*.85);
+			col=mix(col,vec3(.33,.52,.23)+stripes*.44,g.g*.83);
+			col=mix(col,vec3(.11,.21,.18)+grain*.29,smoothstep(.05,.40,g.b));
+			col=mix(col,vec3(.70,.64,.48)*(.96+grain),smoothstep(.43,.90,g.b));
+		}
 	}
 
 	// Primera del Sardinero beside Maremondo: this surveyed upper beach sits
@@ -646,6 +674,41 @@ func _load_tunnel_sea_mesh(path: String) -> ArrayMesh:
 	return mesh
 
 
+# Selected low-detail native building silhouettes across the bay. Close
+# streaming substitutes the actual building render, colliders and details.
+var _bay_silhouettes: Dictionary = {}
+var _bay_silhouettes_enabled: bool = true
+
+func mount_bay_silhouettes(world_dir: String, world_idx: Dictionary, materials: Array[Material]) -> void:
+	var picked: Array = world_idx.get("somo_bay_skyline_chunks", [])
+	if picked.is_empty():
+		return
+	for data_v: Variant in world_idx.get("chunks", []):
+		var data: Dictionary = data_v as Dictionary
+		if not picked.has(data.get("id", "")) or not data.get("has_buildings_mesh", false):
+			continue
+		var path := world_dir.path_join(String(data["dir"])).path_join("buildings_mesh.bin")
+		var far_mesh := WorldDataLoader.load_buildings_mesh(path, materials)
+		if far_mesh == null:
+			continue
+		var center: Array = data["center_world_xz"]
+		var piece := MeshInstance3D.new()
+		piece.name = "BaySilhouette_" + String(data["id"])
+		piece.position = Vector3(float(center[0]), 0., float(center[1]))
+		piece.mesh = far_mesh
+		piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		piece.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		add_child(piece)
+		_bay_silhouettes[Vector2i(int(data["cx"]), int(data["cy"]))] = piece
+
+
+func set_bay_silhouettes_enabled(enabled: bool) -> void:
+	_bay_silhouettes_enabled = enabled
+	for key_v: Variant in _bay_silhouettes:
+		var key: Vector2i = key_v
+		(_bay_silhouettes[key] as MeshInstance3D).visible = enabled and _chunk_mask_img.get_pixel(key.x, key.y).r < .5
+
+
 func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3D, road: StandardMaterial3D, lite: bool = false) -> ShaderMaterial:
 	var gxy: Array = world_idx["grid_size_x_y"]
 	_grid_nx = int(gxy[0])
@@ -677,6 +740,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_sea_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	_sea_mi.material_override = sea_mat
 	add_child(_sea_mi)
+	_mount_bahia_south_backdrop(world_dir)
 
 	if lite:
 		return _build_lite_terrain(world_dir, world_idx, grid_origin_world_xz, Vector2(wb[0], wb[1]), chunk_size)
@@ -687,6 +751,14 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var rollout_atlas := load("res://pilot_coastal_materials/atlas-costa-cabo-mayor-oeste.png") as Texture2D
 	var rollout_bounds := Vector4(50.0, -3540.0, 1040.0, 480.0)
 	var foam_atlas := load("res://pilot_coastal_materials/atlas-mag-foam.png") as Texture2D
+	var ria_path := "res://pilot_coastal_materials/atlas-ria-cubas.png"
+	var ria_atlas: Texture2D = null
+	if world_idx.has("somo_bay_skyline_chunks") and ResourceLoader.exists(ria_path, "Texture2D"):
+		ria_atlas = load(ria_path) as Texture2D
+	var pedrena_path := "res://pilot_coastal_materials/atlas-pedrena-golf.png"
+	var pedrena_golf: Texture2D = null
+	if world_idx.has("somo_bay_skyline_chunks") and ResourceLoader.exists(pedrena_path, "Texture2D"):
+		pedrena_golf = load(pedrena_path) as Texture2D
 	if foam_atlas != null:
 		var foam_mat := ShaderMaterial.new()
 		foam_mat.shader = preload("res://shaders/magdalena_foam.gdshader")
@@ -699,6 +771,10 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 			foam_mat.set_shader_parameter("coast_rollout_enabled", true)
 		_set_covachos_coast(foam_mat, covachos_atlas, covachos_bounds)
 		_set_coast_pages(foam_mat,coast_pages)
+		if ria_atlas != null:
+			foam_mat.set_shader_parameter("ria_cubas_atlas", ria_atlas)
+			foam_mat.set_shader_parameter("ria_cubas_bounds", Vector4(2658, 1070, 3640, 2840))
+			foam_mat.set_shader_parameter("ria_cubas_enabled", true)
 		_sea_mi.material_override = foam_mat
 
 	var liencres := {}
@@ -749,6 +825,7 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
 		_set_covachos_coast(ov_mat, covachos_atlas, covachos_bounds)
 		_set_coast_pages(ov_mat,coast_pages)
+		_set_somo_landscape(ov_mat, ria_atlas, pedrena_golf)
 		_mount_overview(world_dir, ov_mat)
 
 	# 3. Return shared detail terrain material (without discard) for high-res chunks
@@ -774,7 +851,43 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)
 	_set_coast_pages(detail,coast_pages)
+	_set_somo_landscape(detail, ria_atlas, pedrena_golf)
 	return detail
+
+
+static func _set_somo_landscape(mat: ShaderMaterial, ria: Texture2D, golf: Texture2D) -> void:
+	if ria != null:
+		mat.set_shader_parameter("ria_land_atlas", ria)
+		mat.set_shader_parameter("ria_land_enabled", true)
+	if golf != null:
+		mat.set_shader_parameter("pedrena_golf_atlas", golf)
+		mat.set_shader_parameter("pedrena_golf_enabled", true)
+
+
+func _mount_bahia_south_backdrop(world_dir: String) -> void:
+	var path := world_dir.path_join("bahia_south_backdrop.bin")
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return
+	if file.get_buffer(4).get_string_from_ascii() != "GTAT" or file.get_32() != 1:
+		return
+	var w := file.get_32()
+	var h := file.get_32()
+	if w < 2 or h < 2 or w > 1200 or h > 1200 or file.get_length() != 16 + 24 * w * h:
+		return
+	file.close()
+	var terrain_material := StandardMaterial3D.new()
+	terrain_material.albedo_color = Color(0.36, 0.43, 0.34)
+	terrain_material.roughness = 1.0
+	var mesh := WorldDataLoader.load_terrain_mesh(path, WorldDataLoader.build_grid_indices(w, h), terrain_material)
+	if mesh == null:
+		return
+	var backdrop := MeshInstance3D.new()
+	backdrop.name = "BahiaSouthBackdropVisualOnly"
+	backdrop.mesh = mesh
+	backdrop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	backdrop.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	add_child(backdrop)
 
 
 func _mount_overview(world_dir: String, material: ShaderMaterial) -> void:
@@ -1099,6 +1212,9 @@ func set_chunk_loaded(cx: int, cy: int, loaded: bool) -> void:
 		return
 	var v := 1.0 if loaded else 0.0
 	_chunk_mask_img.set_pixel(cx, cy, Color(v, 0.0, 0.0, 1.0))
+	var silhouette := _bay_silhouettes.get(Vector2i(cx, cy)) as MeshInstance3D
+	if silhouette != null:
+		silhouette.visible = _bay_silhouettes_enabled and not loaded
 	_mask_dirty = true
 
 

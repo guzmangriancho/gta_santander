@@ -26,6 +26,7 @@ from .coords import (
     ring_signed_area_xz,
 )
 from .island_mask import IslandMask
+from .terminal_roads import load_road_terminals, trim_road_source
 from .terrain import TerrainData
 try:
     from ..tunnels.portal_grade import tunnel_profiles
@@ -293,7 +294,7 @@ def _load_surface_parking_pois_xz(
 
 def _build_island_land_eroded_xz(island_mask: IslandMask, proj: WorldProjection, erode_m: float = 1.5) -> BaseGeometry:
     polys: list[Polygon] = []
-    for ring_utm in (island_mask.main_ring_utm, island_mask.somo_ring_utm):
+    for ring_utm in island_mask.shoreline_rings():
         xz = normalize_ring_winding(proj.utm_ring_to_xz(ring_utm.tolist()), clockwise=True)
         if len(xz) >= 3:
             p = Polygon(xz)
@@ -605,6 +606,7 @@ def prepare_global_road_network(
     calles_path = repo_root / params["world"]["vector_dir"] / "calles_osm.geojson"
     features = json.loads(calles_path.read_text(encoding="utf-8"))["features"]
 
+    road_terminals = load_road_terminals(repo_root)
     raw_ways: list[dict[str, Any]] = []
     aeroway_features: list[dict[str, Any]] = []
     explicit_parking_polys: list[Polygon] = []
@@ -761,9 +763,19 @@ def prepare_global_road_network(
             sw_r = 0.0 if sw_hint["right"] in ("none", "separate") else base_sw
 
         lines = [geom["coordinates"]] if gtype == "LineString" else geom["coordinates"]
+        if osm_id in road_terminals:
+            if gtype != "LineString":
+                raise ValueError(f"Unexpected multipart source for OSM {osm_id} with road terminal")
+            lines = trim_road_source(lines[0], road_terminals[osm_id])
         kept_any = False
         for line in lines:
-            runs = island_mask.clip_polyline_to_islands(line, sample_step_m=4.0)
+            # Two surveyed CA-141 spans intentionally cross real water between the
+            # Somo and Pedreña shores. Keep the mapped abutment connections
+            # too; a few metres otherwise fall in the tidal transition mesh.
+            if osm_id in {"5021614", "440470096", "78149521", "440470095"} and len(island_mask.pedrena_ring_utm):
+                runs = [(2, line)]
+            else:
+                runs = island_mask.clip_polyline_to_islands(line, sample_step_m=4.0)
             for isl_id, pts_utm in runs:
                 pts_clean = _dedup_pts_utm(pts_utm, min_d=0.1)
                 if len(pts_clean) < 2:
@@ -1526,6 +1538,25 @@ def finalize_and_export_roads(
                 y_fin = np.maximum(y_base, needed)
             y_fin[0] = max(y_nu, float(needed[0]))
             y_fin[-1] = max(y_nv, float(needed[-1]))
+
+        if len(island_mask.pedrena_ring_utm) and e["osm_id"] in {"5021614", "440470096", "78149521", "440470095"}:
+            # One continuous hand-authored grade through both mapped bridge
+            # ways. Do not restart the sinusoidal generic profile at the OSM
+            # split in mid-channel. Ends blend into the native road approaches.
+            west = np.array(proj.utm_to_xz(438846.296, 4810856.822))
+            east = np.array(proj.utm_to_xz(439145.055, 4810965.330))
+            axis = (east - west) / np.linalg.norm(east - west)
+            station = (np.asarray(e["pts_w2d"]) - west) @ axis
+            span = np.linalg.norm(east - west)
+            if e["structure"] == "bridge":
+                y_fin = np.interp(station, [0., 64., 124., 208., 258., span], [3.98, 4.86, 5.58, 6.31, 6.56, 6.58])
+            else:
+                is_west = e["osm_id"] == "78149521"
+                other = -station if is_west else station - span
+                weight = np.clip(1. - other / (32. if is_west else 24.), 0., 1.)
+                weight = weight * weight * (3.-2.*weight)
+                profile = 3.98 + station * 0.01375 if is_west else 6.58 + (station - span) * 0.00033
+                y_fin = np.maximum(y_fin * (1.-weight) + profile * weight, st_arr + asphalt_clr)
 
         e["pts_world_3d"] = [
             [round(px, 3), round(float(py), 3), round(pz, 3)]

@@ -329,6 +329,7 @@ func initialize(world_dir: String, texture_max_size: int = 0, terrain_lite: bool
 	_overview.name = "OverviewAndSea"
 	add_child(_overview)
 	_terrain_mat = _overview.build(_world_dir, world_index, _sidewalk_mat, _road_mat, terrain_lite)
+	_overview.mount_bay_silhouettes(_world_dir, world_index, _bldg_mats)
 
 	var dune_grass := preload("res://scripts/world/PuntalDryGrass.gd").new()
 	dune_grass.name = "PuntalDryGrass"
@@ -496,6 +497,8 @@ func _init_shared_resources() -> void:
 func toggle_layer(key: String) -> bool:
 	var new_val := not bool(_layer_flags.get(key, true))
 	_layer_flags[key] = new_val
+	if key == "buildings" and _overview != null:
+		_overview.set_bay_silhouettes_enabled(new_val)
 	if key == "overview" and _overview != null:
 		_overview.set_overview_visible(new_val)
 	else:

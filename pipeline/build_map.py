@@ -8,16 +8,18 @@ Outputs (data/processed/world/map/):
 from __future__ import annotations
 
 import json
+import os
 import struct
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+from src.terminal_roads import load_road_terminals, trim_road_source
 from shapely.geometry import LineString, Polygon, box, shape
 
 ROOT = Path(__file__).resolve().parents[1]
 VEC = ROOT / "datos_reales" / "vectorial"
-WORLD = ROOT / "data" / "processed" / "world"
+WORLD = Path(os.environ.get("MAP_WORLD", ROOT / "data" / "processed" / "world"))
 OUT = WORLD / "map"
 
 idx = json.loads((WORLD / "world_index.json").read_text(encoding="utf8"))
@@ -31,9 +33,12 @@ OE, ON = idx["origin_e_n_m"]
 BX0, BZ0, BX1, BZ1 = idx["world_bounds_xz"]
 BOUNDS = box(BX0, BZ0, BX1, BZ1)
 bp = json.loads((ROOT / "datos_reales" / "island_blueprint.json").read_text(encoding="utf8"))
+outlines = [bp[key]["outline"] for key in ("island", "somo_island")]
+if "pedrena_outline" in bp["somo_island"]:
+    outlines.append(bp["somo_island"]["pedrena_outline"])
 LAND = unary_union([
-    make_valid(Polygon([(e-OE, ON-n) for e, n in bp[key]["outline"]["coordinates"][0]]))
-    for key in ("island", "somo_island")
+    make_valid(Polygon([(e-OE, ON-n) for e, n in outline["coordinates"][0]]))
+    for outline in outlines
 ]).intersection(BOUNDS)
 # Conservatively inset by one metre to account for integer coordinate encoding.
 ROAD_LAND = LAND.buffer(-0.8)
@@ -89,6 +94,7 @@ def build_roads() -> tuple[list, list[str]]:
     name_idx: dict[str, int] = {}
     roads = []
     bridge_masks = baked_bridge_masks()
+    road_terminals = load_road_terminals(ROOT)
     for f in data["features"]:
         p = f["properties"]
         cls = ROAD_CLASS.get(p.get("highway") or "")
@@ -110,7 +116,12 @@ def build_roads() -> tuple[list, list[str]]:
                 name_idx[nm] = len(names)
                 names.append(nm)
             ni = name_idx[nm]
-        bridge = bridge_masks.get(str(p.get("osm_id")))
+        osm_id = str(p.get("osm_id"))
+        bridge = bridge_masks.get(osm_id)
+        if osm_id in road_terminals:
+            if g["type"] != "LineString":
+                raise ValueError(f"Unexpected multipart source for OSM {osm_id} with road terminal")
+            lines = trim_road_source(lines[0], road_terminals[osm_id])
         for line in lines:
             pts = [xz(c[0], c[1]) for c in line]
             if len(pts) < 2 or not any(inside(x, z) for x, z in pts):

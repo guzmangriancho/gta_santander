@@ -17,6 +17,10 @@ uniform vec2 coast_page_origin;
 uniform vec2 coast_page_size;
 uniform float coast_page_m = 500.;
 
+uniform bool ria_cubas_enabled = false;
+uniform sampler2D ria_cubas_atlas : filter_linear, repeat_disable;
+uniform vec4 ria_cubas_bounds;
+
 uniform float frozen_phase = -1.0;
 varying vec2 world_xz;
 
@@ -70,7 +74,21 @@ void fragment() {
 			foam=shore.g*max(inner,spray)*(1.0-smoothstep(.4,1.7,length(fwidth(world_xz))));
 		}
 	}
-	ALBEDO=mix(sea_color.rgb,vec3(.76,.82,.82),foam*.82);
-	ROUGHNESS=mix(.22,.89,foam);
+	vec3 base=sea_color.rgb;
+	float estuary=0.;
+	if (ria_cubas_enabled) {
+		vec2 ruv=(world_xz-ria_cubas_bounds.xy)/ria_cubas_bounds.zw;
+		if (min(ruv.x,ruv.y)>0. && max(ruv.x,ruv.y)<1.) {
+			vec3 r=texture(ria_cubas_atlas,ruv).rgb;
+			estuary=r.r;
+			float grain=noise2(world_xz*.051)-.5;
+			vec3 channel=vec3(.095,.255,.264)+grain*.045;
+			vec3 banks=vec3(.32,.36,.264)+grain*.053;
+			base=mix(base,mix(channel,banks,clamp(r.g*.81+r.b*.28,0.,.89)),estuary*.89);
+			foam*=1.-estuary*.83;
+		}
+	}
+	ALBEDO=mix(base,vec3(.76,.82,.82),foam*.82);
+	ROUGHNESS=mix(mix(.22,.31,estuary),.89,foam);
 	METALLIC=.08*(1.0-foam);
 }

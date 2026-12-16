@@ -131,12 +131,14 @@ class IslandMask:
 
     main_ring_utm: np.ndarray
     somo_ring_utm: np.ndarray
+    pedrena_ring_utm: np.ndarray
     somo_env_utm: np.ndarray
     rework_polys_utm: list[np.ndarray]
     envelope_bboxes: list[tuple[np.ndarray, float, float, float, float]]
 
     main_tree: cKDTree
     somo_tree: cKDTree
+    pedrena_tree: cKDTree | None
     brazo_ficticio_utm: np.ndarray
     somo_channel_utm: np.ndarray
     brazo_tree: cKDTree
@@ -154,6 +156,15 @@ class IslandMask:
     coast_features_count: int
     airport_blueprint: dict[str, Any]
     landmarks_blueprint: list[dict[str, Any]]
+
+    def shoreline_rings(self) -> tuple[np.ndarray, ...]:
+        return (self.main_ring_utm, self.somo_ring_utm, self.pedrena_ring_utm)
+
+    def _somo_contains(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
+        hit = point_in_ring_batch(x, y, self.somo_ring_utm)
+        if len(self.pedrena_ring_utm):
+            hit |= point_in_ring_batch(x, y, self.pedrena_ring_utm)
+        return hit
 
     def utm_to_island_id_fast(self, e: float, n: float) -> int:
         c = int(round((e - self.dem_x0) / self.dem_px - 0.5))
@@ -177,7 +188,7 @@ class IslandMask:
         ys = np.array([n], dtype=np.float64)
         if point_in_ring_batch(xs, ys, self.main_ring_utm)[0]:
             return 1
-        if point_in_ring_batch(xs, ys, self.somo_ring_utm)[0]:
+        if self._somo_contains(xs, ys)[0]:
             return 2
         return 0
 
@@ -251,6 +262,7 @@ class IslandMask:
         # Exact vector test on borderline candidates
         m_mask = point_in_ring_batch(pts[:, 0], pts[:, 1], self.main_ring_utm)
         island_id = 0
+        on_pedrena = False
         any_in = bool(m_mask.any())
         if m_mask.all():
             island_id = 1
@@ -259,12 +271,21 @@ class IslandMask:
             any_in = bool(s_mask.any())
             if s_mask.all():
                 island_id = 2
+            elif not any_in and len(self.pedrena_ring_utm):
+                h = point_in_ring_batch(pts[:, 0], pts[:, 1], self.pedrena_ring_utm)
+                any_in = bool(h.any())
+                if h.all():
+                    island_id = 2
+                    on_pedrena = True
 
         if island_id == 0:
             return False, 0, "crossing_outline" if any_in else "outside"
 
         outline = self.main_ring_utm if island_id == 1 else self.somo_ring_utm
         outline_tree = self.main_tree if island_id == 1 else self.somo_tree
+        if on_pedrena:
+            outline, outline_tree = self.pedrena_ring_utm, self.pedrena_tree
+        assert outline_tree is not None
         for ring in rings_utm:
             r_arr = np.asarray(ring, dtype=np.float64)[:, :2]
             if len(r_arr) > 1 and np.allclose(r_arr[0], r_arr[-1]):
@@ -339,7 +360,7 @@ class IslandMask:
                 m_hit[sl] = point_in_ring_batch(ae[sl], ay[sl], self.main_ring_utm)
                 not_m = ~m_hit[sl]
                 if not_m.any():
-                    s_hit[sl][not_m] = point_in_ring_batch(ae[sl][not_m], ay[sl][not_m], self.somo_ring_utm)
+                    s_hit[sl][not_m] = self._somo_contains(ae[sl][not_m], ay[sl][not_m])
             out[amb_idx[m_hit]] = 1
             out[amb_idx[s_hit]] = 2
         return out.tolist()
@@ -442,6 +463,12 @@ def build_island_mask(
     main_ring = np.asarray(main_raw[:-1] if main_raw[0] == main_raw[-1] else main_raw, dtype=np.float64)[:, :2]
     somo_ring = np.asarray(somo_raw[:-1] if somo_raw[0] == somo_raw[-1] else somo_raw, dtype=np.float64)[:, :2]
 
+    pedrena = bp["somo_island"].get("pedrena_outline")
+    ps = pedrena["coordinates"][0] if pedrena else []
+    if ps and ps[0] == ps[-1]:
+        ps = ps[:-1]
+    pedrena_ring = np.asarray(ps, dtype=np.float64).reshape(-1, 2)
+
     somo_env_raw = bp["somo_island"]["channel_concept_envelope"]["coordinates"][0]
     somo_env = np.asarray(somo_env_raw[:-1] if somo_env_raw[0] == somo_env_raw[-1] else somo_env_raw, dtype=np.float64)[:, :2]
     rework_polys = []
@@ -450,9 +477,15 @@ def build_island_mask(
         arr = np.asarray(ring[:-1] if ring[0] == ring[-1] else ring, dtype=np.float64)[:, :2]
         rework_polys.append(arr)
 
+    for coord in bp["somo_island"].get("aux_cut_envelopes", []):
+        raw = coord["coordinates"][0]
+        rework_polys.append(np.asarray(raw[:-1] if raw[0] == raw[-1] else raw, dtype=np.float64))
+
     island_id_grid = np.zeros((dem_height, dem_width), dtype=np.uint8)
     _fill_poly_subpixel(island_id_grid, main_ring, 1, dem_x0, dem_y_top, dem_px)
     _fill_poly_subpixel(island_id_grid, somo_ring, 2, dem_x0, dem_y_top, dem_px)
+    if len(pedrena_ring):
+        _fill_poly_subpixel(island_id_grid, pedrena_ring, 2, dem_x0, dem_y_top, dem_px)
     land_mask = island_id_grid > 0
 
     # Synthetic channel centerlines & proximity zone mask (for tailored riverbank slope + crest bevel)
@@ -513,11 +546,13 @@ def build_island_mask(
         dem_height=dem_height,
         main_ring_utm=main_ring,
         somo_ring_utm=somo_ring,
+        pedrena_ring_utm=pedrena_ring,
         somo_env_utm=somo_env,
         rework_polys_utm=rework_polys,
         envelope_bboxes=envelope_bboxes,
         main_tree=cKDTree(main_ring),
         somo_tree=cKDTree(somo_ring),
+        pedrena_tree=cKDTree(pedrena_ring) if len(pedrena_ring) else None,
         brazo_ficticio_utm=brazo_coords,
         somo_channel_utm=somo_ch_coords,
         brazo_tree=cKDTree(brazo_coords),
