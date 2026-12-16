@@ -59,6 +59,14 @@ for m in P['plan']:
   if not np.isfinite(u).all() or np.linalg.norm(u)<1e-6:
    pts_distinct=[np.array(c) for c in ls.coords];vec=np.array(pts_distinct[-1])-np.array(pts_distinct[0]);u=vec/np.linalg.norm(vec);across=np.array([-u[1],u[0]])
   cap=Polygon([p-55*across,p+55*across,p+55*across+180*u,p-55*across+180*u]);
+  if m.get('terminal_plane'):
+   # A tile can contain an offset lane much longer or shorter than its
+   # centerline. Cut that lane by the terminal plane, not the curved mask.
+   # The mesh erosion follows the removed road and continues outward at the tip.
+   tail=np.array(ls.coords[0 if start else -1]);toward=np.asarray(dropped.coords[1 if start else -2]);v=tail-toward;v/=np.linalg.norm(v)
+   coords=list(dropped.coords); coords=([tuple(tail+5*v)]+coords if start else coords+[tuple(tail+5*v)])
+   clipping=LineString(coords).buffer(w/2+2.60,cap_style='round',quad_segs=5).intersection(cap)
+   clipping_raw=cap
   edits[k][e['id']]=dict(mask=clipping_raw,full=False,e=e)
   if m.get('treatment','setback')!='last_junction':caps.append((m,p,u,w))
  protect=[]

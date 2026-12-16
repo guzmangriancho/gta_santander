@@ -9,6 +9,7 @@ p=argparse.ArgumentParser(description="Find small dry road stops that retain exi
 for key in ('base','candidates','output'):p.add_argument(key,type=Path)
 p.add_argument('--qa-holds',type=Path)
 p.add_argument('--cross-chunk',action='store_true',help='Check short edge runs with a continuous same-way approach across a chunk seam')
+p.add_argument('--terminal-plane',action='store_true',help='Use a perpendicular clipping plane for offset lanes')
 args=p.parse_args(); W=args.base;D=args.output;D.mkdir(parents=True,exist_ok=True)
 holds=json.loads(args.qa_holds.read_text()) if args.qa_holds else {}
 cand=[e for e in json.loads(args.candidates.read_text()) if e['edge'] not in holds];bp=json.loads((R/'datos_reales/island_blueprint.json').read_text());land=make_valid(shape(bp['island']['outline'])).buffer(-.5)
@@ -50,6 +51,7 @@ for r in cand:
   if slope>.115 or min(ph)<.8 or max(ph)-min(ph)>1.15 or abs(max(ph)-h0)>1.2:continue
   u,v=sorted((st,min(g.length,max(0,m+sg*2)))); rec=dict(edge=e['id'],chunk=k,way=r['osm'],name=e['name'],highway=e['highway'],full_edge=False,cut_e_n=list(q.coords[0]),facing_e_n=d.tolist(),old_endpoint_e_n=list(old.coords[0]),stations_m=[u,v],bank_range_along_m=float(h),treatment='compact_stop');
   if peer:rec['approach_edge']=peer['id']
+  if peer and args.terminal_plane:rec['terminal_plane']=True
   plan.append(rec);remove[r['osm']].append((u,v));print(r['edge'],r['name'],peer['id'] if peer else '',h,round(slope*100,1),ph);break
 manifest={};
 for k,rs in remove.items():

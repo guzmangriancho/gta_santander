@@ -1,0 +1,59 @@
+{
+  "ways": {
+    "123860974": {
+      "osm_id": 123860974,
+      "source_length_m": 480.22039,
+      "remove": [
+        {
+          "stations_m": [
+            329.92627,
+            335.42627
+          ],
+          "witness_e_n": [
+            [
+              428498.26696720027,
+              4809401.327821098
+            ],
+            [
+              428497.148764844,
+              4809395.942691252
+            ]
+          ],
+          "treatment": "compact_stop",
+          "bank": "Canal sur, acceso conservado"
+        }
+      ]
+    }
+  },
+  "schema_version": 1,
+  "plan": [
+    {
+      "edge": "e_15_05_0002",
+      "chunk": "c_15_05",
+      "way": "123860974",
+      "name": "Barrio Las Escuelas",
+      "highway": "residential",
+      "full_edge": false,
+      "cut_e_n": [
+        428498.26671429287,
+        4809401.327873614
+      ],
+      "facing_e_n": [
+        -0.20334694081348323,
+        -0.9791067468166063
+      ],
+      "old_endpoint_e_n": [
+        428497.555,
+        4809397.901
+      ],
+      "stations_m": [
+        329.92627426819803,
+        335.4262742658651
+      ],
+      "bank_range_along_m": 3.5,
+      "treatment": "compact_stop",
+      "approach_edge": "e_16_05_0006",
+      "terminal_plane": true
+    }
+  ]
+}
