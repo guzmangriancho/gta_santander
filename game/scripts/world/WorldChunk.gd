@@ -530,7 +530,7 @@ func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> 
 		_buildings_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if _auto_roofs_mi != null:
 		_auto_roofs_mi.visible = b_on
-		_auto_roofs_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_auto_roofs_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if _sardinero != null:
 		_sardinero.visible = b_on
 		_sardinero.set_near(near)
@@ -861,7 +861,7 @@ func apply_precomputed_auto_roofs(
 	_auto_roofs_mi.mesh = mesh
 	_auto_roofs_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	_auto_roofs_mi.visible = bool(flags.get("buildings", true))
-	_auto_roofs_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if lod_tier == 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_auto_roofs_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_auto_roofs_mi)
 
 

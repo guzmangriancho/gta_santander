@@ -670,11 +670,15 @@ static func compute_chunk_roof_arrays(b_raw: Dictionary, excluded_refs: Dictiona
 
 			var force_flat: bool = is_ind or obb_short < 3.2 or obb_short > 24.0
 			if not force_flat:
-				if floors >= 7 or (year_built >= 1985 and int(posmod(p_seed >> 3, 100)) < 60):
+				if floors >= 10:
 					force_flat = true
-				elif roof_g == 11 and int(posmod(p_seed >> 3, 100)) < 45:
+				elif floors == 9 and int(posmod(p_seed >> 3, 100)) < 55:
 					force_flat = true
-				elif int(posmod(p_seed >> 3, 100)) < 12:
+				elif year_built >= 1990 and int(posmod(p_seed >> 3, 100)) < 55:
+					force_flat = true
+				elif roof_g == 11 and int(posmod(p_seed >> 3, 100)) < 22:
+					force_flat = true
+				elif int(posmod(p_seed >> 3, 100)) < 10:
 					force_flat = true
 
 			var roof_done: bool = false
