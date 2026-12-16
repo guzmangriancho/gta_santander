@@ -11180,17 +11180,6 @@
    "snap_to_ground": true
   },
   {
-   "id": "llamas_arbol_756",
-   "asset_id": "castano_copa_extensa",
-   "pos_xz": [
-    -589.77,
-    -1166.2
-   ],
-   "rot_deg": 289.6,
-   "scale": 0.62,
-   "snap_to_ground": true
-  },
-  {
    "id": "llamas_arbol_757",
    "asset_id": "arbol_pereda",
    "pos_xz": [
