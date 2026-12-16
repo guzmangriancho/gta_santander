@@ -3,6 +3,7 @@
     {
       "id": "los_raqueros_bronces",
       "asset_id": "los_raqueros",
+      "story_group": "raqueros_bronces",
       "collision_asset_id": "los_raqueros_col",
       "collision_layer": 4,
       "pos_xz": [

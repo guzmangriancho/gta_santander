@@ -130,56 +130,34 @@
    "id": "banco_12",
    "asset_id": "banco_puertochico",
    "pos_xz": [
-    197.36,
-    15.32
+    207.5,
+    14.3
    ],
-   "rot_deg": -153.2,
+   "rot_deg": -173.1,
    "snap_to_ground": false,
-   "y_offset": 3.9645
+   "y_offset": 3.965
   },
   {
    "id": "banco_13",
    "asset_id": "banco_puertochico",
    "pos_xz": [
-    214.92,
-    11.98
+    212.5,
+    13.75
    ],
-   "rot_deg": -172.0,
+   "rot_deg": -173.1,
    "snap_to_ground": false,
-   "y_offset": 3.932
+   "y_offset": 3.976
   },
   {
    "id": "banco_14",
    "asset_id": "banco_puertochico",
    "pos_xz": [
-    232.45,
-    11.91
+    215.4,
+    9.08
    ],
-   "rot_deg": -146.9,
+   "rot_deg": -173.1,
    "snap_to_ground": false,
-   "y_offset": 3.9713
-  },
-  {
-   "id": "banco_15",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    249.03,
-    7.08
-   ],
-   "rot_deg": -179.6,
-   "snap_to_ground": false,
-   "y_offset": 3.8069
-  },
-  {
-   "id": "banco_16",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    266.96,
-    5.89
-   ],
-   "rot_deg": -173.3,
-   "snap_to_ground": false,
-   "y_offset": 3.8788
+   "y_offset": 4.151
   },
   {
    "id": "banco_17",
@@ -704,17 +682,6 @@
    "rot_deg": 101.94
   },
   {
-   "id": "palmeras_paseo_cantil_16",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    205.59,
-    16.963
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9818,
-   "rot_deg": 101.5
-  },
-  {
    "id": "farolas_paseo_cantil_02",
    "asset_id": "farola_pereda",
    "pos_xz": [
@@ -834,6 +801,59 @@
    "snap_to_ground": false,
    "y_offset": 3.9217,
    "rot_deg": 86.24
+  },
+  {
+   "id": "banco_raqueros_04",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    223.7,
+    10.18
+   ],
+   "rot_deg": -173.1,
+   "snap_to_ground": false,
+   "y_offset": 3.947
+  },
+  {
+   "id": "arbol_raqueros_01",
+   "asset_id": "alameda_platano_1",
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4,
+   "pos_xz": [
+    210.7,
+    12.55
+   ],
+   "rot_deg": 29.0,
+   "snap_to_ground": false,
+   "y_offset": 3.938,
+   "scale": 0.4
+  },
+  {
+   "id": "arbol_raqueros_02",
+   "asset_id": "alameda_platano_2",
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4,
+   "pos_xz": [
+    218.6,
+    8.45
+   ],
+   "rot_deg": 108.0,
+   "snap_to_ground": false,
+   "y_offset": 4.155,
+   "scale": 0.4
+  },
+  {
+   "id": "arbol_raqueros_03",
+   "asset_id": "alameda_platano_3",
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4,
+   "pos_xz": [
+    227.0,
+    9.32
+   ],
+   "rot_deg": 55.0,
+   "snap_to_ground": false,
+   "y_offset": 3.942,
+   "scale": 0.44
   }
  ]
 }

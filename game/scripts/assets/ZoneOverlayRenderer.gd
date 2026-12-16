@@ -32,6 +32,9 @@ var _buildings_visible := true
 var _auto_mm_root: Node3D
 var _auto_surf_root: Node3D
 var _collision_root: Node3D
+var _hidden_story_groups: Dictionary = {}
+var _story_visuals: Dictionary = {}
+var _story_colliders: Dictionary = {}
 var _collision_specs: Array[Dictionary] = []
 var _collisions_enabled := false
 var _collision_shapes: Dictionary = {}
@@ -103,6 +106,7 @@ func clear_overlay() -> void:
 			c.queue_free()
 	_clear_colliders()
 	_collision_specs.clear()
+	_story_visuals.clear()
 	instance_count = 0
 	multimesh_group_count = 0
 	surface_mesh_count = 0
@@ -198,6 +202,9 @@ func apply_build_result(
 			if it is Dictionary:
 				var item: Dictionary = it as Dictionary
 				placed_items.append(item)
+				var story_group := str(item.get("story_group", ""))
+				if not story_group.is_empty():
+					_add_story_item(catalog, item, story_group, chunk_origin)
 				var collider_id: String = str(item.get("collision_asset_id", ""))
 				if collider_id.is_empty() or not catalog.has_model(collider_id):
 					continue
@@ -213,6 +220,38 @@ func apply_build_result(
 				_collision_specs.append({"shape": shape, "transform": xf, "layer": int(item["collision_layer"]), "placed_item": item})
 	_refresh_colliders()
 	_apply_lod_visibility()
+
+
+# Story props do not batch with ordinary furniture, even if an asset ID is reused.
+func _add_story_item(catalog: AssetCatalog, item: Dictionary, group: String, origin: Vector3) -> void:
+	var mesh := catalog.get_model_mesh(str(item["asset_id"]))
+	if mesh == null:
+		return
+	var node := MeshInstance3D.new()
+	node.name = "Story_" + str(item["id"])
+	node.mesh = mesh
+	var xf: Transform3D = item["transform_world"] as Transform3D
+	xf.origin -= origin
+	node.transform = xf
+	node.visibility_range_end = maxf(landmark_asset_vis_m, visibility_range_m) + 0.5 * mesh.get_aabb().size.length()
+	node.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	node.visible = not _hidden_story_groups.has(group)
+	_landmark_mm_root.add_child(node)
+	if not _story_visuals.has(group):
+		_story_visuals[group] = []
+	(_story_visuals[group] as Array).append(node)
+	instance_count += 1
+
+
+func apply_story_visibility(hidden: Dictionary) -> void:
+	_hidden_story_groups = hidden
+	for group: String in _story_visuals:
+		for node: MeshInstance3D in _story_visuals[group]:
+			node.visible = not hidden.has(group)
+	for group: String in _story_colliders:
+		for body: StaticBody3D in _story_colliders[group]:
+			var original := int(body.get_meta("placed_item")["collision_layer"])
+			body.set_deferred("collision_layer", 0 if hidden.has(group) else original)
 
 
 func _add_overlay_meshes(overlay_meshes: Array, chunk_origin: Vector3, parent_node: Node3D) -> void:
@@ -374,6 +413,7 @@ func set_collisions_enabled(enabled: bool) -> void:
 
 
 func _clear_colliders() -> void:
+	_story_colliders.clear()
 	for child in _collision_root.get_children():
 		_collision_root.remove_child(child)
 		child.queue_free()
@@ -386,7 +426,8 @@ func _refresh_colliders() -> void:
 	for spec_v in _collision_specs:
 		var spec: Dictionary = spec_v as Dictionary
 		var body := StaticBody3D.new()
-		body.collision_layer = int(spec["layer"])
+		var group := str(spec["placed_item"].get("story_group", ""))
+		body.collision_layer = 0 if _hidden_story_groups.has(group) else int(spec["layer"])
 		body.collision_mask = 0
 		body.set_meta("placed_item", spec["placed_item"])
 		body.transform = spec["transform"] as Transform3D
@@ -394,6 +435,10 @@ func _refresh_colliders() -> void:
 		slot.shape = spec["shape"] as Shape3D
 		body.add_child(slot)
 		_collision_root.add_child(body)
+		if not group.is_empty():
+			if not _story_colliders.has(group):
+				_story_colliders[group] = []
+			(_story_colliders[group] as Array).append(body)
 
 
 func set_buildings_visible(enabled: bool) -> void:

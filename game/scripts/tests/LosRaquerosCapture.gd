@@ -69,6 +69,8 @@ func _run() -> void:
 		["paseo", Vector3(227,5.65,17.8), Vector3(234,4.55,22.35)],
 		["muelle", Vector3(240.7,5.55,19.5), Vector3(235,4.54,22.05)],
 		["agua", Vector3(228.6,5.75,30.0), Vector3(234.6,4.35,22.3)],
+		["bancos", Vector3(235.,6.30,16.5), Vector3(214.0,5.0,10.9)],
+		["planta", Vector3(235.0,65.0,12.0), Vector3(235.0,3.9,12.0)],
 	]
 	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	wm.update_streaming(focus, true)
@@ -90,9 +92,9 @@ func _run() -> void:
 		if only != "" and not ("," + only + ",").contains("," + name + ","):
 			continue
 		camera.position = view[1]
-		if name == "aerea":
+		if name == "aerea" or name == "planta":
 			camera.keep_aspect = Camera3D.KEEP_HEIGHT
-			camera.set_orthogonal(17.9, 0.05, 12000.0)
+			camera.set_orthogonal(33.4 if name == "planta" else 17.9, 0.05, 12000.0)
 			camera.look_at(view[2], Vector3.FORWARD)
 			sun.shadow_enabled = false
 		else:
@@ -108,4 +110,20 @@ func _run() -> void:
 		var image := shot.get_texture().get_image()
 		image.save_png(out_dir.path_join(arg[0] + "-" + name + ".png"))
 		print("saved ", name, ": ", image.get_width(), "x", image.get_height())
+	if arg.has("story_pair"):
+		camera.position = Vector3(228.0,5.62,18.9)
+		camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+		camera.fov = 64.0
+		camera.near = .3
+		camera.look_at(Vector3(236.,4.5,22.5))
+		camera.reset_physics_interpolation()
+		sun.shadow_enabled = true
+		for present: bool in [false,true]:
+			wm.set_story_group_visible("raqueros_bronces",present)
+			for i in range(2):
+				await process_frame
+				await RenderingServer.frame_post_draw
+			var state := "actualidad" if present else "sin-bronces"
+			var err := shot.get_texture().get_image().save_png(out_dir.path_join(arg[0]+"-"+state+".png"))
+			print("story pair ",state," result=",err)
 	quit()

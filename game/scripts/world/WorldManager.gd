@@ -195,6 +195,7 @@ var _max_auto_facades_per_frame: int = 1
 var _chunk_metas: Dictionary = {}        # Vector2i(cx, cy) -> Dictionary
 var _chunk_centers: Dictionary = {}      # Vector2i(cx, cy) -> Vector2
 var _loaded_chunks: Dictionary = {}      # Vector2i(cx, cy) -> WorldChunk
+var _hidden_story_groups: Dictionary = {} # Session-only; default present-day visibility.
 var _grid_origin_world_xz: Vector2 = Vector2.ZERO
 var _grid_nx: int = 44
 var _grid_ny: int = 20
@@ -583,6 +584,8 @@ func _rebuild_chunk_props(chunk: WorldChunk) -> void:
 		zone_interpreter, asset_catalog, _get_space_state(), Callable(self, "_sample_world_y"),
 		_asset_overlay_vis_m, _asset_lod_near_only, _asset_tier_cfg, _detail_scale
 	)
+	if not _hidden_story_groups.is_empty():
+		chunk.apply_story_visibility(_hidden_story_groups)
 
 
 # Packed payload is still read by workers. Large visual surfaces are created
@@ -1494,6 +1497,23 @@ func get_stats() -> Dictionary:
 	}
 
 
+func is_story_group_visible(group: String) -> bool:
+	return not _hidden_story_groups.has(group)
+
+
+## Switch a story group without moving the camera or remounting the quay.
+## Collision follows at the next physics tick; wait one physics tick before walking.
+func set_story_group_visible(group: String, present: bool) -> void:
+	if group.is_empty():
+		return
+	if present:
+		_hidden_story_groups.erase(group)
+	else:
+		_hidden_story_groups[group] = true
+	for chunk: WorldChunk in _loaded_chunks.values():
+		chunk.apply_story_visibility(_hidden_story_groups)
+
+
 func reload_asset_zones(override_mapa_dir: String = "") -> Dictionary:
 	var t0_usec := Time.get_ticks_usec()
 	_drain_all_worker_tasks()
@@ -1544,6 +1564,8 @@ func reload_asset_zones(override_mapa_dir: String = "") -> Dictionary:
 				_asset_tier_cfg,
 				_detail_scale
 			)
+			if not _hidden_story_groups.is_empty():
+				ch.apply_story_visibility(_hidden_story_groups)
 			rebuilt += 1
 		var d2_c: float = ch.center_xz.distance_squared_to(cam_center)
 		if af_enabled and ch.building_count > 0 and d2_c <= af_rad_sq:

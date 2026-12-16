@@ -308,6 +308,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				_world_mgr.set_occlusion_enabled(_occlusion_on)
 				_set_notice("Oclusion [F9]: %s" % ("ON" if _occlusion_on else "OFF"), 1.8)
 				_refresh_hud()
+			KEY_F10:
+				var present := not _world_mgr.is_story_group_visible("raqueros_bronces")
+				_world_mgr.set_story_group_visible("raqueros_bronces", present)
+				_set_notice("Los Raqueros [F10]: " + ("actualidad" if present else "bronces ocultos"), 2.0)
 			KEY_O:
 				_world_mgr.toggle_layer("overview")
 				_refresh_hud()

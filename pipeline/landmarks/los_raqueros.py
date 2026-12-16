@@ -137,7 +137,7 @@ def install():
     if ZONE not in j['zonas']:j['zonas'].append(ZONE);canon.save(p,j)
     p=ROOT/'assets/mapa/zonas'/ZONE;p.mkdir(parents=True,exist_ok=True)
     canon.save(p/'zona.json',dict(id=ZONE,nombre='Los Raqueros',activa=True,version=1));
-    canon.save(p/'objetos.json',dict(items=[dict(id='los_raqueros_bronces',asset_id=model.stem,collision_asset_id=col.stem,collision_layer=4,pos_xz=CENTER[[0,2]].tolist(),snap_to_ground=False)]))
+    canon.save(p/'objetos.json',dict(items=[dict(id='los_raqueros_bronces',story_group='raqueros_bronces',asset_id=model.stem,collision_asset_id=col.stem,collision_layer=4,pos_xz=CENTER[[0,2]].tolist(),snap_to_ground=False)]))
 
 
 if __name__=='__main__':install()

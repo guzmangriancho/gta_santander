@@ -758,6 +758,11 @@ func rebuild_zone_overlay(
 	zone_overlay_pending_physics_snap = not col_ready
 
 
+func apply_story_visibility(hidden: Dictionary) -> void:
+	if _zone_overlay != null:
+		_zone_overlay.apply_story_visibility(hidden)
+
+
 func get_zone_stats() -> Dictionary:
 	if _zone_overlay == null:
 		return {"instances": 0, "mm_groups": 0, "surface_meshes": 0, "auto_instances": 0, "auto_walls": 0}

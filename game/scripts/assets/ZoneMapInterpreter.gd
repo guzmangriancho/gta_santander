@@ -427,7 +427,9 @@ func _build_objeto(
 
 	var b: Basis = Basis(Vector3.UP, deg_to_rad(rot_deg)).scaled(sc)
 	var xf := Transform3D(b, Vector3(wx, wy, wz))
-	_add_instance(out_instances, asset_id, xf)
+	var story_group := str(obj.get("story_group", ""))
+	if story_group.is_empty():
+		_add_instance(out_instances, asset_id, xf)
 	out_placed.append({
 		"layer": "objetos",
 		"id": str(obj.get("id", asset_id)),
@@ -438,6 +440,7 @@ func _build_objeto(
 		"collision_asset_id": str(obj.get("collision_asset_id", "")),
 		"collision_layer": int(obj.get("collision_layer", 4)),
 		"transform_world": xf,
+		"story_group": story_group,
 	})
 
 
