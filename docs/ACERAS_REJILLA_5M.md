@@ -7,3 +7,9 @@ La pasada de bloques rellenaba celdas enteras de terreno (5 m), y en taludes o j
 En el muelle de Maura se retira la capa superior duplicada dentro de la huella exacta del solado nativo (`muelle_calderon.authored_park`, y=4,14), conservando la ciclovía roja y el remate blanco.
 
 Resultado: 182 candidatos en 51 teselas; 135 rectificados en 46 teselas (2.326 m de cuerda) más 391,75 m² de solape retirado en Maura; 47 tramos conservados por cruzar accesos o límites protegidos. Validación: 786 rayos antes/después sin fallos (el punto del MUPAC quedó protegido tras detectarlo la primera pasada), pruebas nativas Grúa de Piedra, Muelle de Calderón y Pereda, y comparación byte a byte de los grupos de calzadas y marcas en las 47 teselas.
+
+## Segunda pasada sobre los tramos protegidos
+
+Los 47 tramos que la primera pasada dejó intactos por tocar el grafo peatonal o el margen de edificios se revisaron con `pipeline/pilots/refine_guarded_sidewalk_edges.py`: el recorte se aplica en memoria y se exige que cada punto del eje de los caminos conserve cubierta de piedra con 0,30 m de margen, que no se toque la huella real de los edificios y que el pavimento no se desconecte. Cuando un tramo falla, se divide en los peldaños protegidos y se rectifica solo cada subtramo libre verificado (cuerda mínima 13,5 m).
+
+Resultado: 33 tramos rectificados en 21 teselas (572,69 m de cuerda, 3 de ellos parciales). Quedan 14 sin tocar: 2 dentro del contorno protegido del MUPAC (geometría de autor con colisión propia), 5 donde el recorte quitaría piedra bajo un camino real, 6 donde los peldaños protegidos rompen el tramo en piezas demasiado cortas para una recta creíble y 1 cuya zona ya no es toda piedra genérica. Validación: 180 rayos antes/después sin fallos y las tres pruebas nativas de Grúa, Calderón y Pereda.
