@@ -2088,6 +2088,366 @@
           "bank": "Canal sur (individual)"
         }
       ]
+    },
+    "4847902": {
+      "osm_id": 4847902,
+      "source_length_m": 315.53553,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            315.53553
+          ],
+          "witness_e_n": [
+            [
+              432564.589,
+              4806615.468
+            ],
+            [
+              432376.501,
+              4806867.375
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "23085713": {
+      "osm_id": 23085713,
+      "source_length_m": 48.86879,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            48.86879
+          ],
+          "witness_e_n": [
+            [
+              432376.501,
+              4806867.375
+            ],
+            [
+              432355.322,
+              4806911.359
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "24982111": {
+      "osm_id": 24982111,
+      "source_length_m": 579.58911,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            377.88674
+          ],
+          "witness_e_n": [
+            [
+              432352.87,
+              4806883.972
+            ],
+            [
+              432583.5862904554,
+              4806587.500388075
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "32389524": {
+      "osm_id": 32389524,
+      "source_length_m": 215.77312,
+      "remove": [
+        {
+          "stations_m": [
+            58.29378,
+            215.77312
+          ],
+          "witness_e_n": [
+            [
+              432238.4461151381,
+              4806971.238859349
+            ],
+            [
+              432352.87,
+              4806883.972
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "307285192": {
+      "osm_id": 307285192,
+      "source_length_m": 70.74737,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            70.74737
+          ],
+          "witness_e_n": [
+            [
+              432355.322,
+              4806911.359
+            ],
+            [
+              432366.14,
+              4806967.94
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "307285193": {
+      "osm_id": 307285193,
+      "source_length_m": 155.15335,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            75.59744
+          ],
+          "witness_e_n": [
+            [
+              432245.898,
+              4807041.13
+            ],
+            [
+              432233.04914452275,
+              4806975.608835316
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403054790": {
+      "osm_id": 403054790,
+      "source_length_m": 206.23899,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            206.23899
+          ],
+          "witness_e_n": [
+            [
+              432376.501,
+              4806867.375
+            ],
+            [
+              432264.401,
+              4807040.488
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403054791": {
+      "osm_id": 403054791,
+      "source_length_m": 268.3702,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            268.3702
+          ],
+          "witness_e_n": [
+            [
+              432208.879,
+              4807110.441
+            ],
+            [
+              432352.87,
+              4806883.972
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403055639": {
+      "osm_id": 403055639,
+      "source_length_m": 398.87379,
+      "remove": [
+        {
+          "stations_m": [
+            353.09391,
+            398.87379
+          ],
+          "witness_e_n": [
+            [
+              432600.8339491249,
+              4806587.501934065
+            ],
+            [
+              432564.589,
+              4806615.468
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "5042439": {
+      "osm_id": 5042439,
+      "source_length_m": 311.15738,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            311.15738
+          ],
+          "witness_e_n": [
+            [
+              431976.514,
+              4807538.26
+            ],
+            [
+              432111.945,
+              4807261.003
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "23070772": {
+      "osm_id": 23070772,
+      "source_length_m": 245.67465,
+      "remove": [
+        {
+          "stations_m": [
+            193.13184,
+            245.67465
+          ],
+          "witness_e_n": [
+            [
+              432017.174,
+              4807405.701
+            ],
+            [
+              432047.846,
+              4807363.275
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "23085693": {
+      "osm_id": 23085693,
+      "source_length_m": 78.90029,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            78.90029
+          ],
+          "witness_e_n": [
+            [
+              432208.879,
+              4807110.441
+            ],
+            [
+              432245.898,
+              4807041.13
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403054792": {
+      "osm_id": 403054792,
+      "source_length_m": 179.06735,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            179.06735
+          ],
+          "witness_e_n": [
+            [
+              432111.945,
+              4807261.003
+            ],
+            [
+              432208.879,
+              4807110.441
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "4847903": {
+      "osm_id": 4847903,
+      "source_length_m": 142.56249,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            142.56249
+          ],
+          "witness_e_n": [
+            [
+              431999.3,
+              4807676.71
+            ],
+            [
+              431976.514,
+              4807538.26
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "23208233": {
+      "osm_id": 23208233,
+      "source_length_m": 232.19592,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            232.19592
+          ],
+          "witness_e_n": [
+            [
+              432152.12,
+              4807850.405
+            ],
+            [
+              431999.3,
+              4807676.71
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
     }
   },
   "surface_ends": [

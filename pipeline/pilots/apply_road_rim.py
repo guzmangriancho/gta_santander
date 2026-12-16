@@ -31,7 +31,7 @@ for C in idx['chunks']:
   xyz=np.array(e['spline_points_local'])+[cx,0.,cz];line=LineString(xyz[:,[0,2]]);
   if line.length<.09:continue
   all_lines.append(line);all_records.append((c,e,xyz))
-T=STRtree(all_lines); edits=defaultdict(dict); clips=[]; layouts=[]; caps=[]; label=lambda m:(m['chunk'],m['edge'])
+T=STRtree(all_lines); edits=defaultdict(dict); clips=[]; layered=[]; layouts=[]; caps=[]; label=lambda m:(m['chunk'],m['edge'])
 for m in P['plan']:
  k=m['chunk'];g,base=registry[k];e=next(h for h in g['edges'] if h['id']==m['edge']);xyz=np.array(e['spline_points_local'])+base; ls=LineString(xyz[:,[0,2]]);p=Point(*world(*m['cut_e_n']));f=Point(*world(*m['old_endpoint_e_n'])); s=ls.project(p); start=Point(ls.coords[0]).distance(f)<Point(ls.coords[-1]).distance(f); w=float(e['width_m']);
  assert ls.distance(f)<.045 and (m["full_edge"] or ls.distance(p)<2.5),(m,p,ls.distance(p));
@@ -64,9 +64,20 @@ for m in P['plan']:
  protect=[]
  for j in T.query(clipping,predicate='intersects'):
   kc,n,points=all_records[j]
-  if (kc,n['id'])==(k,e['id']):continue
+  if (kc,n['id'])==(k,e['id']) or pByKey.get((kc,n['id']),{}).get('full_edge'):continue
   other=all_lines[j];w0=float(n['width_m']);keep=other.buffer(w0/2+(.10 if n['highway'] in ('track','service') else 1.55),cap_style='round',quad_segs=4)
   protect.append(keep)
+  # Where another road crosses at a different height, its 2D protection
+  # also covers the removed pavement above/below it. Keep the other deck,
+  # but clip target-height triangles in the overlapping patch separately.
+  if m.get('treatment')=='real_exit' and e['structure']!=n['structure'] and {'bridge','tunnel'}.intersection((e['structure'],n['structure'])):
+   footprint=clipping.intersection(keep)
+   if footprint.area<.002:continue
+   target_s=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(xyz[:,[0,2]],axis=0),axis=1))]
+   other_s=np.r_[0.,np.cumsum(np.linalg.norm(np.diff(points[:,[0,2]],axis=0),axis=1))]
+   anchor=footprint.representative_point()
+   dy=abs(float(np.interp(ls.project(anchor),target_s,xyz[:,1])-np.interp(other.project(anchor),other_s,points[:,1])))
+   if dy>=2.65:layered.append((footprint,ls,target_s,xyz[:,1],other,other_s,points[:,1]))
  if protect:clipping=clipping.difference(unary_union(protect))
  if clipping.area>1.:clips.append(clipping); layouts.append((label(m),clipping.area))
 cut_union=unary_union(clips); touched=set(edits)
@@ -127,6 +138,22 @@ def clip_street_faces(faces,geom):
  base=clip_triangles(faces[remaining],lambda _:geom,geom)
  return np.concatenate([base,np.asarray(pieces).reshape(-1,3,10)])
 
+def clip_layered(faces,cx,cz):
+ if not len(faces):return faces
+ Q=box(cx-250,cz-250,cx+250,cz+250)
+ for mask,target,ts,hy,other,os,oy in layered:
+  if not Q.intersects(mask):continue
+  local=translate(mask,-cx,-cz);a,b,c,d=local.bounds
+  ext=faces[:,:,[0,2]];cand=np.flatnonzero((ext[:,:,0].max(1)>=a)&(ext[:,:,0].min(1)<=c)&(ext[:,:,1].max(1)>=b)&(ext[:,:,1].min(1)<=d));ids=[]
+  for i in cand:
+   face=faces[i]; mean=face[:,:3].mean(axis=0);p=Point(mean[0]+cx,mean[2]+cz)
+   y0=float(np.interp(target.project(p),ts,hy));y1=float(np.interp(other.project(p),os,oy))
+   if abs(mean[1]-y0)<1.55 and abs(mean[1]-y0)+.65<abs(mean[1]-y1):ids.append(i)
+  if ids:
+   keep=np.ones(len(faces),dtype=bool);keep[ids]=False
+   faces=np.concatenate([faces[keep],clip_street_faces(faces[ids],local)])
+ return faces
+
 def maps_for_chunk(C):
  K=C['id'];p=W/C['dir'];cx,cz=C['center_world_xz'];offset=np.array([cx,0.,cz]);clip=translate(cut_union,-cx,-cz)
  f_pz=p/'pedestrian_zones.json'; pz=load(f_pz) if f_pz.exists() else {}; protected=[]
@@ -141,6 +168,7 @@ def maps_for_chunk(C):
   groups=read_chunks(f,magic)
   gclip=pedclip if magic==b'GTAP' else clip
   groups=[clip_street_faces(group,gclip) for group in groups]
+  if magic==b'GTAR':groups=[clip_layered(group,cx,cz) for group in groups]
   encode_chunks(f,groups,magic,3 if magic==b'GTAR' else 2,np.zeros(3))
  f=p/'debug_logic_mesh.bin'
  if f.exists():

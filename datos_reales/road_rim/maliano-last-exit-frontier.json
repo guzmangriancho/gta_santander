@@ -1,0 +1,577 @@
+{
+  "removed": [
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0000",
+      "way": "4847902",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 220.72,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0020"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0004",
+      "way": "23085713",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 48.87,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0020"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0008",
+      "way": "24982111",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 261.1,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0009",
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0009",
+      "way": "32389524",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 54.03,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0009",
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0010",
+      "way": "32389524",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 103.45,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0009",
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0019",
+      "way": "307285192",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 70.75,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0020"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0020",
+      "way": "307285193",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 8.12,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0021"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0021",
+      "way": "307285193",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 24.4,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0021"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0022",
+      "way": "403054790",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 158.0,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0020"
+      ]
+    },
+    {
+      "chunk": "c_23_00",
+      "edge": "e_23_00_0023",
+      "way": "403054791",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 137.29,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_24_00",
+      "edge": "e_24_00_0000",
+      "way": "4847902",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 94.82,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0020"
+      ]
+    },
+    {
+      "chunk": "c_24_00",
+      "edge": "e_24_00_0006",
+      "way": "24982111",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 116.79,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0009",
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_24_00",
+      "edge": "e_24_00_0020",
+      "way": "403055639",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 45.78,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0020"
+      ]
+    },
+    {
+      "chunk": "c_22_01",
+      "edge": "e_22_01_0000",
+      "way": "5042439",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 49.61,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_01",
+      "edge": "e_23_01_0000",
+      "way": "5042439",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 101.79,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_01",
+      "edge": "e_23_01_0001",
+      "way": "5042439",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 120.7,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_01",
+      "edge": "e_23_01_0003",
+      "way": "23070772",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 52.54,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_01",
+      "edge": "e_23_01_0007",
+      "way": "23085693",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 78.9,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0021"
+      ]
+    },
+    {
+      "chunk": "c_23_01",
+      "edge": "e_23_01_0036",
+      "way": "307285193",
+      "type": "motorway_link",
+      "name": null,
+      "ref": null,
+      "length": 43.07,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0021"
+      ]
+    },
+    {
+      "chunk": "c_23_01",
+      "edge": "e_23_01_0050",
+      "way": "403054790",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 48.24,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0020"
+      ]
+    },
+    {
+      "chunk": "c_23_01",
+      "edge": "e_23_01_0051",
+      "way": "403054791",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 131.09,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_01",
+      "edge": "e_23_01_0052",
+      "way": "403054792",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 179.07,
+      "direction": 1,
+      "candidate_ids": [
+        "e_23_00_0021",
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_22_02",
+      "edge": "e_22_02_0000",
+      "way": "4847903",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 142.56,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_22_02",
+      "edge": "e_22_02_0001",
+      "way": "5042439",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 39.06,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_22_02",
+      "edge": "e_22_02_0061",
+      "way": "23208233",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 1.42,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    },
+    {
+      "chunk": "c_23_02",
+      "edge": "e_23_02_0078",
+      "way": "23208233",
+      "type": "motorway",
+      "name": null,
+      "ref": "S-10",
+      "length": 230.78,
+      "direction": 1,
+      "candidate_ids": [
+        "e_24_00_0006"
+      ]
+    }
+  ],
+  "frontier": [
+    {
+      "removed": {
+        "chunk": "c_23_01",
+        "edge": "e_23_01_0050",
+        "way": "403054790",
+        "type": "motorway",
+        "name": null,
+        "ref": "S-10",
+        "length": 48.24,
+        "direction": 1
+      },
+      "sense": "in",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_23_01",
+            "edge": "e_23_01_0008",
+            "way": "23085714",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 51.91,
+            "direction": 1
+          },
+          {
+            "chunk": "c_23_00",
+            "edge": "e_23_00_0005",
+            "way": "23085714",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 87.48,
+            "direction": 1
+          },
+          {
+            "chunk": "c_23_00",
+            "edge": "e_23_00_0006",
+            "way": "23085715",
+            "type": "residential",
+            "name": "Avenida de La Cerrada",
+            "ref": null,
+            "length": 32.32,
+            "direction": -1
+          }
+        ]
+      ]
+    },
+    {
+      "removed": {
+        "chunk": "c_23_00",
+        "edge": "e_23_00_0019",
+        "way": "307285192",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 70.75,
+        "direction": 1
+      },
+      "sense": "in",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_23_00",
+            "edge": "e_23_00_0006",
+            "way": "23085715",
+            "type": "residential",
+            "name": "Avenida de La Cerrada",
+            "ref": null,
+            "length": 32.32,
+            "direction": -1
+          }
+        ],
+        [
+          {
+            "chunk": "c_23_00",
+            "edge": "e_23_00_0018",
+            "way": "110361488",
+            "type": "primary",
+            "name": null,
+            "ref": null,
+            "length": 94.91,
+            "direction": -1
+          }
+        ]
+      ]
+    },
+    {
+      "removed": {
+        "chunk": "c_23_01",
+        "edge": "e_23_01_0003",
+        "way": "23070772",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 52.54,
+        "direction": 1
+      },
+      "sense": "out",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_23_01",
+            "edge": "e_23_01_0053",
+            "way": "753668033",
+            "type": "residential",
+            "name": null,
+            "ref": null,
+            "length": 28.41,
+            "direction": 1
+          }
+        ]
+      ]
+    },
+    {
+      "removed": {
+        "chunk": "c_23_02",
+        "edge": "e_23_02_0078",
+        "way": "23208233",
+        "type": "motorway",
+        "name": null,
+        "ref": "S-10",
+        "length": 230.78,
+        "direction": 1
+      },
+      "sense": "out",
+      "retained_paths": [
+        [
+          {
+            "chunk": "c_23_02",
+            "edge": "e_23_02_0003",
+            "way": "23070768",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 136.5,
+            "direction": 1
+          },
+          {
+            "chunk": "c_23_02",
+            "edge": "e_23_02_0091",
+            "way": "307286637",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 82.83,
+            "direction": 1
+          },
+          {
+            "chunk": "c_22_02",
+            "edge": "e_22_02_0106",
+            "way": "307286637",
+            "type": "motorway_link",
+            "name": null,
+            "ref": null,
+            "length": 37.03,
+            "direction": 1
+          },
+          {
+            "chunk": "c_22_02",
+            "edge": "e_22_02_0183",
+            "way": "1222485118",
+            "type": "residential",
+            "name": null,
+            "ref": null,
+            "length": 6.65,
+            "direction": 1
+          }
+        ]
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "edge": {
+        "chunk": "c_23_00",
+        "edge": "e_23_00_0010",
+        "way": "32389524",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 103.45,
+        "direction": 1
+      },
+      "sense": "out",
+      "reason": "encountered non-motorway predecessor: {'chunk': 'c_23_00', 'edge': 'e_23_00_0017', 'way': '71292559', 'type': 'service', 'name': None, 'ref': None, 'length': 22.57, 'direction': 1}"
+    },
+    {
+      "edge": {
+        "chunk": "c_23_00",
+        "edge": "e_23_00_0009",
+        "way": "32389524",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 54.03,
+        "direction": 1
+      },
+      "sense": "out",
+      "reason": "no joined continuation"
+    },
+    {
+      "edge": {
+        "chunk": "c_24_00",
+        "edge": "e_24_00_0006",
+        "way": "24982111",
+        "type": "motorway",
+        "name": null,
+        "ref": "S-10",
+        "length": 116.79,
+        "direction": 1
+      },
+      "sense": "in",
+      "reason": "no joined continuation"
+    },
+    {
+      "edge": {
+        "chunk": "c_23_00",
+        "edge": "e_23_00_0021",
+        "way": "307285193",
+        "type": "motorway_link",
+        "name": null,
+        "ref": null,
+        "length": 24.4,
+        "direction": 1
+      },
+      "sense": "out",
+      "reason": "encountered non-motorway predecessor: {'chunk': 'c_23_00', 'edge': 'e_23_00_0028', 'way': '753668034', 'type': 'service', 'name': None, 'ref': None, 'length': 7.54, 'direction': 1}"
+    }
+  ]
+}

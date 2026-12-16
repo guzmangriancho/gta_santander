@@ -1,0 +1,1095 @@
+{
+  "schema_version": 1,
+  "plan": [
+    {
+      "edge": "e_23_00_0000",
+      "chunk": "c_23_00",
+      "way": "4847902",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432500.0,
+        4806684.606
+      ],
+      "facing_e_n": [
+        -123.49900000001071,
+        182.76900000032037
+      ],
+      "old_endpoint_e_n": [
+        432376.501,
+        4806867.375
+      ],
+      "stations_m": [
+        94.81621819262011,
+        315.53552693606525
+      ],
+      "bank_range_along_m": 220.72,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0004",
+      "chunk": "c_23_00",
+      "way": "23085713",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432376.501,
+        4806867.375
+      ],
+      "facing_e_n": [
+        -21.179000000003725,
+        43.98400000017136
+      ],
+      "old_endpoint_e_n": [
+        432355.322,
+        4806911.359
+      ],
+      "stations_m": [
+        0.0,
+        48.868790416319214
+      ],
+      "bank_range_along_m": 48.87,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0008",
+      "chunk": "c_23_00",
+      "way": "24982111",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432352.87,
+        4806883.972
+      ],
+      "facing_e_n": [
+        147.13000000000466,
+        -215.57400000002235
+      ],
+      "old_endpoint_e_n": [
+        432500.0,
+        4806668.398
+      ],
+      "stations_m": [
+        0.0,
+        261.09654886882663
+      ],
+      "bank_range_along_m": 261.1,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0009",
+      "chunk": "c_23_00",
+      "way": "32389524",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432238.446,
+        4806971.239
+      ],
+      "facing_e_n": [
+        50.553000000014435,
+        -6.645999999716878
+      ],
+      "old_endpoint_e_n": [
+        432288.999,
+        4806964.593
+      ],
+      "stations_m": [
+        58.293778997643564,
+        112.3274843246185
+      ],
+      "bank_range_along_m": 54.03,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0010",
+      "chunk": "c_23_00",
+      "way": "32389524",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432288.999,
+        4806964.593
+      ],
+      "facing_e_n": [
+        63.87099999998463,
+        -80.62100000027567
+      ],
+      "old_endpoint_e_n": [
+        432352.87,
+        4806883.972
+      ],
+      "stations_m": [
+        112.3274843246185,
+        215.7731224238246
+      ],
+      "bank_range_along_m": 103.45,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0019",
+      "chunk": "c_23_00",
+      "way": "307285192",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432355.322,
+        4806911.359
+      ],
+      "facing_e_n": [
+        10.818000000028405,
+        56.58100000023842
+      ],
+      "old_endpoint_e_n": [
+        432366.14,
+        4806967.94
+      ],
+      "stations_m": [
+        0.0,
+        70.74736828109799
+      ],
+      "bank_range_along_m": 70.75,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0020",
+      "chunk": "c_23_00",
+      "way": "307285193",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432253.529,
+        4807000.0
+      ],
+      "facing_e_n": [
+        -3.059000000008382,
+        -7.519999999552965
+      ],
+      "old_endpoint_e_n": [
+        432250.47,
+        4806992.48
+      ],
+      "stations_m": [
+        43.07483485284408,
+        51.19320174483063
+      ],
+      "bank_range_along_m": 8.12,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0021",
+      "chunk": "c_23_00",
+      "way": "307285193",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432250.47,
+        4806992.48
+      ],
+      "facing_e_n": [
+        -17.42099999997299,
+        -16.87100000027567
+      ],
+      "old_endpoint_e_n": [
+        432233.049,
+        4806975.609
+      ],
+      "stations_m": [
+        51.19320174483063,
+        75.5974363979532
+      ],
+      "bank_range_along_m": 24.4,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0022",
+      "chunk": "c_23_00",
+      "way": "403054790",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432376.501,
+        4806867.375
+      ],
+      "facing_e_n": [
+        -85.88199999998324,
+        132.625
+      ],
+      "old_endpoint_e_n": [
+        432290.619,
+        4807000.0
+      ],
+      "stations_m": [
+        0.0,
+        158.0035080274437
+      ],
+      "bank_range_along_m": 158.0,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_00_0023",
+      "chunk": "c_23_00",
+      "way": "403054791",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432279.491,
+        4807000.0
+      ],
+      "facing_e_n": [
+        73.37900000001537,
+        -116.02799999993294
+      ],
+      "old_endpoint_e_n": [
+        432352.87,
+        4806883.972
+      ],
+      "stations_m": [
+        131.08496872065393,
+        268.3702048523302
+      ],
+      "bank_range_along_m": 137.29,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_24_00_0000",
+      "chunk": "c_24_00",
+      "way": "4847902",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432564.589,
+        4806615.468
+      ],
+      "facing_e_n": [
+        -64.58899999997811,
+        69.1379999993369
+      ],
+      "old_endpoint_e_n": [
+        432500.0,
+        4806684.606
+      ],
+      "stations_m": [
+        0.0,
+        94.81621819262011
+      ],
+      "bank_range_along_m": 94.82,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_24_00_0006",
+      "chunk": "c_24_00",
+      "way": "24982111",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432500.0,
+        4806668.398
+      ],
+      "facing_e_n": [
+        83.58600000001024,
+        -80.8980000000447
+      ],
+      "old_endpoint_e_n": [
+        432583.586,
+        4806587.5
+      ],
+      "stations_m": [
+        261.09654886882663,
+        377.88674380871606
+      ],
+      "bank_range_along_m": 116.79,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_24_00_0020",
+      "chunk": "c_24_00",
+      "way": "403055639",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432600.834,
+        4806587.502
+      ],
+      "facing_e_n": [
+        -36.24499999999534,
+        27.9660000000149
+      ],
+      "old_endpoint_e_n": [
+        432564.589,
+        4806615.468
+      ],
+      "stations_m": [
+        353.09390952796747,
+        398.87378699605995
+      ],
+      "bank_range_along_m": 45.78,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_22_01_0000",
+      "chunk": "c_22_01",
+      "way": "5042439",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431984.202,
+        4807500.0
+      ],
+      "facing_e_n": [
+        15.798000000009779,
+        -46.9429999999702
+      ],
+      "old_endpoint_e_n": [
+        432000.0,
+        4807453.057
+      ],
+      "stations_m": [
+        39.057557496531146,
+        88.66602251059074
+      ],
+      "bank_range_along_m": 49.61,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_01_0000",
+      "chunk": "c_23_01",
+      "way": "5042439",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432000.0,
+        4807453.057
+      ],
+      "facing_e_n": [
+        47.84600000001956,
+        -89.78199999965727
+      ],
+      "old_endpoint_e_n": [
+        432047.846,
+        4807363.275
+      ],
+      "stations_m": [
+        88.66602251059074,
+        190.4582148861746
+      ],
+      "bank_range_along_m": 101.79,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_01_0001",
+      "chunk": "c_23_01",
+      "way": "5042439",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432047.846,
+        4807363.275
+      ],
+      "facing_e_n": [
+        64.09899999998743,
+        -102.27200000081211
+      ],
+      "old_endpoint_e_n": [
+        432111.945,
+        4807261.003
+      ],
+      "stations_m": [
+        190.4582148861746,
+        311.1573826482688
+      ],
+      "bank_range_along_m": 120.7,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_01_0003",
+      "chunk": "c_23_01",
+      "way": "23070772",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432017.174,
+        4807405.701
+      ],
+      "facing_e_n": [
+        30.67200000002049,
+        -42.42599999997765
+      ],
+      "old_endpoint_e_n": [
+        432047.846,
+        4807363.275
+      ],
+      "stations_m": [
+        193.13184251605645,
+        245.674648309055
+      ],
+      "bank_range_along_m": 52.54,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_01_0007",
+      "chunk": "c_23_01",
+      "way": "23085693",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432208.879,
+        4807110.441
+      ],
+      "facing_e_n": [
+        37.01899999997113,
+        -69.31099999975413
+      ],
+      "old_endpoint_e_n": [
+        432245.898,
+        4807041.13
+      ],
+      "stations_m": [
+        0.0,
+        78.90029438700883
+      ],
+      "bank_range_along_m": 78.9,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_01_0036",
+      "chunk": "c_23_01",
+      "way": "307285193",
+      "highway": "motorway_link",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432245.898,
+        4807041.13
+      ],
+      "facing_e_n": [
+        7.630999999993946,
+        -41.12999999988824
+      ],
+      "old_endpoint_e_n": [
+        432253.529,
+        4807000.0
+      ],
+      "stations_m": [
+        0.0,
+        43.07483485284408
+      ],
+      "bank_range_along_m": 43.07,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_01_0050",
+      "chunk": "c_23_01",
+      "way": "403054790",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432290.619,
+        4807000.0
+      ],
+      "facing_e_n": [
+        -26.21799999999348,
+        40.48799999989569
+      ],
+      "old_endpoint_e_n": [
+        432264.401,
+        4807040.488
+      ],
+      "stations_m": [
+        158.0035080274437,
+        206.2389894490338
+      ],
+      "bank_range_along_m": 48.24,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_01_0051",
+      "chunk": "c_23_01",
+      "way": "403054791",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432208.879,
+        4807110.441
+      ],
+      "facing_e_n": [
+        70.61199999996461,
+        -110.44099999964237
+      ],
+      "old_endpoint_e_n": [
+        432279.491,
+        4807000.0
+      ],
+      "stations_m": [
+        0.0,
+        131.08496872065393
+      ],
+      "bank_range_along_m": 131.09,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_01_0052",
+      "chunk": "c_23_01",
+      "way": "403054792",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432111.945,
+        4807261.003
+      ],
+      "facing_e_n": [
+        96.93400000000838,
+        -150.56199999991804
+      ],
+      "old_endpoint_e_n": [
+        432208.879,
+        4807110.441
+      ],
+      "stations_m": [
+        0.0,
+        179.06735101625017
+      ],
+      "bank_range_along_m": 179.07,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_22_02_0000",
+      "chunk": "c_22_02",
+      "way": "4847903",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431999.3,
+        4807676.71
+      ],
+      "facing_e_n": [
+        -22.78599999996368,
+        -138.45000000018626
+      ],
+      "old_endpoint_e_n": [
+        431976.514,
+        4807538.26
+      ],
+      "stations_m": [
+        0.0,
+        142.5624867986331
+      ],
+      "bank_range_along_m": 142.56,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_22_02_0001",
+      "chunk": "c_22_02",
+      "way": "5042439",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        431976.514,
+        4807538.26
+      ],
+      "facing_e_n": [
+        7.687999999965541,
+        -38.25999999977648
+      ],
+      "old_endpoint_e_n": [
+        431984.202,
+        4807500.0
+      ],
+      "stations_m": [
+        0.0,
+        39.057557496531146
+      ],
+      "bank_range_along_m": 39.06,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_22_02_0061",
+      "chunk": "c_22_02",
+      "way": "23208233",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432000.0,
+        4807677.94
+      ],
+      "facing_e_n": [
+        -0.7000000000116415,
+        -1.2300000004470348
+      ],
+      "old_endpoint_e_n": [
+        431999.3,
+        4807676.71
+      ],
+      "stations_m": [
+        230.7806851870265,
+        232.1959236816077
+      ],
+      "bank_range_along_m": 1.42,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    },
+    {
+      "edge": "e_23_02_0078",
+      "chunk": "c_23_02",
+      "way": "23208233",
+      "highway": "motorway",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        432152.12,
+        4807850.405
+      ],
+      "facing_e_n": [
+        -152.11999999999534,
+        -172.464999999851
+      ],
+      "old_endpoint_e_n": [
+        432000.0,
+        4807677.94
+      ],
+      "stations_m": [
+        0.0,
+        230.7806851870265
+      ],
+      "bank_range_along_m": 230.78,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "real_exit"
+    }
+  ],
+  "ways": {
+    "4847902": {
+      "osm_id": 4847902,
+      "source_length_m": 315.53553,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            315.53553
+          ],
+          "witness_e_n": [
+            [
+              432564.589,
+              4806615.468
+            ],
+            [
+              432376.501,
+              4806867.375
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "23085713": {
+      "osm_id": 23085713,
+      "source_length_m": 48.86879,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            48.86879
+          ],
+          "witness_e_n": [
+            [
+              432376.501,
+              4806867.375
+            ],
+            [
+              432355.322,
+              4806911.359
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "24982111": {
+      "osm_id": 24982111,
+      "source_length_m": 579.58911,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            377.88674
+          ],
+          "witness_e_n": [
+            [
+              432352.87,
+              4806883.972
+            ],
+            [
+              432583.5862904554,
+              4806587.500388075
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "32389524": {
+      "osm_id": 32389524,
+      "source_length_m": 215.77312,
+      "remove": [
+        {
+          "stations_m": [
+            58.29378,
+            215.77312
+          ],
+          "witness_e_n": [
+            [
+              432238.4461151381,
+              4806971.238859349
+            ],
+            [
+              432352.87,
+              4806883.972
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "307285192": {
+      "osm_id": 307285192,
+      "source_length_m": 70.74737,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            70.74737
+          ],
+          "witness_e_n": [
+            [
+              432355.322,
+              4806911.359
+            ],
+            [
+              432366.14,
+              4806967.94
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "307285193": {
+      "osm_id": 307285193,
+      "source_length_m": 155.15335,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            75.59744
+          ],
+          "witness_e_n": [
+            [
+              432245.898,
+              4807041.13
+            ],
+            [
+              432233.04914452275,
+              4806975.608835316
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403054790": {
+      "osm_id": 403054790,
+      "source_length_m": 206.23899,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            206.23899
+          ],
+          "witness_e_n": [
+            [
+              432376.501,
+              4806867.375
+            ],
+            [
+              432264.401,
+              4807040.488
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403054791": {
+      "osm_id": 403054791,
+      "source_length_m": 268.3702,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            268.3702
+          ],
+          "witness_e_n": [
+            [
+              432208.879,
+              4807110.441
+            ],
+            [
+              432352.87,
+              4806883.972
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403055639": {
+      "osm_id": 403055639,
+      "source_length_m": 398.87379,
+      "remove": [
+        {
+          "stations_m": [
+            353.09391,
+            398.87379
+          ],
+          "witness_e_n": [
+            [
+              432600.8339491249,
+              4806587.501934065
+            ],
+            [
+              432564.589,
+              4806615.468
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "5042439": {
+      "osm_id": 5042439,
+      "source_length_m": 311.15738,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            311.15738
+          ],
+          "witness_e_n": [
+            [
+              431976.514,
+              4807538.26
+            ],
+            [
+              432111.945,
+              4807261.003
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "23070772": {
+      "osm_id": 23070772,
+      "source_length_m": 245.67465,
+      "remove": [
+        {
+          "stations_m": [
+            193.13184,
+            245.67465
+          ],
+          "witness_e_n": [
+            [
+              432017.174,
+              4807405.701
+            ],
+            [
+              432047.846,
+              4807363.275
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "23085693": {
+      "osm_id": 23085693,
+      "source_length_m": 78.90029,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            78.90029
+          ],
+          "witness_e_n": [
+            [
+              432208.879,
+              4807110.441
+            ],
+            [
+              432245.898,
+              4807041.13
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "403054792": {
+      "osm_id": 403054792,
+      "source_length_m": 179.06735,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            179.06735
+          ],
+          "witness_e_n": [
+            [
+              432111.945,
+              4807261.003
+            ],
+            [
+              432208.879,
+              4807110.441
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "4847903": {
+      "osm_id": 4847903,
+      "source_length_m": 142.56249,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            142.56249
+          ],
+          "witness_e_n": [
+            [
+              431999.3,
+              4807676.71
+            ],
+            [
+              431976.514,
+              4807538.26
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    },
+    "23208233": {
+      "osm_id": 23208233,
+      "source_length_m": 232.19592,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            232.19592
+          ],
+          "witness_e_n": [
+            [
+              432152.12,
+              4807850.405
+            ],
+            [
+              431999.3,
+              4807676.71
+            ]
+          ],
+          "treatment": "real_exit",
+          "bank": "Autovía, enlace real"
+        }
+      ]
+    }
+  }
+}
