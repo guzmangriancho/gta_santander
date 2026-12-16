@@ -797,6 +797,57 @@ static func build_facade_dressing(
 	var pb_cfg: Dictionary = (pb_v as Dictionary) if (pb_v is Dictionary) else {}
 	var pb_tipo: String = str(pb_cfg.get("tipo", ""))
 	var has_pb_bays: bool = rule.has("planta_baja_modulos") and (rule["planta_baja_modulos"] is Array) and not (rule["planta_baja_modulos"] as Array).is_empty()
+	if has_pb_bays:
+		for bv in (rule["planta_baja_modulos"] as Array):
+			if not (bv is Dictionary):
+				continue
+			var b_dict: Dictionary = bv as Dictionary
+			var b_tipo: String = str(b_dict.get("tipo", ""))
+			var b_u: float = float(b_dict.get("u_m", 0.0))
+			var mod_id: String = ""
+			var half_w: float = 1.05
+			match b_tipo:
+				"portal":
+					mod_id = "bajo_mod_portal_marco"
+					half_w = 0.87
+				"tienda":
+					mod_id = "bajo_mod_escaparate_tienda"
+					half_w = 1.10
+				"bar":
+					mod_id = "bajo_mod_bar"
+					half_w = 1.10
+				"persiana":
+					mod_id = "bajo_mod_persiana"
+					half_w = 1.08
+				"bajo_ciego":
+					mod_id = "bajo_mod_ciego"
+					half_w = 1.03
+			if mod_id.is_empty() or absf(b_u) + half_w > 0.5 * width_m - 0.08:
+				continue
+			var bay_world: Vector2 = mid_w + Vector2(axis_x.x, axis_x.z) * b_u
+			var bay_y: float = clampf(float(height_sampler.call(bay_world.x, bay_world.y)) + 0.02, y_ground_min, y_ground_max + 0.14)
+			if bay_y < min_opening_y - 0.15 or bay_y + 2.45 > top_y - 0.15:
+				continue
+			if occ_fn.is_valid() and bool(occ_fn.call(bay_world, axis_x, axis_z, half_w * 0.85, bay_y + 0.15, bay_y + 2.40)):
+				continue
+			var bay_origin := Vector3(bay_world.x, bay_y, bay_world.y) + axis_z * z_plane
+			if catalog.has_model_fast(mod_id):
+				_add_instance(out_instances, mod_id, Transform3D(wall_basis, bay_origin))
+			var b_aplique: String = str(b_dict.get("aplique", ""))
+			if b_tipo == "portal":
+				if catalog.has_model_fast("puerta_doble_sin_muro"):
+					_add_instance(out_instances, "puerta_doble_sin_muro", Transform3D(wall_basis, bay_origin + axis_z * 0.015))
+				if catalog.has_model_fast("numero_portal_neutro"):
+					_add_instance(out_instances, "numero_portal_neutro", Transform3D(wall_basis, bay_origin + Vector3(0.0, 2.38, 0.0) + axis_z * 0.025))
+				var lap: String = b_aplique if not b_aplique.is_empty() else "aplique_farol"
+				if catalog.has_model_fast(lap) and absf(b_u + 0.92) + 0.25 <= 0.5 * width_m - 0.08 and bay_y + 2.40 <= top_y - 0.25:
+					_add_instance(out_instances, lap, Transform3D(wall_basis, bay_origin + axis_x * 0.92 + Vector3(0.0, 2.35, 0.0)))
+			elif b_tipo == "tienda" or b_tipo == "bar":
+				var toldo_id: String = str(b_dict.get("toldo_id", ""))
+				if not toldo_id.is_empty() and catalog.has_model_fast(toldo_id) and bay_y + 2.75 <= top_y:
+					_add_instance(out_instances, toldo_id, Transform3D(wall_basis, bay_origin + Vector3(0.0, 2.46, 0.0) + axis_z * 0.02))
+				if not b_aplique.is_empty() and catalog.has_model_fast(b_aplique) and bay_y + 2.42 <= top_y - 0.25 and absf(b_u + 1.02) + 0.22 <= 0.5 * width_m - 0.08:
+					_add_instance(out_instances, b_aplique, Transform3D(wall_basis, bay_origin + axis_x * 1.02 + Vector3(0.0, 2.36, 0.0) + axis_z * 0.02))
 	if not pb_tipo.is_empty() and width_m >= 2.15 and not has_pb_bays:
 		var pb_y: float = clampf(float(height_sampler.call(mid_w.x, mid_w.y)) + 0.02, y_ground_min, y_ground_max + 0.12)
 		var pb_ok: bool = pb_y >= min_opening_y - 0.15 and pb_y + 2.3 <= top_y

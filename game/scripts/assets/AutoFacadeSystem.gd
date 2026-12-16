@@ -10,6 +10,7 @@ extends RefCounted
 const DEFAULT_CFG_RES := "res://config/auto_facade_styles.json"
 const LIVE_CFG_REL := "assets/mapa/auto_fachadas.json"
 const HASH_CELL_M := 16.0
+const ROAD_GRID_CELL_M := 24.0
 const DEFAULT_EXCLUDED_REFS: PackedStringArray = [
 	"4929201VP3142H",
 	"4929401VP3142H",
@@ -269,7 +270,9 @@ func _normalize_preset(raw: Dictionary) -> Dictionary:
 func _discover_catalog_additions(catalog: AssetCatalog) -> void:
 	discovered_materials = catalog.get_facade_material_ids()
 	discovered_windows = catalog.get_window_families()
-	discovered_toldos = catalog.get_model_ids_by_prefix("toldo_")
+	discovered_toldos = catalog.get_model_ids_by_prefix("bajo_mod_toldo_")
+	if discovered_toldos.is_empty():
+		discovered_toldos = catalog.get_model_ids_by_prefix("toldo_")
 	discovered_rotulos = catalog.get_model_ids_by_prefix("rotulo_")
 
 	var preset_mats: Dictionary = {}
@@ -338,12 +341,108 @@ func _discover_catalog_additions(catalog: AssetCatalog) -> void:
 				_extra_window_families.append(ewf)
 
 
+static func build_road_context(chunk_dir: String, center_xz: Vector2) -> Dictionary:
+	if chunk_dir.is_empty():
+		return {}
+	var grid: Dictionary = {}
+	var seg_count: int = 0
+
+	var roads_path: String = chunk_dir.path_join("road_graph.json")
+	if FileAccess.file_exists(roads_path):
+		var edges: Array[Dictionary] = WorldDataLoader.load_chunk_road_segments(roads_path, center_xz)
+		for edge in edges:
+			var hw: String = str(edge.get("highway", "")).to_lower()
+			var tier_score: float = _highway_commercial_score(hw)
+			var half_w: float = maxf(1.5, float(edge.get("width_m", 6.0)) * 0.5)
+			var pts: PackedVector3Array = edge.get("pts", PackedVector3Array()) as PackedVector3Array
+			for i in range(pts.size() - 1):
+				var p0 := Vector2(pts[i].x, pts[i].z)
+				var p1 := Vector2(pts[i + 1].x, pts[i + 1].z)
+				if p0.distance_squared_to(p1) < 0.04:
+					continue
+				_index_road_segment(grid, p0, p1, tier_score, half_w)
+				seg_count += 1
+
+	var ped_path: String = chunk_dir.path_join("pedestrian_zones.json")
+	if FileAccess.file_exists(ped_path):
+		var ped: Dictionary = WorldDataLoader.load_chunk_pedestrian_surfaces(ped_path, "", center_xz)
+		for ar_v in (ped.get("areas", []) as Array):
+			if not (ar_v is Dictionary):
+				continue
+			var ar: Dictionary = ar_v as Dictionary
+			var ring_v: Variant = ar.get("outer_ring_world_xz", [])
+			if not (ring_v is Array):
+				continue
+			var ring: Array = ring_v as Array
+			var n_r: int = ring.size()
+			for i in range(n_r):
+				var p0: Vector2 = ring[i] as Vector2
+				var p1: Vector2 = ring[(i + 1) % n_r] as Vector2
+				if p0.distance_squared_to(p1) < 0.04:
+					continue
+				_index_road_segment(grid, p0, p1, 0.90, 2.0)
+				seg_count += 1
+		for wk_v in (ped.get("walkways", []) as Array):
+			if not (wk_v is Dictionary):
+				continue
+			var wk: Dictionary = wk_v as Dictionary
+			var wk_w: float = float(wk.get("width_m", 2.0))
+			if wk_w < 3.0:
+				continue
+			var pts_v: Variant = wk.get("points_world_xz", [])
+			if not (pts_v is Array):
+				continue
+			var pts_w: Array = pts_v as Array
+			for i in range(pts_w.size() - 1):
+				var p0: Vector2 = pts_w[i] as Vector2
+				var p1: Vector2 = pts_w[i + 1] as Vector2
+				if p0.distance_squared_to(p1) < 0.04:
+					continue
+				_index_road_segment(grid, p0, p1, 0.65, wk_w * 0.5)
+				seg_count += 1
+
+	return {
+		"grid": grid,
+		"has_data": seg_count > 0,
+	}
+
+
+static func _highway_commercial_score(hw: String) -> float:
+	match hw:
+		"trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link":
+			return 1.0
+		"living_street", "pedestrian", "unclassified":
+			return 0.85
+		"residential":
+			return 0.25
+		"service", "footway", "track", "cycleway", "path":
+			return 0.15
+		_:
+			return 0.35
+
+
+static func _index_road_segment(grid: Dictionary, a: Vector2, b: Vector2, tier_score: float, half_w: float) -> void:
+	var pad: float = 4.0
+	var min_x: int = int(floor((minf(a.x, b.x) - pad) / ROAD_GRID_CELL_M))
+	var max_x: int = int(floor((maxf(a.x, b.x) + pad) / ROAD_GRID_CELL_M))
+	var min_z: int = int(floor((minf(a.y, b.y) - pad) / ROAD_GRID_CELL_M))
+	var max_z: int = int(floor((maxf(a.y, b.y) + pad) / ROAD_GRID_CELL_M))
+	var rec := {"a": a, "b": b, "tier_score": tier_score, "half_w": half_w}
+	for gx in range(min_x, max_x + 1):
+		for gz in range(min_z, max_z + 1):
+			var ck := Vector2i(gx, gz)
+			if not grid.has(ck):
+				grid[ck] = []
+			(grid[ck] as Array).append(rec)
+
+
 func compute_chunk_auto_facade_data(
 	b_raw: Dictionary,
 	center_xz: Vector2,
 	terrain_heights: PackedFloat32Array,
 	catalog: AssetCatalog,
-	manual_face_ids: Dictionary
+	manual_face_ids: Dictionary,
+	road_context: Dictionary = {}
 ) -> Dictionary:
 	var empty_res := {
 		"instances": {},
@@ -402,6 +501,7 @@ func compute_chunk_auto_facade_data(
 		}
 
 	var height_sampler := Callable(AutoFacadeSystem, "_sample_heights_world").bind(terrain_heights, center_xz)
+	var chunk_poi_pts: PackedVector2Array = _extract_chunk_poi_points(b_raw, center_xz)
 	var wall_meshes: Array = []
 	var instances_by_model: Dictionary = {}
 	var dressed_faces: int = 0
@@ -417,9 +517,12 @@ func compute_chunk_auto_facade_data(
 		var is_commercial: bool = false
 		var primary_portal_fid: String = ""
 		var best_portal_score: float = -1.0
+		var face_street_info: Dictionary = {}
+		var face_g_mid: Dictionary = {}
 
 		for fv in f_arr:
 			var f: Dictionary = fv as Dictionary
+			var fid_s: String = str(f["face_id"])
 			max_floors = maxi(max_floors, int(f["floors"]))
 			if year_built <= 0:
 				year_built = int(f.get("year_built", 0))
@@ -432,24 +535,23 @@ func compute_chunk_auto_facade_data(
 			var f_pois: Array = f.get("pois", []) as Array
 			var mw: Vector3 = f["mid_world"] as Vector3
 			var g_mid: float = _sample_heights_local(mw.x - center_xz.x, mw.z - center_xz.y, terrain_heights)
+			face_g_mid[fid_s] = g_mid
 			var f_base_y: float = float(f["base_y"])
 			var f_top_y: float = f_base_y + float(f["height_m"])
 			var min_oy: float = float(f.get("_auto_min_opening_y", -1e6))
-			if f_pois.is_empty() and fw >= 3.0 and min_oy <= g_mid + 0.35 and f_top_y >= g_mid + 2.8:
+			var st_info: Dictionary = _evaluate_street_facing(f, g_mid, road_context, spatial_hash, chunk_poi_pts)
+			face_street_info[fid_s] = st_info
+			var is_st: bool = bool(st_info["is_street_face"])
+
+			if is_st and fw >= 2.25 and min_oy <= g_mid + 0.35 and f_top_y >= g_mid + 2.85:
 				var p_score: float = fw - absf(f_base_y - g_mid) * 2.0
+				if f_pois.is_empty():
+					p_score += 20.0
+				if fw >= 3.0:
+					p_score += 10.0
 				if p_score > best_portal_score:
 					best_portal_score = p_score
-					primary_portal_fid = str(f["face_id"])
-
-		if primary_portal_fid.is_empty():
-			var fallback_w: float = -1.0
-			for fv in f_arr:
-				var f: Dictionary = fv as Dictionary
-				var f_pois: Array = f.get("pois", []) as Array
-				var fw: float = float(f["width_m"])
-				if f_pois.is_empty() and fw >= min_opening_face_width_m and fw > fallback_w:
-					fallback_w = fw
-					primary_portal_fid = str(f["face_id"])
+					primary_portal_fid = fid_s
 
 		var b_seed: int = FacadeBuilder.fnv1a_32(b_key)
 		var style: Dictionary = _choose_building_style(b_seed, max_floors, year_built, usage, catalog)
@@ -477,9 +579,20 @@ func compute_chunk_auto_facade_data(
 			var face: Dictionary = fv as Dictionary
 			var fid: String = str(face["face_id"])
 			var fw: float = float(face["width_m"])
-			var f_seed: int = FacadeBuilder.fnv1a_32(fid)
+			var f_seed: int = FacadeBuilder.fnv1a_32(b_key + "|" + fid)
 			var f_min_oy: float = float(face.get("_auto_min_opening_y", -1e6))
 			var f_exposed_med: bool = bool(face.get("_auto_exposed_medianera", false))
+			var st_info: Dictionary = face_street_info.get(fid, {}) as Dictionary
+			var is_st_face: bool = bool(st_info.get("is_street_face", false))
+			var g_mid_f: float = float(face_g_mid.get(fid, float(face["base_y"])))
+
+			var pb_modulos: Array[Dictionary] = []
+			if fw >= min_opening_face_width_m and is_st_face and not f_exposed_med:
+				pb_modulos = _build_ground_bays_for_face(
+					face, f_seed, b_seed, max_floors, usage, is_commercial, is_ind,
+					fid == primary_portal_fid, st_info, g_mid_f, str(style["aplique"])
+				)
+			var has_pb_mods: bool = not pb_modulos.is_empty()
 
 			var rule: Dictionary = {
 				"auto_mode": true,
@@ -490,6 +603,8 @@ func compute_chunk_auto_facade_data(
 				"color": wall_color,
 				"min_opening_y": f_min_oy,
 				"is_exposed_medianera": f_exposed_med,
+				"is_street_face": is_st_face,
+				"commercial_score": float(st_info.get("commercial_score", 0.0)),
 				"separacion_vanos_m": float(style["separacion_vanos_m"]),
 				"contraventanas": use_shutters and not f_exposed_med,
 				"balcon": use_balcony and not f_exposed_med,
@@ -497,16 +612,18 @@ func compute_chunk_auto_facade_data(
 				"balcon_modelo": str(style["balcon_modelo"]),
 				"galeria_mode": "" if f_exposed_med else gal_mode,
 				"imposta": use_imposta and not f_exposed_med,
-				"ventanas_pb_si_libre": (not is_ind) and (not f_exposed_med) and max_floors <= 3,
+				"ventanas_pb_si_libre": (not is_ind) and (not f_exposed_med) and (not has_pb_mods) and max_floors <= 3,
 				"alfeizar": bool(style["alfeizar"]),
-				"reja_pb": bool(style["reja_pb"]) and not f_exposed_med,
+				"reja_pb": bool(style["reja_pb"]) and not f_exposed_med and not has_pb_mods,
 				"macetero": bool(style["macetero"]) and not f_exposed_med,
 				"aplique": str(style["aplique"]),
 				"canalon": (not f_exposed_med) and ((float((f_seed >> 3) & 0xFF) / 255.0) < float(style["canalon_prob"])),
-				"placa_calle": (not f_exposed_med) and ((float((f_seed >> 11) & 0xFF) / 255.0) < float(style["placa_calle_prob"])),
-				"rejilla_muro": (not f_exposed_med) and ((float((f_seed >> 17) & 0xFF) / 255.0) < float(style["rejilla_muro_prob"])),
+				"placa_calle": is_st_face and (not f_exposed_med) and ((float((f_seed >> 11) & 0xFF) / 255.0) < float(style["placa_calle_prob"])),
+				"rejilla_muro": (not f_exposed_med) and (not has_pb_mods) and ((float((f_seed >> 17) & 0xFF) / 255.0) < float(style["rejilla_muro_prob"])),
 				"_occlusion_fn": Callable(self, "_is_bay_occluded").bind(face, spatial_hash),
 			}
+			if has_pb_mods:
+				rule["planta_baja_modulos"] = pb_modulos
 
 			if fw >= min_opening_face_width_m:
 				if f_exposed_med:
@@ -515,20 +632,6 @@ func compute_chunk_auto_facade_data(
 						rule["ventanas"] = "s"
 				else:
 					rule["ventanas"] = win_choice
-				var f_pois: Array = face.get("pois", []) as Array
-				if not f_exposed_med and not f_pois.is_empty():
-					rule["planta_baja"] = _build_poi_ground_rule(f_pois, f_seed, str(style["aplique"]))
-				elif not f_exposed_med and fid == primary_portal_fid:
-					var g_tipo: String = "porton" if is_ind else "portal"
-					rule["planta_baja"] = {
-						"tipo": g_tipo,
-						"aplique": str(style["aplique"]),
-					}
-				elif not f_exposed_med and is_commercial and fw >= 6.0 and f_min_oy < -1000.0 and ((f_seed & 3) == 0):
-					rule["planta_baja"] = {
-						"tipo": "escaparate",
-						"aplique": "aplique_moderno",
-					}
 
 			FacadeBuilder.build_facade_dressing(
 				face,
@@ -552,7 +655,8 @@ func compute_chunk_auto_facade_data(
 func build_chunk_auto_facades(
 	chunk: WorldChunk,
 	catalog: AssetCatalog,
-	manual_face_ids: Dictionary
+	manual_face_ids: Dictionary,
+	road_context: Dictionary = {}
 ) -> Dictionary:
 	if not enabled or chunk == null or catalog == null or chunk.building_count <= 0:
 		return {
@@ -561,12 +665,16 @@ func build_chunk_auto_facades(
 			"face_count": 0,
 			"skipped_medianeras": 0,
 		}
+	var ctx: Dictionary = road_context
+	if ctx.is_empty() and not chunk.get_chunk_dir().is_empty():
+		ctx = build_road_context(chunk.get_chunk_dir(), chunk.center_xz)
 	return compute_chunk_auto_facade_data(
 		chunk.get_raw_buildings_data(),
 		chunk.center_xz,
 		chunk.get_terrain_heights(),
 		catalog,
-		manual_face_ids
+		manual_face_ids,
+		ctx
 	)
 
 
@@ -846,3 +954,275 @@ func _has_any_keyword(haystack: String, rule_key: String, defaults: Array) -> bo
 		if not ks.is_empty() and haystack.contains(ks):
 			return true
 	return false
+
+
+func _extract_chunk_poi_points(b_raw: Dictionary, center_xz: Vector2) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for bv in b_raw.get("buildings", []):
+		if not (bv is Dictionary):
+			continue
+		for pv in (bv as Dictionary).get("ground_floor_pois", []):
+			if not (pv is Dictionary):
+				continue
+			var pl_v: Variant = (pv as Dictionary).get("pos_local", null)
+			if pl_v is Array and (pl_v as Array).size() >= 3:
+				var pl: Array = pl_v as Array
+				pts.append(Vector2(center_xz.x + float(pl[0]), center_xz.y + float(pl[2])))
+	for pv2 in b_raw.get("standalone_pois", []):
+		if not (pv2 is Dictionary):
+			continue
+		var pl2_v: Variant = (pv2 as Dictionary).get("pos_local", null)
+		if pl2_v is Array and (pl2_v as Array).size() >= 3:
+			var pl2: Array = pl2_v as Array
+			pts.append(Vector2(center_xz.x + float(pl2[0]), center_xz.y + float(pl2[2])))
+	return pts
+
+
+func _evaluate_street_facing(
+	face: Dictionary,
+	g_mid: float,
+	road_context: Dictionary,
+	spatial_hash: Dictionary,
+	chunk_poi_pts: PackedVector2Array
+) -> Dictionary:
+	var f_exposed_med: bool = bool(face.get("_auto_exposed_medianera", false))
+	var min_oy: float = float(face.get("_auto_min_opening_y", -1e6))
+	if f_exposed_med or min_oy > g_mid + 0.45:
+		return {"is_street_face": false, "commercial_score": 0.0, "road_dist_m": 999.0}
+
+	var mw: Vector3 = face["mid_world"] as Vector3
+	var mid_xz := Vector2(mw.x, mw.z)
+	var poi_near: int = 0
+	for p_xz in chunk_poi_pts:
+		if mid_xz.distance_squared_to(p_xz) <= 1225.0:
+			poi_near += 1
+	var poi_boost: float = 0.35 if poi_near >= 2 else (0.15 if poi_near == 1 else 0.0)
+
+	if road_context.is_empty() or not bool(road_context.get("has_data", false)):
+		return {
+			"is_street_face": true,
+			"commercial_score": clampf(0.35 + poi_boost, 0.0, 1.0),
+			"road_dist_m": 6.0,
+		}
+
+	var grid: Dictionary = road_context.get("grid", {}) as Dictionary
+	var nrm: Vector2 = (face["normal_xz"] as Vector2).normalized()
+	var cx0: int = int(floor((mid_xz.x - 28.0) / ROAD_GRID_CELL_M))
+	var cx1: int = int(floor((mid_xz.x + 28.0) / ROAD_GRID_CELL_M))
+	var cz0: int = int(floor((mid_xz.y - 28.0) / ROAD_GRID_CELL_M))
+	var cz1: int = int(floor((mid_xz.y + 28.0) / ROAD_GRID_CELL_M))
+
+	var best_edge_dist: float = 999.0
+	var best_raw_dist: float = 999.0
+	var best_tier: float = 0.0
+	for gx in range(cx0, cx1 + 1):
+		for gz in range(cz0, cz1 + 1):
+			var ck := Vector2i(gx, gz)
+			if not grid.has(ck):
+				continue
+			for seg_v in (grid[ck] as Array):
+				var seg: Dictionary = seg_v as Dictionary
+				var cp: Vector2 = Geometry2D.get_closest_point_to_segment(mid_xz, seg["a"] as Vector2, seg["b"] as Vector2)
+				var to_seg: Vector2 = cp - mid_xz
+				var raw_d: float = to_seg.length()
+				if raw_d < 0.05:
+					continue
+				var proj: float = to_seg.dot(nrm)
+				if proj <= 0.35 or (proj / raw_d) < 0.15:
+					continue
+				var edge_d: float = maxf(0.0, raw_d - float(seg["half_w"]))
+				if edge_d > 24.0:
+					continue
+				if edge_d < best_edge_dist:
+					best_edge_dist = edge_d
+					best_raw_dist = raw_d
+				best_tier = maxf(best_tier, float(seg["tier_score"]))
+
+	if best_edge_dist > 24.0:
+		return {"is_street_face": false, "commercial_score": 0.0, "road_dist_m": 999.0}
+
+	var b_key: String = str(face["building_key"])
+	var p_idx: int = int(face["part_index"])
+	var y_lo: float = g_mid + 0.35
+	var y_hi: float = g_mid + 2.60
+	var max_ray: float = minf(best_raw_dist - 0.8, 14.0)
+	for t in PackedFloat32Array([2.0, 5.0, 8.5, 12.0]):
+		if t >= max_ray:
+			break
+		var probe: Vector2 = mid_xz + nrm * t
+		var hck := Vector2i(int(floor(probe.x / HASH_CELL_M)), int(floor(probe.y / HASH_CELL_M)))
+		if not spatial_hash.has(hck):
+			continue
+		for cv in (spatial_hash[hck] as Array):
+			var other: Dictionary = cv as Dictionary
+			if str(other["building_key"]) == b_key and int(other["part_index"]) == p_idx:
+				continue
+			if probe.x < float(other["min_x"]) or probe.x > float(other["max_x"]):
+				continue
+			if probe.y < float(other["min_z"]) or probe.y > float(other["max_z"]):
+				continue
+			if float(other["top_y"]) <= y_lo or float(other["base_y"]) >= y_hi:
+				continue
+			if Geometry2D.is_point_in_polygon(probe, other["poly"] as PackedVector2Array):
+				return {"is_street_face": false, "commercial_score": 0.0, "road_dist_m": 999.0}
+
+	return {
+		"is_street_face": true,
+		"commercial_score": clampf(best_tier + poi_boost, 0.0, 1.0),
+		"road_dist_m": best_edge_dist,
+	}
+
+
+func _pick_bay_tipo_weighted(bay_seed: int, kinds: Array[String], weights: Array[int]) -> String:
+	var total: int = 0
+	for w in weights:
+		total += w
+	var r: int = int(posmod(bay_seed, maxi(1, total)))
+	var acc: int = 0
+	for i in range(kinds.size()):
+		acc += weights[i]
+		if r < acc:
+			return kinds[i]
+	return kinds[kinds.size() - 1]
+
+
+func _build_ground_bays_for_face(
+	face: Dictionary,
+	f_seed: int,
+	b_seed: int,
+	max_floors: int,
+	usage: String,
+	is_commercial: bool,
+	is_ind: bool,
+	is_primary_portal: bool,
+	st_info: Dictionary,
+	g_mid: float,
+	default_aplique: String
+) -> Array[Dictionary]:
+	var fw: float = float(face["width_m"])
+	var f_top_y: float = float(face["base_y"]) + float(face["height_m"])
+	var min_oy: float = float(face.get("_auto_min_opening_y", -1e6))
+	if fw < 2.25 or f_top_y < g_mid + 2.85 or min_oy > g_mid + 0.40:
+		return []
+
+	var f_pois: Array = face.get("pois", []) as Array
+	var usage_low: String = usage.strip_edges().to_lower()
+	var comm_score: float = float(st_info.get("commercial_score", 0.35))
+	var out: Array[Dictionary] = []
+
+	var margin: float = 0.25 if fw < 2.6 else (0.35 if fw < 6.0 else 0.55)
+	var max_bays: int = 1
+	if fw >= 5.2:
+		max_bays = mini(6, 1 + maxi(0, int(floor((fw - 2.0 * margin - 2.20) / 2.55))))
+	var step: float = 0.0
+	if max_bays > 1:
+		step = minf(3.15, (fw - 2.0 * margin - 2.20) / float(max_bays - 1))
+
+	var portal_bay_idx: int = -1
+	if is_primary_portal and not is_ind:
+		if max_bays == 1:
+			portal_bay_idx = 0
+		elif max_bays == 2:
+			portal_bay_idx = int(posmod(f_seed >> 2, 2))
+		else:
+			portal_bay_idx = 0 if ((f_seed >> 2) & 1) == 0 else (max_bays - 1)
+
+	var poi_kind: String = ""
+	if not f_pois.is_empty():
+		var poi_rule: Dictionary = _build_poi_ground_rule(f_pois, f_seed, default_aplique)
+		var pt: String = str(poi_rule.get("tipo", "tienda"))
+		poi_kind = "persiana" if pt == "porton" else pt
+
+	# En calles residenciales puras sin POI ni frente comercial, solo poner bajos en la cara principal o muy anchas
+	if poi_kind.is_empty() and not is_commercial and not is_primary_portal and not is_ind:
+		if comm_score < 0.42 or max_floors <= 2:
+			if fw < 5.8 or ((f_seed >> 4) & 1) == 1:
+				return []
+		elif fw < 4.0:
+			return []
+
+	var toldo_choice: String = ""
+	if not discovered_toldos.is_empty():
+		toldo_choice = discovered_toldos[int(posmod(b_seed >> 7, discovered_toldos.size()))]
+
+	var active_count: int = max_bays
+	for i in range(active_count):
+		var u_m: float = 0.0 if active_count == 1 else (-0.5 * float(active_count - 1) + float(i)) * step
+		var bay_seed: int = f_seed ^ int(i * 2654435761)
+		var tipo: String = ""
+
+		if is_ind or poi_kind == "persiana":
+			if fw < 2.48:
+				continue
+			tipo = "persiana" if ((bay_seed & 3) != 0) else "bajo_ciego"
+		elif not poi_kind.is_empty():
+			if i == portal_bay_idx:
+				tipo = "portal"
+			elif i < 3:
+				tipo = poi_kind
+			else:
+				tipo = _pick_bay_tipo_weighted(bay_seed, [poi_kind, "persiana", "bajo_ciego"], [50, 30, 20])
+		elif usage_low.contains("4_2_retail") or is_commercial:
+			if i == portal_bay_idx:
+				tipo = "portal"
+			else:
+				tipo = _pick_bay_tipo_weighted(bay_seed, ["tienda", "bar", "persiana"], [60, 22, 18])
+		elif usage_low.contains("4_1_office") or usage_low.contains("4_3_publicservices"):
+			if i == portal_bay_idx:
+				tipo = "portal"
+			else:
+				tipo = _pick_bay_tipo_weighted(bay_seed, ["bajo_ciego", "tienda", "persiana"], [55, 25, 20])
+		elif comm_score >= 0.72 and max_floors >= 3:
+			if i == portal_bay_idx:
+				tipo = "portal"
+			else:
+				tipo = _pick_bay_tipo_weighted(bay_seed, ["tienda", "bar", "persiana"], [62, 22, 16])
+		elif comm_score >= 0.42 and max_floors >= 3:
+			if i == portal_bay_idx:
+				tipo = "portal"
+			else:
+				tipo = _pick_bay_tipo_weighted(bay_seed, ["tienda", "bar", "persiana", "bajo_ciego"], [34, 14, 26, 26])
+		else:
+			if i == portal_bay_idx:
+				tipo = "portal"
+			elif is_primary_portal:
+				if max_floors >= 4 and fw >= 5.5 and ((bay_seed & 7) == 0):
+					tipo = "tienda"
+				else:
+					tipo = "bajo_ciego" if ((bay_seed & 1) == 0) else "persiana"
+			else:
+				tipo = "bajo_ciego" if ((bay_seed & 1) == 0) else "persiana"
+
+		if fw < 2.48 and tipo != "portal":
+			if is_primary_portal and not is_ind:
+				tipo = "portal"
+			else:
+				continue
+
+		var half_w: float = 0.87 if tipo == "portal" else 1.10
+		if absf(u_m) + half_w > 0.5 * fw - 0.12:
+			continue
+
+		var bay_toldo: String = ""
+		if not toldo_choice.is_empty():
+			if tipo == "bar" and (int(posmod(bay_seed >> 5, 100)) < 60):
+				bay_toldo = toldo_choice
+			elif tipo == "tienda" and (int(posmod(bay_seed >> 5, 100)) < 35):
+				bay_toldo = toldo_choice
+
+		var bay_aplique: String = default_aplique
+		if tipo == "tienda":
+			bay_aplique = "aplique_moderno"
+		elif tipo == "bar":
+			bay_aplique = "aplique_farol"
+		elif tipo in ["persiana", "bajo_ciego"]:
+			bay_aplique = ""
+
+		out.append({
+			"tipo": tipo,
+			"u_m": u_m,
+			"toldo_id": bay_toldo,
+			"aplique": bay_aplique,
+		})
+
+	return out

@@ -836,7 +836,8 @@ func rebuild_auto_facades(
 	if auto_sys == null or catalog == null or not auto_sys.enabled or building_count <= 0:
 		clear_auto_facades()
 		return
-	var res: Dictionary = auto_sys.build_chunk_auto_facades(self, catalog, manual_face_ids)
+	var road_ctx: Dictionary = AutoFacadeSystem.build_road_context(_chunk_dir, center_xz)
+	var res: Dictionary = auto_sys.build_chunk_auto_facades(self, catalog, manual_face_ids, road_ctx)
 	apply_precomputed_auto_facades(res, auto_sys, catalog, flags, detail_scale)
 
 

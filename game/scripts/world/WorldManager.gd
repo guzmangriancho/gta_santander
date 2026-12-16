@@ -686,8 +686,9 @@ func _bg_af_occ_task(
 	var af_out: Dictionary = {}
 	var has_af: bool = false
 	if need_af and b_cnt > 0 and not b_raw.is_empty() and auto_facade_system != null:
+		var road_ctx: Dictionary = AutoFacadeSystem.build_road_context(chunk_dir_s, center_xz)
 		af_out = auto_facade_system.compute_chunk_auto_facade_data(
-			b_raw, center_xz, terrain_heights, asset_catalog, manual_ids
+			b_raw, center_xz, terrain_heights, asset_catalog, manual_ids, road_ctx
 		)
 		has_af = true
 
