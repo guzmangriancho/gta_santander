@@ -2016,6 +2016,54 @@
           "bank": "Canal sur (pase automático)"
         }
       ]
+    },
+    "1278748485": {
+      "osm_id": 1278748485,
+      "source_length_m": 28.38908,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            28.38908
+          ],
+          "witness_e_n": [
+            [
+              423616.186,
+              4809567.272
+            ],
+            [
+              423611.384,
+              4809539.292
+            ]
+          ],
+          "treatment": "full",
+          "bank": "Canal sur (fantasma)"
+        }
+      ]
+    },
+    "1278748486": {
+      "osm_id": 1278748486,
+      "source_length_m": 14.45795,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            14.45795
+          ],
+          "witness_e_n": [
+            [
+              423648.25,
+              4809548.316
+            ],
+            [
+              423645.459,
+              4809534.13
+            ]
+          ],
+          "treatment": "full",
+          "bank": "Canal sur (fantasma)"
+        }
+      ]
     }
   },
   "surface_ends": [

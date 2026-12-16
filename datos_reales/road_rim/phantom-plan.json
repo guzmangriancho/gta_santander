@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "ways": {
+    "1278748485": {
+      "osm_id": 1278748485,
+      "source_length_m": 28.38908,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            28.38908
+          ],
+          "witness_e_n": [
+            [
+              423616.186,
+              4809567.272
+            ],
+            [
+              423611.384,
+              4809539.292
+            ]
+          ],
+          "treatment": "full",
+          "bank": "Canal sur (fantasma)"
+        }
+      ]
+    },
+    "1278748486": {
+      "osm_id": 1278748486,
+      "source_length_m": 14.45795,
+      "remove": [
+        {
+          "stations_m": [
+            0.0,
+            14.45795
+          ],
+          "witness_e_n": [
+            [
+              423648.25,
+              4809548.316
+            ],
+            [
+              423645.459,
+              4809534.13
+            ]
+          ],
+          "treatment": "full",
+          "bank": "Canal sur (fantasma)"
+        }
+      ]
+    }
+  },
+  "plan": [
+    {
+      "edge": "e_06_06_0010",
+      "chunk": "c_06_06",
+      "way": "1278748485",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        423614.0259811391,
+        4809554.686134168
+      ],
+      "facing_e_n": [
+        0.338299146911595,
+        1.9711807845160365
+      ],
+      "old_endpoint_e_n": [
+        423613.86,
+        4809553.7
+      ],
+      "stations_m": [
+        0.0,
+        28.389075433563907
+      ],
+      "bank_range_along_m": 0.0,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction"
+    },
+    {
+      "edge": "e_06_06_0011",
+      "chunk": "c_06_06",
+      "way": "1278748486",
+      "highway": "service",
+      "name": null,
+      "full_edge": true,
+      "cut_e_n": [
+        423646.6496618325,
+        4809540.181855519
+      ],
+      "facing_e_n": [
+        0.38608520227717236,
+        1.9623807528987527
+      ],
+      "old_endpoint_e_n": [
+        423646.46,
+        4809539.2
+      ],
+      "stations_m": [
+        0.0,
+        14.457948574855713
+      ],
+      "bank_range_along_m": 0.0,
+      "terrain_grade_pct": null,
+      "perpendicular_bank_clear_m": null,
+      "treatment": "last_junction"
+    }
+  ]
+}
