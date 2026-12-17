@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/personajes/muergo-03-cuadrado.glb" id="1_modelo"]
+
+[node name="Muergo03Cuadrado" type="Node3D"]
+
+[node name="Modelo" parent="." instance=ExtResource("1_modelo")]
