@@ -119,6 +119,8 @@ var occluder_tri_count: int = 0
 var _raw_buildings_loaded: bool = false
 var _raw_buildings_cache: Dictionary = {}
 var _auto_facades_built: bool = false
+var _auto_roofs_mi: MeshInstance3D
+var _auto_roofs_built: bool = false
 
 
 func _init_chunk_common(
@@ -526,6 +528,9 @@ func apply_lod(tier: int, flags: Dictionary, defer_heavy_pois: bool = false) -> 
 	if _buildings_mi != null:
 		_buildings_mi.visible = b_on
 		_buildings_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if _auto_roofs_mi != null:
+		_auto_roofs_mi.visible = b_on
+		_auto_roofs_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if _sardinero != null:
 		_sardinero.visible = b_on
 		_sardinero.set_near(near)
@@ -790,6 +795,74 @@ func clear_auto_facades() -> void:
 	_auto_facades_built = false
 	if _zone_overlay != null:
 		_zone_overlay.clear_auto_facades()
+
+
+func has_auto_roofs() -> bool:
+	return _auto_roofs_built
+
+
+func clear_auto_roofs() -> void:
+	_auto_roofs_built = false
+	if _auto_roofs_mi != null:
+		_auto_roofs_mi.queue_free()
+		_auto_roofs_mi = null
+
+
+func apply_precomputed_auto_roofs(
+	roof_data: Dictionary,
+	bldg_mats: Array[Material],
+	flags: Dictionary
+) -> void:
+	if _auto_roofs_mi != null:
+		_auto_roofs_mi.queue_free()
+		_auto_roofs_mi = null
+	_auto_roofs_built = true
+	if roof_data.is_empty():
+		return
+
+	var specs: Array[Array] = [
+		["terracotta", 10],
+		["slate", 11],
+		["trim", 0],
+	]
+	var mesh := ArrayMesh.new()
+	var mats_to_set: Array[Material] = []
+	for sp in specs:
+		var key: String = str(sp[0])
+		var mat_idx: int = int(sp[1])
+		var b_v: Variant = roof_data.get(key, {})
+		if not (b_v is Dictionary):
+			continue
+		var bucket: Dictionary = b_v as Dictionary
+		var verts: PackedVector3Array = bucket.get("verts", PackedVector3Array()) as PackedVector3Array
+		if verts.is_empty():
+			continue
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		arrays[Mesh.ARRAY_NORMAL] = bucket.get("norms", PackedVector3Array())
+		arrays[Mesh.ARRAY_TEX_UV] = bucket.get("uvs", PackedVector2Array())
+		arrays[Mesh.ARRAY_COLOR] = bucket.get("cols", PackedColorArray())
+		var idx: PackedInt32Array = bucket.get("indices", PackedInt32Array()) as PackedInt32Array
+		if not idx.is_empty():
+			arrays[Mesh.ARRAY_INDEX] = idx
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var mat: Material = bldg_mats[mat_idx] if mat_idx < bldg_mats.size() else null
+		mats_to_set.append(mat)
+
+	if mesh.get_surface_count() == 0:
+		return
+	for si in range(mesh.get_surface_count()):
+		if mats_to_set[si] != null:
+			mesh.surface_set_material(si, mats_to_set[si])
+
+	_auto_roofs_mi = MeshInstance3D.new()
+	_auto_roofs_mi.name = "AutoRoofs"
+	_auto_roofs_mi.mesh = mesh
+	_auto_roofs_mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	_auto_roofs_mi.visible = bool(flags.get("buildings", true))
+	_auto_roofs_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_auto_roofs_mi)
 
 
 func set_detail_scale(scale: float) -> void:
