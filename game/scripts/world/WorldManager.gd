@@ -66,21 +66,30 @@ uniform float normal_strength : hint_range(0.0, 2.0) = 0.85;
 uniform int roof_mode = 0;
 
 varying vec3 v_world_pos;
+varying vec3 v_world_nrm;
 
 void vertex() {
 	TANGENT = vec3(1.0, 0.0, 0.0);
 	BINORMAL = vec3(0.0, 0.0, 1.0);
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
 void fragment() {
-	vec2 uv_m = v_world_pos.xz;
+	vec2 horiz_nrm = v_world_nrm.xz;
+	float horiz_len = length(horiz_nrm);
+	float is_sloped = smoothstep(0.06, 0.16, horiz_len);
+	vec2 slope_dir = horiz_len > 0.001 ? (horiz_nrm / horiz_len) : vec2(0.0, 1.0);
+	vec2 eave_dir = vec2(-slope_dir.y, slope_dir.x);
+	vec2 uv_slope = vec2(dot(v_world_pos.xz, eave_dir), dot(v_world_pos.xz, slope_dir));
+	vec2 uv_m = mix(v_world_pos.xz, uv_slope, is_sloped);
 	vec2 tex_uv = uv_m / max(tile_size_m, vec2(0.01));
 	vec3 base_alb = texture(albedo_tex, tex_uv).rgb;
 	vec3 base_nrm = texture(normal_tex, tex_uv).rgb;
 
-	float macro = sin(uv_m.x * 0.13 + uv_m.y * 0.19) * cos(uv_m.y * 0.11 - uv_m.x * 0.17);
-	vec3 col = base_alb * tint_color.rgb;
+	float macro = sin(v_world_pos.x * 0.13 + v_world_pos.z * 0.19) * cos(v_world_pos.z * 0.11 - v_world_pos.x * 0.17);
+	float facet_shade = 1.0 + is_sloped * (slope_dir.x * 0.045 - slope_dir.y * 0.035);
+	vec3 col = base_alb * tint_color.rgb * facet_shade;
 	vec3 final_nrm = base_nrm;
 
 	if (roof_mode == 0) {
@@ -96,7 +105,7 @@ void fragment() {
 		// Suppress sub-pixel procedural detail before it becomes aerial moire.
 		float visible_detail = 1.0 - smoothstep(0.15, 0.65, max(fwidth(rib_phase), fwidth(course_phase)));
 		float tile_var = (fract(sin(dot(vec2(rib_id, course_id), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * visible_detail;
-		vec3 tile_tint = tint_color.rgb * (1.0 + tile_var * 0.10 + macro * 0.12);
+		vec3 tile_tint = tint_color.rgb * facet_shade * (1.0 + tile_var * 0.10 + macro * 0.11);
 		float tex_luma = dot(base_alb, vec3(0.299, 0.587, 0.114));
 		col = tile_tint * mix(0.84, 1.12, tex_luma);
 		col *= mix(0.91, (0.86 + 0.14 * (0.5 + 0.5 * rib_wave)) * (0.82 + 0.18 * course_lip), visible_detail);
@@ -106,14 +115,14 @@ void fragment() {
 	} else {
 		// Las cubiertas planas siguen siendo mates; donde hay inclinación,
 		// se lee una pizarra de piezas solapadas en lugar de paneles grandes.
-		float roof_slope = 1.0 - abs((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y);
+		float roof_slope = 1.0 - abs(v_world_nrm.y);
 		vec2 piece = uv_m / vec2(0.28, 0.34);
 		piece.x += mod(floor(piece.y), 2.0) * 0.5;
 		vec2 cell = fract(piece);
 		float joint = max(1.0 - smoothstep(0.0, 0.12, cell.y), 1.0 - smoothstep(0.0, 0.08, cell.x));
 		float visual_pitch = smoothstep(0.025, 0.16, roof_slope);
 		visual_pitch *= 1.0 - smoothstep(0.18, 0.70, max(fwidth(piece.x), fwidth(piece.y)));
-		col *= (1.0 - joint * 0.13 * visual_pitch) * (1.0 + macro * 0.08);
+		col *= (1.0 - joint * 0.13 * visual_pitch) * (1.0 + macro * 0.06);
 	}
 
 	ALBEDO = col;
@@ -128,6 +137,7 @@ const MAX_ASYNC_CHUNK_IO := 2
 const STARTUP_COLLISION_MARGIN_M := 100.0
 const HARDSCAPE_MID_EXTENSION_M := 250.0
 const MAX_ASYNC_AF_OCC := 1
+const AUTO_ROOF_BUILDER := preload("res://scripts/assets/AutoRoofBuilder.gd")
 
 var world_index: Dictionary = {}
 var _world_dir: String = ""
@@ -449,8 +459,8 @@ func _init_building_materials() -> void:
 		next_mats.append(
 			_make_or_update_wall_mat(i, str(sp[0]), sp[1] as Color, float(sp[2]), float(sp[3]), float(sp[4]))
 		)
-	next_mats.append(_make_or_update_roof_mat(10, "tex_teja_atlantica", Color(0.72, 0.39, 0.26), 0.88, 0.67, 0))
-	next_mats.append(_make_or_update_roof_mat(11, "tex_pizarra_grafito", Color(0.69, 0.72, 0.76), 0.91, 0.55, 1))
+	next_mats.append(_make_or_update_roof_mat(10, "tex_teja_atlantica", Color(0.75, 0.40, 0.25), 0.86, 0.72, 0))
+	next_mats.append(_make_or_update_roof_mat(11, "tex_pizarra_grafito", Color(0.56, 0.60, 0.65), 0.90, 0.58, 1))
 	_bldg_mats = next_mats
 
 
@@ -676,7 +686,9 @@ func _bg_af_occ_task(
 	need_af: bool,
 	need_occ: bool,
 	need_pois: bool,
+	need_roofs: bool,
 	excluded_refs: Dictionary,
+	roof_excluded_refs: Dictionary,
 ) -> void:
 	var b_raw_v: Variant = WorldDataLoader.load_json(chunk_dir_s.path_join("buildings_and_pois.json"))
 	var b_raw: Dictionary = (b_raw_v as Dictionary) if (b_raw_v is Dictionary) else {}
@@ -701,6 +713,12 @@ func _bg_af_occ_task(
 		occ_out = WorldChunk.compute_occluder_arrays(b_raw, terrain_heights, excluded_refs)
 		has_occ = true
 
+	var roof_out: Dictionary = {}
+	var has_roofs: bool = false
+	if need_roofs and b_cnt > 0 and not b_raw.is_empty():
+		roof_out = AUTO_ROOF_BUILDER.compute_chunk_roof_arrays(b_raw, roof_excluded_refs)
+		has_roofs = true
+
 	_io_mutex.lock()
 	_af_occ_ready[key] = {
 		"has_pois": has_pois,
@@ -709,6 +727,8 @@ func _bg_af_occ_task(
 		"af": af_out,
 		"has_occ": has_occ,
 		"occ": occ_out,
+		"has_roofs": has_roofs,
+		"roofs": roof_out,
 	}
 	_io_mutex.unlock()
 
@@ -799,6 +819,8 @@ func update_streaming(
 	var occ_unload_sq := (_occluder_radius + 180.0) * (_occluder_radius + 180.0)
 	var af_rad_sq := _auto_facade_radius * _auto_facade_radius
 	var af_unload_sq := _auto_facade_unload_radius * _auto_facade_unload_radius
+	var roof_rad_sq := pow(maxf(_near_radius * 1.05, 950.0), 2.0)
+	var roof_unload_sq := pow(maxf(_near_radius * 1.25, 1150.0), 2.0)
 	var af_enabled := auto_facade_system != null and auto_facade_system.enabled and bool(_layer_flags.get("buildings", true)) and bool(_layer_flags.get("auto_facades", true))
 
 	# 1. Disable distant colliders & unload distant chunks beyond hysteresis radius
@@ -973,6 +995,8 @@ func update_streaming(
 				ch.clear_auto_facades()
 			_auto_facade_queued_set.erase(key)
 			_auto_facade_queue.erase(key)
+		if ch.has_auto_roofs() and d_min > roof_unload_sq:
+			ch.clear_auto_roofs()
 
 		if not _occlusion_enabled or d_min > occ_unload_sq:
 			if ch.occluder_enabled:
@@ -1124,6 +1148,12 @@ func update_streaming(
 						occ_d.get("indices", PackedInt32Array()) as PackedInt32Array,
 						_occlusion_enabled and best_af_dmin <= occ_sq
 					)
+				if bool(best_af_item.get("has_roofs", false)) and bool(_layer_flags.get("buildings", true)) and best_af_dmin <= roof_unload_sq and not ch.has_auto_roofs():
+					ch.apply_precomputed_auto_roofs(
+						best_af_item.get("roofs", {}) as Dictionary,
+						_bldg_mats,
+						_layer_flags
+					)
 				ch.apply_lod(ch.lod_tier, _layer_flags)
 				ch.release_raw_buildings_data()
 				_profile_phase("facades+occlusion+POI", best_af_key)
@@ -1165,7 +1195,8 @@ func update_streaming(
 		var disp_af := false
 		var disp_occ := false
 		var disp_pois := false
-		var req_rad_sq := maxf(maxf(af_rad_sq, occ_sq), near_sq)
+		var disp_roofs := false
+		var req_rad_sq := maxf(maxf(af_rad_sq, occ_sq), maxf(near_sq, roof_rad_sq))
 		for k_v in _loaded_chunks:
 			var k: Vector2i = k_v as Vector2i
 			if _af_occ_tasks.has(k) or af_ready_keys.has(k):
@@ -1177,7 +1208,8 @@ func update_streaming(
 			var need_af := af_enabled and ch.building_count > 0 and d_min <= af_rad_sq and not ch.has_auto_facades()
 			var need_occ := _occlusion_enabled and d_min <= occ_sq and not ch.is_occluder_built()
 			var need_pois := ch.poi_count > 0 and d_min <= near_sq and not ch.is_pois_loaded()
-			if not need_af and not need_occ and not need_pois:
+			var need_roofs := bool(_layer_flags.get("buildings", true)) and ch.building_count > 0 and d_min <= roof_rad_sq and not ch.has_auto_roofs()
+			if not need_af and not need_occ and not need_pois and not need_roofs:
 				continue
 			var sc := _score_pos_fwd(ch.center_xz, cam_xz, predict_xz, fwd_norm, has_fwd, crit_sq)
 			if sc < disp_score:
@@ -1186,8 +1218,10 @@ func update_streaming(
 				disp_af = need_af
 				disp_occ = need_occ
 				disp_pois = need_pois
+				disp_roofs = need_roofs
 		if disp_key.x != -999999 and _loaded_chunks.has(disp_key):
 			var dch: WorldChunk = _loaded_chunks[disp_key] as WorldChunk
+			var ex_refs: Dictionary = auto_facade_system.get_excluded_catastro_refs() if auto_facade_system != null else WorldChunk.LANDMARK_EXCLUDED_REFS
 			var tid2: int = WorkerThreadPool.add_task(
 				Callable(self, "_bg_af_occ_task").bind(
 					disp_key,
@@ -1200,7 +1234,9 @@ func update_streaming(
 					disp_af,
 					disp_occ,
 					disp_pois,
+					disp_roofs,
 					WorldChunk.LANDMARK_EXCLUDED_REFS,
+					ex_refs,
 				)
 			)
 			_af_occ_tasks[disp_key] = tid2
