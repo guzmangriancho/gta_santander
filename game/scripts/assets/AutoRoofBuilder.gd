@@ -10,18 +10,25 @@ const TRIM_COLOR := Color(0.88, 0.85, 0.80, 1.0)
 const ROOF_COLOR := Color.WHITE
 
 
-static func _make_bucket() -> Dictionary:
-	return {
-		"verts": PackedVector3Array(),
-		"norms": PackedVector3Array(),
-		"uvs": PackedVector2Array(),
-		"cols": PackedColorArray(),
-		"indices": PackedInt32Array(),
-	}
+class RoofBucket extends RefCounted:
+	var verts := PackedVector3Array()
+	var norms := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var cols := PackedColorArray()
+	var indices := PackedInt32Array()
+
+	func to_dict() -> Dictionary:
+		return {
+			"verts": verts,
+			"norms": norms,
+			"uvs": uvs,
+			"cols": cols,
+			"indices": indices,
+		}
 
 
 static func _push_tri(
-	bucket: Dictionary,
+	bucket: RoofBucket,
 	a: Vector3,
 	b: Vector3,
 	c: Vector3,
@@ -42,32 +49,26 @@ static func _push_tri(
 		v1 = c
 		v2 = b
 
-	var verts: PackedVector3Array = bucket["verts"] as PackedVector3Array
-	var norms: PackedVector3Array = bucket["norms"] as PackedVector3Array
-	var uvs: PackedVector2Array = bucket["uvs"] as PackedVector2Array
-	var cols: PackedColorArray = bucket["cols"] as PackedColorArray
-	var indices: PackedInt32Array = bucket["indices"] as PackedInt32Array
-
-	var base_i: int = verts.size()
-	verts.append(a)
-	verts.append(v1)
-	verts.append(v2)
-	norms.append(out_n)
-	norms.append(out_n)
-	norms.append(out_n)
-	uvs.append(Vector2(a.x * 0.5, a.z * 0.5))
-	uvs.append(Vector2(v1.x * 0.5, v1.z * 0.5))
-	uvs.append(Vector2(v2.x * 0.5, v2.z * 0.5))
-	cols.append(col)
-	cols.append(col)
-	cols.append(col)
-	indices.append(base_i)
-	indices.append(base_i + 1)
-	indices.append(base_i + 2)
+	var base_i: int = bucket.verts.size()
+	bucket.verts.append(a)
+	bucket.verts.append(v1)
+	bucket.verts.append(v2)
+	bucket.norms.append(out_n)
+	bucket.norms.append(out_n)
+	bucket.norms.append(out_n)
+	bucket.uvs.append(Vector2(a.x * 0.5, a.z * 0.5))
+	bucket.uvs.append(Vector2(v1.x * 0.5, v1.z * 0.5))
+	bucket.uvs.append(Vector2(v2.x * 0.5, v2.z * 0.5))
+	bucket.cols.append(col)
+	bucket.cols.append(col)
+	bucket.cols.append(col)
+	bucket.indices.append(base_i)
+	bucket.indices.append(base_i + 1)
+	bucket.indices.append(base_i + 2)
 
 
 static func _push_quad(
-	bucket: Dictionary,
+	bucket: RoofBucket,
 	a: Vector3,
 	b: Vector3,
 	c: Vector3,
@@ -80,7 +81,7 @@ static func _push_quad(
 
 
 static func _push_oriented_box(
-	bucket: Dictionary,
+	bucket: RoofBucket,
 	center: Vector3,
 	axis_x: Vector3,
 	axis_z: Vector3,
@@ -273,14 +274,14 @@ static func _point_near_poly(pt: Vector2, poly: PackedVector2Array, tol_m: float
 
 
 static func _emit_flat_roof(
-	roof_bucket: Dictionary,
-	trim_bucket: Dictionary,
+	roof_bucket: RoofBucket,
+	trim_bucket: RoofBucket,
 	poly: PackedVector2Array,
 	obb: Dictionary,
 	top_y: float,
 	p_seed: int
 ) -> void:
-	var y_deck: float = top_y + 0.03
+	var y_deck: float = top_y + 0.04
 	var tris: PackedInt32Array = Geometry2D.triangulate_polygon(poly)
 	for ti in range(0, tris.size(), 3):
 		var a := Vector3(poly[tris[ti]].x, y_deck, poly[tris[ti]].y)
@@ -288,42 +289,43 @@ static func _emit_flat_roof(
 		var c := Vector3(poly[tris[ti + 2]].x, y_deck, poly[tris[ti + 2]].y)
 		_push_tri(roof_bucket, a, b, c, Vector3.UP, ROOF_COLOR)
 
-	# Peto perimetral continuo 3D
-	var para_h: float = 0.44 + 0.22 * (float((p_seed >> 2) & 7) / 7.0)
+	# Peto perimetral continuo 3D solo en cuerpos principales (>= 28 m2) en tono piedra oscura para evitar bordes blancos en subpartes
+	var area_m2: float = absf(_signed_area(poly))
+	var para_h: float = 0.34 + 0.16 * (float((p_seed >> 2) & 7) / 7.0)
 	var y_bot: float = top_y - 0.04
 	var y_top: float = top_y + para_h
 	var n: int = poly.size()
-	for i in range(n):
-		var p0: Vector2 = poly[i]
-		var p1: Vector2 = poly[(i + 1) % n]
-		var seg: Vector2 = p1 - p0
-		var sl: float = seg.length()
-		if sl < 0.35:
-			continue
-		var dir2: Vector2 = seg / sl
-		# Para polígono CCW (x right, z down -> area2 > 0), el interior está a la izquierda (-dir.y, dir.x).
-		var n_in2 := Vector2(-dir2.y, dir2.x)
-		var n_out3 := Vector3(-n_in2.x, 0.0, -n_in2.y)
-		var thick: float = 0.26
-		var q0: Vector2 = p0 + n_in2 * thick
-		var q1: Vector2 = p1 + n_in2 * thick
+	if area_m2 >= 28.0:
+		for i in range(n):
+			var p0: Vector2 = poly[i]
+			var p1: Vector2 = poly[(i + 1) % n]
+			var seg: Vector2 = p1 - p0
+			var sl: float = seg.length()
+			if sl < 1.0:
+				continue
+			var dir2: Vector2 = seg / sl
+			# Para polígono CCW (x right, z down -> area2 > 0), el interior está a la izquierda (-dir.y, dir.x).
+			var n_in2 := Vector2(-dir2.y, dir2.x)
+			var n_out3 := Vector3(-n_in2.x, 0.0, -n_in2.y)
+			var thick: float = 0.24
+			var q0: Vector2 = p0 + n_in2 * thick
+			var q1: Vector2 = p1 + n_in2 * thick
 
-		var o0b := Vector3(p0.x, y_bot, p0.y)
-		var o1b := Vector3(p1.x, y_bot, p1.y)
-		var o1t := Vector3(p1.x, y_top, p1.y)
-		var o0t := Vector3(p0.x, y_top, p0.y)
+			var o0b := Vector3(p0.x, y_bot, p0.y)
+			var o1b := Vector3(p1.x, y_bot, p1.y)
+			var o1t := Vector3(p1.x, y_top, p1.y)
+			var o0t := Vector3(p0.x, y_top, p0.y)
 
-		var i0b := Vector3(q0.x, y_bot, q0.y)
-		var i1b := Vector3(q1.x, y_bot, q1.y)
-		var i1t := Vector3(q1.x, y_top, q1.y)
-		var i0t := Vector3(q0.x, y_top, q0.y)
+			var i0b := Vector3(q0.x, y_bot, q0.y)
+			var i1b := Vector3(q1.x, y_bot, q1.y)
+			var i1t := Vector3(q1.x, y_top, q1.y)
+			var i0t := Vector3(q0.x, y_top, q0.y)
 
-		_push_quad(trim_bucket, o0b, o1b, o1t, o0t, n_out3, TRIM_COLOR)
-		_push_quad(trim_bucket, i1b, i0b, i0t, i1t, -n_out3, TRIM_COLOR)
-		_push_quad(trim_bucket, o0t, o1t, i1t, i0t, Vector3.UP, TRIM_COLOR)
+			_push_quad(roof_bucket, o0b, o1b, o1t, o0t, n_out3, ROOF_COLOR)
+			_push_quad(roof_bucket, i1b, i0b, i0t, i1t, -n_out3, ROOF_COLOR)
+			_push_quad(roof_bucket, o0t, o1t, i1t, i0t, Vector3.UP, ROOF_COLOR)
 
 	# Casetón de escalera/ascensor ocasional en cubiertas planas amplias
-	var area_m2: float = absf(_signed_area(poly))
 	var obb_short: float = float(obb["obb_short"])
 	if area_m2 >= 85.0 and obb_short >= 7.0 and int(posmod(p_seed >> 6, 100)) < 55:
 		var c2: Vector2 = obb["center"] as Vector2
@@ -353,8 +355,8 @@ static func _emit_flat_roof(
 
 
 static func _emit_pitched_box_roof(
-	roof_bucket: Dictionary,
-	trim_bucket: Dictionary,
+	roof_bucket: RoofBucket,
+	trim_bucket: RoofBucket,
 	obb: Dictionary,
 	top_y: float,
 	p_seed: int,
@@ -372,7 +374,7 @@ static func _emit_pitched_box_roof(
 	var hs_o: float = hs + overhang
 	var slope_deg: float = 21.0 + 5.5 * (float((p_seed >> 4) & 7) / 7.0)
 	var ridge_h: float = clampf(hs * tan(deg_to_rad(slope_deg)), 0.95, 3.15)
-	var y_eave: float = top_y + 0.03
+	var y_eave: float = top_y + 0.04
 	var y_ridge: float = top_y + ridge_h
 
 	# 4 esquinas del alero en orden CCW visto desde arriba
@@ -427,7 +429,7 @@ static func _emit_pitched_box_roof(
 
 
 static func _try_emit_faldones_inset(
-	roof_bucket: Dictionary,
+	roof_bucket: RoofBucket,
 	poly: PackedVector2Array,
 	obb: Dictionary,
 	top_y: float,
@@ -484,7 +486,7 @@ static func _try_emit_faldones_inset(
 
 	var slope_deg: float = 20.0 + 4.0 * (float((p_seed >> 4) & 7) / 7.0)
 	var ridge_h: float = clampf(inset * tan(deg_to_rad(slope_deg)), 0.85, 2.35)
-	var y_eave: float = top_y + 0.03
+	var y_eave: float = top_y + 0.04
 	var y_crown: float = top_y + ridge_h
 
 	for ti in range(0, tris_skirt.size(), 3):
@@ -509,7 +511,7 @@ static func _try_emit_faldones_inset(
 
 
 static func _emit_chimneys(
-	trim_bucket: Dictionary,
+	trim_bucket: RoofBucket,
 	poly: PackedVector2Array,
 	obb: Dictionary,
 	top_y: float,
@@ -563,9 +565,9 @@ static func _emit_chimneys(
 
 
 static func compute_chunk_roof_arrays(b_raw: Dictionary, excluded_refs: Dictionary) -> Dictionary:
-	var terracotta := _make_bucket()
-	var slate := _make_bucket()
-	var trim := _make_bucket()
+	var terracotta := RoofBucket.new()
+	var slate := RoofBucket.new()
+	var trim := RoofBucket.new()
 	var stats := {
 		"roof_count": 0,
 		"plana": 0,
@@ -575,11 +577,11 @@ static func compute_chunk_roof_arrays(b_raw: Dictionary, excluded_refs: Dictiona
 		"chimney_count": 0,
 	}
 	if b_raw.is_empty():
-		return {"terracotta": terracotta, "slate": slate, "trim": trim, "stats": stats}
+		return {"terracotta": terracotta.to_dict(), "slate": slate.to_dict(), "trim": trim.to_dict(), "stats": stats}
 
 	var b_list_v: Variant = b_raw.get("buildings", [])
 	if not (b_list_v is Array):
-		return {"terracotta": terracotta, "slate": slate, "trim": trim, "stats": stats}
+		return {"terracotta": terracotta.to_dict(), "slate": slate.to_dict(), "trim": trim.to_dict(), "stats": stats}
 
 	for bv in (b_list_v as Array):
 		if not (bv is Dictionary):
@@ -640,7 +642,7 @@ static func compute_chunk_roof_arrays(b_raw: Dictionary, excluded_refs: Dictiona
 			continue
 
 		var roof_g: int = _classify_roof_group(b_key, max_floors, year_built, usage, is_commercial)
-		var roof_bucket: Dictionary = terracotta if roof_g == 10 else slate
+		var roof_bucket: RoofBucket = terracotta if roof_g == 10 else slate
 		var is_ind: bool = usage_low.contains("3_industrial") or usage_low.contains("2_agriculture") or usage_low.contains("industr") or usage_low.contains("almacen") or usage_low.contains("agrario") or usage_low.contains("transporte")
 
 		for i in range(valid_parts.size()):
@@ -718,8 +720,8 @@ static func compute_chunk_roof_arrays(b_raw: Dictionary, excluded_refs: Dictiona
 			stats["roof_count"] = int(stats["roof_count"]) + 1
 
 	return {
-		"terracotta": terracotta,
-		"slate": slate,
-		"trim": trim,
+		"terracotta": terracotta.to_dict(),
+		"slate": slate.to_dict(),
+		"trim": trim.to_dict(),
 		"stats": stats,
 	}

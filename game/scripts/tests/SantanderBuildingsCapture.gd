@@ -9,7 +9,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
-func _wait_chunks_ready(wm: WorldManager, shot: SubViewport, focus: Vector3, max_ms: int = 60000) -> bool:
+func _wait_chunks_ready(wm: WorldManager, shot: SubViewport, focus: Vector3, max_ms: int = 120000) -> bool:
 	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	var deadline := Time.get_ticks_msec() + max_ms
 	wm.update_streaming(focus, true)

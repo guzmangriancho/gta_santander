@@ -806,8 +806,8 @@ func update_streaming(
 	var occ_unload_sq := (_occluder_radius + 180.0) * (_occluder_radius + 180.0)
 	var af_rad_sq := _auto_facade_radius * _auto_facade_radius
 	var af_unload_sq := _auto_facade_unload_radius * _auto_facade_unload_radius
-	var roof_rad_sq := pow(maxf(_near_radius * 1.45, 1250.0), 2.0)
-	var roof_unload_sq := pow(maxf(_near_radius * 1.70, 1450.0), 2.0)
+	var roof_rad_sq := pow(maxf(_near_radius * 1.05, 950.0), 2.0)
+	var roof_unload_sq := pow(maxf(_near_radius * 1.25, 1150.0), 2.0)
 	var af_enabled := auto_facade_system != null and auto_facade_system.enabled and bool(_layer_flags.get("buildings", true)) and bool(_layer_flags.get("auto_facades", true))
 
 	# 1. Disable distant colliders & unload distant chunks beyond hysteresis radius

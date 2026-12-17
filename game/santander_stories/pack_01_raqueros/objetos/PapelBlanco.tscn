@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://santander_stories/pack_01_raqueros/objetos/StoryProp.gd" id="1_prop"]
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/papel_blanco_envuelto.glb" id="2_wrap"]
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/papel_blanco_suelto.glb" id="3_loose"]
+
+[node name="PapelBlanco" type="Node3D"]
+script = ExtResource("1_prop")
+
+[node name="Envuelto" parent="." instance=ExtResource("2_wrap")]
+
+[node name="Suelto" parent="." instance=ExtResource("3_loose")]
+visible = false

@@ -143,6 +143,8 @@ func _run() -> void:
 		"chimney_count": 0,
 	}
 	var bad_winding := 0
+	var checked_roof_tris := 0
+	var c29_roof_counts := {}
 	var medianera_bays := 0
 	var comm_faces := 0
 	var comm_commercial_bays := 0
@@ -226,9 +228,15 @@ func _run() -> void:
 		var r_stats := r_res.get("stats", {}) as Dictionary
 		for rk in roof_totals.keys():
 			roof_totals[rk] = int(roof_totals[rk]) + int(r_stats.get(rk, 0))
-		if cid == "c_29_11":
+		if cid == "c_29_11" or cid == "c_28_11":
 			for sb in ["terracotta", "slate", "trim"]:
-				bad_winding += _verify_bucket_cw_winding(r_res.get(sb, {}) as Dictionary)
+				var bucket := r_res.get(sb, {}) as Dictionary
+				var v_cnt: int = (bucket.get("verts", PackedVector3Array()) as PackedVector3Array).size()
+				var i_cnt: int = (bucket.get("indices", PackedInt32Array()) as PackedInt32Array).size()
+				if cid == "c_29_11":
+					c29_roof_counts[sb] = v_cnt
+				checked_roof_tris += int(i_cnt / 3)
+				bad_winding += _verify_bucket_cw_winding(bucket)
 
 		# Hitos excluidos no deben recibir ni fachadas ni cubiertas automaticas
 		var lm_buildings := []
@@ -258,7 +266,10 @@ func _run() -> void:
 	_check(int(roof_totals["faldones_inset"]) > 0, "cubiertas por faldones irregulares (%d)" % int(roof_totals["faldones_inset"]))
 	var chim_ratio := float(roof_totals["chimney_count"]) / float(maxi(1, int(roof_totals["roof_count"])))
 	_check(chim_ratio > 0.03 and chim_ratio < 0.50, "chimeneas ocasionales sin saturar bloques (%.3f, total %d)" % [chim_ratio, int(roof_totals["chimney_count"])])
-	_check(bad_winding == 0, "triangulos de cubierta con orientacion CW frontal correcta (errores=%d)" % bad_winding)
+	for sb in ["terracotta", "slate", "trim"]:
+		_check(int(c29_roof_counts.get(sb, 0)) > 500, "c_29_11 geometria '%s' > 500 vertices (%d)" % [sb, int(c29_roof_counts.get(sb, 0))])
+	_check(checked_roof_tris > 2000, "c_28_11 + c_29_11 triangulos de cubierta verificados > 2000 (%d)" % checked_roof_tris)
+	_check(bad_winding == 0, "triangulos de cubierta con orientacion CW frontal correcta (errores=%d, tris=%d)" % [bad_winding, checked_roof_tris])
 
 	# 3. Determinismo exacto al recargar / regenerar c_29_11
 	var run1_af := auto.compute_chunk_auto_facade_data(c29_raw, c29_center, c29_heights, cat, manual_ids, c29_rctx)
@@ -287,6 +298,21 @@ func _run() -> void:
 		if (b1["verts"] as PackedVector3Array).size() != (b2["verts"] as PackedVector3Array).size() or (b1["indices"] as PackedInt32Array).size() != (b2["indices"] as PackedInt32Array).size():
 			det_ok = false
 	_check(det_ok, "determinismo exacto al regenerar fachadas, bajos y tejados en c_29_11")
+
+	# 4. Montaje real de AutoRoofs en WorldChunk con AABB no nulo
+	var ch_test := WorldChunk.new()
+	var mats_test: Array[Material] = []
+	for _mi in range(12):
+		mats_test.append(StandardMaterial3D.new())
+	ch_test.apply_precomputed_auto_roofs(run1_r, mats_test, {"buildings": true})
+	var roof_node := ch_test.get_node_or_null("AutoRoofs") as MeshInstance3D
+	_check(roof_node != null and roof_node.mesh != null, "WorldChunk monta nodo MeshInstance3D AutoRoofs")
+	if roof_node != null and roof_node.mesh != null:
+		var sc: int = roof_node.mesh.get_surface_count()
+		var r_aabb: AABB = roof_node.mesh.get_aabb()
+		_check(sc >= 2, "AutoRoofs tiene >= 2 superficies (%d)" % sc)
+		_check(r_aabb.size.x > 20.0 and r_aabb.size.y > 1.0 and r_aabb.size.z > 20.0, "AutoRoofs tiene AABB volumetrico no nulo (%s)" % str(r_aabb.size))
+	ch_test.free()
 
 	print("SantanderBuildings failures: ", _failures)
 	quit(0 if _failures == 0 else 1)
