@@ -1,11 +1,11 @@
 # Episodios y pruebas
 
-Estado a 16 de diciembre de 2026. No hay un episodio completo registrado. Esta lista no es un calendario de publicación.
+Estado a 17 de diciembre de 2026. Hay un borrador completo privado de Los raqueros, todavía sin publicar. Esta lista no es un calendario de publicación.
 
 | Pieza | Serie | Estado | Para continuar |
 | --- | --- | --- | --- |
 | Zoom de la Grúa de Piedra | Prueba común | Vídeo de prueba terminado y compartido, revisión v3: 10 s, 1280×720, 30 fps, sin voz ni sonido. No es un episodio. | [Plantilla reproducible](zoom/README.md). |
-| [Los raqueros](episodios/los-raqueros.md) | Años atrás | Guion de ~1:30; frente del paseo en juego listo y probado; hay capturas con los bronces encendidos y apagados. Falta rodar y montar. | Probar primero el salto del personaje, luego el cambio a bronces con cámara fija. |
+| [Los raqueros](episodios/los-raqueros.md) | Años atrás | Borrador completo privado; el generador de formas de tejado ya está en `main`. | Revisar el nuevo export con los perfiles de cubierta en los planos del mismo muelle, y confirmar corte y portada antes de publicar. |
 | Túnel de Tetuán | Años atrás | Candidato sugerido para después de Los raqueros; no decidido ni guionizado. | Contrastar cronología y bocas con fuentes de Santander. Probar entrada con el tranvía y paso al presente. Dejar fuera lo del vagón fantasma sin fuente local. |
 | Cabo Machichaco | Años atrás | Idea. | Identificar el muelle histórico y su relación con el lugar actual. Contrastar datos y narrarlo desde la gente, sin hacer de la tragedia un espectáculo. [Escenario actual](../MACHICHACO.md). |
 | Incendio de 1941 | Años atrás | Idea. | Comparar calle Cádiz y el centro antiguo con el trazado reconstruido. No dar por segura una causa ni tratar la historia del gato como un hecho. |
