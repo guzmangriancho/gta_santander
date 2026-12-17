@@ -1,5 +1,9 @@
 # Rodaje y montaje de Santander Stories
 
+## Regla principal: mirar el corte con criterio antes de entregarlo
+
+Revisa el corte entero a velocidad real, con sonido, y vuelve fotograma a fotograma a los puntos dudosos. No des un plano por bueno porque estén todos los elementos del guion. Comprueba si la acción parece natural, si se entiende a la primera y si el encuadre, el ritmo, la luz y la continuidad la sostienen. Contrasta los desplazamientos con las referencias: apoyos y peso, manos y pies, trayectorias, entradas y salidas. Escucha la voz, las pausas y los efectos en el montaje, no solo en las pistas sueltas. Si algo falla, arréglalo y vuelve a ver el corte exportado. Si no se puede corregir aún, descríbelo como pendiente; no lo des por revisado ni listo.
+
 ## Antes de encender la cámara
 
 **Referencias para cada episodio, antes de rodar.** Busca y mira secuencias reales de cine o vídeo para la puesta en escena, la cámara, los cortes y el sonido. Busca también referencias de animación: graba la acción o revisa vídeo real, animación o captura de movimiento comparable. No vale una mención general. Anota fuente, enlace y el tramo que miraste; extrae apoyos, ritmo, reparto del peso, gestos, cámara y la causa de cada corte. Conviértelos en indicaciones para las tomas. En carrera, revisa apoyo, despegue y vuelo de perfil o tres cuartos; en acción sentada, comprueba asiento, pies y manos por separado. Revisa cada movimiento en el archivo exportado, a velocidad normal y cuadro a cuadro en los puntos difíciles. Si la acción sale tiesa, lenta o no se entiende, ajusta y vuelve a comprobar antes de enseñar el borrador. Dinámico no significa mover la cámara sin motivo: cambia escala, ángulo o velocidad cuando la acción lo pida y conserva el eje, los recorridos y las posiciones entre cortes. Guarda estas referencias con el expediente; no copies imágenes ni sonido ajenos sin permiso.
