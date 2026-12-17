@@ -10,7 +10,8 @@ El mapa 3D de Santander crece con cada historia. La prueba es sencilla: que algu
 1. Mira el [estado de los episodios](EPISODIOS.md) y elige un plano que justifique la historia y aproveche el mapa.
 2. Usa la [guía de estilo](ESTILO.md) y la [plantilla editable de zoom](zoom/README.md), que conserva los saltos y el ritmo de la prueba de la Grúa de Piedra.
 3. Para seguir con el primero, abre el [guion y la lista de planos de Los raqueros](episodios/los-raqueros.md) y las [notas del escenario](../LOS_RAQUEROS.md).
-4. Cuando haya un montaje entero, registra su versión y ubicación en el índice. Una captura, una prueba de cámara y un escenario listo no cuentan como vídeo terminado. Añade la fecha y el enlace solo cuando se publique.
+4. Antes de rodar, prepara y revisa el plan con el [manual de rodaje y montaje](RODAJE.md). Para la portada, sigue el [manual de thumbnails](THUMBNAILS.md).
+5. Cuando haya un montaje entero, registra su versión y ubicación en el índice. Una captura, una prueba de cámara y un escenario listo no cuentan como vídeo terminado. Añade la fecha y el enlace solo cuando se publique.
 
 ## Trabajo por separado
 

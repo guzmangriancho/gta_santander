@@ -11,14 +11,16 @@
 
 1. **Subir.** La cámara sale del último encuadre del lugar, sube a saltos hasta abrir la vista de Santander y conecta con otro punto. Un episodio suelto puede arrancar con ese gesto, sin obligar a haber visto el anterior.
 2. **Bajar.** Caer a un lugar y a un personaje, por escalones de escala, como un cambio de personaje. No convertir el ensayo de diez segundos en una cabecera obligatoria. El gancho ya debe estar sonando.
-3. **Mostrar la época.** Cuando vamos al pasado, los años retroceden arriba y el filtro entra antes de aterrizar. No atribuir a una novela un año exacto que no conste. Si una anécdota transcurre hoy, no hace falta fingir un viaje al pasado.
-4. **Volver.** El último plano vuelve al color normal y al año actual. El regreso debe verse en la escena: en Los raqueros, el mismo encuadre cambia de chavales a bronces y el paseo se llena de gente de hoy. Dejar el plano respirar y guardar ese encuadre para enlazar el siguiente.
+3. **Mostrar la época.** Cuando vamos al pasado, el año grande centrado retrocede uno a uno: avanza despacio al principio, acelera y frena al llegar. El filtro entra antes de aterrizar. Si el año de la historia no consta, usa una ambientación claramente aproximada o un rótulo de época. El contador se retira antes de tapar la acción.
+4. **Volver.** El último plano recupera poco a poco el color y el ambiente actuales. En Los raqueros, el mismo encuadre conserva las cuatro poses y transforma los cuerpos en bronces. Los peatones llevan trayectorias continuas y no aparecen en mitad del plano. Deja respirar el final sin voz y guarda el encuadre para enlazar el siguiente.
 
 El [zoom v3](zoom/README.md) guarda el montaje original. El contador, el filtro de época, los rótulos, las voces y el sonido se añaden por historia; no están hechos en el preset.
 
 ## Rodar en el mapa, no grabar una partida
 
 El mapa de Godot es el plató. Coloca al personaje y dirige la acción con pistas separadas para el cuerpo, los objetos (por ejemplo, la moneda) y la cámara. Así puedes cambiar el momento del salto o repetirlo desde otro ángulo sin volver a interpretar el salto con los controles del juego. El personaje no tiene que ser jugable. Anima para el plano la salida del agua, el gesto con la moneda y la pose que casa con el bronce.
+
+Consulta el [manual de rodaje y montaje](RODAJE.md) para planificar planos, controlar articulaciones y contactos, rodar en las fachadas generadas y unir épocas sin saltos. La [guía de portadas](THUMBNAILS.md) define el flujo desde la captura del motor.
 
 ## Antes de dar por cerrado un vídeo
 
