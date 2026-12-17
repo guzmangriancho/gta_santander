@@ -2,6 +2,40 @@
 
 Primer pack reutilizable de personajes estilizados por capas y objetos independientes para rodar en el mapa de Godot sin controlador jugable ni actuación final cerrada, siguiendo la guía de [estilo de producción](ESTILO.md) y el guion de [Los raqueros](episodios/los-raqueros.md).
 
+## Base activa: Taller Muergo
+
+El plato `game/santander_stories/pack_01_raqueros/escenas_prueba/PlatoPruebaPack01.tscn`
+muestra las tres variantes del Taller en reposo: Redondo, Alargado y Cuadrado.
+Ábrelo en Godot 4.7 y pulsa F6. Las tres escenas reutilizables `Muergo*.tscn`
+están en `personajes/`. La moneda, el papel y la piedra siguen siendo objetos
+independientes. No se cambia el jugador, el mapa ni el arranque del juego.
+
+### Retocar un modelo
+
+1. Abre `fuentes_assets/santander_stories/pack_01_raqueros/Visor-Muergo.html`
+   en el navegador. Abre el JSON de la variante que quieras retocar.
+2. Cambia el JSON o pásalo a Gemini y pega el resultado en el visor. Pulsa **Ver cambios**.
+3. Guarda el JSON actualizado y exporta el GLB con **Descargar GLB**. Sustituye el
+   archivo del mismo nombre en `game/santander_stories/pack_01_raqueros/personajes/`.
+   Godot lo reimporta; conserva la escena envolvente `.tscn`. Los GLB usan materiales
+   planos sin mapas normales. Deja desactivada la generación de tangentes.
+
+Los GLB del Taller están en metros, con los pies en Y=0 y piezas con nombres
+propios para la malla, las manos y la cara. Son estáticos: no tienen esqueleto,
+animaciones faciales ni anclajes a huesos. Antes de animar a mano la actuación de
+los raqueros, se define el rig y se colocan los anclajes que requiera la escena.
+Los clips y vestuario intercambiable anteriores no se aplican a estas mallas.
+
+```powershell
+godot --headless --path game --script "res://santander_stories/pack_01_raqueros/escenas_prueba/MuergoSmokeTest.gd"
+```
+
+## Pack anterior (referencia)
+
+La prueba anterior sigue disponible como `PlatoPruebaAnimacionesLegado.tscn`,
+con sus personajes, vestuario, clips y conexiones de atrezo. Lo siguiente
+corresponde a ese pack anterior, no a las variantes del Taller.
+
 ## Inventario de archivos
 
 ### Fuentes editables (Blender 5.0 y scripts)
@@ -25,7 +59,7 @@ Primer pack reutilizable de personajes estilizados por capas y objetos independi
   - `objetos/piedra_fondo.glb` y `objetos/PiedraFondo.tscn`
   - `objetos/StoryProp.gd` (`@tool`, `class_name StoryProp`)
 - **Pruebas aisladas:**
-  - `escenas_prueba/PlatoPruebaPack01.tscn` + `PlatoPruebaPack01.gd`
+  - `escenas_prueba/PlatoPruebaAnimacionesLegado.tscn` + `PlatoPruebaPack01.gd`
   - `escenas_prueba/Pack01SmokeTest.gd`
 
 No se modifica ningún archivo del mapa, edificios ni otros encargos.
