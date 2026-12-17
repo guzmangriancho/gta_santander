@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "nombre": "Muergo 03 · Cuadrado",
+  "id": "03-cuadrado",
+  "cuerpo": {
+    "pierna": 0.91,
+    "torso": 0.42,
+    "hombros": 0.4,
+    "cintura": 0.27,
+    "fondoTorso": 0.22,
+    "brazo": 0.44,
+    "separacionBrazos": 0.073,
+    "mano": 0.12,
+    "cuelloAlto": 0.09,
+    "cuelloAncho": 0.137
+  },
+  "cabeza": {
+    "ancho": 0.298,
+    "alto": 0.238,
+    "fondo": 0.222,
+    "mandibula": 0.93,
+    "pomulos": 1.01,
+    "frente": 0.98,
+    "cuadrado": 0.77
+  },
+  "cara": {
+    "ojos": {
+      "separacion": 0.127,
+      "altura": 0.55,
+      "ancho": 0.047,
+      "alto": 0.016,
+      "mirada": 0,
+      "inclinacion": 0.1
+    },
+    "cejas": {
+      "altura": 0.032,
+      "arco": 0.002,
+      "inclinacion": 0.19,
+      "subeIzquierda": 0,
+      "subeDerecha": 0
+    },
+    "nariz": {
+      "ancho": 0.046,
+      "alto": 0.056,
+      "saliente": 0.048
+    },
+    "boca": {
+      "ancho": 0.084,
+      "altura": 0.27,
+      "sonrisa": -0.002,
+      "asimetria": 0
+    }
+  },
+  "gorra": {
+    "ancho": 1.14,
+    "alto": 0.063,
+    "visera": 0.031
+  },
+  "paleta": {
+    "piel": "#b77d54",
+    "ojos": "#eddbc0",
+    "iris": "#38281f",
+    "pelo": "#3e2821",
+    "labios": "#632f24",
+    "camisa": "#66847d",
+    "pantalon": "#34434a",
+    "zapatos": "#524238",
+    "gorra": "#284c45",
+    "panuelo": "#a44e33"
+  },
+  "guia": "Medidas en metros salvo altura de ojos y boca (fracción del alto de la cabeza), mandíbula, pómulos, frente y ancho de gorra (proporciones), cuadrado y mirada (entre 0 y 1 / -1 y 1), e inclinaciones (radianes). Cambia valores, no las claves ni la versión. La mirada positiva apunta a la derecha de la cara en pantalla de frente."
+}
