@@ -45,12 +45,5 @@ func _run() -> void:
 			cabezas.append(cabeza.get_aabb().size.x * cabeza.global_basis.x.length())
 	if cabezas.size() == VARIANTES.size():
 		_check(not is_equal_approx(cabezas[0], cabezas[1]) and not is_equal_approx(cabezas[1], cabezas[2]) and not is_equal_approx(cabezas[0], cabezas[2]), "tres anchos de cabeza distintos")
-	var props := plato.get_node("Objetos")
-	_check(props.has_node("MonedaRaqueros") and props.has_node("PiedraFondo"), "moneda y piedra independientes")
-	var papel := props.get_node_or_null("PapelBlanco") as StoryProp
-	_check(papel != null, "papel independiente")
-	if papel != null:
-		papel.estado_papel = "suelto"
-		_check((papel.get_node("Suelto") as Node3D).visible and not (papel.get_node("Envuelto") as Node3D).visible, "papel alterna envuelto/suelto")
 	print("MUERGO_RESULT failures=", _fallos)
 	quit(1 if _fallos > 0 else 0)

@@ -1,11 +1,8 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/personajes/Muergo01Redondo.tscn" id="1_modelo"]
 [ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/personajes/Muergo02Alargado.tscn" id="2_modelo"]
 [ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/personajes/Muergo03Cuadrado.tscn" id="3_modelo"]
-[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/MonedaRaqueros.tscn" id="4_objeto"]
-[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/PapelBlanco.tscn" id="5_objeto"]
-[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/PiedraFondo.tscn" id="6_objeto"]
 
 [sub_resource type="Environment" id="Environment_studio"]
 background_mode = 1
@@ -80,14 +77,3 @@ pixel_size = 0.003
 font_size = 35
 outline_size = 12
 text = "03 · Cuadrado"
-
-[node name="Objetos" type="Node3D" parent="."]
-
-[node name="MonedaRaqueros" parent="Objetos" instance=ExtResource("4_objeto")]
-position = Vector3(-0.33, 0.025, 0.91)
-
-[node name="PapelBlanco" parent="Objetos" instance=ExtResource("5_objeto")]
-position = Vector3(0.0, 0.025, 0.91)
-
-[node name="PiedraFondo" parent="Objetos" instance=ExtResource("6_objeto")]
-position = Vector3(0.4, 0.0, 0.88)

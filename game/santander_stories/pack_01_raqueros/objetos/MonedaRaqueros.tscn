@@ -1,9 +1,0 @@
-[gd_scene load_steps=3 format=3]
-
-[ext_resource type="Script" path="res://santander_stories/pack_01_raqueros/objetos/StoryProp.gd" id="1_prop"]
-[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/moneda_raqueros.glb" id="2_glb"]
-
-[node name="MonedaRaqueros" type="Node3D"]
-script = ExtResource("1_prop")
-
-[node name="Visual" parent="." instance=ExtResource("2_glb")]
