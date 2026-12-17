@@ -1,6 +1,93 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=10 format=3]
 
-[ext_resource type="Script" path="res://santander_stories/pack_01_raqueros/escenas_prueba/PlatoPruebaPack01.gd" id="1_stage"]
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/personajes/Muergo01Redondo.tscn" id="1_modelo"]
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/personajes/Muergo02Alargado.tscn" id="2_modelo"]
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/personajes/Muergo03Cuadrado.tscn" id="3_modelo"]
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/MonedaRaqueros.tscn" id="4_objeto"]
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/PapelBlanco.tscn" id="5_objeto"]
+[ext_resource type="PackedScene" path="res://santander_stories/pack_01_raqueros/objetos/PiedraFondo.tscn" id="6_objeto"]
+
+[sub_resource type="Environment" id="Environment_studio"]
+background_mode = 1
+background_color = Color(0.20, 0.25, 0.32, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.83, 0.89, 1, 1)
+ambient_light_energy = 0.60
+
+[sub_resource type="StandardMaterial3D" id="Material_suelo"]
+albedo_color = Color(0.32, 0.38, 0.47, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="Mesh_suelo"]
+material = SubResource("Material_suelo")
+size = Vector2(50, 50)
 
 [node name="PlatoPruebaPack01" type="Node3D"]
-script = ExtResource("1_stage")
+
+[node name="Entorno" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_studio")
+
+[node name="Luz" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.85, -0.50, 0.0)
+light_color = Color(1, 0.94, 0.86, 1)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Camara" type="Camera3D" parent="."]
+position = Vector3(0, 1.20, 4.4)
+rotation = Vector3(-0.11, 0, 0)
+projection = 1
+size = 2.46
+current = true
+
+[node name="Suelo" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_suelo")
+
+[node name="Personajes" type="Node3D" parent="."]
+
+[node name="Muergo01Redondo" parent="Personajes" instance=ExtResource("1_modelo")]
+position = Vector3(-1.04, 0, 0)
+rotation = Vector3(0, -0.14, 0)
+
+[node name="Nombre" type="Label3D" parent="Personajes/Muergo01Redondo"]
+position = Vector3(0, 1.83, 0.12)
+billboard = 1
+pixel_size = 0.003
+font_size = 35
+outline_size = 12
+text = "01 · Redondo"
+
+[node name="Muergo02Alargado" parent="Personajes" instance=ExtResource("2_modelo")]
+position = Vector3(0.0, 0, 0)
+rotation = Vector3(0, -0.14, 0)
+
+[node name="Nombre" type="Label3D" parent="Personajes/Muergo02Alargado"]
+position = Vector3(0, 1.83, 0.12)
+billboard = 1
+pixel_size = 0.003
+font_size = 35
+outline_size = 12
+text = "02 · Alargado"
+
+[node name="Muergo03Cuadrado" parent="Personajes" instance=ExtResource("3_modelo")]
+position = Vector3(1.04, 0, 0)
+rotation = Vector3(0, -0.14, 0)
+
+[node name="Nombre" type="Label3D" parent="Personajes/Muergo03Cuadrado"]
+position = Vector3(0, 1.83, 0.12)
+billboard = 1
+pixel_size = 0.003
+font_size = 35
+outline_size = 12
+text = "03 · Cuadrado"
+
+[node name="Objetos" type="Node3D" parent="."]
+
+[node name="MonedaRaqueros" parent="Objetos" instance=ExtResource("4_objeto")]
+position = Vector3(-0.33, 0.025, 0.91)
+
+[node name="PapelBlanco" parent="Objetos" instance=ExtResource("5_objeto")]
+position = Vector3(0.0, 0.025, 0.91)
+
+[node name="PiedraFondo" parent="Objetos" instance=ExtResource("6_objeto")]
+position = Vector3(0.4, 0.0, 0.88)

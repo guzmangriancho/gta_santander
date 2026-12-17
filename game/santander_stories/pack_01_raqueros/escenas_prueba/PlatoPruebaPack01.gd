@@ -45,9 +45,9 @@ func _setup_lighting_and_floor() -> void:
 
 	var cam := Camera3D.new()
 	cam.position = Vector3(0.0, 1.55, 4.6)
+	add_child(cam)
 	cam.look_at(Vector3(0.0, 0.95, 0.0), Vector3.UP)
 	cam.current = true
-	add_child(cam)
 
 
 func _spawn_cast() -> void:
@@ -89,7 +89,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var kc := (event as InputEventKey).keycode
-	var anims := ["peso_pie_a_pie", "caminar_pasos", "coger_y_mostrar", "pose_sentado", "pose_antes_salto", "pose_moneda_dientes"]
+	var anims: Array[String] = ["peso_pie_a_pie", "caminar_pasos", "coger_y_mostrar", "pose_sentado", "pose_antes_salto", "pose_moneda_dientes"]
 	if kc >= KEY_1 and kc <= KEY_6:
 		var target := anims[kc - KEY_1]
 		for a in _actors:
