@@ -82,6 +82,13 @@ var _extra_window_families: Array[String] = []
 var _config_source: String = DEFAULT_CFG_RES
 
 
+func get_excluded_catastro_refs() -> Dictionary:
+	var refs := _excluded_catastro_refs.duplicate()
+	for ref in WorldChunk.LANDMARK_EXCLUDED_REFS.keys():
+		refs[FacadeBuilder.clean_key(str(ref))] = true
+	return refs
+
+
 func reload(catalog: AssetCatalog, override_cfg_path: String = "") -> void:
 	_presets.clear()
 	_extra_presets.clear()
