@@ -1,0 +1,13 @@
+{
+  "shaft_inner_diameter_m": 10.8,
+  "shaft_height_m": 11.0,
+  "origin": "Local film stage, not surveyed",
+  "old_portal": [
+    0,
+    0,
+    -4.95
+  ],
+  "old_portal_width_m": 3.8,
+  "modern_gallery_extent_m": 12.03,
+  "geometry": "One unit is one metre; deck y=0; shaft centred at x=z=0. Removable, no play-world binding."
+}
