@@ -49,17 +49,49 @@ func probe_stream(p: Vector3, asset_id: String, label: String) -> void:
 		for item: Dictionary in chunk.get_placed_zone_items():
 			if str(item.get("asset_id",""))==asset_id: mounted=true
 	test(mounted,label+" streams its portal asset from the approach")
-	local_world.free()
+	local_world.queue_free()
+	await process_frame
+func side_hit(a: Vector3, b: Vector3) -> Dictionary:
+	return root.world_3d.direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(a,b,3))
+
+func identity_checks() -> void:
+	var target := Vector3(1139.800,31.994,-535.467)
+	var side := Vector3(.198,0,.980)
+	var h := side_hit(target-side*.50, target+side*.75)
+	test(not h.is_empty() and h.position.distance_to(target) > .11 and h.position.distance_to(target) < .30, "apartadero has physical depth")
+	var t := target+Vector3(.980,0,-.198)*.76
+	var wh := side_hit(t-side*.50,t+side*.75)
+	test(not wh.is_empty() and wh.position.distance_to(t)<.09,"solid wall beside refuge")
+	var p := Vector3(1268.58,29.50,-590.90)
+	test(not side_hit(p+Vector3.UP*1.6,p+Vector3.UP*4.).is_empty(), "retained gallery stays covered in the playable map")
+	for sample: Array in [[Vector3(1264.667,42.501,-586.670),"ColRoadsMinor"], [Vector3(1266.333,42.422,-585.747),"ColRoadsMinor"], [Vector3(1264.568,42.436,-587.604),"@StaticBody3D"], [Vector3(1265.080,42.410,-591.233),"ColTerrain"]]:
+		var hit := ray(sample[0],2.,-.5)
+		test(not hit.is_empty() and str(hit.collider.name).begins_with(sample[1]) and absf(hit.position.y-sample[0].y)<.10,"upper surface matches baseline "+str(sample[0]))
+	var over := Vector3(1210.981,30.387,-551.769)
+	test(not side_hit(over+Vector3.UP*2.45,over+Vector3.UP*4.0).is_empty(), "vault kept at interior control")
+	test(root.find_child("TetuanPeriodTrack",true,false)==null, "present-day world has no historical rail dressing")
+	test(root.find_child("TetuanSardineroSet",true,false)==null,"present-day world has no separate shaft set")
+	var stage:=Node3D.new(); root.add_child(stage)
+	var track: Node3D=preload("res://scripts/filming/TetuanPeriodTrack.gd").mount(stage)
+	test(track!=null and root.find_child("TetuanPeriodTrack",true,false)!=null, "historical rail dressing mounts only on explicit request")
+	stage.queue_free(); await process_frame
+	test(root.find_child("TetuanPeriodTrack",true,false)==null,"removing film stage removes the rails")
+	test(not w.reload_asset_zones().is_empty(),"zone reload (F5 path)")
+	await physics_frame
+	h=side_hit(target-side*.50,target+side*.75)
+	test(not h.is_empty() and h.position.distance_to(target) > .11,"refuge collision survives zone reload")
+
 func run() -> void:
 	var wd:=WorldDataLoader.resolve_repo_path("data/processed/world"); var spec: Dictionary=WorldDataLoader.load_json(wd.path_join("tunnel_tests/tetuan_pombo.json")); var points:Array[Vector3]=[]
 	for row: Array in spec.points: points.append(gv(row))
-	probe_stream(Vector3(1000.,35.,-508.),"tetuan_pombo_c_31_12","Las Canteras")
-	probe_stream(Vector3(1304.,32.,-674.),"tetuan_pombo_c_32_13","Joaquín Costa")
+	await probe_stream(Vector3(1000.,35.,-508.),"tetuan_pombo_c_31_12","Las Canteras")
+	await probe_stream(Vector3(1304.,32.,-674.),"tetuan_pombo_c_32_13","Joaquín Costa")
 	w=WorldManager.new();root.add_child(w);w.initialize(wd); w._near_radius=380.;w._mid_radius=420.;w._unload_radius=540.;w._occlusion_enabled=false;w._auto_facade_radius=0.
 	w.update_streaming(points[100],true)
 	for i in range(6):await physics_frame
 	for j in [30,70,100,130,163,175]:
 		var p:=points[j]; var ground:=ray(p,1.5,-1.); test(not ground.is_empty() and str(ground.collider.name).begins_with("ColPedestrian"),"walkable tunnel floor "+str(j))
 	var p:=points[100]; var cover:=ray(p,60.,5.); test(not cover.is_empty() and cover.position.y>p.y+10.,"surface over the bore is intact")
+	await identity_checks()
 	await walk(points,"Tetuán a Joaquín Costa");points.reverse();await walk(points,"Joaquín Costa a Tetuán")
 	print("FootBoreSmokeTest failures=",fails);quit(1 if fails else 0)
