@@ -49,6 +49,14 @@ Exporta un borrador ligero para la revisión, no una animación provisional. Mir
 
 Apunta versión del mapa, tomas, anclajes, lente, posición, fps y revisión del plan en el expediente del episodio. No confundas un borrador entregado con un vídeo publicado. Si reexportas solo un tramo, compara también los límites del reemplazo, el número y el tiempo de los cuadros, y el audio del archivo entero cuando deba quedar intacto. Antes de publicar, confirma el corte y la portada; no añadas un outro ni otros cambios de guion sin decisión expresada.
 
+## Guarda y comprueba el proyecto editable antes de cerrar
+
+**No cierres un episodio ni borres archivos de trabajo hasta guardar el rodaje y el montaje completos y comprobar que se pueden volver a abrir y exportar.** Un MP4, aunque sea el borrador aprobado, es una referencia, no una copia editable.
+
+1. Guarda una copia versionada y duradera de cada corte que entregues a revisión, también del aprobado. Incluye las escenas de Godot, cámaras, animaciones, scripts y recursos del rodaje; el proyecto de montaje con su línea de tiempo; y todos los archivos necesarios para abrirlo y exportarlo: tomas originales, audio separado, subtítulos, fuentes, efectos, filtros y ajustes de exportación. Incluye los recursos externos o apunta a una copia duradera de su versión exacta. No dependas de cachés, carpetas temporales ni rutas de la sesión de trabajo.
+2. Anota en el expediente dónde está la copia, a qué borrador corresponde, qué versión del mapa y de las herramientas usa y cómo abrirla y exportarla (resolución, fps y pasos o comando). Conserva también ese borrador como referencia para comparar.
+3. Desde una carpeta limpia, abre la copia guardada, comprueba que el montaje carga sin archivos perdidos y vuelve a exportar el borrador entero. Compáralo con el corte de referencia plano a plano: orden y duración, encuadres, efectos, subtítulos, sincronía y mezcla de audio. Anota el resultado. Si falta algo, no cierres ni limpies el trabajo hasta arreglarlo y repetir la prueba.
+
 ## Referencias de puesta en escena
 
 - [*Jaws*, análisis de puesta en escena y montaje (Empire)](https://www.empireonline.com/movies/features/jaws-filmmaking-101/) y [*The Spielberg Oner*, vídeo de Every Frame a Painting](https://www.youtube.com/watch?v=8q4X2vDRfRk): actores en distintos términos, movimiento motivado y dirección de mirada; una toma fija puede estar viva.
