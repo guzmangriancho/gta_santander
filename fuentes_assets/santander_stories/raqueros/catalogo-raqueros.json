@@ -954,6 +954,352 @@
         "arcilla": "#6a94a4",
         "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
       }
+    ],
+    "ropa": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · 1 · Pana y chinos",
+        "id": "raquero-ropa-pana",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.13,
+          "rostro": 18,
+          "pelo": "raya",
+          "tonoPelo": "moreno",
+          "pestanas": 0,
+          "ropa": {
+            "superior": "camiseta",
+            "chaqueta": "pana",
+            "pantalon": "chinos",
+            "calzado": "playeras",
+            "paleta": 1
+          },
+          "tonoPiel": "beige"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · 2 · Sudadera y botas",
+        "id": "raquero-ropa-sudadera",
+        "forma": {
+          "altura": 1.72,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-recta",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "rostro": 19,
+          "pelo": "liso",
+          "tonoPelo": "castano",
+          "pestanas": 2,
+          "ropa": {
+            "superior": "sudadera",
+            "pantalon": "chinos",
+            "calzado": "botas",
+            "gorro": "gorro",
+            "paleta": 2
+          },
+          "tonoPiel": "marfil"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · 3 · Camiseta y pantalón corto",
+        "id": "raquero-ropa-corto",
+        "forma": {
+          "altura": 1.76,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "delgada",
+          "varianteCabeza": "redonda",
+          "curvaDedos": 0.13,
+          "rostro": 22,
+          "pelo": "corto",
+          "tonoPelo": "negro",
+          "pestanas": 0,
+          "ropa": {
+            "superior": "camiseta",
+            "pantalon": "corto",
+            "calzado": "playeras",
+            "gorro": "gorra",
+            "gafas": true,
+            "paleta": 3
+          },
+          "tonoPiel": "melocoton"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · 4 · Pana en otro cuerpo",
+        "id": "raquero-ropa-chaqueta",
+        "forma": {
+          "altura": 1.65,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "redonda",
+          "curvaDedos": 0.13,
+          "rostro": 24,
+          "pelo": "trenza",
+          "tonoPelo": "rubio-oscuro",
+          "pestanas": 2,
+          "ropa": {
+            "superior": "camiseta",
+            "chaqueta": "pana",
+            "pantalon": "chinos",
+            "calzado": "botas",
+            "paleta": 4
+          },
+          "tonoPiel": "miel"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · 5 · Gabardina larga",
+        "id": "raquero-ropa-gabardina",
+        "forma": {
+          "altura": 1.7,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-recta",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "rostro": 23,
+          "pelo": "bob",
+          "tonoPelo": "castano",
+          "pestanas": 2,
+          "ropa": {
+            "superior": "camiseta",
+            "chaqueta": "gabardina",
+            "pantalon": "chinos",
+            "calzado": "playeras",
+            "paleta": 2
+          },
+          "tonoPiel": "rosado"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "tonos-piel": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Marfil cálido",
+        "id": "raquero-piel-1",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "tonoPiel": "marfil",
+          "rostro": 19
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Claro rosado",
+        "id": "raquero-piel-2",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "tonoPiel": "rosado",
+          "rostro": 19
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Claro melocotón",
+        "id": "raquero-piel-3",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "tonoPiel": "melocoton",
+          "rostro": 19
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Beige claro",
+        "id": "raquero-piel-4",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "tonoPiel": "beige",
+          "rostro": 19
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Oliva claro",
+        "id": "raquero-piel-5",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "tonoPiel": "oliva",
+          "rostro": 19
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Moreno claro",
+        "id": "raquero-piel-6",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "tonoPiel": "bronceado",
+          "rostro": 19
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Moreno miel",
+        "id": "raquero-piel-7",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "tonoPiel": "miel",
+          "rostro": 19
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Moreno medio",
+        "id": "raquero-piel-8",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13,
+          "tonoPiel": "calido",
+          "rostro": 19
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "animacion": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Andar",
+        "id": "raquero-andar",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.38,
+          "rostro": 19,
+          "pelo": "raya",
+          "tonoPelo": "moreno",
+          "tonoPiel": "beige",
+          "andarPrueba": true,
+          "ropa": {
+            "superior": "camiseta",
+            "pantalon": "chinos",
+            "calzado": "playeras",
+            "paleta": 1
+          }
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
     ]
   }
 }
