@@ -1,132 +1,6 @@
 {
  "items": [
   {
-   "id": "banco_00",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    -12.31,
-    40.31
-   ],
-   "rot_deg": -158.6
-  },
-  {
-   "id": "banco_01",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    5.33,
-    39.94
-   ],
-   "rot_deg": 174.9
-  },
-  {
-   "id": "banco_02",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    21.69,
-    44.29
-   ],
-   "rot_deg": -156.3
-  },
-  {
-   "id": "banco_03",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    38.91,
-    39.92
-   ],
-   "rot_deg": -174.7,
-   "snap_to_ground": false,
-   "y_offset": 4.0304
-  },
-  {
-   "id": "banco_04",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    56.82,
-    38.23
-   ],
-   "rot_deg": -167.4,
-   "snap_to_ground": false,
-   "y_offset": 4.0194
-  },
-  {
-   "id": "banco_05",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    74.46,
-    35.28
-   ],
-   "rot_deg": 175.1,
-   "snap_to_ground": false,
-   "y_offset": 4.0086
-  },
-  {
-   "id": "banco_06",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    92.01,
-    32.76
-   ],
-   "rot_deg": -164.4,
-   "snap_to_ground": false,
-   "y_offset": 3.9978
-  },
-  {
-   "id": "banco_07",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    109.77,
-    30.0
-   ],
-   "rot_deg": -172.7,
-   "snap_to_ground": false,
-   "y_offset": 3.9946
-  },
-  {
-   "id": "banco_08",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    127.47,
-    27.35
-   ],
-   "rot_deg": -164.3,
-   "snap_to_ground": false,
-   "y_offset": 3.9928
-  },
-  {
-   "id": "banco_09",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    145.08,
-    23.88
-   ],
-   "rot_deg": -172.5,
-   "snap_to_ground": false,
-   "y_offset": 3.9911
-  },
-  {
-   "id": "banco_10",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    162.36,
-    19.2
-   ],
-   "rot_deg": -172.1,
-   "snap_to_ground": false,
-   "y_offset": 3.92
-  },
-  {
-   "id": "banco_11",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    180.2,
-    17.42
-   ],
-   "rot_deg": 173.7,
-   "snap_to_ground": false,
-   "y_offset": 3.9706
-  },
-  {
    "id": "banco_12",
    "asset_id": "banco_puertochico",
    "pos_xz": [
@@ -158,15 +32,6 @@
    "rot_deg": -173.1,
    "snap_to_ground": false,
    "y_offset": 4.151
-  },
-  {
-   "id": "banco_17",
-   "asset_id": "banco_puertochico",
-   "pos_xz": [
-    284.2,
-    8.88
-   ],
-   "rot_deg": 159.0
   },
   {
    "id": "papelera_00",
@@ -539,149 +404,6 @@
    "rot_deg": 78.03
   },
   {
-   "id": "palmeras_paseo_cantil_03",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    27.73,
-    42.99
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9921,
-   "rot_deg": 107.94
-  },
-  {
-   "id": "palmeras_paseo_cantil_04",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    41.264,
-    37.132
-   ],
-   "snap_to_ground": false,
-   "y_offset": 4.028,
-   "rot_deg": 94.92
-  },
-  {
-   "id": "palmeras_paseo_cantil_05",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    55.162,
-    35.697
-   ],
-   "snap_to_ground": false,
-   "y_offset": 4.0195,
-   "rot_deg": 98.02
-  },
-  {
-   "id": "palmeras_paseo_cantil_06",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    69.006,
-    34.267
-   ],
-   "snap_to_ground": false,
-   "y_offset": 4.011,
-   "rot_deg": 97.75
-  },
-  {
-   "id": "palmeras_paseo_cantil_07",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    82.76,
-    32.71
-   ],
-   "snap_to_ground": false,
-   "y_offset": 4.0025,
-   "rot_deg": 96.87
-  },
-  {
-   "id": "palmeras_paseo_cantil_08",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    96.362,
-    31.159
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9949,
-   "rot_deg": 101.41
-  },
-  {
-   "id": "palmeras_paseo_cantil_09",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    110.144,
-    29.584
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9935,
-   "rot_deg": 95.78
-  },
-  {
-   "id": "palmeras_paseo_cantil_10",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    123.952,
-    27.909
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9922,
-   "rot_deg": 101.8
-  },
-  {
-   "id": "palmeras_paseo_cantil_11",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    137.614,
-    26.018
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9909,
-   "rot_deg": 100.9
-  },
-  {
-   "id": "palmeras_paseo_cantil_12",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    151.237,
-    24.132
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9895,
-   "rot_deg": 104.18
-  },
-  {
-   "id": "palmeras_paseo_cantil_13",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    164.822,
-    22.252
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9882,
-   "rot_deg": 100.96
-  },
-  {
-   "id": "palmeras_paseo_cantil_14",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    178.63,
-    20.34
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9869,
-   "rot_deg": 90.04
-  },
-  {
-   "id": "palmeras_paseo_cantil_15",
-   "asset_id": "palmera_piquio",
-   "pos_xz": [
-    192.388,
-    18.608
-   ],
-   "snap_to_ground": false,
-   "y_offset": 3.9855,
-   "rot_deg": 101.94
-  },
-  {
    "id": "farolas_paseo_cantil_02",
    "asset_id": "farola_pereda",
    "pos_xz": [
@@ -854,6 +576,1880 @@
    "snap_to_ground": false,
    "y_offset": 3.942,
    "scale": 0.44
+  },
+  {
+   "id": "pereda_paseo_arbol_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -155.5,
+    111.3
+   ],
+   "rot_deg": 141,
+   "snap_to_ground": false,
+   "y_offset": 3.8484,
+   "scale": 0.27,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_02",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    -148.1,
+    106.25
+   ],
+   "rot_deg": 209,
+   "snap_to_ground": false,
+   "y_offset": 3.6473,
+   "scale": 0.27,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    -141.2,
+    101.75
+   ],
+   "rot_deg": 154,
+   "snap_to_ground": false,
+   "y_offset": 3.5724,
+   "scale": 0.3,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_04",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    -134.6,
+    89.0
+   ],
+   "rot_deg": 80,
+   "snap_to_ground": false,
+   "y_offset": 3.8622,
+   "scale": 0.25,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_05",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -126.3,
+    82.5
+   ],
+   "rot_deg": 17,
+   "snap_to_ground": false,
+   "y_offset": 3.8649,
+   "scale": 0.29,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_06",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    -118.4,
+    77.3
+   ],
+   "rot_deg": 216,
+   "snap_to_ground": false,
+   "y_offset": 3.8825,
+   "scale": 0.3,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_07",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    -111.4,
+    69.5
+   ],
+   "rot_deg": 277,
+   "snap_to_ground": false,
+   "y_offset": 3.9004,
+   "scale": 0.3,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_08",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    -104.5,
+    62.8
+   ],
+   "rot_deg": 357,
+   "snap_to_ground": false,
+   "y_offset": 3.9046,
+   "scale": 0.3,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_09",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -97.5,
+    55.8
+   ],
+   "rot_deg": 321,
+   "snap_to_ground": false,
+   "y_offset": 4.1567,
+   "scale": 0.26,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_10",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    -29.9,
+    42.9
+   ],
+   "rot_deg": 192,
+   "snap_to_ground": false,
+   "y_offset": 4.0851,
+   "scale": 0.36,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_11",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    -23.8,
+    39.9
+   ],
+   "rot_deg": 195,
+   "snap_to_ground": false,
+   "y_offset": 4.1639,
+   "scale": 0.39,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_12",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    -15.3,
+    40.3
+   ],
+   "rot_deg": 258,
+   "snap_to_ground": false,
+   "y_offset": 4.1206,
+   "scale": 0.37,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_13",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -6.3,
+    36.7
+   ],
+   "rot_deg": 13,
+   "snap_to_ground": false,
+   "y_offset": 4.1154,
+   "scale": 0.38,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_14",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    2.2,
+    37.2
+   ],
+   "rot_deg": 13,
+   "snap_to_ground": false,
+   "y_offset": 4.0888,
+   "scale": 0.39,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_15",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    13.6,
+    35.7
+   ],
+   "rot_deg": 343,
+   "snap_to_ground": false,
+   "y_offset": 4.1855,
+   "scale": 0.37,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_16",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    27.2,
+    33.6
+   ],
+   "rot_deg": 129,
+   "snap_to_ground": false,
+   "y_offset": 4.1853,
+   "scale": 0.38,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_17",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    36.2,
+    34.4
+   ],
+   "rot_deg": 327,
+   "snap_to_ground": false,
+   "y_offset": 4.0045,
+   "scale": 0.35,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_18",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    44.4,
+    30.8
+   ],
+   "rot_deg": 333,
+   "snap_to_ground": false,
+   "y_offset": 4.1715,
+   "scale": 0.4,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_19",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    52.4,
+    32.2
+   ],
+   "rot_deg": 177,
+   "snap_to_ground": false,
+   "y_offset": 3.9939,
+   "scale": 0.35,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_20",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    66.2,
+    27.4
+   ],
+   "rot_deg": 167,
+   "snap_to_ground": false,
+   "y_offset": 4.1807,
+   "scale": 0.36,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_21",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    71.7,
+    27.0
+   ],
+   "rot_deg": 25,
+   "snap_to_ground": false,
+   "y_offset": 4.1834,
+   "scale": 0.31,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_22",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    78.6,
+    28.1
+   ],
+   "rot_deg": 62,
+   "snap_to_ground": false,
+   "y_offset": 3.9692,
+   "scale": 0.38,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_23",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    87.6,
+    24.1
+   ],
+   "rot_deg": 354,
+   "snap_to_ground": false,
+   "y_offset": 4.1765,
+   "scale": 0.38,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_24",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    94.6,
+    24.6
+   ],
+   "rot_deg": 313,
+   "snap_to_ground": false,
+   "y_offset": 4.1816,
+   "scale": 0.37,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_25",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    103.0,
+    22.3
+   ],
+   "rot_deg": 285,
+   "snap_to_ground": false,
+   "y_offset": 4.1639,
+   "scale": 0.36,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_26",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    110.4,
+    22.6
+   ],
+   "rot_deg": 105,
+   "snap_to_ground": false,
+   "y_offset": 4.1529,
+   "scale": 0.36,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_27",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    118.8,
+    20.45
+   ],
+   "rot_deg": 194,
+   "snap_to_ground": false,
+   "y_offset": 4.1737,
+   "scale": 0.41,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_28",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    126.8,
+    21.4
+   ],
+   "rot_deg": 285,
+   "snap_to_ground": false,
+   "y_offset": 4.1803,
+   "scale": 0.35,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_29",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    135.6,
+    20.4
+   ],
+   "rot_deg": 27,
+   "snap_to_ground": false,
+   "y_offset": 4.1673,
+   "scale": 0.37,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_30",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    143.0,
+    17.65
+   ],
+   "rot_deg": 51,
+   "snap_to_ground": false,
+   "y_offset": 4.1666,
+   "scale": 0.39,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_31",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    150.4,
+    17.8
+   ],
+   "rot_deg": 297,
+   "snap_to_ground": false,
+   "y_offset": 4.1521,
+   "scale": 0.36,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_32",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    158.0,
+    15.95
+   ],
+   "rot_deg": 335,
+   "snap_to_ground": false,
+   "y_offset": 4.148,
+   "scale": 0.4,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_33",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    166.1,
+    15.0
+   ],
+   "rot_deg": 80,
+   "snap_to_ground": false,
+   "y_offset": 4.1615,
+   "scale": 0.4,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_34",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    174.8,
+    15.1
+   ],
+   "rot_deg": 223,
+   "snap_to_ground": false,
+   "y_offset": 3.9325,
+   "scale": 0.38,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_35",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    184.9,
+    16.6
+   ],
+   "rot_deg": 183,
+   "snap_to_ground": false,
+   "y_offset": 3.9777,
+   "scale": 0.36,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_36",
+   "asset_id": "alameda_platano_4",
+   "pos_xz": [
+    194.0,
+    11.4
+   ],
+   "rot_deg": 198,
+   "snap_to_ground": false,
+   "y_offset": 4.1463,
+   "scale": 0.39,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_arbol_37",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    204.8,
+    12.0
+   ],
+   "rot_deg": 349,
+   "snap_to_ground": false,
+   "y_offset": 3.903,
+   "scale": 0.32,
+   "collision_asset_id": "alameda_tronco_colision",
+   "collision_layer": 4
+  },
+  {
+   "id": "pereda_paseo_banco_01",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    -150.6,
+    109.8
+   ],
+   "rot_deg": -135,
+   "snap_to_ground": false,
+   "y_offset": 3.551,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_02",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    -129.7,
+    95.0
+   ],
+   "rot_deg": -135,
+   "snap_to_ground": false,
+   "y_offset": 3.5962,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_03",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    -119.7,
+    87.95
+   ],
+   "rot_deg": -135,
+   "snap_to_ground": false,
+   "y_offset": 3.731,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_04",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    -106.8,
+    74.95
+   ],
+   "rot_deg": -135,
+   "snap_to_ground": false,
+   "y_offset": 4.0897,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_05",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    -33.4,
+    45.1
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 4.037,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_06",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    -19.8,
+    41.9
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 4.0713,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_07",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    6.0,
+    38.7
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 4.0947,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_08",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    15.9,
+    38.1
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 4.2014,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_09",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    30.8,
+    35.3
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.9542,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_10",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    47.5,
+    33.3
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 4.0063,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_11",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    61.8,
+    29.7
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.9635,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_12",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    78.1,
+    25.5
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 4.1757,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_13",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    86.1,
+    27.2
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.967,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_14",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    103.9,
+    24.6
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 4.1626,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_15",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    116.1,
+    24.1
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.9461,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_16",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    130.6,
+    23.9
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.9777,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_17",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    146.3,
+    20.4
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.9552,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_18",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    156.5,
+    17.8
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.8911,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_19",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    168.4,
+    16.7
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.9143,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_20",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    177.0,
+    18.2
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.9868,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_21",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    188.1,
+    15.6
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.971,
+   "scale": 1
+  },
+  {
+   "id": "pereda_paseo_banco_22",
+   "asset_id": "banco_puertochico",
+   "pos_xz": [
+    198.2,
+    13.7
+   ],
+   "rot_deg": -170,
+   "snap_to_ground": false,
+   "y_offset": 3.9347,
+   "scale": 1
+  },
+  {
+   "id": "pereda_mediana_1110072008_01",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -71.41,
+    18.9
+   ],
+   "rot_deg": 74,
+   "snap_to_ground": false,
+   "y_offset": 4.1746,
+   "scale": 0.716
+  },
+  {
+   "id": "pereda_mediana_1110072008_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -68.03,
+    25.32
+   ],
+   "rot_deg": 194,
+   "snap_to_ground": false,
+   "y_offset": 4.1687,
+   "scale": 0.606
+  },
+  {
+   "id": "pereda_mediana_1110072008_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    -64.65,
+    22.8
+   ],
+   "rot_deg": 130,
+   "snap_to_ground": false,
+   "y_offset": 4.1624,
+   "scale": 0.22
+  },
+  {
+   "id": "pereda_mediana_1110072008_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -61.27,
+    23.57
+   ],
+   "rot_deg": 320,
+   "snap_to_ground": false,
+   "y_offset": 4.1563,
+   "scale": 0.611
+  },
+  {
+   "id": "pereda_mediana_1110072008_05",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -57.89,
+    19.83
+   ],
+   "rot_deg": 129,
+   "snap_to_ground": false,
+   "y_offset": 4.1293,
+   "scale": 0.22
+  },
+  {
+   "id": "pereda_mediana_1110072009_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    165.52,
+    -5.87
+   ],
+   "rot_deg": 104,
+   "snap_to_ground": false,
+   "y_offset": 4.1332,
+   "scale": 0.176
+  },
+  {
+   "id": "pereda_mediana_1110072009_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    168.9,
+    -6.68
+   ],
+   "rot_deg": 58,
+   "snap_to_ground": false,
+   "y_offset": 4.1234,
+   "scale": 0.608
+  },
+  {
+   "id": "pereda_mediana_1110072009_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    172.28,
+    -7.38
+   ],
+   "rot_deg": 153,
+   "snap_to_ground": false,
+   "y_offset": 4.1261,
+   "scale": 0.206
+  },
+  {
+   "id": "pereda_mediana_1110072010_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    147.19,
+    -4.76
+   ],
+   "rot_deg": 210,
+   "snap_to_ground": false,
+   "y_offset": 4.1246,
+   "scale": 0.146
+  },
+  {
+   "id": "pereda_mediana_1110072010_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    150.57,
+    -4.31
+   ],
+   "rot_deg": 207,
+   "snap_to_ground": false,
+   "y_offset": 4.1242,
+   "scale": 0.58
+  },
+  {
+   "id": "pereda_mediana_1110072011_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    103.66,
+    1.59
+   ],
+   "rot_deg": 283,
+   "snap_to_ground": false,
+   "y_offset": 4.0987,
+   "scale": 0.168
+  },
+  {
+   "id": "pereda_mediana_1110072011_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    107.04,
+    1.03
+   ],
+   "rot_deg": 280,
+   "snap_to_ground": false,
+   "y_offset": 4.0997,
+   "scale": 0.671
+  },
+  {
+   "id": "pereda_mediana_1110072011_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    110.42,
+    0.11
+   ],
+   "rot_deg": 104,
+   "snap_to_ground": false,
+   "y_offset": 4.1013,
+   "scale": 0.191
+  },
+  {
+   "id": "pereda_mediana_1110072011_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    113.8,
+    -0.43
+   ],
+   "rot_deg": 118,
+   "snap_to_ground": false,
+   "y_offset": 4.1085,
+   "scale": 0.666
+  },
+  {
+   "id": "pereda_mediana_1110072011_05",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    117.18,
+    -0.08
+   ],
+   "rot_deg": 299,
+   "snap_to_ground": false,
+   "y_offset": 4.1161,
+   "scale": 0.174
+  },
+  {
+   "id": "pereda_mediana_1110072011_06",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    120.56,
+    -1.29
+   ],
+   "rot_deg": 33,
+   "snap_to_ground": false,
+   "y_offset": 4.1184,
+   "scale": 0.59
+  },
+  {
+   "id": "pereda_mediana_1110072011_07",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    123.94,
+    -1.24
+   ],
+   "rot_deg": 201,
+   "snap_to_ground": false,
+   "y_offset": 4.119,
+   "scale": 0.208
+  },
+  {
+   "id": "pereda_mediana_1110072011_08",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    127.32,
+    -1.49
+   ],
+   "rot_deg": 331,
+   "snap_to_ground": false,
+   "y_offset": 4.1195,
+   "scale": 0.633
+  },
+  {
+   "id": "pereda_mediana_1110072012_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    48.9,
+    7.97
+   ],
+   "rot_deg": 263,
+   "snap_to_ground": false,
+   "y_offset": 4.104,
+   "scale": 0.209
+  },
+  {
+   "id": "pereda_mediana_1110072012_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    52.28,
+    7.82
+   ],
+   "rot_deg": 311,
+   "snap_to_ground": false,
+   "y_offset": 4.1098,
+   "scale": 0.77
+  },
+  {
+   "id": "pereda_mediana_1110072012_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    55.66,
+    7.52
+   ],
+   "rot_deg": 150,
+   "snap_to_ground": false,
+   "y_offset": 4.1151,
+   "scale": 0.172
+  },
+  {
+   "id": "pereda_mediana_1110072012_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    59.04,
+    6.52
+   ],
+   "rot_deg": 243,
+   "snap_to_ground": false,
+   "y_offset": 4.1192,
+   "scale": 0.651
+  },
+  {
+   "id": "pereda_mediana_1110072012_05",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    62.42,
+    6.13
+   ],
+   "rot_deg": 63,
+   "snap_to_ground": false,
+   "y_offset": 4.1197,
+   "scale": 0.195
+  },
+  {
+   "id": "pereda_mediana_1110072012_06",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    65.8,
+    5.75
+   ],
+   "rot_deg": 273,
+   "snap_to_ground": false,
+   "y_offset": 4.1215,
+   "scale": 0.656
+  },
+  {
+   "id": "pereda_mediana_1110072012_07",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    69.18,
+    4.51
+   ],
+   "rot_deg": 161,
+   "snap_to_ground": false,
+   "y_offset": 4.1206,
+   "scale": 0.704
+  },
+  {
+   "id": "pereda_mediana_1110072012_08",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    72.56,
+    4.19
+   ],
+   "rot_deg": 220,
+   "snap_to_ground": false,
+   "y_offset": 4.1196,
+   "scale": 0.794
+  },
+  {
+   "id": "pereda_mediana_1110072012_09",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    75.94,
+    3.56
+   ],
+   "rot_deg": 216,
+   "snap_to_ground": false,
+   "y_offset": 4.1186,
+   "scale": 0.675
+  },
+  {
+   "id": "pereda_mediana_1110072012_10",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    79.32,
+    4.4
+   ],
+   "rot_deg": 121,
+   "snap_to_ground": false,
+   "y_offset": 4.1236,
+   "scale": 0.659
+  },
+  {
+   "id": "pereda_mediana_1110072012_11",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    82.7,
+    3.65
+   ],
+   "rot_deg": 208,
+   "snap_to_ground": false,
+   "y_offset": 4.124,
+   "scale": 0.203
+  },
+  {
+   "id": "pereda_mediana_1110072012_12",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    86.08,
+    3.73
+   ],
+   "rot_deg": 284,
+   "snap_to_ground": false,
+   "y_offset": 4.1225,
+   "scale": 0.629
+  },
+  {
+   "id": "pereda_mediana_1110072012_13",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    89.46,
+    3.28
+   ],
+   "rot_deg": 58,
+   "snap_to_ground": false,
+   "y_offset": 4.1191,
+   "scale": 0.176
+  },
+  {
+   "id": "pereda_mediana_1110072012_14",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    92.84,
+    2.11
+   ],
+   "rot_deg": 302,
+   "snap_to_ground": false,
+   "y_offset": 4.1131,
+   "scale": 0.611
+  },
+  {
+   "id": "pereda_mediana_1110072012_15",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    96.22,
+    1.81
+   ],
+   "rot_deg": 59,
+   "snap_to_ground": false,
+   "y_offset": 4.1051,
+   "scale": 0.19
+  },
+  {
+   "id": "pereda_mediana_1110072013_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    26.48,
+    10.58
+   ],
+   "rot_deg": 118,
+   "snap_to_ground": false,
+   "y_offset": 4.1061,
+   "scale": 0.204
+  },
+  {
+   "id": "pereda_mediana_1110072013_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    29.86,
+    10.34
+   ],
+   "rot_deg": 245,
+   "snap_to_ground": false,
+   "y_offset": 4.1026,
+   "scale": 0.81
+  },
+  {
+   "id": "pereda_mediana_1110072013_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    33.24,
+    9.89
+   ],
+   "rot_deg": 26,
+   "snap_to_ground": false,
+   "y_offset": 4.1081,
+   "scale": 0.193
+  },
+  {
+   "id": "pereda_mediana_1110072013_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    36.62,
+    8.86
+   ],
+   "rot_deg": 43,
+   "snap_to_ground": false,
+   "y_offset": 4.1163,
+   "scale": 0.604
+  },
+  {
+   "id": "pereda_mediana_1110072013_05",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    40.0,
+    9.11
+   ],
+   "rot_deg": 141,
+   "snap_to_ground": false,
+   "y_offset": 4.1132,
+   "scale": 0.191
+  },
+  {
+   "id": "pereda_mediana_1110072014_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -0.24,
+    13.91
+   ],
+   "rot_deg": 51,
+   "snap_to_ground": false,
+   "y_offset": 4.1103,
+   "scale": 0.201
+  },
+  {
+   "id": "pereda_mediana_1110072014_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    3.14,
+    13.84
+   ],
+   "rot_deg": 20,
+   "snap_to_ground": false,
+   "y_offset": 4.1145,
+   "scale": 0.763
+  },
+  {
+   "id": "pereda_mediana_1110072014_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    6.52,
+    13.43
+   ],
+   "rot_deg": 284,
+   "snap_to_ground": false,
+   "y_offset": 4.1195,
+   "scale": 0.182
+  },
+  {
+   "id": "pereda_mediana_1110072014_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    9.9,
+    12.78
+   ],
+   "rot_deg": 117,
+   "snap_to_ground": false,
+   "y_offset": 4.1245,
+   "scale": 0.617
+  },
+  {
+   "id": "pereda_mediana_1110072014_05",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    13.28,
+    12.54
+   ],
+   "rot_deg": 175,
+   "snap_to_ground": false,
+   "y_offset": 4.1287,
+   "scale": 0.19
+  },
+  {
+   "id": "pereda_mediana_1110072015_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -50.49,
+    19.84
+   ],
+   "rot_deg": 167,
+   "snap_to_ground": false,
+   "y_offset": 4.1,
+   "scale": 0.18
+  },
+  {
+   "id": "pereda_mediana_1110072015_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -47.11,
+    19.64
+   ],
+   "rot_deg": 41,
+   "snap_to_ground": false,
+   "y_offset": 4.1083,
+   "scale": 0.745
+  },
+  {
+   "id": "pereda_mediana_1110072015_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    -43.73,
+    19.89
+   ],
+   "rot_deg": 161,
+   "snap_to_ground": false,
+   "y_offset": 4.1164,
+   "scale": 0.169
+  },
+  {
+   "id": "pereda_mediana_1110072015_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -40.35,
+    19.14
+   ],
+   "rot_deg": 221,
+   "snap_to_ground": false,
+   "y_offset": 4.1209,
+   "scale": 0.639
+  },
+  {
+   "id": "pereda_mediana_1110072015_05",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -36.97,
+    18.52
+   ],
+   "rot_deg": 121,
+   "snap_to_ground": false,
+   "y_offset": 4.1207,
+   "scale": 0.208
+  },
+  {
+   "id": "pereda_mediana_1110072015_06",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -33.59,
+    18.11
+   ],
+   "rot_deg": 120,
+   "snap_to_ground": false,
+   "y_offset": 4.1208,
+   "scale": 0.699
+  },
+  {
+   "id": "pereda_mediana_1110072015_07",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -30.21,
+    16.78
+   ],
+   "rot_deg": 180,
+   "snap_to_ground": false,
+   "y_offset": 4.1204,
+   "scale": 0.728
+  },
+  {
+   "id": "pereda_mediana_1110072015_08",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -26.83,
+    16.46
+   ],
+   "rot_deg": 75,
+   "snap_to_ground": false,
+   "y_offset": 4.1199,
+   "scale": 0.618
+  },
+  {
+   "id": "pereda_mediana_1110072015_09",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -23.45,
+    17.06
+   ],
+   "rot_deg": 299,
+   "snap_to_ground": false,
+   "y_offset": 4.1183,
+   "scale": 0.185
+  },
+  {
+   "id": "pereda_mediana_1110072015_10",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -20.07,
+    16.26
+   ],
+   "rot_deg": 327,
+   "snap_to_ground": false,
+   "y_offset": 4.115,
+   "scale": 0.639
+  },
+  {
+   "id": "pereda_mediana_1110072015_11",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    -16.69,
+    15.96
+   ],
+   "rot_deg": 257,
+   "snap_to_ground": false,
+   "y_offset": 4.11,
+   "scale": 0.209
+  },
+  {
+   "id": "pereda_mediana_1110072015_12",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -13.31,
+    15.75
+   ],
+   "rot_deg": 224,
+   "snap_to_ground": false,
+   "y_offset": 4.109,
+   "scale": 0.74
+  },
+  {
+   "id": "pereda_mediana_1110072015_13",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -9.93,
+    15.07
+   ],
+   "rot_deg": 343,
+   "snap_to_ground": false,
+   "y_offset": 4.106,
+   "scale": 0.204
+  },
+  {
+   "id": "pereda_mediana_1110072015_14",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -6.55,
+    14.95
+   ],
+   "rot_deg": 220,
+   "snap_to_ground": false,
+   "y_offset": 4.1068,
+   "scale": 0.746
+  },
+  {
+   "id": "pereda_mediana_1110072016_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    276.82,
+    -21.13
+   ],
+   "rot_deg": 85,
+   "snap_to_ground": false,
+   "y_offset": 4.1218,
+   "scale": 0.188
+  },
+  {
+   "id": "pereda_mediana_1110072016_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    280.2,
+    -22.09
+   ],
+   "rot_deg": 86,
+   "snap_to_ground": false,
+   "y_offset": 4.1261,
+   "scale": 0.814
+  },
+  {
+   "id": "pereda_mediana_1110072016_03",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    283.58,
+    -22.84
+   ],
+   "rot_deg": 272,
+   "snap_to_ground": false,
+   "y_offset": 4.1389,
+   "scale": 0.761
+  },
+  {
+   "id": "pereda_mediana_1110072017_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    247.73,
+    -16.97
+   ],
+   "rot_deg": 17,
+   "snap_to_ground": false,
+   "y_offset": 4.1036,
+   "scale": 0.125
+  },
+  {
+   "id": "pereda_mediana_1110072017_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    251.11,
+    -16.95
+   ],
+   "rot_deg": 182,
+   "snap_to_ground": false,
+   "y_offset": 4.1103,
+   "scale": 0.641
+  },
+  {
+   "id": "pereda_mediana_1110072017_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    254.49,
+    -17.45
+   ],
+   "rot_deg": 14,
+   "snap_to_ground": false,
+   "y_offset": 4.1167,
+   "scale": 0.22
+  },
+  {
+   "id": "pereda_mediana_1110072017_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    257.87,
+    -18.22
+   ],
+   "rot_deg": 315,
+   "snap_to_ground": false,
+   "y_offset": 4.1203,
+   "scale": 0.817
+  },
+  {
+   "id": "pereda_mediana_1110072017_05",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    261.25,
+    -19.13
+   ],
+   "rot_deg": 142,
+   "snap_to_ground": false,
+   "y_offset": 4.1234,
+   "scale": 0.793
+  },
+  {
+   "id": "pereda_mediana_1110072017_06",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    264.63,
+    -19.61
+   ],
+   "rot_deg": 184,
+   "snap_to_ground": false,
+   "y_offset": 4.1275,
+   "scale": 0.683
+  },
+  {
+   "id": "pereda_mediana_1110072018_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    234.49,
+    -15.33
+   ],
+   "rot_deg": 319,
+   "snap_to_ground": false,
+   "y_offset": 4.0951,
+   "scale": 0.192
+  },
+  {
+   "id": "pereda_mediana_1110072018_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    237.87,
+    -15.2
+   ],
+   "rot_deg": 106,
+   "snap_to_ground": false,
+   "y_offset": 4.1313,
+   "scale": 0.69
+  },
+  {
+   "id": "pereda_mediana_1110072018_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    241.25,
+    -15.39
+   ],
+   "rot_deg": 314,
+   "snap_to_ground": false,
+   "y_offset": 4.1179,
+   "scale": 0.168
+  },
+  {
+   "id": "pereda_mediana_1110072019_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    191.92,
+    -9.72
+   ],
+   "rot_deg": 288,
+   "snap_to_ground": false,
+   "y_offset": 4.1279,
+   "scale": 0.213
+  },
+  {
+   "id": "pereda_mediana_1110072019_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    195.3,
+    -9.64
+   ],
+   "rot_deg": 50,
+   "snap_to_ground": false,
+   "y_offset": 4.1237,
+   "scale": 0.711
+  },
+  {
+   "id": "pereda_mediana_1110072019_03",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    198.68,
+    -9.92
+   ],
+   "rot_deg": 286,
+   "snap_to_ground": false,
+   "y_offset": 4.1182,
+   "scale": 0.167
+  },
+  {
+   "id": "pereda_mediana_1110072019_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    202.06,
+    -10.61
+   ],
+   "rot_deg": 242,
+   "snap_to_ground": false,
+   "y_offset": 4.1191,
+   "scale": 0.772
+  },
+  {
+   "id": "pereda_mediana_1110072019_05",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    205.44,
+    -12.31
+   ],
+   "rot_deg": 291,
+   "snap_to_ground": false,
+   "y_offset": 4.1206,
+   "scale": 0.61
+  },
+  {
+   "id": "pereda_mediana_1110072019_06",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    208.82,
+    -12.8
+   ],
+   "rot_deg": 131,
+   "snap_to_ground": false,
+   "y_offset": 4.1218,
+   "scale": 0.621
+  },
+  {
+   "id": "pereda_mediana_1110072019_07",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    212.2,
+    -13.04
+   ],
+   "rot_deg": 324,
+   "snap_to_ground": false,
+   "y_offset": 4.1209,
+   "scale": 0.747
+  },
+  {
+   "id": "pereda_mediana_1110072019_08",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    215.58,
+    -11.97
+   ],
+   "rot_deg": 270,
+   "snap_to_ground": false,
+   "y_offset": 4.1202,
+   "scale": 0.619
+  },
+  {
+   "id": "pereda_mediana_1110072019_09",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    218.96,
+    -12.49
+   ],
+   "rot_deg": 216,
+   "snap_to_ground": false,
+   "y_offset": 4.1149,
+   "scale": 0.188
+  },
+  {
+   "id": "pereda_mediana_1110072019_10",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    222.34,
+    -12.81
+   ],
+   "rot_deg": 148,
+   "snap_to_ground": false,
+   "y_offset": 4.099,
+   "scale": 0.81
+  },
+  {
+   "id": "pereda_mediana_1110072019_11",
+   "asset_id": "alameda_platano_3",
+   "pos_xz": [
+    225.72,
+    -14.12
+   ],
+   "rot_deg": 357,
+   "snap_to_ground": false,
+   "y_offset": 4.0831,
+   "scale": 0.184
+  },
+  {
+   "id": "pereda_mediana_glorieta_01",
+   "asset_id": "alameda_platano_1",
+   "pos_xz": [
+    -95.0,
+    27.2
+   ],
+   "rot_deg": 0,
+   "snap_to_ground": false,
+   "y_offset": 4.1663,
+   "scale": 0.24
+  },
+  {
+   "id": "pereda_mediana_glorieta_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -97.5,
+    21.0
+   ],
+   "rot_deg": 37,
+   "snap_to_ground": false,
+   "y_offset": 4.1931,
+   "scale": 0.68
+  },
+  {
+   "id": "pereda_mediana_glorieta_03",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -91.9,
+    21.4
+   ],
+   "rot_deg": 74,
+   "snap_to_ground": false,
+   "y_offset": 4.2003,
+   "scale": 0.77
+  },
+  {
+   "id": "pereda_mediana_glorieta_04",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -87.7,
+    25.5
+   ],
+   "rot_deg": 111,
+   "snap_to_ground": false,
+   "y_offset": 4.1762,
+   "scale": 0.72
+  },
+  {
+   "id": "pereda_mediana_glorieta_05",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -90.7,
+    31.3
+   ],
+   "rot_deg": 148,
+   "snap_to_ground": false,
+   "y_offset": 4.1585,
+   "scale": 0.73
+  },
+  {
+   "id": "pereda_mediana_glorieta_06",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -95.1,
+    33.5
+   ],
+   "rot_deg": 185,
+   "snap_to_ground": false,
+   "y_offset": 4.1637,
+   "scale": 0.74
+  },
+  {
+   "id": "pereda_mediana_glorieta_07",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -100.0,
+    29.8
+   ],
+   "rot_deg": 222,
+   "snap_to_ground": false,
+   "y_offset": 4.1714,
+   "scale": 0.72
+  },
+  {
+   "id": "pereda_mediana_glorieta_08",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    -100.0,
+    25.1
+   ],
+   "rot_deg": 259,
+   "snap_to_ground": false,
+   "y_offset": 4.181,
+   "scale": 0.68
+  },
+  {
+   "id": "pereda_mediana_este_01",
+   "asset_id": "alameda_platano_2",
+   "pos_xz": [
+    361.4,
+    -74.6
+   ],
+   "rot_deg": 79,
+   "snap_to_ground": false,
+   "y_offset": 4.5018,
+   "scale": 0.24
+  },
+  {
+   "id": "pereda_mediana_este_02",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    359.2,
+    -70.3
+   ],
+   "rot_deg": 31,
+   "snap_to_ground": false,
+   "y_offset": 4.3692,
+   "scale": 0.78
+  },
+  {
+   "id": "pereda_mediana_este_03",
+   "asset_id": "boxwood",
+   "pos_xz": [
+    364.1,
+    -74.7
+   ],
+   "rot_deg": 172,
+   "snap_to_ground": false,
+   "y_offset": 4.4658,
+   "scale": 0.83
   }
  ]
 }
