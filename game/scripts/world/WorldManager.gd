@@ -171,6 +171,7 @@ var _road_mat: StandardMaterial3D
 var _sidewalk_mat: StandardMaterial3D
 var _markings_mat: StandardMaterial3D
 var _ped_mat: Material
+var _pereda_turf_mat: StandardMaterial3D
 var _poi_mat: StandardMaterial3D
 var _poi_box_mesh: BoxMesh
 var _debug_mat: StandardMaterial3D
@@ -330,6 +331,15 @@ func initialize(world_dir: String, texture_max_size: int = 0, terrain_lite: bool
 	_overview.name = "OverviewAndSea"
 	add_child(_overview)
 	_terrain_mat = _overview.build(_world_dir, world_index, _sidewalk_mat, _road_mat, terrain_lite)
+	var native_grass := _terrain_mat.get_shader_parameter("pereda_grass") as Texture2D
+	if native_grass == null:
+		native_grass = OverviewTerrain._load_pereda_grass()
+	if native_grass != null:
+		_pereda_turf_mat = StandardMaterial3D.new()
+		_pereda_turf_mat.resource_name = "cesped_pereda_nativo"
+		_pereda_turf_mat.albedo_texture = native_grass
+		_pereda_turf_mat.roughness = 0.93
+		_pereda_turf_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	_overview.mount_bay_silhouettes(_world_dir, world_index, _bldg_mats)
 
 	var dune_grass := preload("res://scripts/world/PuntalDryGrass.gd").new()
@@ -547,6 +557,8 @@ func set_occlusion_enabled(enabled: bool) -> bool:
 
 func _apply_pedestrian_material(chunk: WorldChunk) -> void:
 	chunk.reset_promenade_material()
+	if _pereda_turf_mat != null and chunk.chunk_id == "c_29_11":
+		chunk.apply_pereda_garden_material(_pereda_turf_mat)
 	for rule in zone_interpreter.get_pedestrian_material_rules(chunk):
 		if str(rule.get("surface_id", "")).begins_with("plaza_"):
 			if chunk.apply_plaza_pavement(rule) > 0:
@@ -562,6 +574,8 @@ func _mount_new_chunk(chunk: WorldChunk, key: Vector2i, d_min: float, defer_heav
 	var near_sq := _near_radius * _near_radius
 	var tier := 0 if d_min <= near_sq else 1
 	_apply_pedestrian_material(chunk)
+	if _pereda_turf_mat != null and chunk.chunk_id == "c_30_12":
+		chunk.apply_pereda_terminal_island_material(_pereda_turf_mat)
 	chunk.set_hardscape_detail(d_min <= pow(_near_radius + HARDSCAPE_MID_EXTENSION_M, 2.0))
 	chunk.apply_lod(tier, _layer_flags, defer_heavy_pois)
 	add_child(chunk)

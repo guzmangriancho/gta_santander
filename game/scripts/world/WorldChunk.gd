@@ -1277,3 +1277,113 @@ func apply_plaza_pavement(rule: Dictionary) -> int:
 	mesh.surface_set_material(1, mat)
 	_pedestrian_mi.mesh = mesh
 	return selected.size() / 3
+
+
+# Median between the Palacete roundabout and Puertochico, plus the small
+# garden at the ramp. GTAP does not store triangle IDs, so require both a
+# mapped garden and the original baked park-deck colour to select a face.
+const PEREDA_GARDEN_OSM := {
+	"501633216": true, "1126668681": true,
+	"1110072008": true, "1110072009": true, "1110072010": true,
+	"1110072011": true, "1110072012": true, "1110072013": true,
+	"1110072014": true, "1110072015": true, "1110072016": true,
+	"1110072017": true, "1110072018": true, "1110072019": true,
+}
+
+
+func apply_pereda_garden_material(turf: Material) -> int:
+	var base := _pedestrian_base_mesh
+	if _pedestrian_mi == null or base == null or base.get_surface_count() != 1:
+		return 0
+	var rings: Array[PackedVector2Array] = []
+	var bounds: Array[Rect2] = []
+	for area: Dictionary in ensure_pedestrian_surfaces_loaded().get("areas", []):
+		if str(area.get("zone_type", "")) != "garden" or not PEREDA_GARDEN_OSM.has(area.get("osm_id", "")):
+			continue
+		var ring := PackedVector2Array(area["outer_ring_world_xz"])
+		var rect := Rect2(ring[0], Vector2.ZERO)
+		for point in ring:
+			rect = rect.expand(point)
+		rings.append(ring)
+		bounds.append(rect.grow(0.05))
+	if rings.is_empty():
+		return 0
+	return _assign_native_turf(_pedestrian_mi, base, rings, bounds, Color(0.35, 0.65, 0.37), turf)
+
+
+func apply_pereda_terminal_island_material(turf: Material) -> int:
+	if _sidewalks_mi == null or not _sidewalks_mi.mesh is ArrayMesh:
+		return 0
+	# Native GTAR traffic island at the east end of Pereda. Its sidewalk deck
+	# already has the correct height and curb. This window contains only that
+	# disconnected deck, never the roundabout or the adjoining footways.
+	var bounds: Array[Rect2] = [Rect2(355.55, -79.75, 12.44, 12.70)]
+	var no_rings: Array[PackedVector2Array] = []
+	return _assign_native_turf(_sidewalks_mi, _sidewalks_mi.mesh as ArrayMesh,
+		no_rings, bounds, Color(0.73, 0.71, 0.67), turf)
+
+
+func _assign_native_turf(target: MeshInstance3D, base: ArrayMesh, rings: Array[PackedVector2Array],
+	bounds: Array[Rect2], baked_color: Color, turf: Material) -> int:
+	var mesh := ArrayMesh.new()
+	var changed := 0
+	for surface_id in base.get_surface_count():
+		var arrays := base.surface_get_arrays(surface_id)
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+		var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		if indices.is_empty() or normals.is_empty() or colors.is_empty():
+			mesh.add_surface_from_arrays(base.surface_get_primitive_type(surface_id), arrays)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, base.surface_get_material(surface_id))
+			continue
+		var original := PackedInt32Array()
+		var planted := PackedInt32Array()
+		for i in range(0, indices.size(), 3):
+			var a := indices[i]
+			var b := indices[i + 1]
+			var c := indices[i + 2]
+			var use_turf := false
+			if normals[a].y > 0.65 and normals[b].y > 0.65 and normals[c].y > 0.65:
+				if WorldDataLoader._same_bake_color(colors[a], baked_color) and WorldDataLoader._same_bake_color(colors[b], baked_color) and WorldDataLoader._same_bake_color(colors[c], baked_color):
+					var mid := (vertices[a] + vertices[b] + vertices[c]) / 3.0
+					var point := Vector2(mid.x, mid.z) + center_xz
+					for k in bounds.size():
+						if bounds[k].has_point(point) and (rings.is_empty() or Geometry2D.is_point_in_polygon(point, rings[k])):
+							# For the explicit traffic island, reject any triangle that
+							# extends beyond its native footprint bounding box.
+							if rings.is_empty() and not (_turf_xz_in(bounds[k], vertices[a]) and _turf_xz_in(bounds[k], vertices[b]) and _turf_xz_in(bounds[k], vertices[c])):
+								continue
+							use_turf = true
+							break
+			if use_turf:
+				planted.append(a)
+				planted.append(b)
+				planted.append(c)
+			else:
+				original.append(a)
+				original.append(b)
+				original.append(c)
+		if not original.is_empty():
+			arrays[Mesh.ARRAY_INDEX] = original
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, base.surface_get_material(surface_id))
+		if planted.is_empty():
+			continue
+		var uv := PackedVector2Array()
+		uv.resize(vertices.size())
+		for i in vertices.size():
+			var p := Vector2(vertices[i].x, vertices[i].z) + center_xz
+			uv[i] = Vector2(p.x, -p.y) / 3.8
+		arrays[Mesh.ARRAY_INDEX] = planted
+		arrays[Mesh.ARRAY_TEX_UV] = uv
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		mesh.surface_set_material(mesh.get_surface_count() - 1, turf)
+		changed += planted.size() / 3
+	if changed > 0:
+		target.mesh = mesh
+	return changed
+
+
+func _turf_xz_in(rect: Rect2, p: Vector3) -> bool:
+	return rect.has_point(Vector2(p.x, p.z) + center_xz)
