@@ -1,0 +1,959 @@
+{
+  "version": 1,
+  "presets": {
+    "cuerpos": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Base",
+        "id": "raquero-base",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Delgado",
+        "id": "raquero-delgada",
+        "forma": {
+          "altura": 1.93,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "delgada",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Robusto",
+        "id": "raquero-robusta",
+        "forma": {
+          "altura": 1.7,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "robusta",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Mujer · recta",
+        "id": "raquero-mujer-recta",
+        "forma": {
+          "altura": 1.72,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-recta",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Mujer · amplia",
+        "id": "raquero-mujer-amplia",
+        "forma": {
+          "altura": 1.6,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "cabezas": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Cabeza redonda",
+        "id": "raquero-cabeza-redonda",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCabeza": "redonda",
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Cabeza angular",
+        "id": "raquero-cabeza-angular",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Cabeza ovalada",
+        "id": "raquero-cabeza-ovalada",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCabeza": "ovalada",
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "infancia": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Base Niño",
+        "id": "raquero-base-nino",
+        "forma": {
+          "altura": 1.26,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "nino",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pestanas": 0
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Base Niña",
+        "id": "raquero-base-nina",
+        "forma": {
+          "altura": 1.24,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "nina",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "rostros": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 17",
+        "id": "raquero-rostro-17",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "redonda",
+          "rostro": 17,
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 18",
+        "id": "raquero-rostro-18",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "rostro": 18,
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 19",
+        "id": "raquero-rostro-19",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 20",
+        "id": "raquero-rostro-20",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "rostro": 20,
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 21",
+        "id": "raquero-rostro-21",
+        "forma": {
+          "altura": 1.72,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-recta",
+          "varianteCabeza": "ovalada",
+          "rostro": 21,
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 22",
+        "id": "raquero-rostro-22",
+        "forma": {
+          "altura": 1.6,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "redonda",
+          "rostro": 22,
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 23",
+        "id": "raquero-rostro-23",
+        "forma": {
+          "altura": 1.72,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-recta",
+          "varianteCabeza": "angular",
+          "rostro": 23,
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 24",
+        "id": "raquero-rostro-24",
+        "forma": {
+          "altura": 1.6,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "redonda",
+          "rostro": 24,
+          "curvaDedos": 0.13
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "rostros-con-pestanas": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 17 · Pestañas",
+        "id": "raquero-rostro-17-pestanas",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "redonda",
+          "rostro": 17,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 18 · Pestañas",
+        "id": "raquero-rostro-18-pestanas",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "rostro": 18,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 19 · Pestañas",
+        "id": "raquero-rostro-19-pestanas",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 20 · Pestañas",
+        "id": "raquero-rostro-20-pestanas",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "rostro": 20,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 21 · Pestañas",
+        "id": "raquero-rostro-21-pestanas",
+        "forma": {
+          "altura": 1.72,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-recta",
+          "varianteCabeza": "ovalada",
+          "rostro": 21,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 22 · Pestañas",
+        "id": "raquero-rostro-22-pestanas",
+        "forma": {
+          "altura": 1.6,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "redonda",
+          "rostro": 22,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 23 · Pestañas",
+        "id": "raquero-rostro-23-pestanas",
+        "forma": {
+          "altura": 1.72,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-recta",
+          "varianteCabeza": "angular",
+          "rostro": 23,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rostro 24 · Pestañas",
+        "id": "raquero-rostro-24-pestanas",
+        "forma": {
+          "altura": 1.6,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "redonda",
+          "rostro": 24,
+          "curvaDedos": 0.13,
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "peinados": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Corto texturizado",
+        "id": "raquero-pelo-1",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "corto",
+          "pestanas": 0
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Raya lateral",
+        "id": "raquero-pelo-2",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "raya",
+          "pestanas": 0
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rizos cortos",
+        "id": "raquero-pelo-3",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "rizos",
+          "pestanas": 0
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Tupé",
+        "id": "raquero-pelo-4",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "quiff",
+          "pestanas": 0
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Melena corta",
+        "id": "raquero-pelo-5",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "bob",
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Moño alto",
+        "id": "raquero-pelo-6",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "mono",
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Trenza lateral",
+        "id": "raquero-pelo-7",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "trenza",
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Melena ondulada",
+        "id": "raquero-pelo-8",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Mullet",
+        "id": "raquero-pelo-9",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "mullet",
+          "pestanas": 0
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Liso con flequillo",
+        "id": "raquero-pelo-10",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "liso",
+          "pestanas": 0
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "tonos-pelo": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Negro natural",
+        "id": "raquero-tono-pelo-1",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2,
+          "tonoPelo": "negro"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Moreno oscuro",
+        "id": "raquero-tono-pelo-2",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2,
+          "tonoPelo": "moreno"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Castaño cálido",
+        "id": "raquero-tono-pelo-3",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2,
+          "tonoPelo": "castano"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rubio oscuro",
+        "id": "raquero-tono-pelo-4",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2,
+          "tonoPelo": "rubio-oscuro"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Rubio dorado",
+        "id": "raquero-tono-pelo-5",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2,
+          "tonoPelo": "rubio-dorado"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Pelirrojo cobrizo",
+        "id": "raquero-tono-pelo-6",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2,
+          "tonoPelo": "cobrizo"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Entrecano",
+        "id": "raquero-tono-pelo-7",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2,
+          "tonoPelo": "entrecano"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Gris plata",
+        "id": "raquero-tono-pelo-8",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "mujer-amplia",
+          "varianteCabeza": "ovalada",
+          "rostro": 19,
+          "curvaDedos": 0.13,
+          "pelo": "ondas",
+          "pestanas": 2,
+          "tonoPelo": "plata"
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ],
+    "manos": [
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Manos abierta",
+        "id": "raquero-manos-abierta",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.08
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Manos cerrada",
+        "id": "raquero-manos-cerrada",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.99
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      },
+      {
+        "version": 1,
+        "tipo": "cuerpo-base",
+        "nombre": "Raquero · Manos senalando",
+        "id": "raquero-manos-senalando",
+        "forma": {
+          "altura": 1.79,
+          "anchoTorso": 1,
+          "anchoCadera": 1,
+          "cabeza": 1,
+          "giroManos": 65,
+          "varianteCuerpo": "base",
+          "varianteCabeza": "angular",
+          "curvaDedos": 0.13,
+          "flexionDedos": [
+            0.77,
+            0.07,
+            0.86,
+            0.88,
+            0.94
+          ]
+        },
+        "arcilla": "#6a94a4",
+        "guia": "Base de piezas simples con juntas interiores. Altura en metros y giroManos en grados hacia dentro. Abre el JSON con el visor incluido."
+      }
+    ]
+  }
+}
