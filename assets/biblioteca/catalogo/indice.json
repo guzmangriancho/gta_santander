@@ -1419,7 +1419,9 @@
    "otero_s20_c_14_08": "assets/biblioteca/local/tuneles/otero_s20_c_14_08/estructura.glb",
    "otero_s20_c_14_08_colision": "assets/biblioteca/local/tuneles/otero_s20_c_14_08/colision.glb",
    "otero_s20_c_15_08": "assets/biblioteca/local/tuneles/otero_s20_c_15_08/estructura.glb",
-   "otero_s20_c_15_08_colision": "assets/biblioteca/local/tuneles/otero_s20_c_15_08/colision.glb"
+   "otero_s20_c_15_08_colision": "assets/biblioteca/local/tuneles/otero_s20_c_15_08/colision.glb",
+   "hotel_paris": "assets/biblioteca/local/sardinero/hotel_paris/modelos/hotel_paris.glb",
+   "hotel_paris_col": "assets/biblioteca/local/sardinero/hotel_paris/modelos/hotel_paris_col.glb"
   },
   "texturas": {
    "tex_revoco": "assets/biblioteca/comun/texturas/fachadas/tex_revoco/",
