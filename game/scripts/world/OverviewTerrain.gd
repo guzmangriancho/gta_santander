@@ -572,16 +572,19 @@ void fragment() {
 		}
 	}
 
-	// Surface gradient, in view space, avoids tangent data or seams between chunks.
+	// Surface gradient in view space. Assign NORMAL on every live fragment:
+	// a conditional write can leave flat terrain black in Forward+ on llvmpipe.
+	vec3 terrain_normal = NORMAL;
 	vec3 px=dFdx(VERTEX), py=dFdy(VERTEX);
-	vec3 cx=cross(py,NORMAL), cy=cross(NORMAL,px);
+	vec3 cx=cross(py,terrain_normal), cy=cross(terrain_normal,px);
 	float det=dot(px,cx);
 	float hx=dFdx(micro_height), hy=dFdy(micro_height);
 	if (micro_height!=0.0 && abs(det)>.00000001) {
 		vec3 grad=(hx*cx+hy*cy)/det;
 		grad*=min(1.0,.20/max(length(grad),.0001));
-		NORMAL=normalize(NORMAL-grad);
+		terrain_normal=normalize(terrain_normal-grad);
 	}
+	NORMAL=terrain_normal;
 	if ((centro_paving || paving_pages_enabled || paving_rollout_enabled) && y > 1.15) {
 		vec2 uv_city=(v_world_pos.xz-vec2(-900.0,-350.0))/vec2(1530.0,610.0);
 		bool in_centre=min(uv_city.x,uv_city.y)>0.0 && max(uv_city.x,uv_city.y)<1.0;
