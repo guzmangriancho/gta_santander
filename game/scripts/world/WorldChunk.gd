@@ -36,6 +36,7 @@ const LANDMARK_EXCLUDED_REFS: Dictionary = {
 	"6838301VP3163H": true,
 	"8034006VP3183C": true,
 	"6257001VP3165E": true,
+	"000100500VP31F": true, # Café Bar El Faro
 	"39052A03500547": true,
 	"4627103VP3142F": true,
 	"4627501VP3142F": true,

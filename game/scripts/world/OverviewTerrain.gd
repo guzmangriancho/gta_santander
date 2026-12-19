@@ -25,6 +25,8 @@ uniform ivec2 grid_size_xy = ivec2(44, 20);
 // Local production material. Separate from the opt-in capture pilots, so
 // neither the rest of Santander nor the accepted Mataleñas look is repainted.
 uniform bool golf_matalenas_enabled = false;
+uniform bool cafe_faro_paving_enabled = false;
+uniform sampler2D cafe_faro_paving : filter_linear_mipmap, repeat_disable, hint_default_black;
 uniform sampler2D golf_matalenas_atlas : filter_linear_mipmap, repeat_disable, hint_default_black;
 uniform bool pereda_grass_enabled = false;
 uniform sampler2D pereda_grass : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -625,6 +627,25 @@ void fragment() {
 		}
 
 	}
+	// Cabo Mayor: paint only the native terrain, never a second road/slab mesh.
+	if (cafe_faro_paving_enabled) {
+		vec2 uv_faro = (v_world_pos.xz - vec2(765., -3170.)) / vec2(135., 105.);
+		if (min(uv_faro.x, uv_faro.y) > 0. && max(uv_faro.x, uv_faro.y) < 1.) {
+			vec3 surfaces = texture(cafe_faro_paving, uv_faro).rgb;
+			if (max(surfaces.r, surfaces.g) > .002) {
+				vec2 p = v_world_pos.xz;
+				vec3 parking = paving_road_texture_enabled ? texture(paving_road_tex,p/paving_road_tile_m).rgb : vec3(.245,.246,.239);
+				vec2 d = vec2(dot(p-vec2(795.850,-3096.730),vec2(.81494,-.57955)),dot(p-vec2(795.850,-3096.730),vec2(.57955,.81494)));
+				vec2 joints = min(fract(d * .25), 1.0-fract(d * .25));
+				float seam = (1.0-smoothstep(.002,.013,min(joints.x,joints.y))) * (1.0-smoothstep(.12,.38,length(fwidth(d))));
+				float grain = coast_noise(p*4.6)*.66 + coast_noise(p*.64)*.34;
+				vec3 terrace = vec3(.48,.491,.410) * (.91 + .16 * grain - .14 * seam);
+				col = mix(col,mix(parking,vec3(.57,.56,.50),surfaces.b*.72),surfaces.r);
+				col = mix(col,terrace,surfaces.g);
+				surface_roughness = mix(surface_roughness,.91,max(surfaces.r,surfaces.g));
+			}
+		}
+	}
 	ALBEDO = col;
 	ROUGHNESS = surface_roughness;
 	METALLIC = 0.0;
@@ -802,6 +823,10 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	var magdalena_mask := load("res://pilot_coastal_materials/atlas-mag-cliffs.png") as Texture2D
 	var grains := load("res://pilot_coastal_materials/pilot-grains.png") as Texture2D
 	var grass := _load_pereda_grass()
+	var cafe_faro_paving: Texture2D
+	const CAFE_FARO_PAVING := "res://pilot_coastal_materials/atlas-cafe-faro-suelo.png"
+	if ResourceLoader.exists(CAFE_FARO_PAVING, "Texture2D"):
+		cafe_faro_paving = load(CAFE_FARO_PAVING) as Texture2D
 	var golf := _load_golf_matalenas()
 	var general := _load_paving_rollout(Vector2(wb[0], wb[1]), Vector2i(_grid_nx, _grid_ny), world_dir)
 	var unified := not general.is_empty() and ResourceLoader.exists("res://pilot_coastal_materials/pavimento-mapa/unified.tres")
@@ -832,6 +857,9 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 		_set_paving_tiles(ov_mat, sidewalk)
 		_set_paving_rollout(ov_mat, general, road)
 		_set_pereda_grass(ov_mat, grass)
+		if cafe_faro_paving != null:
+			ov_mat.set_shader_parameter("cafe_faro_paving", cafe_faro_paving)
+			ov_mat.set_shader_parameter("cafe_faro_paving_enabled", true)
 		_set_golf_matalenas(ov_mat, golf)
 		_set_coast_rollout(ov_mat, rollout_atlas, rollout_bounds)
 		_set_covachos_coast(ov_mat, covachos_atlas, covachos_bounds)
@@ -858,6 +886,9 @@ func build(world_dir: String, world_idx: Dictionary, sidewalk: StandardMaterial3
 	_set_paving_tiles(detail, sidewalk)
 	_set_paving_rollout(detail, general, road)
 	_set_pereda_grass(detail, grass)
+	if cafe_faro_paving != null:
+		detail.set_shader_parameter("cafe_faro_paving", cafe_faro_paving)
+		detail.set_shader_parameter("cafe_faro_paving_enabled", true)
 	_set_golf_matalenas(detail, golf)
 	_set_coast_rollout(detail, rollout_atlas, rollout_bounds)
 	_set_covachos_coast(detail, covachos_atlas, covachos_bounds)

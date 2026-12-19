@@ -428,6 +428,7 @@ const CUSTOM_LANDMARK_PARCELS := {
 	# Edificios completos con la extrusión nativa recortada. El JSON
 	# de zona carga el modelo, pero no desactiva por sí solo estos paños.
 	"4218301VP3141G": true, # Biblioteca Central
+	"000100500VP31F": true, # Café Bar El Faro
 	"4419013VP3141G": true, # Tabacalera
 	"4923101VP3142D": true, # Estación Marítima
 	"4624501VP3142D": true, # Estación de autobuses

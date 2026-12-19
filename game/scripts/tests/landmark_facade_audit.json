@@ -35,6 +35,7 @@
   {"label": "Naves de Gamazo", "ref": "6427012VP3162E", "chunk": "c_31_11"},
   {"label": "CEAR de Vela", "ref": "6226001VP3162E", "chunk": "c_31_11"},
   {"label": "Escuela de Náutica y Planetario", "ref": "6327001VP3162E", "chunk": "c_31_12"},
+  {"label": "Café Bar El Faro", "ref": "000100500VP31F", "chunk": "c_30_18"},
   {"label": "CONTROL Repsol", "ref": "3517001VP3131F", "chunk": "c_25_10", "control": true},
   {"label": "CONTROL pabellones no sustituidos", "ref": "4422001VP3131H", "chunk": "c_27_11", "parts": ["18"], "control": true},
   {"label": "CONTROL naves FEVE no sustituidas", "ref": "4422023VP3131H", "chunk": "c_27_11", "parts": ["1", "2", "3", "4", "5", "6", "7"], "control": true},

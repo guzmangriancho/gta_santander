@@ -1,0 +1,11 @@
+{
+  "rótulo": {
+    "id": "cb_sign",
+    "albedo": "texturas/rotulos/cafe_bar_el_faro/cafe_bar_el_faro_albedo.png",
+    "espacio_color": "sRGB",
+    "tamaño_panel_m": [3.29, 0.329],
+    "roughness": 0.85,
+    "metallic": 0.0,
+    "origen": "Pillow y DejaVu Sans Bold; texto y fondo dibujados, no fototextura"
+  }
+}

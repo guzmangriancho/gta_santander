@@ -13,6 +13,36 @@
    "snap_to_ground": false,
    "collision_asset_id": "faro_colision",
    "collision_layer": 4
+  },
+  {
+   "id": "cafe_bar_el_faro",
+   "asset_id": "cafe_bar_el_faro",
+   "pos_xz": [
+    795.85,
+    -3096.73
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1.0,
+   "snap_to_ground": false,
+   "collision_asset_id": "cafe_bar_el_faro_col",
+   "collision_layer": 4,
+   "is_building": true
+  },
+  {
+   "id": "terraza_cafe_faro",
+   "asset_id": "terraza_cafe_faro",
+   "pos_xz": [
+    795.85,
+    -3096.73
+   ],
+   "y_offset": 0.0,
+   "rot_deg": 0.0,
+   "scale": 1.0,
+   "snap_to_ground": false,
+   "collision_asset_id": "terraza_cafe_faro_col",
+   "collision_layer": 4,
+   "is_building": false
   }
  ]
 }
