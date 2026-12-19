@@ -275,6 +275,37 @@ def walls(A,C,parts):
    A.face('facade',pts,uv,normal=n)
    C.face('physics',pts,normal=n)
 
+def south_rail(A, C, a, b, *, width=.23, end_posts=True, plinth=0.0):
+ """Stone sill, perforated X panels and cap, following the existing levels."""
+ a,b=np.asarray(a,dtype=float),np.asarray(b,dtype=float)
+ L=float(np.linalg.norm((b-a)[[0,2]]))
+ if L<1e-4:return
+ direction=(b-a)/L
+ slant=np.array((direction[0],0.,direction[2]))
+ ang=math.atan2(-slant[2],slant[0]); up=np.array((0.,1.,0.))
+ def point(t,h): return a+(b-a)*t+up*h
+ if plinth:
+  A.beam('stone',point(0,-plinth*.49),point(1,-plinth*.49),width+.17,plinth)
+ A.beam('stone',point(0,.105),point(1,.105),width+.045,.21)
+ A.beam('stone',point(0,.86),point(1,.86),width+.08,.12)
+ A.beam('white',point(0,.923),point(1,.923),width+.105,.035)
+ count=max(1,round(L/.66))
+ for j in range(count):
+  lo=(j+.12)/count; hi=(j+.88)/count
+  A.beam('stone',point(lo,.23),point(hi,.79),width-.045,.105)
+  A.beam('stone',point(lo,.79),point(hi,.23),width-.045,.105)
+  if j: A.box('stone',point(j/count,.49),(.105,.68,width),dy=ang)
+ if end_posts:
+  for t in (0,1):
+   A.box('stone',point(t,.47),(.37,.94,width+.22),dy=ang)
+   A.box('stone',point(t,.97),(.43,.11,width+.28),dy=ang)
+ # Thin solid collider around the rail, not across any entrance or step.
+ perp=np.array((-slant[2],0.,slant[0]))*(width/2.)
+ for side in (-1.,1.):
+  C.face('physics',[point(0,.04)+perp*side,point(1,.04)+perp*side,point(1,.96)+perp*side,point(0,.96)+perp*side],normal=perp*side)
+ C.face('physics',[point(0,.96)-perp,point(1,.96)-perp,point(1,.96)+perp,point(0,.96)+perp],normal=(0,1,0))
+
+
 def build():
  A=Mesh(); C=Mesh()
  parts,_=cad_parts()
@@ -382,31 +413,23 @@ def build():
   q=[(fx0-px,yL,fz0-pz),(fx1-px,yG,fz1-pz),(fx1+px,yG,fz1+pz),(fx0+px,yL,fz0+pz)]
   C.face('physics',q)
   A.face('stone',[(x,yy-.05,z) for x,yy,z in q[::-1]])
-  # balustrades along both sides of every flight
+  # Keep both existing runs and stair collision. Replace the floating
+  # bars with the solid stone pattern seen on the south stairs.
   for so in (-1,1):
    ox,oz=px*so,pz*so
-   A.beam('stone',(fx0+ox,yL+.8,fz0+oz),(fx1+ox,yG+.8,fz1+oz),.30)
-   for i in range(n+1):
-    t=i/n; xx=fx0+dx*t+ox; zz=fz0+dz*t+oz; yy=yL-i*(yL-yG)/n
-    A.box('stone',(xx,yy+.4,zz),(.15,.8,.15))
-  A.box('stone',(fx0,yL+.55,fz0-.4),(.5,1.1,.5))
-  A.box('stone',(fx1,yG+.55,fz1+.4),(.5,1.1,.5))
- # balustrade along the upper flight and around the landing
+   start=.43 if so==-1 else 0.
+   south_rail(A,C,(fx0+ox+dx*start,yL-.02+(yG-yL)*start,fz0+oz+dz*start),
+              (fx1+ox,yG-.05,fz1+oz))
+ # Short returns join the stair with the supported front edge. Do not
+ # extend the terrace rail across the garden frontage or the stair opening.
  for sgn in (-1,1):
-  A.beam('stone',(sgn*4.3,yT+.8,z0),(sgn*4.3,yL+.8,zL0),.34)
-  for i in range(n+1):
-   yy=yT-i*(yT-yL)/n; zz=z0+i*(zL0-z0)/n
-   A.box('stone',(sgn*4.3,yy+.4,zz),(.17,.8,.17))
-  A.box('stone',(sgn*4.3,yT+.55,z0-.5),(.5,1.1,.5))
-  A.beam('stone',(sgn*5.2,yL+.8,zL0),(sgn*5.2,yL+.8,zL1),.30)
-  A.box('stone',(sgn*5.2,yL+.55,zL0),(.5,1.1,.5))
- # Esplanade balustrade along the south edge, with the stair opening in the middle.
- yb=37.42
- for x0,x1 in ((-40,-4.8),(4.8,40)):
-  A.beam('white',(x0,yb+.95,south+1.4),(x1,yb+.95,south+1.4),.22)
-  for x in np.arange(x0,x1,.8):
-   A.box('white',(x,yb+.45,south+1.4),(.14,.9,.14))
-  A.box('white',(x0,yb+.55,south+1.4),(.5,1.1,.5)); A.box('white',(x1,yb+.55,south+1.4),(.5,1.1,.5))
+  x=sgn*4.31
+  south_rail(A,C,(x,yT-.035,z0),(x,yL-.025,zL0))
+  end=(sgn*5.12,yL-.025,zL1)
+  south_rail(A,C,(x,yL-.025,zL0),end,end_posts=False)
+  south_rail(A,C,(x,yT-.035,z0),(sgn*4.84,yT-.035,south+1.40),end_posts=False)
+  outer=-11.7 if sgn<0 else 14.3
+  south_rail(A,C,(sgn*4.84,yT-.035,south+1.40),(outer,yT-.035,south+1.40),width=.27,plinth=.72)
  # North carriage portico on the rear wing: triple arcade on columns with a
  # balustraded balcony over the canopy (it was floating mid-courtyard before).
  rw=b13[1]; pcx=3.3
