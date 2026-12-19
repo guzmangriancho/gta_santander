@@ -183,11 +183,17 @@ def zone_files():
  items=[]
  for i,((x,z),sc,rot) in enumerate(ships):
   items.append({"id":f"galeon_{i+1}","asset_id":"galeon_vital_alsar","pos_xz":[x,z],"rot_deg":rot,"scale":sc,"snap_to_ground":True,"collision_asset_id":"galeon_colision","collision_layer":4})
+ # Centre and pose of the separate raft cradle from the EPSG:25830 PNOA.
+ items.append({'id':'balsa_vital_alsar_exposicion','asset_id':'balsa_vital_alsar_exposicion','pos_xz':[2483.35,-935.25],'rot_deg':8.4,'scale':1.0,'snap_to_ground':True,'collision_asset_id':'balsa_vital_alsar_colision','collision_layer':4})
  (zdir/'objetos.json').write_text(json.dumps({"items":items},ensure_ascii=False,indent=1)+"\n")
  ipath=ROOT/'assets/biblioteca/catalogo/indice.json'; idx=json.loads(ipath.read_text())
  m=idx['recursos']['modelos']
  m['galeon_vital_alsar']='assets/biblioteca/comun/modelos/naval/galeon.glb'
  m['galeon_colision']='assets/biblioteca/comun/modelos/naval/galeon_colision.glb'
+ ipath.write_text(json.dumps(idx,ensure_ascii=False,indent=1)+"\n")
+ for id in ('balsa_vital_alsar_exposicion','balsa_vital_alsar_colision'):
+  route='assets/biblioteca/local/magdalena/carabelas/modelos/'+id+'.glb'
+  if (ROOT/route).is_file(): m[id]=route
  ipath.write_text(json.dumps(idx,ensure_ascii=False,indent=1)+"\n")
  zpath=ROOT/'assets/mapa/indice_zonas.json'; zi=json.loads(zpath.read_text())
  if 'magdalena/carabelas' not in zi['zonas']: zi['zonas'].append('magdalena/carabelas')

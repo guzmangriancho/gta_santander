@@ -38,6 +38,19 @@
    "snap_to_ground": true,
    "collision_asset_id": "galeon_colision",
    "collision_layer": 4
+  },
+  {
+   "id": "balsa_vital_alsar_exposicion",
+   "asset_id": "balsa_vital_alsar_exposicion",
+   "pos_xz": [
+    2483.35,
+    -935.25
+   ],
+   "rot_deg": 8.4,
+   "scale": 1.0,
+   "snap_to_ground": true,
+   "collision_asset_id": "balsa_vital_alsar_colision",
+   "collision_layer": 4
   }
  ]
 }
