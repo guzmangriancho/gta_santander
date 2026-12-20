@@ -34,6 +34,7 @@ MATS = {
  'door':('4a3b2c',.8,.05,None), 'hierro':('23262b',.7,.4,None),
  'stone':('cfc5ae',.92,0,'stone'),
  'oca':('dcbf8f',.9,0,'sillar_oca'), 'tan':('d6c4a0',.95,0,'sillar_liso'),
+ 'roof_dark':('7e8a98',.92,0,'pizarra'), 'roof_edge':('424a55',.89,0,None),
  'physics':('ffffff',1.0,0,None),
 }
 
@@ -315,15 +316,125 @@ PORTALS = {
 }
 
 
-def build_blocks(A,C):
+# PNOA orthophoto + photographs from the courtyard and south entrance. Catastro
+# supplies XZ only; its stepped attic collations are not measured eaves.
+PORTICADA_SLOPES = {
+ '08': ((3,4,6),20.8),
+ '09': ((0,2,4),22.5),
+ '14': ((1,2,4,5,7,8),20.8),
+ '15': ((1,2,7,9),21.4),
+ '17': ((1,6,10,13),21.6),
+ '25': ((0,1,2,4,5,6),20.8),
+}
+
+def shell_top(ref,i,y):
+ group,eave=PORTICADA_SLOPES[ref[5:7]]
+ return eave if i in group else min(y,eave+1.5)
+
+def faces_at_distance(poly):
+ from py_straight_skeleton import compute_skeleton
+ shell=orient(poly,1)
+ try:
+  sk=compute_skeleton(list(shell.exterior.coords)[:-1],[list(h.coords)[:-1] for h in shell.interiors])
+  fs=[]
+  for ids in sk.get_faces():
+   coord=[(sk.nodes[i].position.x,sk.nodes[i].position.y) for i in ids[:-1]]
+   t={v:sk.nodes[i].time for v,i in zip(coord,ids[:-1])}
+   face=Polygon(coord)
+   if not face.is_valid: raise ValueError('degenerate facet')
+   for tri in constrained_delaunay_triangles(face).geoms:
+    fs.append([(x,z,t[(x,z)]) for x,z in list(tri.exterior.coords)[:3]])
+  total=sum(Polygon([(x,z) for x,z,_ in q]).area for q in fs)
+  if abs(total-poly.area)>max(.1,poly.area*.001): raise ValueError('incomplete skeleton')
+  return fs
+ except (RuntimeError,ValueError,AssertionError,KeyError,ZeroDivisionError) as e:
+  # Robust secondary form: triangulate concentric roof bands with the same
+  # slope function. Works on residual slivers and complex light-well outlines.
+  def tri(geom):
+   out=[]
+   for a in getattr(geom,'geoms',[geom]):
+    if a.geom_type!='Polygon' or a.area<1e-5:continue
+    for t in constrained_delaunay_triangles(a).geoms:
+     out.append([(x,z,shell.boundary.distance(Point(x,z))) for x,z in list(t.exterior.coords)[:3]])
+   return out
+  print('Roof bands:',type(e).__name__,round(poly.area,2),str(e)[:100])
+  fs=[]; last=shell
+  for depth in (1.4,2.8,4.2,5.5,6.8):
+   inner=shell.buffer(-depth,join_style='mitre')
+   if inner.is_empty:break
+   fs+=tri(last.difference(inner));last=inner
+  fs+=tri(last)
+  return fs
+
+def pediment_bay(A,p,t,n,eave,w=1.8,central=False):
+ # On the real building, little gabled stone dormers break the slate rim;
+ # the centre bay is taller, with a stone relief and a triangular top.
+ h=2.08 if central else 1.05; apex=3.03 if central else 1.56
+ depth=3.9 if central else 2.35
+ def v(x,y,d):
+  X,Z=p+t*x+n*d; return (X,eave+y,Z)
+ normout=(-n[0],0,-n[1]); half=w*.5
+ A.face('liso',[v(-half,.02,0),v(half,.02,0),v(half,h,0),v(-half,h,0)],normal=normout)
+ A.face('liso',[v(-half,h,0),v(half,h,0),v(0,apex,0)],normal=normout)
+ for i in (-1,1):
+  m=(i*t[0],0,i*t[1]); x=i*half
+  A.face('liso',[v(x,.02,0),v(x,.02,depth),v(x,h+.05,depth),v(x,h,0)],normal=m)
+  A.face('roof_dark',[v(x,h+.06,-.12),v(x,h+.06,depth),v(0,apex+.06,depth),v(0,apex+.06,-.12)],normal=(i*t[0]*.57,.83,i*t[1]*.57))
+  A.beam('liso',v(x*1.08,h+.045,-.18),v(0,apex+.065,-.18),.11,.13)
+ if central:
+  A.disc('stone',v(0,1.33,-.035),.45,normout)
+  A.beam('stone',v(-half,.44,-.08),v(half,.44,-.08),.15,.23)
+ else:
+  a=half*.57
+  A.face('glass',[v(-a,.27,-.023),v(a,.27,-.023),v(a,h-.15,-.023),v(-a,h-.15,-.023)],normal=normout)
+  A.beam('liso',v(0,.27,-.052),v(0,h-.15,-.052),.07,.09)
+
+def roof_set(A,ref,parts):
+ key=ref[5:7]; indices,eave=PORTICADA_SLOPES[key]
+ group=[q for i,(_,_,q) in enumerate(parts) if i in indices]
+ # Join centimetre-scale cadastral seams, leaving verified internal courts open.
+ territory=union_all(group).buffer(.105,join_style='mitre').simplify(.24,preserve_topology=True)
+ regions=[p for p in getattr(territory,'geoms',[territory]) if p.area>5]
+ court=surveyed_courtyard(); nfaces=0; dormers=0
+ for p in regions:
+  for i,tr in enumerate(faces_at_distance(p)):
+   v=[(x,eave+.035+min(5.35,d*.72),z) for x,z,d in tr]
+   normal=np.cross(np.subtract(v[1],v[0]),np.subtract(v[2],v[0])); normal=normal if normal[1]>=0 else -normal
+   if normal[1]<1e-8:continue
+   dx,dz=normal[0],normal[2]; ll=math.hypot(dx,dz)
+   uv=[((x*dz-z*dx)/(ll*2.25),(z*dz+x*dx)/(ll*2.25)) if ll>.001 else (x/2.25,z/2.25) for x,y,z in v]
+   A.face('roof_dark',v,uv=uv,normal=normal); nfaces+=1
+  for ring in [orient(p,1).exterior,*orient(p,1).interiors]:
+   for a,b in zip(ring.coords,list(ring.coords)[1:]):
+    a,b=np.array(a),np.array(b); d=b-a; L=np.linalg.norm(d)
+    if L<.32:continue
+    t=d/L; n=np.array([-t[1],t[0]]); m=(a+b)*.5
+    A.beam('stone',(*a[:1],eave-.12,a[1]),(*b[:1],eave-.12,b[1]),.30,.27)
+    A.beam('roof_edge',(*a[:1],eave+.028,a[1]),(*b[:1],eave+.028,b[1]),.12,.14)
+    courtyard=abs(court.exterior.distance(Point(m)))<2.7 and court.buffer(2.7).covers(Point(m-n))
+    southern=key in ('15','17') and m[1]>48 and n[1]<-.6
+    if not (courtyard or southern) or L<7.3:continue
+    count=max(1,round(L/4.7)); ticks=[(j+.5)*L/count for j in range(count)]
+    main=key=='09' and m[1]>-24 and L>20
+    if main:
+     ticks=[L*.25,L*.35,L*.65,L*.75]
+     c=a+t*L*.5+n*.33; pediment_bay(A,c,t,n,eave+.23,2.65,True)
+    for u in ticks:
+     q=a+t*u+n*.55
+     if not p.covers(Point(q+n*1.35)):continue
+     pediment_bay(A,q,t,n,eave+.33,1.8 if main else 1.45)
+     dormers+=1
+ print('Roof',ref,nfaces,'facets;',dormers,'dormers')
+
+def build_blocks(A,C,correction=True):
  # Rebuild the post-fire perimeter parcels from their complete part footprints.
  # The gallery and upper window bays are modeled as architectural geometry.
  court=surveyed_courtyard()
  gallery_buffer=court.buffer(2.5); internal_buffer=court.buffer(4.5)
  shells=[]
  for ref,parts in ring_blocks():
-  for y0,h,poly in parts:
-   y1=y0+h
+  for idx,(y0,h,poly) in enumerate(parts):
+   y1=shell_top(ref,idx,y0+h) if correction else y0+h
    ring=list(orient(poly,sign=1.).exterior.coords)
    for a,b in zip(ring,ring[1:]):
     a,b=np.array(a),np.array(b); length=np.linalg.norm(b-a)
@@ -381,7 +492,9 @@ def build_blocks(A,C):
        for u in ((np.arange(max(1,round(length/3.1)))+.5)*length/max(1,round(length/3.1))):
         A.face('glass',[vert(u-.47,height-.72,.03),vert(u+.47,height-.72,.03),vert(u+.47,height+.72,.03),vert(u-.47,height+.72,.03)],normal=n)
         A.beam('liso',vert(u-.61,height-.75,.075),vert(u+.61,height-.75,.075),.12)
-   A.polygon('tan',poly,y1-.05)
+   # A light-well keeps its lower service deck; slate replaces the old flat cap.
+   if not correction or idx not in PORTICADA_SLOPES[ref[5:7]][0]: A.polygon('tan',poly,y1-.05)
+  if correction: roof_set(A,ref,parts)
   shells.append(union_all([p for _,_,p in parts]).buffer(.6))
  return shells
 
@@ -542,7 +655,9 @@ def main():
  outdir=ROOT/'assets/biblioteca/local/centro/plaza_porticada/modelos'; outdir.mkdir(parents=True,exist_ok=True)
  A,C=build()
  # Adjacent custom shells continue replacing the original cadastral duplicate.
- build_blocks(A,C)
+ # Roof revisions only affect the visual model; physics remains as previously tested.
+ build_blocks(A,Mesh())
+ build_blocks(Mesh(),C,correction=False)
  connecting_portals(A,C)
  imgs=pngs()
  glb(outdir/'plaza_porticada.glb',A,imgs,'gta_santander: Plaza Porticada')
