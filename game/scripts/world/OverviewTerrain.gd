@@ -187,19 +187,10 @@ vec2 sample_paving_rollout(vec2 pos) {
 	return texture(paving_rollout_atlas,vec3(uv,floor(id/16.))).rg;
 }
 
-// Reuse the Pereda lawns' original albedo and 3.8 m UV scale. Larger
-// continuous patches wash between two hues without tiled mowing bands.
+#include "res://shaders/native_turf.gdshaderinc"
+
 vec3 sample_pereda_turf(vec2 p, float y) {
-	vec2 uv_grass=p*vec2(1.,-1.)/3.8;
-	// Fade the repeating micro pattern from aerial/oblique views while
-	// retaining the park's measured mean and non-repeating macro colour.
-	float detail=1.-smoothstep(.018,.100,max(length(dFdx(uv_grass)),length(dFdy(uv_grass))));
-	vec3 turf=texture(pereda_grass,uv_grass,5.0*(1.-detail)).rgb;
-	float patch=.69*coast_noise(p*.027+vec2(8.,3.))+.31*coast_noise(p*.081);
-	vec3 variation=mix(vec3(.85,.91,.91),vec3(1.17,1.10,1.03),patch);
-	float h=clamp((y-45.)/155.,0.,1.);
-	turf*=variation*mix(vec3(1.),vec3(1.16,1.045,1.11),h);
-	return turf;
+	return sample_native_turf(pereda_grass,p,y);
 }
 
 void fragment() {

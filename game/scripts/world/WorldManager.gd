@@ -180,7 +180,7 @@ var _bldg_mats: Array[Material] = []
 var _road_mat: StandardMaterial3D
 var _sidewalk_mat: StandardMaterial3D
 var _markings_mat: StandardMaterial3D
-var _ped_mat: Material
+var _ped_mat: ShaderMaterial
 var _pereda_turf_mat: StandardMaterial3D
 var _poi_mat: StandardMaterial3D
 var _poi_box_mesh: BoxMesh
@@ -345,6 +345,8 @@ func initialize(world_dir: String, texture_max_size: int = 0, terrain_lite: bool
 	if native_grass == null:
 		native_grass = OverviewTerrain._load_pereda_grass()
 	if native_grass != null:
+		_ped_mat.set_shader_parameter("turf", native_grass)
+		_ped_mat.set_shader_parameter("turf_enabled", true)
 		_pereda_turf_mat = StandardMaterial3D.new()
 		_pereda_turf_mat.resource_name = "cesped_pereda_nativo"
 		_pereda_turf_mat.albedo_texture = native_grass
@@ -477,17 +479,14 @@ func _init_shared_resources() -> void:
 	_markings_mat.vertex_color_use_as_albedo = true
 	_markings_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-	var flat_ped := StandardMaterial3D.new()
-	flat_ped.vertex_color_use_as_albedo = true
-	flat_ped.roughness = 0.88
-	_ped_mat = flat_ped
+	_ped_mat = ShaderMaterial.new()
+	_ped_mat.resource_name = "acabados_nativos_gtap"
+	_ped_mat.shader = preload("res://shaders/physical_pedestrian.gdshader")
 	if int(world_index.get("sidewalk_geometry_version", 0)) == 1 and _sidewalk_mat.albedo_texture != null:
-		var tiled_ped := ShaderMaterial.new()
-		tiled_ped.shader = preload("res://shaders/physical_pedestrian.gdshader")
-		tiled_ped.set_shader_parameter("stone", _sidewalk_mat.albedo_texture)
-		tiled_ped.set_shader_parameter("stone_tint", _sidewalk_mat.albedo_color)
-		tiled_ped.set_shader_parameter("stone_scale", _sidewalk_mat.uv1_scale)
-		_ped_mat = tiled_ped
+		_ped_mat.set_shader_parameter("stone_enabled", true)
+		_ped_mat.set_shader_parameter("stone", _sidewalk_mat.albedo_texture)
+		_ped_mat.set_shader_parameter("stone_tint", _sidewalk_mat.albedo_color)
+		_ped_mat.set_shader_parameter("stone_scale", _sidewalk_mat.uv1_scale)
 
 	_poi_mat = StandardMaterial3D.new()
 	_poi_mat.vertex_color_use_as_albedo = true
