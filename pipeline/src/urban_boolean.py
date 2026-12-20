@@ -1193,6 +1193,8 @@ def _process_boolean_chunk_worker(task: dict[str, Any]) -> dict[str, Any]:
     stripe_col = (0.94, 0.95, 0.96, 1.0)
     plaza_col = (0.85, 0.77, 0.66, 1.0)
     plaza_sk_col = (0.61, 0.55, 0.47, 1.0)
+    # Reserved GTAP material tags consumed by physical_pedestrian.gdshader.
+    # Keep top and skirt faces homogeneous; do not assign to unrelated meshes.
     park_col = (0.35, 0.65, 0.37, 1.0)
     park_sk_col = (0.25, 0.47, 0.27, 1.0)
 
