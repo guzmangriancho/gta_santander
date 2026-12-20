@@ -1,0 +1,226 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 360
+PlayResY: 640
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Base,Noto Sans Display,15,&H00E5F0F5,&H00E5F0F5,&H001D2225,&H00000000,-1,0,0,0,100,100,0,0,1,1.2,0,2,18,18,104,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:00.62,Base,,0,0,0,,{\c&H005ACDEF&}La{\c&H00E5F0F5&} leyenda dice que una barca de piedra
+Dialogue: 0,0:00:00.62,0:00:00.98,Base,,0,0,0,,La {\c&H005ACDEF&}leyenda{\c&H00E5F0F5&} dice que una barca de piedra
+Dialogue: 0,0:00:00.98,0:00:01.20,Base,,0,0,0,,La leyenda {\c&H005ACDEF&}dice{\c&H00E5F0F5&} que una barca de piedra
+Dialogue: 0,0:00:01.20,0:00:01.46,Base,,0,0,0,,La leyenda dice {\c&H005ACDEF&}que{\c&H00E5F0F5&} una barca de piedra
+Dialogue: 0,0:00:01.46,0:00:01.70,Base,,0,0,0,,La leyenda dice que {\c&H005ACDEF&}una{\c&H00E5F0F5&} barca de piedra
+Dialogue: 0,0:00:01.70,0:00:01.98,Base,,0,0,0,,La leyenda dice que una {\c&H005ACDEF&}barca{\c&H00E5F0F5&} de piedra
+Dialogue: 0,0:00:01.98,0:00:02.14,Base,,0,0,0,,La leyenda dice que una barca {\c&H005ACDEF&}de{\c&H00E5F0F5&} piedra
+Dialogue: 0,0:00:02.14,0:00:02.46,Base,,0,0,0,,La leyenda dice que una barca de {\c&H005ACDEF&}piedra{\c&H00E5F0F5&}
+Dialogue: 0,0:00:02.46,0:00:02.56,Base,,0,0,0,,La leyenda dice que una barca de piedra
+Dialogue: 0,0:00:02.46,0:00:02.88,Base,,0,0,0,,{\c&H005ACDEF&}abrió{\c&H00E5F0F5&} este arco.
+Dialogue: 0,0:00:02.88,0:00:03.26,Base,,0,0,0,,abrió {\c&H005ACDEF&}este{\c&H00E5F0F5&} arco.
+Dialogue: 0,0:00:03.26,0:00:03.58,Base,,0,0,0,,abrió este {\c&H005ACDEF&}arco.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:03.58,0:00:03.68,Base,,0,0,0,,abrió este arco.
+Dialogue: 0,0:00:04.28,0:00:04.44,Base,,0,0,0,,{\c&H005ACDEF&}Lo{\c&H00E5F0F5&} que sí sabemos es cómo desapareció.
+Dialogue: 0,0:00:04.44,0:00:04.60,Base,,0,0,0,,Lo {\c&H005ACDEF&}que{\c&H00E5F0F5&} sí sabemos es cómo desapareció.
+Dialogue: 0,0:00:04.60,0:00:04.76,Base,,0,0,0,,Lo que {\c&H005ACDEF&}sí{\c&H00E5F0F5&} sabemos es cómo desapareció.
+Dialogue: 0,0:00:04.76,0:00:05.00,Base,,0,0,0,,Lo que sí {\c&H005ACDEF&}sabemos{\c&H00E5F0F5&} es cómo desapareció.
+Dialogue: 0,0:00:05.00,0:00:05.44,Base,,0,0,0,,Lo que sí sabemos {\c&H005ACDEF&}es{\c&H00E5F0F5&} cómo desapareció.
+Dialogue: 0,0:00:05.44,0:00:05.76,Base,,0,0,0,,Lo que sí sabemos es {\c&H005ACDEF&}cómo{\c&H00E5F0F5&} desapareció.
+Dialogue: 0,0:00:05.76,0:00:06.42,Base,,0,0,0,,Lo que sí sabemos es cómo {\c&H005ACDEF&}desapareció.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:06.42,0:00:06.52,Base,,0,0,0,,Lo que sí sabemos es cómo desapareció.
+Dialogue: 0,0:00:07.08,0:00:07.26,Base,,0,0,0,,{\c&H005ACDEF&}El{\c&H00E5F0F5&} mar se lo llevó.
+Dialogue: 0,0:00:07.26,0:00:07.48,Base,,0,0,0,,El {\c&H005ACDEF&}mar{\c&H00E5F0F5&} se lo llevó.
+Dialogue: 0,0:00:07.48,0:00:07.84,Base,,0,0,0,,El mar {\c&H005ACDEF&}se{\c&H00E5F0F5&} lo llevó.
+Dialogue: 0,0:00:07.84,0:00:07.94,Base,,0,0,0,,El mar se {\c&H005ACDEF&}lo{\c&H00E5F0F5&} llevó.
+Dialogue: 0,0:00:07.94,0:00:08.22,Base,,0,0,0,,El mar se lo {\c&H005ACDEF&}llevó.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:08.22,0:00:08.32,Base,,0,0,0,,El mar se lo llevó.
+Dialogue: 0,0:00:08.95,0:00:09.39,Base,,0,0,0,,{\c&H005ACDEF&}Si{\c&H00E5F0F5&} bajas hacia la playa de los Bikinis, mira
+Dialogue: 0,0:00:09.39,0:00:09.73,Base,,0,0,0,,Si {\c&H005ACDEF&}bajas{\c&H00E5F0F5&} hacia la playa de los Bikinis, mira
+Dialogue: 0,0:00:09.73,0:00:09.99,Base,,0,0,0,,Si bajas {\c&H005ACDEF&}hacia{\c&H00E5F0F5&} la playa de los Bikinis, mira
+Dialogue: 0,0:00:09.99,0:00:10.13,Base,,0,0,0,,Si bajas hacia {\c&H005ACDEF&}la{\c&H00E5F0F5&} playa de los Bikinis, mira
+Dialogue: 0,0:00:10.13,0:00:10.43,Base,,0,0,0,,Si bajas hacia la {\c&H005ACDEF&}playa{\c&H00E5F0F5&} de los Bikinis, mira
+Dialogue: 0,0:00:10.43,0:00:10.53,Base,,0,0,0,,Si bajas hacia la playa {\c&H005ACDEF&}de{\c&H00E5F0F5&} los Bikinis, mira
+Dialogue: 0,0:00:10.53,0:00:10.69,Base,,0,0,0,,Si bajas hacia la playa de {\c&H005ACDEF&}los{\c&H00E5F0F5&} Bikinis, mira
+Dialogue: 0,0:00:10.69,0:00:11.11,Base,,0,0,0,,Si bajas hacia la playa de los {\c&H005ACDEF&}Bikinis,{\c&H00E5F0F5&} mira
+Dialogue: 0,0:00:11.11,0:00:11.65,Base,,0,0,0,,Si bajas hacia la playa de los Bikinis, mira
+Dialogue: 0,0:00:11.65,0:00:11.79,Base,,0,0,0,,Si bajas hacia la playa de los Bikinis, {\c&H005ACDEF&}mira{\c&H00E5F0F5&}
+Dialogue: 0,0:00:11.79,0:00:11.88,Base,,0,0,0,,Si bajas hacia la playa de los Bikinis, mira
+Dialogue: 0,0:00:11.79,0:00:11.99,Base,,0,0,0,,{\c&H005ACDEF&}hacia{\c&H00E5F0F5&} la boca de la bahía.
+Dialogue: 0,0:00:11.99,0:00:12.11,Base,,0,0,0,,hacia {\c&H005ACDEF&}la{\c&H00E5F0F5&} boca de la bahía.
+Dialogue: 0,0:00:12.11,0:00:12.27,Base,,0,0,0,,hacia la {\c&H005ACDEF&}boca{\c&H00E5F0F5&} de la bahía.
+Dialogue: 0,0:00:12.27,0:00:12.47,Base,,0,0,0,,hacia la boca {\c&H005ACDEF&}de{\c&H00E5F0F5&} la bahía.
+Dialogue: 0,0:00:12.47,0:00:12.59,Base,,0,0,0,,hacia la boca de {\c&H005ACDEF&}la{\c&H00E5F0F5&} bahía.
+Dialogue: 0,0:00:12.59,0:00:12.95,Base,,0,0,0,,hacia la boca de la {\c&H005ACDEF&}bahía.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:12.95,0:00:13.04,Base,,0,0,0,,hacia la boca de la bahía.
+Dialogue: 0,0:00:13.67,0:00:13.85,Base,,0,0,0,,{\c&H005ACDEF&}Al{\c&H00E5F0F5&} lado de la isla de la Torre está la
+Dialogue: 0,0:00:13.85,0:00:14.05,Base,,0,0,0,,Al {\c&H005ACDEF&}lado{\c&H00E5F0F5&} de la isla de la Torre está la
+Dialogue: 0,0:00:14.05,0:00:14.21,Base,,0,0,0,,Al lado {\c&H005ACDEF&}de{\c&H00E5F0F5&} la isla de la Torre está la
+Dialogue: 0,0:00:14.21,0:00:14.33,Base,,0,0,0,,Al lado de {\c&H005ACDEF&}la{\c&H00E5F0F5&} isla de la Torre está la
+Dialogue: 0,0:00:14.33,0:00:14.55,Base,,0,0,0,,Al lado de la {\c&H005ACDEF&}isla{\c&H00E5F0F5&} de la Torre está la
+Dialogue: 0,0:00:14.55,0:00:14.67,Base,,0,0,0,,Al lado de la isla {\c&H005ACDEF&}de{\c&H00E5F0F5&} la Torre está la
+Dialogue: 0,0:00:14.67,0:00:14.77,Base,,0,0,0,,Al lado de la isla de {\c&H005ACDEF&}la{\c&H00E5F0F5&} Torre está la
+Dialogue: 0,0:00:14.77,0:00:15.11,Base,,0,0,0,,Al lado de la isla de la {\c&H005ACDEF&}Torre{\c&H00E5F0F5&} está la
+Dialogue: 0,0:00:15.11,0:00:15.35,Base,,0,0,0,,Al lado de la isla de la Torre está la
+Dialogue: 0,0:00:15.35,0:00:15.57,Base,,0,0,0,,Al lado de la isla de la Torre {\c&H005ACDEF&}está{\c&H00E5F0F5&} la
+Dialogue: 0,0:00:15.57,0:00:15.75,Base,,0,0,0,,Al lado de la isla de la Torre está {\c&H005ACDEF&}la{\c&H00E5F0F5&}
+Dialogue: 0,0:00:15.75,0:00:15.84,Base,,0,0,0,,Al lado de la isla de la Torre está la
+Dialogue: 0,0:00:15.75,0:00:16.27,Base,,0,0,0,,{\c&H005ACDEF&}Horadada.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:16.27,0:00:16.36,Base,,0,0,0,,Horadada.
+Dialogue: 0,0:00:16.89,0:00:17.27,Base,,0,0,0,,{\c&H005ACDEF&}Ahora{\c&H00E5F0F5&} ves una peña, pero durante años,
+Dialogue: 0,0:00:17.27,0:00:17.51,Base,,0,0,0,,Ahora {\c&H005ACDEF&}ves{\c&H00E5F0F5&} una peña, pero durante años,
+Dialogue: 0,0:00:17.51,0:00:17.71,Base,,0,0,0,,Ahora ves {\c&H005ACDEF&}una{\c&H00E5F0F5&} peña, pero durante años,
+Dialogue: 0,0:00:17.71,0:00:18.05,Base,,0,0,0,,Ahora ves una {\c&H005ACDEF&}peña,{\c&H00E5F0F5&} pero durante años,
+Dialogue: 0,0:00:18.05,0:00:18.35,Base,,0,0,0,,Ahora ves una peña, pero durante años,
+Dialogue: 0,0:00:18.35,0:00:18.55,Base,,0,0,0,,Ahora ves una peña, {\c&H005ACDEF&}pero{\c&H00E5F0F5&} durante años,
+Dialogue: 0,0:00:18.55,0:00:18.83,Base,,0,0,0,,Ahora ves una peña, pero {\c&H005ACDEF&}durante{\c&H00E5F0F5&} años,
+Dialogue: 0,0:00:18.83,0:00:19.31,Base,,0,0,0,,Ahora ves una peña, pero durante {\c&H005ACDEF&}años,{\c&H00E5F0F5&}
+Dialogue: 0,0:00:19.31,0:00:19.40,Base,,0,0,0,,Ahora ves una peña, pero durante años,
+Dialogue: 0,0:00:19.57,0:00:19.69,Base,,0,0,0,,{\c&H005ACDEF&}por{\c&H00E5F0F5&} ese hueco, se veía el mar al otro lado.
+Dialogue: 0,0:00:19.69,0:00:19.95,Base,,0,0,0,,por {\c&H005ACDEF&}ese{\c&H00E5F0F5&} hueco, se veía el mar al otro lado.
+Dialogue: 0,0:00:19.95,0:00:20.35,Base,,0,0,0,,por ese {\c&H005ACDEF&}hueco,{\c&H00E5F0F5&} se veía el mar al otro lado.
+Dialogue: 0,0:00:20.35,0:00:20.77,Base,,0,0,0,,por ese hueco, se veía el mar al otro lado.
+Dialogue: 0,0:00:20.77,0:00:20.79,Base,,0,0,0,,por ese hueco, {\c&H005ACDEF&}se{\c&H00E5F0F5&} veía el mar al otro lado.
+Dialogue: 0,0:00:20.79,0:00:21.09,Base,,0,0,0,,por ese hueco, se {\c&H005ACDEF&}veía{\c&H00E5F0F5&} el mar al otro lado.
+Dialogue: 0,0:00:21.09,0:00:21.21,Base,,0,0,0,,por ese hueco, se veía {\c&H005ACDEF&}el{\c&H00E5F0F5&} mar al otro lado.
+Dialogue: 0,0:00:21.21,0:00:21.37,Base,,0,0,0,,por ese hueco, se veía el {\c&H005ACDEF&}mar{\c&H00E5F0F5&} al otro lado.
+Dialogue: 0,0:00:21.37,0:00:21.55,Base,,0,0,0,,por ese hueco, se veía el mar {\c&H005ACDEF&}al{\c&H00E5F0F5&} otro lado.
+Dialogue: 0,0:00:21.55,0:00:21.73,Base,,0,0,0,,por ese hueco, se veía el mar al {\c&H005ACDEF&}otro{\c&H00E5F0F5&} lado.
+Dialogue: 0,0:00:21.73,0:00:21.99,Base,,0,0,0,,por ese hueco, se veía el mar al otro {\c&H005ACDEF&}lado.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:21.99,0:00:22.08,Base,,0,0,0,,por ese hueco, se veía el mar al otro lado.
+Dialogue: 0,0:00:22.60,0:00:23.10,Base,,0,0,0,,{\c&H005ACDEF&}La{\c&H00E5F0F5&} leyenda empieza en Calahorra.
+Dialogue: 0,0:00:23.10,0:00:23.72,Base,,0,0,0,,La {\c&H005ACDEF&}leyenda{\c&H00E5F0F5&} empieza en Calahorra.
+Dialogue: 0,0:00:23.72,0:00:24.48,Base,,0,0,0,,La leyenda {\c&H005ACDEF&}empieza{\c&H00E5F0F5&} en Calahorra.
+Dialogue: 0,0:00:24.48,0:00:24.72,Base,,0,0,0,,La leyenda empieza {\c&H005ACDEF&}en{\c&H00E5F0F5&} Calahorra.
+Dialogue: 0,0:00:24.72,0:00:25.62,Base,,0,0,0,,La leyenda empieza en {\c&H005ACDEF&}Calahorra.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:25.62,0:00:25.72,Base,,0,0,0,,La leyenda empieza en Calahorra.
+Dialogue: 0,0:00:26.24,0:00:26.60,Base,,0,0,0,,{\c&H005ACDEF&}Dice{\c&H00E5F0F5&} que arrojaron al Ebro las cabezas de
+Dialogue: 0,0:00:26.60,0:00:26.80,Base,,0,0,0,,Dice {\c&H005ACDEF&}que{\c&H00E5F0F5&} arrojaron al Ebro las cabezas de
+Dialogue: 0,0:00:26.80,0:00:27.26,Base,,0,0,0,,Dice que {\c&H005ACDEF&}arrojaron{\c&H00E5F0F5&} al Ebro las cabezas de
+Dialogue: 0,0:00:27.26,0:00:27.44,Base,,0,0,0,,Dice que arrojaron {\c&H005ACDEF&}al{\c&H00E5F0F5&} Ebro las cabezas de
+Dialogue: 0,0:00:27.44,0:00:27.68,Base,,0,0,0,,Dice que arrojaron al {\c&H005ACDEF&}Ebro{\c&H00E5F0F5&} las cabezas de
+Dialogue: 0,0:00:27.68,0:00:28.06,Base,,0,0,0,,Dice que arrojaron al Ebro {\c&H005ACDEF&}las{\c&H00E5F0F5&} cabezas de
+Dialogue: 0,0:00:28.06,0:00:28.58,Base,,0,0,0,,Dice que arrojaron al Ebro las {\c&H005ACDEF&}cabezas{\c&H00E5F0F5&} de
+Dialogue: 0,0:00:28.58,0:00:28.78,Base,,0,0,0,,Dice que arrojaron al Ebro las cabezas {\c&H005ACDEF&}de{\c&H00E5F0F5&}
+Dialogue: 0,0:00:28.78,0:00:28.88,Base,,0,0,0,,Dice que arrojaron al Ebro las cabezas de
+Dialogue: 0,0:00:28.78,0:00:28.98,Base,,0,0,0,,{\c&H005ACDEF&}San{\c&H00E5F0F5&} Emeterio y San Celedonio.
+Dialogue: 0,0:00:28.98,0:00:29.64,Base,,0,0,0,,San {\c&H005ACDEF&}Emeterio{\c&H00E5F0F5&} y San Celedonio.
+Dialogue: 0,0:00:29.64,0:00:29.90,Base,,0,0,0,,San Emeterio {\c&H005ACDEF&}y{\c&H00E5F0F5&} San Celedonio.
+Dialogue: 0,0:00:29.90,0:00:30.20,Base,,0,0,0,,San Emeterio y {\c&H005ACDEF&}San{\c&H00E5F0F5&} Celedonio.
+Dialogue: 0,0:00:30.20,0:00:31.04,Base,,0,0,0,,San Emeterio y San {\c&H005ACDEF&}Celedonio.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:31.04,0:00:31.14,Base,,0,0,0,,San Emeterio y San Celedonio.
+Dialogue: 0,0:00:31.94,0:00:32.36,Base,,0,0,0,,{\c&H005ACDEF&}Según{\c&H00E5F0F5&} una versión,
+Dialogue: 0,0:00:32.36,0:00:32.56,Base,,0,0,0,,Según {\c&H005ACDEF&}una{\c&H00E5F0F5&} versión,
+Dialogue: 0,0:00:32.56,0:00:32.88,Base,,0,0,0,,Según una {\c&H005ACDEF&}versión,{\c&H00E5F0F5&}
+Dialogue: 0,0:00:32.88,0:00:32.98,Base,,0,0,0,,Según una versión,
+Dialogue: 0,0:00:33.46,0:00:33.64,Base,,0,0,0,,{\c&H005ACDEF&}una{\c&H00E5F0F5&} barca de piedra las llevó por el
+Dialogue: 0,0:00:33.64,0:00:34.04,Base,,0,0,0,,una {\c&H005ACDEF&}barca{\c&H00E5F0F5&} de piedra las llevó por el
+Dialogue: 0,0:00:34.04,0:00:34.20,Base,,0,0,0,,una barca {\c&H005ACDEF&}de{\c&H00E5F0F5&} piedra las llevó por el
+Dialogue: 0,0:00:34.20,0:00:34.60,Base,,0,0,0,,una barca de {\c&H005ACDEF&}piedra{\c&H00E5F0F5&} las llevó por el
+Dialogue: 0,0:00:34.60,0:00:34.76,Base,,0,0,0,,una barca de piedra {\c&H005ACDEF&}las{\c&H00E5F0F5&} llevó por el
+Dialogue: 0,0:00:34.76,0:00:35.14,Base,,0,0,0,,una barca de piedra las {\c&H005ACDEF&}llevó{\c&H00E5F0F5&} por el
+Dialogue: 0,0:00:35.14,0:00:35.38,Base,,0,0,0,,una barca de piedra las llevó {\c&H005ACDEF&}por{\c&H00E5F0F5&} el
+Dialogue: 0,0:00:35.38,0:00:35.52,Base,,0,0,0,,una barca de piedra las llevó por {\c&H005ACDEF&}el{\c&H00E5F0F5&}
+Dialogue: 0,0:00:35.52,0:00:35.62,Base,,0,0,0,,una barca de piedra las llevó por el
+Dialogue: 0,0:00:35.52,0:00:36.32,Base,,0,0,0,,{\c&H005ACDEF&}Mediterráneo{\c&H00E5F0F5&} y el Atlántico hasta
+Dialogue: 0,0:00:36.32,0:00:36.56,Base,,0,0,0,,Mediterráneo {\c&H005ACDEF&}y{\c&H00E5F0F5&} el Atlántico hasta
+Dialogue: 0,0:00:36.56,0:00:36.70,Base,,0,0,0,,Mediterráneo y {\c&H005ACDEF&}el{\c&H00E5F0F5&} Atlántico hasta
+Dialogue: 0,0:00:36.70,0:00:37.42,Base,,0,0,0,,Mediterráneo y el {\c&H005ACDEF&}Atlántico{\c&H00E5F0F5&} hasta
+Dialogue: 0,0:00:37.42,0:00:38.04,Base,,0,0,0,,Mediterráneo y el Atlántico {\c&H005ACDEF&}hasta{\c&H00E5F0F5&}
+Dialogue: 0,0:00:38.04,0:00:38.14,Base,,0,0,0,,Mediterráneo y el Atlántico hasta
+Dialogue: 0,0:00:38.04,0:00:38.78,Base,,0,0,0,,{\c&H005ACDEF&}Santander.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:38.78,0:00:38.88,Base,,0,0,0,,Santander.
+Dialogue: 0,0:00:39.72,0:00:39.98,Base,,0,0,0,,{\c&H005ACDEF&}Aquí{\c&H00E5F0F5&} chocó contra el islote y dejó abierto el
+Dialogue: 0,0:00:39.98,0:00:40.48,Base,,0,0,0,,Aquí {\c&H005ACDEF&}chocó{\c&H00E5F0F5&} contra el islote y dejó abierto el
+Dialogue: 0,0:00:40.48,0:00:40.88,Base,,0,0,0,,Aquí chocó {\c&H005ACDEF&}contra{\c&H00E5F0F5&} el islote y dejó abierto el
+Dialogue: 0,0:00:40.88,0:00:41.06,Base,,0,0,0,,Aquí chocó contra {\c&H005ACDEF&}el{\c&H00E5F0F5&} islote y dejó abierto el
+Dialogue: 0,0:00:41.06,0:00:41.50,Base,,0,0,0,,Aquí chocó contra el {\c&H005ACDEF&}islote{\c&H00E5F0F5&} y dejó abierto el
+Dialogue: 0,0:00:41.50,0:00:42.04,Base,,0,0,0,,Aquí chocó contra el islote {\c&H005ACDEF&}y{\c&H00E5F0F5&} dejó abierto el
+Dialogue: 0,0:00:42.04,0:00:42.36,Base,,0,0,0,,Aquí chocó contra el islote y {\c&H005ACDEF&}dejó{\c&H00E5F0F5&} abierto el
+Dialogue: 0,0:00:42.36,0:00:42.82,Base,,0,0,0,,Aquí chocó contra el islote y dejó {\c&H005ACDEF&}abierto{\c&H00E5F0F5&} el
+Dialogue: 0,0:00:42.82,0:00:43.10,Base,,0,0,0,,Aquí chocó contra el islote y dejó abierto {\c&H005ACDEF&}el{\c&H00E5F0F5&}
+Dialogue: 0,0:00:43.10,0:00:43.20,Base,,0,0,0,,Aquí chocó contra el islote y dejó abierto el
+Dialogue: 0,0:00:43.10,0:00:43.44,Base,,0,0,0,,{\c&H005ACDEF&}arco.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:43.44,0:00:43.54,Base,,0,0,0,,arco.
+Dialogue: 0,0:00:48.60,0:00:49.02,Base,,0,0,0,,{\c&H005ACDEF&}Lo{\c&H00E5F0F5&} que pasó en enero de 2005 no es
+Dialogue: 0,0:00:49.02,0:00:49.14,Base,,0,0,0,,Lo {\c&H005ACDEF&}que{\c&H00E5F0F5&} pasó en enero de 2005 no es
+Dialogue: 0,0:00:49.14,0:00:49.38,Base,,0,0,0,,Lo que {\c&H005ACDEF&}pasó{\c&H00E5F0F5&} en enero de 2005 no es
+Dialogue: 0,0:00:49.38,0:00:49.60,Base,,0,0,0,,Lo que pasó {\c&H005ACDEF&}en{\c&H00E5F0F5&} enero de 2005 no es
+Dialogue: 0,0:00:49.60,0:00:49.86,Base,,0,0,0,,Lo que pasó en {\c&H005ACDEF&}enero{\c&H00E5F0F5&} de 2005 no es
+Dialogue: 0,0:00:49.86,0:00:50.02,Base,,0,0,0,,Lo que pasó en enero {\c&H005ACDEF&}de{\c&H00E5F0F5&} 2005 no es
+Dialogue: 0,0:00:50.02,0:00:50.50,Base,,0,0,0,,Lo que pasó en enero de {\c&H005ACDEF&}2005{\c&H00E5F0F5&} no es
+Dialogue: 0,0:00:50.50,0:00:50.96,Base,,0,0,0,,Lo que pasó en enero de 2005 {\c&H005ACDEF&}no{\c&H00E5F0F5&} es
+Dialogue: 0,0:00:50.96,0:00:51.08,Base,,0,0,0,,Lo que pasó en enero de 2005 no {\c&H005ACDEF&}es{\c&H00E5F0F5&}
+Dialogue: 0,0:00:51.08,0:00:51.18,Base,,0,0,0,,Lo que pasó en enero de 2005 no es
+Dialogue: 0,0:00:51.08,0:00:51.50,Base,,0,0,0,,{\c&H005ACDEF&}leyenda.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:51.50,0:00:51.60,Base,,0,0,0,,leyenda.
+Dialogue: 0,0:00:52.34,0:00:52.72,Base,,0,0,0,,{\c&H005ACDEF&}Un{\c&H00E5F0F5&} temporal entró en la bahía.
+Dialogue: 0,0:00:52.72,0:00:53.16,Base,,0,0,0,,Un {\c&H005ACDEF&}temporal{\c&H00E5F0F5&} entró en la bahía.
+Dialogue: 0,0:00:53.16,0:00:53.68,Base,,0,0,0,,Un temporal {\c&H005ACDEF&}entró{\c&H00E5F0F5&} en la bahía.
+Dialogue: 0,0:00:53.68,0:00:53.80,Base,,0,0,0,,Un temporal entró {\c&H005ACDEF&}en{\c&H00E5F0F5&} la bahía.
+Dialogue: 0,0:00:53.80,0:00:53.90,Base,,0,0,0,,Un temporal entró en {\c&H005ACDEF&}la{\c&H00E5F0F5&} bahía.
+Dialogue: 0,0:00:53.90,0:00:54.30,Base,,0,0,0,,Un temporal entró en la {\c&H005ACDEF&}bahía.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:54.30,0:00:54.40,Base,,0,0,0,,Un temporal entró en la bahía.
+Dialogue: 0,0:00:56.30,0:00:56.76,Base,,0,0,0,,{\c&H005ACDEF&}Las{\c&H00E5F0F5&} olas rompían contra la peña.
+Dialogue: 0,0:00:56.76,0:00:57.26,Base,,0,0,0,,Las {\c&H005ACDEF&}olas{\c&H00E5F0F5&} rompían contra la peña.
+Dialogue: 0,0:00:57.26,0:00:58.10,Base,,0,0,0,,Las olas {\c&H005ACDEF&}rompían{\c&H00E5F0F5&} contra la peña.
+Dialogue: 0,0:00:58.10,0:00:58.56,Base,,0,0,0,,Las olas rompían {\c&H005ACDEF&}contra{\c&H00E5F0F5&} la peña.
+Dialogue: 0,0:00:58.56,0:00:58.72,Base,,0,0,0,,Las olas rompían contra {\c&H005ACDEF&}la{\c&H00E5F0F5&} peña.
+Dialogue: 0,0:00:58.72,0:00:59.06,Base,,0,0,0,,Las olas rompían contra la {\c&H005ACDEF&}peña.{\c&H00E5F0F5&}
+Dialogue: 0,0:00:59.06,0:00:59.15,Base,,0,0,0,,Las olas rompían contra la peña.
+Dialogue: 0,0:00:59.89,0:01:00.14,Base,,0,0,0,,{\c&H005ACDEF&}Y{\c&H00E5F0F5&} aquel enero el arco se vino abajo.
+Dialogue: 0,0:01:00.14,0:01:00.44,Base,,0,0,0,,Y {\c&H005ACDEF&}aquel{\c&H00E5F0F5&} enero el arco se vino abajo.
+Dialogue: 0,0:01:00.44,0:01:00.82,Base,,0,0,0,,Y aquel {\c&H005ACDEF&}enero{\c&H00E5F0F5&} el arco se vino abajo.
+Dialogue: 0,0:01:00.82,0:01:01.26,Base,,0,0,0,,Y aquel enero el arco se vino abajo.
+Dialogue: 0,0:01:01.26,0:01:01.60,Base,,0,0,0,,Y aquel enero {\c&H005ACDEF&}el{\c&H00E5F0F5&} arco se vino abajo.
+Dialogue: 0,0:01:01.60,0:01:01.94,Base,,0,0,0,,Y aquel enero el {\c&H005ACDEF&}arco{\c&H00E5F0F5&} se vino abajo.
+Dialogue: 0,0:01:01.94,0:01:02.16,Base,,0,0,0,,Y aquel enero el arco {\c&H005ACDEF&}se{\c&H00E5F0F5&} vino abajo.
+Dialogue: 0,0:01:02.16,0:01:02.30,Base,,0,0,0,,Y aquel enero el arco se {\c&H005ACDEF&}vino{\c&H00E5F0F5&} abajo.
+Dialogue: 0,0:01:02.30,0:01:02.70,Base,,0,0,0,,Y aquel enero el arco se vino {\c&H005ACDEF&}abajo.{\c&H00E5F0F5&}
+Dialogue: 0,0:01:02.70,0:01:02.79,Base,,0,0,0,,Y aquel enero el arco se vino abajo.
+Dialogue: 0,0:01:05.95,0:01:06.41,Base,,0,0,0,,{\c&H005ACDEF&}La{\c&H00E5F0F5&} roca sigue ahí, con la baliza negra y roja
+Dialogue: 0,0:01:06.41,0:01:06.73,Base,,0,0,0,,La {\c&H005ACDEF&}roca{\c&H00E5F0F5&} sigue ahí, con la baliza negra y roja
+Dialogue: 0,0:01:06.73,0:01:07.07,Base,,0,0,0,,La roca {\c&H005ACDEF&}sigue{\c&H00E5F0F5&} ahí, con la baliza negra y roja
+Dialogue: 0,0:01:07.07,0:01:07.43,Base,,0,0,0,,La roca sigue {\c&H005ACDEF&}ahí,{\c&H00E5F0F5&} con la baliza negra y roja
+Dialogue: 0,0:01:07.43,0:01:07.83,Base,,0,0,0,,La roca sigue ahí, con la baliza negra y roja
+Dialogue: 0,0:01:07.83,0:01:08.05,Base,,0,0,0,,La roca sigue ahí, {\c&H005ACDEF&}con{\c&H00E5F0F5&} la baliza negra y roja
+Dialogue: 0,0:01:08.05,0:01:08.17,Base,,0,0,0,,La roca sigue ahí, con {\c&H005ACDEF&}la{\c&H00E5F0F5&} baliza negra y roja
+Dialogue: 0,0:01:08.17,0:01:08.51,Base,,0,0,0,,La roca sigue ahí, con la {\c&H005ACDEF&}baliza{\c&H00E5F0F5&} negra y roja
+Dialogue: 0,0:01:08.51,0:01:08.85,Base,,0,0,0,,La roca sigue ahí, con la baliza {\c&H005ACDEF&}negra{\c&H00E5F0F5&} y roja
+Dialogue: 0,0:01:08.85,0:01:08.97,Base,,0,0,0,,La roca sigue ahí, con la baliza negra {\c&H005ACDEF&}y{\c&H00E5F0F5&} roja
+Dialogue: 0,0:01:08.97,0:01:09.29,Base,,0,0,0,,La roca sigue ahí, con la baliza negra y {\c&H005ACDEF&}roja{\c&H00E5F0F5&}
+Dialogue: 0,0:01:09.29,0:01:09.39,Base,,0,0,0,,La roca sigue ahí, con la baliza negra y roja
+Dialogue: 0,0:01:09.29,0:01:09.55,Base,,0,0,0,,{\c&H005ACDEF&}que{\c&H00E5F0F5&} avisa los barcos.
+Dialogue: 0,0:01:09.55,0:01:09.79,Base,,0,0,0,,que {\c&H005ACDEF&}avisa{\c&H00E5F0F5&} los barcos.
+Dialogue: 0,0:01:09.79,0:01:09.97,Base,,0,0,0,,que avisa {\c&H005ACDEF&}los{\c&H00E5F0F5&} barcos.
+Dialogue: 0,0:01:09.97,0:01:10.33,Base,,0,0,0,,que avisa los {\c&H005ACDEF&}barcos.{\c&H00E5F0F5&}
+Dialogue: 0,0:01:10.33,0:01:10.42,Base,,0,0,0,,que avisa los barcos.
+Dialogue: 0,0:01:11.09,0:01:11.49,Base,,0,0,0,,{\c&H005ACDEF&}Si{\c&H00E5F0F5&} vuelves a mirar desde la Magdalena,
+Dialogue: 0,0:01:11.49,0:01:11.77,Base,,0,0,0,,Si {\c&H005ACDEF&}vuelves{\c&H00E5F0F5&} a mirar desde la Magdalena,
+Dialogue: 0,0:01:11.77,0:01:11.91,Base,,0,0,0,,Si vuelves {\c&H005ACDEF&}a{\c&H00E5F0F5&} mirar desde la Magdalena,
+Dialogue: 0,0:01:11.91,0:01:12.13,Base,,0,0,0,,Si vuelves a {\c&H005ACDEF&}mirar{\c&H00E5F0F5&} desde la Magdalena,
+Dialogue: 0,0:01:12.13,0:01:12.35,Base,,0,0,0,,Si vuelves a mirar {\c&H005ACDEF&}desde{\c&H00E5F0F5&} la Magdalena,
+Dialogue: 0,0:01:12.35,0:01:12.53,Base,,0,0,0,,Si vuelves a mirar desde {\c&H005ACDEF&}la{\c&H00E5F0F5&} Magdalena,
+Dialogue: 0,0:01:12.53,0:01:13.01,Base,,0,0,0,,Si vuelves a mirar desde la {\c&H005ACDEF&}Magdalena,{\c&H00E5F0F5&}
+Dialogue: 0,0:01:13.01,0:01:13.10,Base,,0,0,0,,Si vuelves a mirar desde la Magdalena,
+Dialogue: 0,0:01:13.67,0:01:13.87,Base,,0,0,0,,{\c&H005ACDEF&}busca{\c&H00E5F0F5&} el hueco.
+Dialogue: 0,0:01:13.87,0:01:14.03,Base,,0,0,0,,busca {\c&H005ACDEF&}el{\c&H00E5F0F5&} hueco.
+Dialogue: 0,0:01:14.03,0:01:14.25,Base,,0,0,0,,busca el {\c&H005ACDEF&}hueco.{\c&H00E5F0F5&}
+Dialogue: 0,0:01:14.25,0:01:14.34,Base,,0,0,0,,busca el hueco.
+Dialogue: 0,0:01:14.81,0:01:15.01,Base,,0,0,0,,{\c&H005ACDEF&}Ya{\c&H00E5F0F5&} no está.
+Dialogue: 0,0:01:15.01,0:01:15.11,Base,,0,0,0,,Ya {\c&H005ACDEF&}no{\c&H00E5F0F5&} está.
+Dialogue: 0,0:01:15.11,0:01:15.29,Base,,0,0,0,,Ya no {\c&H005ACDEF&}está.{\c&H00E5F0F5&}
+Dialogue: 0,0:01:15.29,0:01:15.39,Base,,0,0,0,,Ya no está.
+Dialogue: 0,0:01:16.00,0:01:16.48,Base,,0,0,0,,{\c&H005ACDEF&}Pero{\c&H00E5F0F5&} ahora sabes por qué la seguimos
+Dialogue: 0,0:01:16.48,0:01:16.70,Base,,0,0,0,,Pero {\c&H005ACDEF&}ahora{\c&H00E5F0F5&} sabes por qué la seguimos
+Dialogue: 0,0:01:16.70,0:01:17.00,Base,,0,0,0,,Pero ahora {\c&H005ACDEF&}sabes{\c&H00E5F0F5&} por qué la seguimos
+Dialogue: 0,0:01:17.00,0:01:17.32,Base,,0,0,0,,Pero ahora sabes {\c&H005ACDEF&}por{\c&H00E5F0F5&} qué la seguimos
+Dialogue: 0,0:01:17.32,0:01:17.58,Base,,0,0,0,,Pero ahora sabes por {\c&H005ACDEF&}qué{\c&H00E5F0F5&} la seguimos
+Dialogue: 0,0:01:17.58,0:01:17.72,Base,,0,0,0,,Pero ahora sabes por qué {\c&H005ACDEF&}la{\c&H00E5F0F5&} seguimos
+Dialogue: 0,0:01:17.72,0:01:18.14,Base,,0,0,0,,Pero ahora sabes por qué la {\c&H005ACDEF&}seguimos{\c&H00E5F0F5&}
+Dialogue: 0,0:01:18.14,0:01:18.24,Base,,0,0,0,,Pero ahora sabes por qué la seguimos
+Dialogue: 0,0:01:18.14,0:01:18.56,Base,,0,0,0,,{\c&H005ACDEF&}llamando{\c&H00E5F0F5&} la Horadada.
+Dialogue: 0,0:01:18.56,0:01:18.74,Base,,0,0,0,,llamando {\c&H005ACDEF&}la{\c&H00E5F0F5&} Horadada.
+Dialogue: 0,0:01:18.74,0:01:19.24,Base,,0,0,0,,llamando la {\c&H005ACDEF&}Horadada.{\c&H00E5F0F5&}
+Dialogue: 0,0:01:19.24,0:01:19.33,Base,,0,0,0,,llamando la Horadada.
