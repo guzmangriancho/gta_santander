@@ -24,6 +24,8 @@ Los grupos son elecciones deterministas del pipeline, no una identificación del
 
 Las calzadas y aceras reciben acabados en los propios triángulos de tablero GTAR, sin cubrir marcas, bordillos ni pistas de tierra. El Camello usa el ID peatonal estable y el corredor documentado para localizar la plataforma GTAP: la malla cocida aún no etiqueta cada triángulo con su ID OSM. No se amplía el corredor si desaparece el ID al regenerar. Se conserva la malla original para colisiones y para volver al acabado base al desactivar la zona.
 
+El verde de los parques, jardines y zonas de juego GTAP marca un tipo de superficie; no es el acabado final. `urban_boolean.py` reserva el RGB `(.35, .65, .37)` para el tablero y `(.25, .47, .27)` para los cantos. Conserva el mismo código en los tres vértices de cada triángulo. El material GTAP usa la textura nativa de césped, en coordenadas del mundo y con la misma escala y pérdida gradual de detalle que el terreno. La piedra y los demás códigos conservan su acabado. Los tratamientos locales de Pereda y El Camello mantienen prioridad. No reutilices esta clasificación en GTAR: el color de una isleta no basta para identificar una zona ajardinada.
+
 ## Fuente de cada imagen
 
 - PNG generales en `assets/biblioteca/comun/texturas`; PNG específicos en `assets/biblioteca/local/<zona>/<sitio>/texturas`. Usa el índice maestro y los registros de escala para los materiales del juego. Los exportadores de hitos leen desde `pipeline/materiales/canon.py`.
@@ -38,8 +40,11 @@ python pipeline/materiales/reempacar_glb.py            # previsualiza; --aplicar
 python pipeline/materiales/verificar_glb.py --inventario
 python pipeline/sync_game_assets.py
 godot --headless --path game --editor --import
+godot --headless --path game --script res://scripts/tests/NativeParkTurfSmokeTest.gd
 godot --headless --path game --script res://scripts/tests/CamelloSurfaceSmokeTest.gd
 godot --headless --path game --script res://scripts/tests/AutoFacadeSmokeTest.gd
 ```
 
 Si cambias una textura procedural, regenera con `python pipeline/materiales/generar_fachadas.py` o `python pipeline/materiales/generar_asfalto.py`, según el origen. Revisa en el juego con las mismas cámaras desde la calle y desde el aire. `WorldMaterialCapture.gd` tiene cámaras de El Camello y del centro para repetir estas comparativas.
+
+Para comprobar el césped GTAP, `NativeParkTurfCapture.gd` compara ambos estados con cámara y luz fijas. En un entorno con ventana, ejecuta `CAPTURE_DIR=/ruta/capturas godot --path game --rendering-method forward_plus --script res://scripts/tests/NativeParkTurfCapture.gd -- gtap`. Añade `camello` después del prefijo para el otro encuadre. La opción `isolated` carga solo la malla GTAP de prueba; no verifica una escena completa.

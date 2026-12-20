@@ -26,6 +26,7 @@ Revisa el corte entero a velocidad real, con sonido, y vuelve fotograma a fotogr
 
 - Todos los planos de mapa, incluidos los de enlace y los aéreos de recurso, se ruedan en Godot Forward+. Usa `SantanderDaylight.make_environment()` y un solo sol con rotación, energía y sombras del preset del juego. Retira cualquier luz o cielo provisional. No uses el modo ligero del terreno ni sustituyas el césped, las playas o las rocas por materiales planos.
 - Guarda el registro de Forward+ y el diagnóstico de recursos nativos: `pereda_grass_enabled` y `magdalena_cliffs` activos. Revisa fotogramas reales de cada localización, también en los empalmes: el registro no sustituye la revisión del césped, la roca, la costa y las sombras en el MP4.
+- Si se ven parques o jardines GTAP, comprueba el material de la malla que cubre el terreno, no solo el terreno debajo. La superficie visible debe usar el césped nativo (`turf_enabled` en el material GTAP compartido o el material local correspondiente). Mira ese césped en el MP4 a ras de suelo y desde el aire cuando aparezca en ambas escalas. No des por bueno un paño verde plano porque `pereda_grass_enabled` esté activo.
 
 ## Actuación y objetos en Godot
 
