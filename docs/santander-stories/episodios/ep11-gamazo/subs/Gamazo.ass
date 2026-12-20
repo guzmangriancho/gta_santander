@@ -1,0 +1,343 @@
+[Script Info]
+Title: Gamazo, el barco que hacía de puerta
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Voz,Noto Sans Display,47,&H00E1F4FA,&H006DC4F3,&H00121716,&H00000000,-1,0,0,0,100,100,0,0,1,4,0,2,70,70,237,1
+Style: Contador,P052,198,&H00DDF3FC,&H00DDF3FC,&H00352622,&H00000000,-1,0,0,0,100,100,0,0,1,2,0,5,20,20,0,1
+Style: Titulo,Noto Sans Display,48,&H00DDF3FC,&H00DDF3FC,&H00352622,&H00000000,-1,0,0,0,100,100,5,0,1,2,0,5,20,20,0,1
+Style: Creditos,Noto Sans Display,25,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,1,0,1,0,0,2,40,40,42,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.24,0:00:00.68,Voz,,0,0,0,,{\c&H6CC9F7&}Ese{\c&HE1F4FA&} barco no iba
+Dialogue: 0,0:00:00.68,0:00:00.94,Voz,,0,0,0,,Ese {\c&H6CC9F7&}barco{\c&HE1F4FA&} no iba
+Dialogue: 0,0:00:00.94,0:00:01.06,Voz,,0,0,0,,Ese barco {\c&H6CC9F7&}no{\c&HE1F4FA&} iba
+Dialogue: 0,0:00:01.06,0:00:01.14,Voz,,0,0,0,,Ese barco no {\c&H6CC9F7&}iba{\c&HE1F4FA&}
+Dialogue: 0,0:00:01.14,0:00:01.22,Voz,,0,0,0,,a {\c&H6CC9F7&}ninguna{\c&HE1F4FA&} parte.
+Dialogue: 0,0:00:01.22,0:00:01.38,Voz,,0,0,0,,a {\c&H6CC9F7&}ninguna{\c&HE1F4FA&} parte.
+Dialogue: 0,0:00:01.38,0:00:01.76,Voz,,0,0,0,,a ninguna {\c&H6CC9F7&}parte.{\c&HE1F4FA&}
+Dialogue: 0,0:00:01.76,0:00:01.94,Voz,,0,0,0,,a ninguna parte.
+Dialogue: 0,0:00:02.38,0:00:02.50,Voz,,0,0,0,,{\c&H6CC9F7&}Su{\c&HE1F4FA&} trabajo era cerrar
+Dialogue: 0,0:00:02.50,0:00:02.80,Voz,,0,0,0,,Su {\c&H6CC9F7&}trabajo{\c&HE1F4FA&} era cerrar
+Dialogue: 0,0:00:02.80,0:00:03.10,Voz,,0,0,0,,Su trabajo {\c&H6CC9F7&}era{\c&HE1F4FA&} cerrar
+Dialogue: 0,0:00:03.10,0:00:03.42,Voz,,0,0,0,,Su trabajo era {\c&H6CC9F7&}cerrar{\c&HE1F4FA&}
+Dialogue: 0,0:00:03.42,0:00:03.62,Voz,,0,0,0,,{\c&H6CC9F7&}la{\c&HE1F4FA&} entrada al dique.
+Dialogue: 0,0:00:03.62,0:00:03.94,Voz,,0,0,0,,la {\c&H6CC9F7&}entrada{\c&HE1F4FA&} al dique.
+Dialogue: 0,0:00:03.94,0:00:04.16,Voz,,0,0,0,,la entrada {\c&H6CC9F7&}al{\c&HE1F4FA&} dique.
+Dialogue: 0,0:00:04.16,0:00:04.44,Voz,,0,0,0,,la entrada al {\c&H6CC9F7&}dique.{\c&HE1F4FA&}
+Dialogue: 0,0:00:04.44,0:00:04.62,Voz,,0,0,0,,la entrada al dique.
+Dialogue: 0,0:00:05.08,0:00:05.26,Voz,,0,0,0,,{\c&H6CC9F7&}Si{\c&HE1F4FA&} has pasado por
+Dialogue: 0,0:00:05.26,0:00:05.32,Voz,,0,0,0,,Si {\c&H6CC9F7&}has{\c&HE1F4FA&} pasado por
+Dialogue: 0,0:00:05.32,0:00:05.34,Voz,,0,0,0,,Si has {\c&H6CC9F7&}pasado{\c&HE1F4FA&} por
+Dialogue: 0,0:00:05.34,0:00:05.60,Voz,,0,0,0,,Si has {\c&H6CC9F7&}pasado{\c&HE1F4FA&} por
+Dialogue: 0,0:00:05.60,0:00:05.76,Voz,,0,0,0,,Si has pasado {\c&H6CC9F7&}por{\c&HE1F4FA&}
+Dialogue: 0,0:00:05.76,0:00:05.88,Voz,,0,0,0,,{\c&H6CC9F7&}la{\c&HE1F4FA&} Caseta de Bombas,
+Dialogue: 0,0:00:05.88,0:00:06.10,Voz,,0,0,0,,la {\c&H6CC9F7&}Caseta{\c&HE1F4FA&} de Bombas,
+Dialogue: 0,0:00:06.10,0:00:06.28,Voz,,0,0,0,,la Caseta {\c&H6CC9F7&}de{\c&HE1F4FA&} Bombas,
+Dialogue: 0,0:00:06.28,0:00:06.58,Voz,,0,0,0,,la Caseta de {\c&H6CC9F7&}Bombas,{\c&HE1F4FA&}
+Dialogue: 0,0:00:06.58,0:00:06.64,Voz,,0,0,0,,la Caseta de Bombas,
+Dialogue: 0,0:00:06.64,0:00:07.32,Voz,,0,0,0,,{\c&H6CC9F7&}seguro{\c&HE1F4FA&} que has mirado
+Dialogue: 0,0:00:07.32,0:00:07.42,Voz,,0,0,0,,seguro {\c&H6CC9F7&}que{\c&HE1F4FA&} has mirado
+Dialogue: 0,0:00:07.42,0:00:07.52,Voz,,0,0,0,,seguro que {\c&H6CC9F7&}has{\c&HE1F4FA&} mirado
+Dialogue: 0,0:00:07.52,0:00:07.78,Voz,,0,0,0,,seguro que has {\c&H6CC9F7&}mirado{\c&HE1F4FA&}
+Dialogue: 0,0:00:07.78,0:00:08.02,Voz,,0,0,0,,{\c&H6CC9F7&}hacia{\c&HE1F4FA&} el hueco de Gamazo.
+Dialogue: 0,0:00:08.02,0:00:08.16,Voz,,0,0,0,,hacia {\c&H6CC9F7&}el{\c&HE1F4FA&} hueco de Gamazo.
+Dialogue: 0,0:00:08.16,0:00:08.34,Voz,,0,0,0,,hacia el {\c&H6CC9F7&}hueco{\c&HE1F4FA&} de Gamazo.
+Dialogue: 0,0:00:08.34,0:00:08.46,Voz,,0,0,0,,hacia el hueco {\c&H6CC9F7&}de{\c&HE1F4FA&} Gamazo.
+Dialogue: 0,0:00:08.46,0:00:08.78,Voz,,0,0,0,,hacia el hueco de {\c&H6CC9F7&}Gamazo.{\c&HE1F4FA&}
+Dialogue: 0,0:00:08.78,0:00:08.96,Voz,,0,0,0,,hacia el hueco de Gamazo.
+Dialogue: 0,0:00:09.02,0:00:09.48,Voz,,0,0,0,,{\c&H6CC9F7&}La{\c&HE1F4FA&} pieza de la boca
+Dialogue: 0,0:00:09.48,0:00:09.94,Voz,,0,0,0,,La {\c&H6CC9F7&}pieza{\c&HE1F4FA&} de la boca
+Dialogue: 0,0:00:09.94,0:00:10.02,Voz,,0,0,0,,La pieza {\c&H6CC9F7&}de{\c&HE1F4FA&} la boca
+Dialogue: 0,0:00:10.02,0:00:10.14,Voz,,0,0,0,,La pieza de {\c&H6CC9F7&}la{\c&HE1F4FA&} boca
+Dialogue: 0,0:00:10.14,0:00:10.34,Voz,,0,0,0,,La pieza de la {\c&H6CC9F7&}boca{\c&HE1F4FA&}
+Dialogue: 0,0:00:10.34,0:00:10.60,Voz,,0,0,0,,{\c&H6CC9F7&}es{\c&HE1F4FA&} la que hace que
+Dialogue: 0,0:00:10.60,0:00:10.70,Voz,,0,0,0,,es {\c&H6CC9F7&}la{\c&HE1F4FA&} que hace que
+Dialogue: 0,0:00:10.70,0:00:10.86,Voz,,0,0,0,,es la {\c&H6CC9F7&}que{\c&HE1F4FA&} hace que
+Dialogue: 0,0:00:10.86,0:00:11.04,Voz,,0,0,0,,es la que {\c&H6CC9F7&}hace{\c&HE1F4FA&} que
+Dialogue: 0,0:00:11.04,0:00:11.18,Voz,,0,0,0,,es la que hace {\c&H6CC9F7&}que{\c&HE1F4FA&}
+Dialogue: 0,0:00:11.18,0:00:11.48,Voz,,0,0,0,,{\c&H6CC9F7&}todo{\c&HE1F4FA&} tenga sentido.
+Dialogue: 0,0:00:11.48,0:00:11.80,Voz,,0,0,0,,todo {\c&H6CC9F7&}tenga{\c&HE1F4FA&} sentido.
+Dialogue: 0,0:00:11.80,0:00:12.16,Voz,,0,0,0,,todo tenga {\c&H6CC9F7&}sentido.{\c&HE1F4FA&}
+Dialogue: 0,0:00:12.16,0:00:12.34,Voz,,0,0,0,,todo tenga sentido.
+Dialogue: 0,0:00:14.36,0:00:14.78,Voz,,0,0,0,,{\c&H6CC9F7&}En{\c&HE1F4FA&} 1908, Santander
+Dialogue: 0,0:00:14.78,0:00:15.68,Voz,,0,0,0,,En {\c&H6CC9F7&}1908,{\c&HE1F4FA&} Santander
+Dialogue: 0,0:00:15.68,0:00:16.40,Voz,,0,0,0,,En 1908, {\c&H6CC9F7&}Santander{\c&HE1F4FA&}
+Dialogue: 0,0:00:16.40,0:00:16.60,Voz,,0,0,0,,{\c&H6CC9F7&}ya{\c&HE1F4FA&} podía reparar barcos aquí
+Dialogue: 0,0:00:16.60,0:00:16.84,Voz,,0,0,0,,ya {\c&H6CC9F7&}podía{\c&HE1F4FA&} reparar barcos aquí
+Dialogue: 0,0:00:16.84,0:00:17.30,Voz,,0,0,0,,ya podía {\c&H6CC9F7&}reparar{\c&HE1F4FA&} barcos aquí
+Dialogue: 0,0:00:17.30,0:00:17.56,Voz,,0,0,0,,ya podía reparar {\c&H6CC9F7&}barcos{\c&HE1F4FA&} aquí
+Dialogue: 0,0:00:17.56,0:00:17.84,Voz,,0,0,0,,ya podía reparar barcos {\c&H6CC9F7&}aquí{\c&HE1F4FA&}
+Dialogue: 0,0:00:17.84,0:00:18.08,Voz,,0,0,0,,{\c&H6CC9F7&}sin{\c&HE1F4FA&} tener que sacarlos del puerto.
+Dialogue: 0,0:00:18.08,0:00:18.30,Voz,,0,0,0,,sin {\c&H6CC9F7&}tener{\c&HE1F4FA&} que sacarlos del puerto.
+Dialogue: 0,0:00:18.30,0:00:18.42,Voz,,0,0,0,,sin tener {\c&H6CC9F7&}que{\c&HE1F4FA&} sacarlos del puerto.
+Dialogue: 0,0:00:18.42,0:00:18.76,Voz,,0,0,0,,sin tener que {\c&H6CC9F7&}sacarlos{\c&HE1F4FA&} del puerto.
+Dialogue: 0,0:00:18.76,0:00:18.92,Voz,,0,0,0,,sin tener que sacarlos {\c&H6CC9F7&}del{\c&HE1F4FA&} puerto.
+Dialogue: 0,0:00:18.92,0:00:19.24,Voz,,0,0,0,,sin tener que sacarlos del {\c&H6CC9F7&}puerto.{\c&HE1F4FA&}
+Dialogue: 0,0:00:19.24,0:00:19.42,Voz,,0,0,0,,sin tener que sacarlos del puerto.
+Dialogue: 0,0:00:19.76,0:00:20.14,Voz,,0,0,0,,{\c&H6CC9F7&}Primero{\c&HE1F4FA&} entraba el buque
+Dialogue: 0,0:00:20.14,0:00:20.46,Voz,,0,0,0,,Primero {\c&H6CC9F7&}entraba{\c&HE1F4FA&} el buque
+Dialogue: 0,0:00:20.46,0:00:20.60,Voz,,0,0,0,,Primero entraba {\c&H6CC9F7&}el{\c&HE1F4FA&} buque
+Dialogue: 0,0:00:20.60,0:00:20.84,Voz,,0,0,0,,Primero entraba el {\c&H6CC9F7&}buque{\c&HE1F4FA&}
+Dialogue: 0,0:00:20.84,0:00:21.04,Voz,,0,0,0,,{\c&H6CC9F7&}con{\c&HE1F4FA&} el dique lleno de agua.
+Dialogue: 0,0:00:21.04,0:00:21.24,Voz,,0,0,0,,con {\c&H6CC9F7&}el{\c&HE1F4FA&} dique lleno de agua.
+Dialogue: 0,0:00:21.24,0:00:21.50,Voz,,0,0,0,,con el {\c&H6CC9F7&}dique{\c&HE1F4FA&} lleno de agua.
+Dialogue: 0,0:00:21.50,0:00:21.74,Voz,,0,0,0,,con el dique {\c&H6CC9F7&}lleno{\c&HE1F4FA&} de agua.
+Dialogue: 0,0:00:21.74,0:00:21.88,Voz,,0,0,0,,con el dique lleno {\c&H6CC9F7&}de{\c&HE1F4FA&} agua.
+Dialogue: 0,0:00:21.88,0:00:22.10,Voz,,0,0,0,,con el dique lleno de {\c&H6CC9F7&}agua.{\c&HE1F4FA&}
+Dialogue: 0,0:00:22.10,0:00:22.28,Voz,,0,0,0,,con el dique lleno de agua.
+Dialogue: 0,0:00:22.60,0:00:22.72,Voz,,0,0,0,,{\c&H6CC9F7&}Luego,{\c&HE1F4FA&} para cerrar la entrada,
+Dialogue: 0,0:00:22.72,0:00:23.00,Voz,,0,0,0,,Luego, {\c&H6CC9F7&}para{\c&HE1F4FA&} cerrar la entrada,
+Dialogue: 0,0:00:23.00,0:00:23.28,Voz,,0,0,0,,Luego, para {\c&H6CC9F7&}cerrar{\c&HE1F4FA&} la entrada,
+Dialogue: 0,0:00:23.28,0:00:23.38,Voz,,0,0,0,,Luego, para cerrar {\c&H6CC9F7&}la{\c&HE1F4FA&} entrada,
+Dialogue: 0,0:00:23.38,0:00:23.68,Voz,,0,0,0,,Luego, para cerrar la {\c&H6CC9F7&}entrada,{\c&HE1F4FA&}
+Dialogue: 0,0:00:23.68,0:00:24.14,Voz,,0,0,0,,{\c&H6CC9F7&}movían{\c&HE1F4FA&} otro barco.
+Dialogue: 0,0:00:24.14,0:00:24.38,Voz,,0,0,0,,movían {\c&H6CC9F7&}otro{\c&HE1F4FA&} barco.
+Dialogue: 0,0:00:24.38,0:00:24.66,Voz,,0,0,0,,movían otro {\c&H6CC9F7&}barco.{\c&HE1F4FA&}
+Dialogue: 0,0:00:24.66,0:00:24.84,Voz,,0,0,0,,movían otro barco.
+Dialogue: 0,0:00:24.96,0:00:25.12,Voz,,0,0,0,,{\c&H6CC9F7&}Un{\c&HE1F4FA&} barco que hacía de puerta.
+Dialogue: 0,0:00:25.12,0:00:25.36,Voz,,0,0,0,,Un {\c&H6CC9F7&}barco{\c&HE1F4FA&} que hacía de puerta.
+Dialogue: 0,0:00:25.36,0:00:25.50,Voz,,0,0,0,,Un barco {\c&H6CC9F7&}que{\c&HE1F4FA&} hacía de puerta.
+Dialogue: 0,0:00:25.50,0:00:25.72,Voz,,0,0,0,,Un barco que {\c&H6CC9F7&}hacía{\c&HE1F4FA&} de puerta.
+Dialogue: 0,0:00:25.72,0:00:25.86,Voz,,0,0,0,,Un barco que hacía {\c&H6CC9F7&}de{\c&HE1F4FA&} puerta.
+Dialogue: 0,0:00:25.86,0:00:26.24,Voz,,0,0,0,,Un barco que hacía de {\c&H6CC9F7&}puerta.{\c&HE1F4FA&}
+Dialogue: 0,0:00:26.24,0:00:26.42,Voz,,0,0,0,,Un barco que hacía de puerta.
+Dialogue: 0,0:00:29.08,0:00:29.36,Voz,,0,0,0,,{\c&H6CC9F7&}Le{\c&HE1F4FA&} metían agua para que
+Dialogue: 0,0:00:29.36,0:00:29.66,Voz,,0,0,0,,Le {\c&H6CC9F7&}metían{\c&HE1F4FA&} agua para que
+Dialogue: 0,0:00:29.66,0:00:29.94,Voz,,0,0,0,,Le metían {\c&H6CC9F7&}agua{\c&HE1F4FA&} para que
+Dialogue: 0,0:00:29.94,0:00:30.24,Voz,,0,0,0,,Le metían agua {\c&H6CC9F7&}para{\c&HE1F4FA&} que
+Dialogue: 0,0:00:30.24,0:00:30.40,Voz,,0,0,0,,Le metían agua para {\c&H6CC9F7&}que{\c&HE1F4FA&}
+Dialogue: 0,0:00:30.40,0:00:30.76,Voz,,0,0,0,,{\c&H6CC9F7&}bajara{\c&HE1F4FA&} y encajara.
+Dialogue: 0,0:00:30.76,0:00:31.00,Voz,,0,0,0,,bajara {\c&H6CC9F7&}y{\c&HE1F4FA&} encajara.
+Dialogue: 0,0:00:31.00,0:00:31.60,Voz,,0,0,0,,bajara y {\c&H6CC9F7&}encajara.{\c&HE1F4FA&}
+Dialogue: 0,0:00:31.60,0:00:31.78,Voz,,0,0,0,,bajara y encajara.
+Dialogue: 0,0:00:32.18,0:00:32.56,Voz,,0,0,0,,{\c&H6CC9F7&}Entonces{\c&HE1F4FA&} arrancaban las bombas
+Dialogue: 0,0:00:32.56,0:00:33.26,Voz,,0,0,0,,Entonces {\c&H6CC9F7&}arrancaban{\c&HE1F4FA&} las bombas
+Dialogue: 0,0:00:33.26,0:00:33.44,Voz,,0,0,0,,Entonces arrancaban {\c&H6CC9F7&}las{\c&HE1F4FA&} bombas
+Dialogue: 0,0:00:33.44,0:00:33.68,Voz,,0,0,0,,Entonces arrancaban las {\c&H6CC9F7&}bombas{\c&HE1F4FA&}
+Dialogue: 0,0:00:33.68,0:00:33.80,Voz,,0,0,0,,{\c&H6CC9F7&}de{\c&HE1F4FA&} la caseta.
+Dialogue: 0,0:00:33.80,0:00:33.88,Voz,,0,0,0,,de {\c&H6CC9F7&}la{\c&HE1F4FA&} caseta.
+Dialogue: 0,0:00:33.88,0:00:34.22,Voz,,0,0,0,,de la {\c&H6CC9F7&}caseta.{\c&HE1F4FA&}
+Dialogue: 0,0:00:34.22,0:00:34.40,Voz,,0,0,0,,de la caseta.
+Dialogue: 0,0:00:34.82,0:00:35.04,Voz,,0,0,0,,{\c&H6CC9F7&}Fuera,{\c&HE1F4FA&} la bahía seguía
+Dialogue: 0,0:00:35.04,0:00:35.42,Voz,,0,0,0,,Fuera, {\c&H6CC9F7&}la{\c&HE1F4FA&} bahía seguía
+Dialogue: 0,0:00:35.42,0:00:35.66,Voz,,0,0,0,,Fuera, la {\c&H6CC9F7&}bahía{\c&HE1F4FA&} seguía
+Dialogue: 0,0:00:35.66,0:00:36.08,Voz,,0,0,0,,Fuera, la bahía {\c&H6CC9F7&}seguía{\c&HE1F4FA&}
+Dialogue: 0,0:00:36.08,0:00:36.24,Voz,,0,0,0,,{\c&H6CC9F7&}a{\c&HE1F4FA&} la misma altura.
+Dialogue: 0,0:00:36.24,0:00:36.32,Voz,,0,0,0,,a {\c&H6CC9F7&}la{\c&HE1F4FA&} misma altura.
+Dialogue: 0,0:00:36.32,0:00:36.56,Voz,,0,0,0,,a la {\c&H6CC9F7&}misma{\c&HE1F4FA&} altura.
+Dialogue: 0,0:00:36.56,0:00:36.90,Voz,,0,0,0,,a la misma {\c&H6CC9F7&}altura.{\c&HE1F4FA&}
+Dialogue: 0,0:00:36.90,0:00:37.86,Voz,,0,0,0,,{\c&H6CC9F7&}Dentro,{\c&HE1F4FA&} el agua bajaba
+Dialogue: 0,0:00:37.86,0:00:38.10,Voz,,0,0,0,,Dentro, el agua bajaba
+Dialogue: 0,0:00:38.10,0:00:38.22,Voz,,0,0,0,,Dentro, {\c&H6CC9F7&}el{\c&HE1F4FA&} agua bajaba
+Dialogue: 0,0:00:38.22,0:00:38.38,Voz,,0,0,0,,Dentro, el {\c&H6CC9F7&}agua{\c&HE1F4FA&} bajaba
+Dialogue: 0,0:00:38.38,0:00:38.68,Voz,,0,0,0,,Dentro, el agua {\c&H6CC9F7&}bajaba{\c&HE1F4FA&}
+Dialogue: 0,0:00:38.68,0:00:38.92,Voz,,0,0,0,,{\c&H6CC9F7&}hasta{\c&HE1F4FA&} dejar el casco
+Dialogue: 0,0:00:38.92,0:00:39.16,Voz,,0,0,0,,hasta {\c&H6CC9F7&}dejar{\c&HE1F4FA&} el casco
+Dialogue: 0,0:00:39.16,0:00:39.34,Voz,,0,0,0,,hasta dejar {\c&H6CC9F7&}el{\c&HE1F4FA&} casco
+Dialogue: 0,0:00:39.34,0:00:39.60,Voz,,0,0,0,,hasta dejar el {\c&H6CC9F7&}casco{\c&HE1F4FA&}
+Dialogue: 0,0:00:39.60,0:00:40.02,Voz,,0,0,0,,{\c&H6CC9F7&}apoyado{\c&HE1F4FA&} sobre unos tacos.
+Dialogue: 0,0:00:40.02,0:00:40.28,Voz,,0,0,0,,apoyado {\c&H6CC9F7&}sobre{\c&HE1F4FA&} unos tacos.
+Dialogue: 0,0:00:40.28,0:00:40.48,Voz,,0,0,0,,apoyado sobre {\c&H6CC9F7&}unos{\c&HE1F4FA&} tacos.
+Dialogue: 0,0:00:40.48,0:00:40.74,Voz,,0,0,0,,apoyado sobre unos {\c&H6CC9F7&}tacos.{\c&HE1F4FA&}
+Dialogue: 0,0:00:40.74,0:00:41.54,Voz,,0,0,0,,{\c&H6CC9F7&}De{\c&HE1F4FA&} pronto, lo que normalmente
+Dialogue: 0,0:00:41.54,0:00:41.80,Voz,,0,0,0,,De {\c&H6CC9F7&}pronto,{\c&HE1F4FA&} lo que normalmente
+Dialogue: 0,0:00:41.80,0:00:42.08,Voz,,0,0,0,,De pronto, lo que normalmente
+Dialogue: 0,0:00:42.08,0:00:42.20,Voz,,0,0,0,,De pronto, {\c&H6CC9F7&}lo{\c&HE1F4FA&} que normalmente
+Dialogue: 0,0:00:42.20,0:00:42.34,Voz,,0,0,0,,De pronto, lo {\c&H6CC9F7&}que{\c&HE1F4FA&} normalmente
+Dialogue: 0,0:00:42.34,0:00:42.70,Voz,,0,0,0,,De pronto, lo que {\c&H6CC9F7&}normalmente{\c&HE1F4FA&}
+Dialogue: 0,0:00:42.70,0:00:43.30,Voz,,0,0,0,,{\c&H6CC9F7&}quedaba{\c&HE1F4FA&} debajo del agua
+Dialogue: 0,0:00:43.30,0:00:43.62,Voz,,0,0,0,,quedaba {\c&H6CC9F7&}debajo{\c&HE1F4FA&} del agua
+Dialogue: 0,0:00:43.62,0:00:43.78,Voz,,0,0,0,,quedaba debajo {\c&H6CC9F7&}del{\c&HE1F4FA&} agua
+Dialogue: 0,0:00:43.78,0:00:44.02,Voz,,0,0,0,,quedaba debajo del {\c&H6CC9F7&}agua{\c&HE1F4FA&}
+Dialogue: 0,0:00:44.02,0:00:44.20,Voz,,0,0,0,,quedaba debajo del agua
+Dialogue: 0,0:00:44.32,0:00:44.42,Voz,,0,0,0,,{\c&H6CC9F7&}lo{\c&HE1F4FA&} tenías delante y en seco.
+Dialogue: 0,0:00:44.42,0:00:44.76,Voz,,0,0,0,,lo {\c&H6CC9F7&}tenías{\c&HE1F4FA&} delante y en seco.
+Dialogue: 0,0:00:44.76,0:00:45.22,Voz,,0,0,0,,lo tenías {\c&H6CC9F7&}delante{\c&HE1F4FA&} y en seco.
+Dialogue: 0,0:00:45.22,0:00:45.56,Voz,,0,0,0,,lo tenías delante {\c&H6CC9F7&}y{\c&HE1F4FA&} en seco.
+Dialogue: 0,0:00:45.56,0:00:45.66,Voz,,0,0,0,,lo tenías delante y {\c&H6CC9F7&}en{\c&HE1F4FA&} seco.
+Dialogue: 0,0:00:45.66,0:00:45.98,Voz,,0,0,0,,lo tenías delante y en {\c&H6CC9F7&}seco.{\c&HE1F4FA&}
+Dialogue: 0,0:00:45.98,0:00:46.16,Voz,,0,0,0,,lo tenías delante y en seco.
+Dialogue: 0,0:00:50.62,0:00:51.02,Voz,,0,0,0,,{\c&H6CC9F7&}Hoy,{\c&HE1F4FA&} desde la barandilla,
+Dialogue: 0,0:00:51.02,0:00:51.20,Voz,,0,0,0,,Hoy, desde la barandilla,
+Dialogue: 0,0:00:51.20,0:00:51.36,Voz,,0,0,0,,Hoy, {\c&H6CC9F7&}desde{\c&HE1F4FA&} la barandilla,
+Dialogue: 0,0:00:51.36,0:00:51.52,Voz,,0,0,0,,Hoy, desde {\c&H6CC9F7&}la{\c&HE1F4FA&} barandilla,
+Dialogue: 0,0:00:51.52,0:00:51.98,Voz,,0,0,0,,Hoy, desde la {\c&H6CC9F7&}barandilla,{\c&HE1F4FA&}
+Dialogue: 0,0:00:51.98,0:00:52.16,Voz,,0,0,0,,Hoy, desde la barandilla,
+Dialogue: 0,0:00:52.26,0:00:52.34,Voz,,0,0,0,,{\c&H6CC9F7&}se{\c&HE1F4FA&} sigue viendo dónde
+Dialogue: 0,0:00:52.34,0:00:52.56,Voz,,0,0,0,,se {\c&H6CC9F7&}sigue{\c&HE1F4FA&} viendo dónde
+Dialogue: 0,0:00:52.56,0:00:52.84,Voz,,0,0,0,,se sigue {\c&H6CC9F7&}viendo{\c&HE1F4FA&} dónde
+Dialogue: 0,0:00:52.84,0:00:53.16,Voz,,0,0,0,,se sigue viendo {\c&H6CC9F7&}dónde{\c&HE1F4FA&}
+Dialogue: 0,0:00:53.16,0:00:53.58,Voz,,0,0,0,,{\c&H6CC9F7&}cerraba{\c&HE1F4FA&} la puerta.
+Dialogue: 0,0:00:53.58,0:00:53.70,Voz,,0,0,0,,cerraba {\c&H6CC9F7&}la{\c&HE1F4FA&} puerta.
+Dialogue: 0,0:00:53.70,0:00:53.94,Voz,,0,0,0,,cerraba la {\c&H6CC9F7&}puerta.{\c&HE1F4FA&}
+Dialogue: 0,0:00:53.94,0:00:54.12,Voz,,0,0,0,,cerraba la puerta.
+Dialogue: 0,0:00:54.66,0:00:54.96,Voz,,0,0,0,,{\c&H6CC9F7&}La{\c&HE1F4FA&} que ves ahora
+Dialogue: 0,0:00:54.96,0:00:55.06,Voz,,0,0,0,,La {\c&H6CC9F7&}que{\c&HE1F4FA&} ves ahora
+Dialogue: 0,0:00:55.06,0:00:55.16,Voz,,0,0,0,,La que {\c&H6CC9F7&}ves{\c&HE1F4FA&} ahora
+Dialogue: 0,0:00:55.16,0:00:55.42,Voz,,0,0,0,,La que ves {\c&H6CC9F7&}ahora{\c&HE1F4FA&}
+Dialogue: 0,0:00:55.42,0:00:55.72,Voz,,0,0,0,,{\c&H6CC9F7&}no{\c&HE1F4FA&} es la de madera de 1908.
+Dialogue: 0,0:00:55.72,0:00:55.88,Voz,,0,0,0,,no {\c&H6CC9F7&}es{\c&HE1F4FA&} la de madera de 1908.
+Dialogue: 0,0:00:55.88,0:00:55.98,Voz,,0,0,0,,no es {\c&H6CC9F7&}la{\c&HE1F4FA&} de madera de 1908.
+Dialogue: 0,0:00:55.98,0:00:56.12,Voz,,0,0,0,,no es la {\c&H6CC9F7&}de{\c&HE1F4FA&} madera de 1908.
+Dialogue: 0,0:00:56.12,0:00:56.52,Voz,,0,0,0,,no es la de {\c&H6CC9F7&}madera{\c&HE1F4FA&} de 1908.
+Dialogue: 0,0:00:56.52,0:00:56.76,Voz,,0,0,0,,no es la de madera {\c&H6CC9F7&}de{\c&HE1F4FA&} 1908.
+Dialogue: 0,0:00:56.76,0:00:57.68,Voz,,0,0,0,,no es la de madera de {\c&H6CC9F7&}1908.{\c&HE1F4FA&}
+Dialogue: 0,0:00:57.68,0:00:57.72,Voz,,0,0,0,,no es la de madera de 1908.
+Dialogue: 0,0:00:57.72,0:00:58.48,Voz,,0,0,0,,{\c&H6CC9F7&}Pero{\c&HE1F4FA&} haz la prueba:
+Dialogue: 0,0:00:58.48,0:00:58.60,Voz,,0,0,0,,Pero {\c&H6CC9F7&}haz{\c&HE1F4FA&} la prueba:
+Dialogue: 0,0:00:58.60,0:00:58.70,Voz,,0,0,0,,Pero haz {\c&H6CC9F7&}la{\c&HE1F4FA&} prueba:
+Dialogue: 0,0:00:58.70,0:00:58.92,Voz,,0,0,0,,Pero haz la {\c&H6CC9F7&}prueba:{\c&HE1F4FA&}
+Dialogue: 0,0:00:58.92,0:00:59.10,Voz,,0,0,0,,Pero haz la prueba:
+Dialogue: 0,0:00:59.64,0:00:59.92,Voz,,0,0,0,,{\c&H6CC9F7&}mira{\c&HE1F4FA&} desde la entrada
+Dialogue: 0,0:00:59.92,0:01:00.12,Voz,,0,0,0,,mira {\c&H6CC9F7&}desde{\c&HE1F4FA&} la entrada
+Dialogue: 0,0:01:00.12,0:01:00.28,Voz,,0,0,0,,mira desde {\c&H6CC9F7&}la{\c&HE1F4FA&} entrada
+Dialogue: 0,0:01:00.28,0:01:00.60,Voz,,0,0,0,,mira desde la {\c&H6CC9F7&}entrada{\c&HE1F4FA&}
+Dialogue: 0,0:01:00.60,0:01:00.78,Voz,,0,0,0,,{\c&H6CC9F7&}hasta{\c&HE1F4FA&} el fondo.
+Dialogue: 0,0:01:00.78,0:01:00.88,Voz,,0,0,0,,hasta {\c&H6CC9F7&}el{\c&HE1F4FA&} fondo.
+Dialogue: 0,0:01:00.88,0:01:01.16,Voz,,0,0,0,,hasta el {\c&H6CC9F7&}fondo.{\c&HE1F4FA&}
+Dialogue: 0,0:01:01.16,0:01:01.34,Voz,,0,0,0,,hasta el fondo.
+Dialogue: 0,0:01:01.64,0:01:02.04,Voz,,0,0,0,,{\c&H6CC9F7&}Donde{\c&HE1F4FA&} tú das un paseo,
+Dialogue: 0,0:01:02.04,0:01:02.13,Voz,,0,0,0,,Donde {\c&H6CC9F7&}tú{\c&HE1F4FA&} das un paseo,
+Dialogue: 0,0:01:02.13,0:01:02.30,Voz,,0,0,0,,Donde tú {\c&H6CC9F7&}das{\c&HE1F4FA&} un paseo,
+Dialogue: 0,0:01:02.30,0:01:02.42,Voz,,0,0,0,,Donde tú das {\c&H6CC9F7&}un{\c&HE1F4FA&} paseo,
+Dialogue: 0,0:01:02.42,0:01:02.80,Voz,,0,0,0,,Donde tú das un {\c&H6CC9F7&}paseo,{\c&HE1F4FA&}
+Dialogue: 0,0:01:02.80,0:01:02.98,Voz,,0,0,0,,Donde tú das un paseo,
+Dialogue: 0,0:01:03.26,0:01:03.50,Voz,,0,0,0,,{\c&H6CC9F7&}a{\c&HE1F4FA&} un barco entero
+Dialogue: 0,0:01:03.50,0:01:03.62,Voz,,0,0,0,,a {\c&H6CC9F7&}un{\c&HE1F4FA&} barco entero
+Dialogue: 0,0:01:03.62,0:01:03.92,Voz,,0,0,0,,a un {\c&H6CC9F7&}barco{\c&HE1F4FA&} entero
+Dialogue: 0,0:01:03.92,0:01:04.30,Voz,,0,0,0,,a un barco {\c&H6CC9F7&}entero{\c&HE1F4FA&}
+Dialogue: 0,0:01:04.30,0:01:04.42,Voz,,0,0,0,,{\c&H6CC9F7&}le{\c&HE1F4FA&} quitaban el mar.
+Dialogue: 0,0:01:04.42,0:01:04.82,Voz,,0,0,0,,le {\c&H6CC9F7&}quitaban{\c&HE1F4FA&} el mar.
+Dialogue: 0,0:01:04.82,0:01:05.02,Voz,,0,0,0,,le quitaban {\c&H6CC9F7&}el{\c&HE1F4FA&} mar.
+Dialogue: 0,0:01:05.02,0:01:05.18,Voz,,0,0,0,,le quitaban el {\c&H6CC9F7&}mar.{\c&HE1F4FA&}
+Dialogue: 0,0:01:05.18,0:01:05.36,Voz,,0,0,0,,le quitaban el mar.
+Dialogue: 1,0:00:06.90,0:00:07.05,Contador,,0,0,0,,{\pos(540,876)}2026
+Dialogue: 1,0:00:07.05,0:00:07.20,Contador,,0,0,0,,{\pos(540,876)}2025
+Dialogue: 1,0:00:07.20,0:00:07.35,Contador,,0,0,0,,{\pos(540,876)}2024
+Dialogue: 1,0:00:07.35,0:00:07.50,Contador,,0,0,0,,{\pos(540,876)}2023
+Dialogue: 1,0:00:07.50,0:00:07.65,Contador,,0,0,0,,{\pos(540,876)}2022
+Dialogue: 1,0:00:07.65,0:00:07.75,Contador,,0,0,0,,{\pos(540,876)}2021
+Dialogue: 1,0:00:07.75,0:00:07.85,Contador,,0,0,0,,{\pos(540,876)}2020
+Dialogue: 1,0:00:07.85,0:00:07.95,Contador,,0,0,0,,{\pos(540,876)}2019
+Dialogue: 1,0:00:07.95,0:00:08.05,Contador,,0,0,0,,{\pos(540,876)}2018
+Dialogue: 1,0:00:08.05,0:00:08.15,Contador,,0,0,0,,{\pos(540,876)}2017
+Dialogue: 1,0:00:08.15,0:00:08.20,Contador,,0,0,0,,{\pos(540,876)}2016
+Dialogue: 1,0:00:08.20,0:00:08.25,Contador,,0,0,0,,{\pos(540,876)}2015
+Dialogue: 1,0:00:08.25,0:00:08.30,Contador,,0,0,0,,{\pos(540,876)}2014
+Dialogue: 1,0:00:08.30,0:00:08.35,Contador,,0,0,0,,{\pos(540,876)}2013
+Dialogue: 1,0:00:08.35,0:00:08.40,Contador,,0,0,0,,{\pos(540,876)}2012
+Dialogue: 1,0:00:08.40,0:00:08.45,Contador,,0,0,0,,{\pos(540,876)}2011
+Dialogue: 1,0:00:08.45,0:00:08.50,Contador,,0,0,0,,{\pos(540,876)}2010
+Dialogue: 1,0:00:08.50,0:00:08.55,Contador,,0,0,0,,{\pos(540,876)}2009
+Dialogue: 1,0:00:08.55,0:00:08.60,Contador,,0,0,0,,{\pos(540,876)}2008
+Dialogue: 1,0:00:08.60,0:00:08.65,Contador,,0,0,0,,{\pos(540,876)}2007
+Dialogue: 1,0:00:08.65,0:00:08.70,Contador,,0,0,0,,{\pos(540,876)}2006
+Dialogue: 1,0:00:08.70,0:00:08.75,Contador,,0,0,0,,{\pos(540,876)}2005
+Dialogue: 1,0:00:08.75,0:00:08.80,Contador,,0,0,0,,{\pos(540,876)}2004
+Dialogue: 1,0:00:08.80,0:00:08.85,Contador,,0,0,0,,{\pos(540,876)}2003
+Dialogue: 1,0:00:08.85,0:00:08.90,Contador,,0,0,0,,{\pos(540,876)}2002
+Dialogue: 1,0:00:08.90,0:00:08.95,Contador,,0,0,0,,{\pos(540,876)}2001
+Dialogue: 1,0:00:08.95,0:00:09.00,Contador,,0,0,0,,{\pos(540,876)}2000
+Dialogue: 1,0:00:09.00,0:00:09.05,Contador,,0,0,0,,{\pos(540,876)}1999
+Dialogue: 1,0:00:09.05,0:00:09.10,Contador,,0,0,0,,{\pos(540,876)}1998
+Dialogue: 1,0:00:09.10,0:00:09.15,Contador,,0,0,0,,{\pos(540,876)}1997
+Dialogue: 1,0:00:09.15,0:00:09.20,Contador,,0,0,0,,{\pos(540,876)}1996
+Dialogue: 1,0:00:09.20,0:00:09.25,Contador,,0,0,0,,{\pos(540,876)}1995
+Dialogue: 1,0:00:09.25,0:00:09.30,Contador,,0,0,0,,{\pos(540,876)}1994
+Dialogue: 1,0:00:09.30,0:00:09.35,Contador,,0,0,0,,{\pos(540,876)}1993
+Dialogue: 1,0:00:09.35,0:00:09.40,Contador,,0,0,0,,{\pos(540,876)}1992
+Dialogue: 1,0:00:09.40,0:00:09.45,Contador,,0,0,0,,{\pos(540,876)}1991
+Dialogue: 1,0:00:09.45,0:00:09.50,Contador,,0,0,0,,{\pos(540,876)}1990
+Dialogue: 1,0:00:09.50,0:00:09.55,Contador,,0,0,0,,{\pos(540,876)}1989
+Dialogue: 1,0:00:09.55,0:00:09.60,Contador,,0,0,0,,{\pos(540,876)}1988
+Dialogue: 1,0:00:09.60,0:00:09.65,Contador,,0,0,0,,{\pos(540,876)}1987
+Dialogue: 1,0:00:09.65,0:00:09.70,Contador,,0,0,0,,{\pos(540,876)}1986
+Dialogue: 1,0:00:09.70,0:00:09.75,Contador,,0,0,0,,{\pos(540,876)}1985
+Dialogue: 1,0:00:09.75,0:00:09.80,Contador,,0,0,0,,{\pos(540,876)}1984
+Dialogue: 1,0:00:09.80,0:00:09.85,Contador,,0,0,0,,{\pos(540,876)}1983
+Dialogue: 1,0:00:09.85,0:00:09.90,Contador,,0,0,0,,{\pos(540,876)}1982
+Dialogue: 1,0:00:09.90,0:00:09.95,Contador,,0,0,0,,{\pos(540,876)}1981
+Dialogue: 1,0:00:09.95,0:00:10.00,Contador,,0,0,0,,{\pos(540,876)}1980
+Dialogue: 1,0:00:10.00,0:00:10.05,Contador,,0,0,0,,{\pos(540,876)}1979
+Dialogue: 1,0:00:10.05,0:00:10.10,Contador,,0,0,0,,{\pos(540,876)}1978
+Dialogue: 1,0:00:10.10,0:00:10.15,Contador,,0,0,0,,{\pos(540,876)}1977
+Dialogue: 1,0:00:10.15,0:00:10.20,Contador,,0,0,0,,{\pos(540,876)}1976
+Dialogue: 1,0:00:10.20,0:00:10.25,Contador,,0,0,0,,{\pos(540,876)}1975
+Dialogue: 1,0:00:10.25,0:00:10.30,Contador,,0,0,0,,{\pos(540,876)}1974
+Dialogue: 1,0:00:10.30,0:00:10.35,Contador,,0,0,0,,{\pos(540,876)}1973
+Dialogue: 1,0:00:10.35,0:00:10.40,Contador,,0,0,0,,{\pos(540,876)}1972
+Dialogue: 1,0:00:10.40,0:00:10.45,Contador,,0,0,0,,{\pos(540,876)}1971
+Dialogue: 1,0:00:10.45,0:00:10.50,Contador,,0,0,0,,{\pos(540,876)}1970
+Dialogue: 1,0:00:10.50,0:00:10.55,Contador,,0,0,0,,{\pos(540,876)}1969
+Dialogue: 1,0:00:10.55,0:00:10.60,Contador,,0,0,0,,{\pos(540,876)}1968
+Dialogue: 1,0:00:10.60,0:00:10.65,Contador,,0,0,0,,{\pos(540,876)}1967
+Dialogue: 1,0:00:10.65,0:00:10.70,Contador,,0,0,0,,{\pos(540,876)}1966
+Dialogue: 1,0:00:10.70,0:00:10.75,Contador,,0,0,0,,{\pos(540,876)}1965
+Dialogue: 1,0:00:10.75,0:00:10.80,Contador,,0,0,0,,{\pos(540,876)}1964
+Dialogue: 1,0:00:10.80,0:00:10.85,Contador,,0,0,0,,{\pos(540,876)}1963
+Dialogue: 1,0:00:10.85,0:00:10.90,Contador,,0,0,0,,{\pos(540,876)}1962
+Dialogue: 1,0:00:10.90,0:00:10.95,Contador,,0,0,0,,{\pos(540,876)}1961
+Dialogue: 1,0:00:10.95,0:00:11.00,Contador,,0,0,0,,{\pos(540,876)}1960
+Dialogue: 1,0:00:11.00,0:00:11.05,Contador,,0,0,0,,{\pos(540,876)}1959
+Dialogue: 1,0:00:11.05,0:00:11.10,Contador,,0,0,0,,{\pos(540,876)}1958
+Dialogue: 1,0:00:11.10,0:00:11.15,Contador,,0,0,0,,{\pos(540,876)}1957
+Dialogue: 1,0:00:11.15,0:00:11.20,Contador,,0,0,0,,{\pos(540,876)}1956
+Dialogue: 1,0:00:11.20,0:00:11.25,Contador,,0,0,0,,{\pos(540,876)}1955
+Dialogue: 1,0:00:11.25,0:00:11.30,Contador,,0,0,0,,{\pos(540,876)}1954
+Dialogue: 1,0:00:11.30,0:00:11.35,Contador,,0,0,0,,{\pos(540,876)}1953
+Dialogue: 1,0:00:11.35,0:00:11.40,Contador,,0,0,0,,{\pos(540,876)}1952
+Dialogue: 1,0:00:11.40,0:00:11.45,Contador,,0,0,0,,{\pos(540,876)}1951
+Dialogue: 1,0:00:11.45,0:00:11.50,Contador,,0,0,0,,{\pos(540,876)}1950
+Dialogue: 1,0:00:11.50,0:00:11.55,Contador,,0,0,0,,{\pos(540,876)}1949
+Dialogue: 1,0:00:11.55,0:00:11.60,Contador,,0,0,0,,{\pos(540,876)}1948
+Dialogue: 1,0:00:11.60,0:00:11.65,Contador,,0,0,0,,{\pos(540,876)}1947
+Dialogue: 1,0:00:11.65,0:00:11.70,Contador,,0,0,0,,{\pos(540,876)}1946
+Dialogue: 1,0:00:11.70,0:00:11.75,Contador,,0,0,0,,{\pos(540,876)}1945
+Dialogue: 1,0:00:11.75,0:00:11.80,Contador,,0,0,0,,{\pos(540,876)}1944
+Dialogue: 1,0:00:11.80,0:00:11.85,Contador,,0,0,0,,{\pos(540,876)}1943
+Dialogue: 1,0:00:11.85,0:00:11.90,Contador,,0,0,0,,{\pos(540,876)}1942
+Dialogue: 1,0:00:11.90,0:00:11.95,Contador,,0,0,0,,{\pos(540,876)}1941
+Dialogue: 1,0:00:11.95,0:00:12.00,Contador,,0,0,0,,{\pos(540,876)}1940
+Dialogue: 1,0:00:12.00,0:00:12.05,Contador,,0,0,0,,{\pos(540,876)}1939
+Dialogue: 1,0:00:12.05,0:00:12.10,Contador,,0,0,0,,{\pos(540,876)}1938
+Dialogue: 1,0:00:12.10,0:00:12.15,Contador,,0,0,0,,{\pos(540,876)}1937
+Dialogue: 1,0:00:12.15,0:00:12.20,Contador,,0,0,0,,{\pos(540,876)}1936
+Dialogue: 1,0:00:12.20,0:00:12.25,Contador,,0,0,0,,{\pos(540,876)}1935
+Dialogue: 1,0:00:12.25,0:00:12.30,Contador,,0,0,0,,{\pos(540,876)}1934
+Dialogue: 1,0:00:12.30,0:00:12.35,Contador,,0,0,0,,{\pos(540,876)}1933
+Dialogue: 1,0:00:12.35,0:00:12.40,Contador,,0,0,0,,{\pos(540,876)}1932
+Dialogue: 1,0:00:12.40,0:00:12.45,Contador,,0,0,0,,{\pos(540,876)}1931
+Dialogue: 1,0:00:12.45,0:00:12.50,Contador,,0,0,0,,{\pos(540,876)}1930
+Dialogue: 1,0:00:12.50,0:00:12.55,Contador,,0,0,0,,{\pos(540,876)}1929
+Dialogue: 1,0:00:12.55,0:00:12.60,Contador,,0,0,0,,{\pos(540,876)}1928
+Dialogue: 1,0:00:12.60,0:00:12.65,Contador,,0,0,0,,{\pos(540,876)}1927
+Dialogue: 1,0:00:12.65,0:00:12.70,Contador,,0,0,0,,{\pos(540,876)}1926
+Dialogue: 1,0:00:12.70,0:00:12.75,Contador,,0,0,0,,{\pos(540,876)}1925
+Dialogue: 1,0:00:12.75,0:00:12.80,Contador,,0,0,0,,{\pos(540,876)}1924
+Dialogue: 1,0:00:12.80,0:00:12.85,Contador,,0,0,0,,{\pos(540,876)}1923
+Dialogue: 1,0:00:12.85,0:00:12.90,Contador,,0,0,0,,{\pos(540,876)}1922
+Dialogue: 1,0:00:12.90,0:00:12.95,Contador,,0,0,0,,{\pos(540,876)}1921
+Dialogue: 1,0:00:12.95,0:00:13.00,Contador,,0,0,0,,{\pos(540,876)}1920
+Dialogue: 1,0:00:13.00,0:00:13.05,Contador,,0,0,0,,{\pos(540,876)}1919
+Dialogue: 1,0:00:13.05,0:00:13.15,Contador,,0,0,0,,{\pos(540,876)}1918
+Dialogue: 1,0:00:13.15,0:00:13.25,Contador,,0,0,0,,{\pos(540,876)}1917
+Dialogue: 1,0:00:13.25,0:00:13.35,Contador,,0,0,0,,{\pos(540,876)}1916
+Dialogue: 1,0:00:13.35,0:00:13.45,Contador,,0,0,0,,{\pos(540,876)}1915
+Dialogue: 1,0:00:13.45,0:00:13.55,Contador,,0,0,0,,{\pos(540,876)}1914
+Dialogue: 1,0:00:13.55,0:00:13.65,Contador,,0,0,0,,{\pos(540,876)}1913
+Dialogue: 1,0:00:13.65,0:00:13.80,Contador,,0,0,0,,{\pos(540,876)}1912
+Dialogue: 1,0:00:13.80,0:00:13.95,Contador,,0,0,0,,{\pos(540,876)}1911
+Dialogue: 1,0:00:13.95,0:00:14.10,Contador,,0,0,0,,{\pos(540,876)}1910
+Dialogue: 1,0:00:14.10,0:00:14.25,Contador,,0,0,0,,{\pos(540,876)}1909
+Dialogue: 1,0:00:14.25,0:00:16.30,Contador,,0,0,0,,{\pos(540,876)\fad(0,760)}1908
+Dialogue: 1,0:00:14.25,0:00:16.30,Titulo,,0,0,0,,{\pos(540,1065)\fad(160,760)}EL BARCO QUE HACÍA DE PUERTA
+Dialogue: 0,0:00:03.93,0:00:06.78,Creditos,,0,0,0,,IGN / SCNE · Catastro · colaboradores de OpenStreetMap
+Dialogue: 1,0:00:54.10,0:00:55.70,Contador,,0,0,0,,{\pos(540,876)\fs108\fad(340,450)}2026
