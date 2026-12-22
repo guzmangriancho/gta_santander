@@ -1427,6 +1427,9 @@
    "hotel_paris": "assets/biblioteca/local/sardinero/hotel_paris/modelos/hotel_paris.glb",
    "hotel_paris_col": "assets/biblioteca/local/sardinero/hotel_paris/modelos/hotel_paris_col.glb",
    "ayuntamiento_fachada_v2": "assets/biblioteca/local/centro/ayuntamiento/modelos/ayuntamiento_fachada_v2.glb",
+   "fiesta_plaza_decoracion": "assets/biblioteca/local/centro/ayuntamiento/semana_grande/modelos/fiesta-plaza-decoracion.glb",
+   "fiesta_cohete_ficticio": "assets/biblioteca/local/centro/ayuntamiento/semana_grande/modelos/cohete-ficticio.glb",
+   "fiesta_panueluco_azul_provisional": "assets/biblioteca/local/centro/ayuntamiento/semana_grande/modelos/panueluco-azul-provisional.glb",
    "balsa_vital_alsar_exposicion": "assets/biblioteca/local/magdalena/carabelas/modelos/balsa_vital_alsar_exposicion.glb",
    "balsa_vital_alsar_colision": "assets/biblioteca/local/magdalena/carabelas/modelos/balsa_vital_alsar_colision.glb"
   },
