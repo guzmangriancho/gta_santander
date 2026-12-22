@@ -2,6 +2,9 @@ extends SceneTree
 ## Genera los siete encuadres editables de la prueba de la Grúa.
 const FULL_HORIZON := preload("res://scripts/world/StoriesZoomHorizon.gd")
 const DAYLIGHT := preload("res://scripts/world/SantanderDaylight.gd")
+const K1_MUNDIAL_EYE := Vector3(750, 2100, 800)
+const K1_MUNDIAL_TARGET := Vector3(-525, 4, -1450)
+const K1_MUNDIAL_FOV := 56.0
 const DEFAULT_FOCUS := Vector3(-156.0, 4.14, 133.0)
 
 func _initialize() -> void:
@@ -109,6 +112,7 @@ func _run() -> void:
 		var u := float(i) / 7.0
 		var swing := sin(u * TAU * 1.5)
 		views["L%d" % i] = [focus + Vector3(-2.4 - 1.6 * u, 1.45 + 0.1 * u, -5.4 + 1.4 * u), F + Vector3(0.2 * u, 0.15, 0), true, swing]
+	var use_k1_mundial := OS.get_environment("STORIES_K1_MUNDIAL") == "1"
 	var only := OS.get_environment("ONLY").split(",")
 	for name in views.keys():
 		if only[0] != "" and not name in only:
@@ -121,6 +125,11 @@ func _run() -> void:
 		var target: Vector3 = v[1]
 		cam.position = focus + (eye - focus).rotated(Vector3.UP, orientation)
 		cam.look_at(focus + (target - focus).rotated(Vector3.UP, orientation))
+		cam.fov = 62.0
+		if name == "k1" and use_k1_mundial:
+			cam.position = K1_MUNDIAL_EYE
+			cam.look_at(K1_MUNDIAL_TARGET)
+			cam.fov = K1_MUNDIAL_FOV
 		sun.shadow_enabled = v[2]
 		sun.directional_shadow_max_distance = 45.0
 		if v.size() > 3:

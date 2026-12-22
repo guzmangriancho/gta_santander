@@ -15,4 +15,8 @@ La plantilla `CapturaZoom.gd` monta la cobertura antes de guardar cuadros. Para 
 
 Prueba de referencia sobre `0db9028d7dc19edfb14240a057fbb01621782d8d`: 348 GTAB, 348 JSON de edificios y tres archivos de índice y terreno. Las 346 teselas con GTAB no vacío usan sus muros y cubiertas horneados. En `c_34_10` y `c_30_18` el mapa usa edificios de zona: carga los modelos nativos si están disponibles en el catálogo y, si el checkout no los tiene, usa la huella y altura del mapa como representación lejana temporal. No aceptes esa representación como sustituto de un hito en primer plano. El depósito no reemplaza los detalles nativos de cerca; el terreno general cubre las teselas cuyo suelo de detalle no está en el checkout parcial. Los techos horneados viajan dentro de los binarios GTAB; `AutoRoofBuilder` usa los JSON para detalles procedurales que ya carga el director de rodaje cerca de la cámara.
 
+## Encuadre alto opcional del Mundial
+
+Cada rodaje conserva su encuadre coordinado por defecto. Solo si los dos tramos han acordado la vista alta del Mundial, activa `STORIES_K1_MUNDIAL=1` al capturar. Cambia únicamente `k1`: cámara `(750, 2100, 800)`, objetivo `(-525, 4, -1450)`, FOV vertical 56°. Usa una carpeta nueva: la plantilla no sobrescribe PNG existentes. Con `ONLY=k1` puedes comprobar ese encuadre sin repetir los demás planos.
+
 Una ciudad completa no cambia el empalme: el primer fotograma de un episodio encadenado sigue siendo el último cuadro literal del máster anterior.
