@@ -1,5 +1,7 @@
 # Preset de cámara · Grúa de Piedra v3
 
+Para rodar episodios, prepara primero los [datos de ciudad completa](MAPA_COMPLETO.md). El módulo de horizonte comprueba que no falten teselas antes de capturar.
+
 Se guardó el efecto de la prueba de diez segundos compartida el 16 de diciembre de 2026. No se ha reconstruido a ojo: la captura y el montaje vienen de la receta original. La reproducción horizontal con los siete fotogramas originales ha resultado idéntica byte a byte al máster local de la prueba. En otra versión de Godot, otro mapa o con capturas nuevas, el contenido de la imagen cambia; la plantilla conserva los tiempos y el tratamiento.
 
 ## Usarlo desde el proyecto

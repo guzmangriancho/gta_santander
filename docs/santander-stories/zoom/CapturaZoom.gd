@@ -1,5 +1,6 @@
 extends SceneTree
 ## Genera los siete encuadres editables de la prueba de la Grúa.
+const FULL_HORIZON := preload("res://scripts/world/StoriesZoomHorizon.gd")
 const DAYLIGHT := preload("res://scripts/world/SantanderDaylight.gd")
 const DEFAULT_FOCUS := Vector3(-156.0, 4.14, 133.0)
 
@@ -62,7 +63,7 @@ func _run() -> void:
 	var stage := Node3D.new()
 	var shot := SubViewport.new()
 	shot.size = Vector2i(1080, 1920) if OS.get_environment("VERTICAL") == "1" else Vector2i(1280, 720)
-	shot.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	shot.own_world_3d = true
 	shot.msaa_3d = Viewport.MSAA_DISABLED
 	root.add_child(shot); shot.add_child(stage); stage.add_child(wm)
@@ -76,15 +77,25 @@ func _run() -> void:
 	var lighting := WorldEnvironment.new(); lighting.environment = DAYLIGHT.make_environment(); stage.add_child(lighting)
 	var cam := Camera3D.new(); cam.far = 12000.0; cam.near = 0.2; cam.fov = 62.0
 	stage.add_child(cam); cam.make_current()
-	wm._auto_facade_radius = 0.0; wm._mid_radius = 850.0; wm._near_radius = 610.0; wm._unload_radius = 90.0
+	wm._auto_facade_radius = 0.0; wm._mid_radius = 515.0; wm._near_radius = 245.0; wm._unload_radius = 625.0
 	wm._layer_flags["pois"] = false
 	var guy := make_character(focus); stage.add_child(guy)
 	guy.rotation.y = deg_to_rad(character_yaw)
-	wm.update_streaming(focus, true)
-	await process_frame
-	for i in range(10):
+	wm.update_streaming(focus, false)
+	var settled := 0
+	for i in range(85):
 		wm.update_streaming(focus, false, Vector3.ZERO, Vector2(0.44, -0.9))
 		await process_frame
+		var jobs := wm.get_stream_debug()
+		if int(jobs["io_running"])==0 and int(jobs["io_ready"])==0 and int(jobs["candidates"])==0:
+			settled+=1
+		else:
+			settled=0
+		if settled>8 and i>15:
+			break
+	if not FULL_HORIZON.mount(wm,stage,cam,OS.get_environment("ZOOM_CITY_DIR")):
+		quit(5)
+		return
 	var sea := wm._overview._sea_mi.material_override as ShaderMaterial
 	sea.set_shader_parameter("frozen_phase", 2.4)
 	var F := focus + Vector3(0, 1.1, 0)
@@ -117,8 +128,12 @@ func _run() -> void:
 			guy.get_child(3).rotation.x = 0.6 * v[3]
 			guy.get_child(4).rotation.x = -0.6 * v[3]
 		cam.reset_physics_interpolation()
+		cam.force_update_transform()
+		shot.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		await process_frame
-		await process_frame
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		shot.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		if shot.get_texture().get_image().save_png(path) != OK:
 			printerr("No se pudo guardar ", path)
 			quit(2)
