@@ -17,6 +17,24 @@ Prueba de referencia sobre `0db9028d7dc19edfb14240a057fbb01621782d8d`: 348 GTAB,
 
 ## Encuadre alto opcional del Mundial
 
-Cada rodaje conserva su encuadre coordinado por defecto. Solo si los dos tramos han acordado la vista alta del Mundial, activa `STORIES_K1_MUNDIAL=1` al capturar. Cambia únicamente `k1`: cámara `(750, 2100, 800)`, objetivo `(-525, 4, -1450)`, FOV vertical 56°. Usa una carpeta nueva: la plantilla no sobrescribe PNG existentes. Con `ONLY=k1` puedes comprobar ese encuadre sin repetir los demás planos.
+Cada rodaje conserva su encuadre coordinado por defecto. Solo si los dos tramos han acordado el preset del Mundial r1, activa `STORIES_ZOOM_PRESET=mundial` al capturar. El `k1` fijo usa cámara `(750, 2100, 800)`, objetivo `(-525, 4, -1450)` y FOV vertical 56°. El `k2` es más abierto y se orienta con el foco de cada tramo. `STORIES_K1_MUNDIAL=1` sigue disponible para aplicar solo el `k1` fijo. Usa una carpeta nueva: la plantilla no sobrescribe PNG existentes. Con `ONLY=k1,k2` puedes comprobar los dos encuadres sin repetir los demás.
+
+## Vuelo opcional entre dos focos
+
+Para una secuencia aérea entre dos puntos, usa `CapturaVuelo.gd` con el mismo depósito (`ZOOM_CITY_DIR` y `ZOOM_MAP_REVISION`). Crea un JSON con ambos puntos en coordenadas del mundo; por ejemplo:
+
+```json
+{"origin": [-156, 4.14, 133], "end": [-525, 4, -1450], "wide": [-1600, 13.7, -1180]}
+```
+
+`wide` es el foco al que apunta la cámara a mitad del vuelo. Si lo omites, usa el punto medio entre `origin` y `end`. Antes de un render completo, captura los fotogramas de prueba:
+
+```sh
+CAPTURE_DIR=/ruta/prueba-vuelo ZOOM_COORDS=/ruta/focos.json AERIAL_SCOUT=1 \
+  godot --path game --rendering-method gl_compatibility \
+  --script "$PWD/docs/santander-stories/zoom/CapturaVuelo.gd"
+```
+
+Por defecto genera 62 PNG `ciudad000.png` en adelante, a 1080×1920. `AERIAL_FRAMES` cambia el número de cuadros. `AERIAL_KEYS=0,30,61` selecciona cuadros concretos y tiene prioridad sobre `AERIAL_SCOUT=1`. Usa una carpeta nueva para la toma definitiva. El vuelo genera solo la capa aérea: el montaje y sus empalmes, el audio, los subtítulos y los planos cercanos van por separado.
 
 Una ciudad completa no cambia el empalme: el primer fotograma de un episodio encadenado sigue siendo el último cuadro literal del máster anterior.

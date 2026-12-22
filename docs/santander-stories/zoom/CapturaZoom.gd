@@ -112,7 +112,10 @@ func _run() -> void:
 		var u := float(i) / 7.0
 		var swing := sin(u * TAU * 1.5)
 		views["L%d" % i] = [focus + Vector3(-2.4 - 1.6 * u, 1.45 + 0.1 * u, -5.4 + 1.4 * u), F + Vector3(0.2 * u, 0.15, 0), true, swing]
-	var use_k1_mundial := OS.get_environment("STORIES_K1_MUNDIAL") == "1"
+	var use_mundial := OS.get_environment("STORIES_ZOOM_PRESET") == "mundial"
+	if use_mundial:
+		views["k2"] = [focus + Vector3(245, 615, 335), focus + Vector3(-125, 0, -420), false]
+	var use_k1_mundial := use_mundial or OS.get_environment("STORIES_K1_MUNDIAL") == "1"
 	var only := OS.get_environment("ONLY").split(",")
 	for name in views.keys():
 		if only[0] != "" and not name in only:
