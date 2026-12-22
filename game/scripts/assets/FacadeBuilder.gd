@@ -434,6 +434,7 @@ const CUSTOM_LANDMARK_PARCELS := {
 	"4624501VP3142D": true, # Estación de autobuses
 	"0706202VP3100F": true, # Galería Culturas
 	"6838701VP3163H": true, # Gran Hotel Sardinero
+	"6737004VP3163F": true, # Hotel París, whole-building custom exterior
 	"9214551VP2191C": true, # Universidad Europea del Atlántico
 	"7037401VP3173E": true, # Balneario de La Concha / BNS
 	"6431020VP3163A": true, # Mercado de Miranda

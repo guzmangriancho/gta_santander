@@ -16,6 +16,8 @@ python3 docs/santander-stories/zoom/montar_zoom.py "$CAPTURE_DIR" /tmp/grua-v3.m
 
 Godot guarda `k1` a `k4` (bahía, dos escalas intermedias, lugar) y `L0`, `L3`, `L6` (llegada al personaje). Si ya existe un PNG, lo conserva para poder repetir solo una parte. Usa una carpeta nueva para cambiar de sitio. También puedes dar al montador siete encuadres propios con esos nombres. Para un episodio vertical captura con `VERTICAL=1` y monta con `--vertical`. El máster de referencia es horizontal; revisa en vertical que los cuatro puntos aterricen bien en el personaje.
 
+En un episodio encadenado, usa de arranque el último fotograma exacto del máster anterior: archiva su PNG sin pérdida, comprueba que es el mismo archivo por SHA-256 y úsalo como primer cuadro de la línea de tiempo, sin recortar, recolorear ni añadir capas encima. Después sube por escalones y baja al nuevo lugar. El montaje de ejemplo es una plantilla de ritmo; no genera ese fotograma por ti.
+
 Para otro lugar, copia `grua.json`, ajusta `foco_xyz` a los pies del personaje en coordenadas del mundo y `giro_camara_grados` para girar el eje de todos los planos. `giro_personaje_grados` cambia hacia dónde mira el figurante de prueba. Para unir lugares A y B, captura cada uno por separado: `--tramo salida` en A y `--tramo entrada` en B. Si el corte alto necesita coincidir exactamente, usa el mismo encuadre `k1` en ambos juegos de PNG. `--tramo completo` conserva el ritmo del ensayo y sus entradas y salidas a negro; los tramos sueltos no las añaden. Para un personaje definitivo, se pueden sustituir los PNG de la llegada por los del plano de vídeo.
 
 ## Qué conserva

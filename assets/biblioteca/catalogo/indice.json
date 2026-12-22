@@ -1424,6 +1424,9 @@
    "otero_s20_c_14_08_colision": "assets/biblioteca/local/tuneles/otero_s20_c_14_08/colision.glb",
    "otero_s20_c_15_08": "assets/biblioteca/local/tuneles/otero_s20_c_15_08/estructura.glb",
    "otero_s20_c_15_08_colision": "assets/biblioteca/local/tuneles/otero_s20_c_15_08/colision.glb",
+   "hotel_paris": "assets/biblioteca/local/sardinero/hotel_paris/modelos/hotel_paris.glb",
+   "hotel_paris_col": "assets/biblioteca/local/sardinero/hotel_paris/modelos/hotel_paris_col.glb",
+   "ayuntamiento_fachada_v2": "assets/biblioteca/local/centro/ayuntamiento/modelos/ayuntamiento_fachada_v2.glb",
    "balsa_vital_alsar_exposicion": "assets/biblioteca/local/magdalena/carabelas/modelos/balsa_vital_alsar_exposicion.glb",
    "balsa_vital_alsar_colision": "assets/biblioteca/local/magdalena/carabelas/modelos/balsa_vital_alsar_colision.glb"
   },

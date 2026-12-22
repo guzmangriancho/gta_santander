@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "hotel_paris",
+      "asset_id": "hotel_paris",
+      "pos_xz": [
+        1378.12,
+        -1064.255
+      ],
+      "rot_deg": -3.4473868518652635,
+      "snap_to_ground": false,
+      "is_building": true,
+      "collision_asset_id": "hotel_paris_col",
+      "collision_layer": 4
+    }
+  ]
+}
